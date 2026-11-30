@@ -8,7 +8,7 @@ Ten plik jest zsynchronizowany z `CLAUDE.md` — jeśli zmieniasz jedno, zaktual
 
 Projektowanie każdego mebla przechodzi przez trzy fazy:
 
-1. **Analiza.** Punktem wejścia są wymiary ściany/pomieszczenia, miejsce, w którym mebel ma się znaleźć, oraz typ mebla. Ta faza to wiele iteracji i dyskusji nad ostatecznym wyglądem — nie przechodź do rysowania w OpenSCAD, zanim wygląd i wymiary nie są ustalone. Rezultatem fazy jest specyfikacja z wymiarami, zapisana w katalogu mebla jako `specyfikacja.md` (patrz niżej).
+1. **Analiza.** Punktem wejścia są wymiary ściany/pomieszczenia, miejsce, w którym mebel ma się znaleźć, oraz typ mebla. Ta faza to wiele iteracji i dyskusji nad ostatecznym wyglądem — nie przechodź do rysowania w OpenSCAD, zanim wygląd i wymiary nie są ustalone. Rezultatem fazy jest specyfikacja z wymiarami, zapisana w katalogu mebla jako `<nazwa_mebla>.md` (patrz niżej).
 2. **Model OpenSCAD.** Na podstawie specyfikacji z fazy 1 powstaje plik `.scad` w katalogu mebla. Musi zawierać zarówno ograniczenia otoczenia (ściany, sufit, inne elementy nie będące częścią mebla — zaznaczone wizualnie tak, by było jasne, że to nie produkt), jak i sam projektowany mebel.
 3. **Rzuty i formatki.** Z pliku `.scad` generowane są rzuty (renderowane widoki, np. przez `openscad`) do dalszej dyskusji nad poprawkami oraz lista formatek (wymiary płyt potrzebnych do zbudowania mebla).
 
@@ -20,19 +20,47 @@ Każdy mebel albo grupa mebli (np. wyposażenie jednego pomieszczenia) ma własn
 
 ```
 <nazwa_mebla>/
-├── specyfikacja.md       # specyfikacja z fazy analizy (wymiary, wygląd, ustalenia) — jedyne miejsce, gdzie żyje
+├── <nazwa_mebla>.md      # specyfikacja z fazy analizy (wymiary, wygląd, ustalenia) — jedyne miejsce, gdzie żyje
 ├── <nazwa_mebla>.scad    # model OpenSCAD: ograniczenia otoczenia (ściany, sufit...) + sam mebel
-├── formatki.md / .csv    # lista formatek (nazwa dowolna, ale opisowa)
-└── ...                   # rzuty/rendery wygenerowane z modelu, dodatkowe zasoby (np. heightmapy, moduły pomocnicze)
+├── formatki.md           # lista formatek
+├── render/               # rzuty/rendery wygenerowane z modelu
+│   └── <nazwa_mebla>-01.png, -02.png, ...  # ponumerowane, jeśli jest więcej niż jeden rzut
+└── ...                   # dodatkowe zasoby (np. heightmapy, moduły pomocnicze)
 ```
 
-`specyfikacja.md` zostaje w katalogu mebla przez cały cykl życia projektu — nie przenosimy jej ani nie archiwizujemy w zależności od tego, czy mebel jest już zaimplementowany; aktualizuj ją w miejscu, gdy ustalenia się zmieniają.
+Pełne standardy nazewnictwa plików, formatek i pliku `.scad` są opisane w sekcji "Standardy kodowania" niżej.
+
+`<nazwa_mebla>.md` zostaje w katalogu mebla przez cały cykl życia projektu — nie przenosimy go ani nie archiwizujemy w zależności od tego, czy mebel jest już zaimplementowany; aktualizuj go w miejscu, gdy ustalenia się zmieniają.
 
 Kod wielokrotnego użytku (np. wspólne moduły do rysowania płyt) trzyma się w `libs/` i jest dołączany (`use`/`include`) z plików mebli — nie duplikuj takiego kodu między katalogami mebli.
 
+## Standardy kodowania
+
+Poniższe standardy obowiązują nowe pliki i aktualizacje istniejących. Nie migruj nimi wstecznie mebli, które już istnieją w repozytorium, chyba że zadanie wprost o to prosi — część obecnych katalogów (np. `domek/`, `domek_narzedziowy/`) nie jest jeszcze z nimi zgodna.
+
+### Nazewnictwo plików
+
+1. Plik `.scad` ma tę samą nazwę co katalog mebla: `<nazwa_mebla>/<nazwa_mebla>.scad`.
+2. Specyfikacja (plik z fazy analizy) to plik `.md` o tej samej nazwie co katalog: `<nazwa_mebla>/<nazwa_mebla>.md`.
+3. Rzuty trzymają się w podkatalogu `render/` katalogu mebla i nazywają się tak jak katalog; jeśli jest ich więcej niż jeden, numerujemy je, np. `render/<nazwa_mebla>-01.png`, `render/<nazwa_mebla>-02.png`. Przy jednym rzucie numer można pominąć.
+4. Lista formatek to zawsze plik `formatki.md` w katalogu mebla.
+
+### Standardy formatek
+
+1. Formatki muszą mieć standardową grubość płyty meblowej: zwykle 12, 16 lub 18mm (hurtownia [forplyt.pl](https://www.forplyt.pl/) ma też 8, 10, 25 i 32mm — **nie 14mm**, tej grubości nie ma w ofercie). Korpus musi być z płyty 18mm.
+2. Maksymalny wymiar pojedynczej formatki ogranicza rozmiar arkusza płyty w hurtowni forplyt.pl: dla płyty laminowanej/wiórowej (8–32mm) arkusz ma **2800 × 2100 mm** — żadna formatka (ani w pionie, ani w poziomie) nie może przekroczyć tego wymiaru.
+3. Tył mebla, o ile nie ustalono inaczej, wykonany jest z płyty HDF 3mm; maksymalny arkusz HDF w forplyt.pl to **2850 × 2070 mm** — tego wymiaru nie może przekroczyć pojedyncza formatka tyłu.
+
+### Standardy pliku OpenSCAD
+
+1. Każda większa część projektu to osobny moduł (`module`) — nie rysuj dużych fragmentów bezpośrednio w głównym zakresie pliku.
+2. Zdefiniuj najpierw moduł rysujący ściany i inne ograniczenia otoczenia (nie będące meblem) i zaznacz go wizualnie (np. inny kolor/przezroczystość), tak by było jasne, że to nie produkt.
+3. Mebel rysuj po module ścian, z zachowaniem ograniczeń formatek (grubości i maksymalne wymiary — patrz "Standardy formatek" wyżej). Korpus i fronty muszą być w oddzielnych modułach.
+4. Wszystkie płyty rysuj przy pomocy modułu z `libs/plyta.scad` (`use <../libs/plyta.scad>`) — nie twórz równoległych sposobów rysowania płyt wewnątrz pliku mebla.
+
 ## Struktura `.ai/`
 
-Katalog `.ai/` to pamięć projektu: dzienniki zadań i wnioski. Specyfikacje mebli **nie** żyją tutaj — każda specyfikacja trzyma się w katalogu danego mebla jako `specyfikacja.md` (patrz "Struktura katalogu mebla" wyżej). **Każdy agent pracujący w tym repo musi korzystać z `.ai/` zgodnie z poniższymi zasadami — to nie jest opcjonalne.**
+Katalog `.ai/` to pamięć projektu: dzienniki zadań i wnioski. Specyfikacje mebli **nie** żyją tutaj — każda specyfikacja trzyma się w katalogu danego mebla jako `<nazwa_mebla>.md` (patrz "Struktura katalogu mebla" wyżej). **Każdy agent pracujący w tym repo musi korzystać z `.ai/` zgodnie z poniższymi zasadami — to nie jest opcjonalne.**
 
 ```
 .ai/
@@ -53,7 +81,7 @@ Jeden plik na zadanie, uzupełniany przyrostowo przez cały czas trwania zadania
 2. **Jeden plik na całe zadanie.** Nie zmieniaj nazwy pliku i nie twórz nowego pliku dla tego samego zadania w kolejnej sesji, nawet jeśli praca trwa wiele dni.
 3. **Stały nagłówek na początku pliku**, aktualizowany na bieżąco:
    - cel/cele zadania,
-   - link do specyfikacji mebla (`<nazwa_mebla>/specyfikacja.md`), jeśli istnieje,
+   - link do specyfikacji mebla (`<nazwa_mebla>/<nazwa_mebla>.md`), jeśli istnieje,
    - linia `Status: in-progress` albo `Status: done`.
    - Status ustawiaj na `done` wyłącznie po faktycznym zakończeniu zadania.
 4. **Wpis przy każdym commicie.** Na końcu pliku (nigdy nie modyfikując wcześniejszych wpisów) dopisz wpis o długości 2–5 linii zawierający:
@@ -75,14 +103,14 @@ Jeden plik na zadanie, uzupełniany przyrostowo przez cały czas trwania zadania
 
 Trzy zasady z [10 tips from Boris Cherny](https://ykdojo.github.io/claude-code-tips/content/boris-claude-code-tips), dopasowane do istniejącego przepływu:
 
-- **Planowanie złożonych zadań.** Zanim zaczniesz implementację złożonego zadania, przygotuj plan w specyfikacji mebla (`<nazwa_mebla>/specyfikacja.md`) — dopiero potem przechodź do kodu. Jeśli w trakcie pracy plan się rozjeżdża z rzeczywistością, wróć i zaktualizuj specyfikację, zamiast przepychać się przez problem w kodzie na siłę. Dla podzadań wymagających dużej ilości niezależnej pracy rozważ subagentów, żeby nie zaśmiecać głównego kontekstu.
+- **Planowanie złożonych zadań.** Zanim zaczniesz implementację złożonego zadania, przygotuj plan w specyfikacji mebla (`<nazwa_mebla>/<nazwa_mebla>.md`) — dopiero potem przechodź do kodu. Jeśli w trakcie pracy plan się rozjeżdża z rzeczywistością, wróć i zaktualizuj specyfikację, zamiast przepychać się przez problem w kodzie na siłę. Dla podzadań wymagających dużej ilości niezależnej pracy rozważ subagentów, żeby nie zaśmiecać głównego kontekstu.
 - **Weryfikacja zmian.** Przed commitem/zakończeniem zadania skrytykuj własne rozwiązanie jak recenzent: czy to naprawdę poprawne i czyste rozwiązanie problemu, czy tylko prowizorka, która "działa"? Jeśli to prowizorka — przepisz na czystsze rozwiązanie, zamiast łatać dalej.
 - **Wnioski po poprawkach.** Oprócz zapisu w `.ai/lessons/` (patrz wyżej), jeśli poprawka albo korekta od użytkownika wynika z błędnego sposobu pracy, a nie tylko błędu w konkretnym pliku — dopisz trwałą regułę bezpośrednio do `AGENTS.md`/`CLAUDE.md`, żeby ten błąd się nie powtórzył w kolejnych zadaniach.
 
 ## Podsumowanie obowiązków agenta
 
 - Zaczynasz zadanie dotyczące mebla → ustal, w której fazie jest (analiza / model OpenSCAD / rzuty i formatki); nie przechodź do modelu, zanim faza analizy nie jest zamknięta specyfikacją z wymiarami.
-- Zaczynasz zadanie → sprawdź, czy w katalogu mebla istnieje `specyfikacja.md`; jeśli zadanie jest kontynuacją, znajdź i przeczytaj istniejący plik w `.ai/runs/`.
+- Zaczynasz zadanie → sprawdź, czy w katalogu mebla istnieje `<nazwa_mebla>.md`; jeśli zadanie jest kontynuacją, znajdź i przeczytaj istniejący plik w `.ai/runs/`.
 - Pierwszy commit zadania → utwórz `.ai/runs/YYYY-MM-DD-slug.md` z nagłówkiem (cel, link do spec, `Status: in-progress`).
 - Każdy kolejny commit → dopisz 2–5-liniowy wpis do tego samego pliku, w tym samym commicie co zmiany kodu.
 - Zakończenie zadania → ustaw `Status: done` w nagłówku.
