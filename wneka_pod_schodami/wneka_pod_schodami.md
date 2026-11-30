@@ -17,15 +17,17 @@ Schemat poglądowy z wymiarami: [`spec/preview.png`](./spec/preview.png).
 - Przyjęty układ: lewa część zamknięta drzwiami (szafa), po prawej regał, na środku skrzynia z siedziskiem do czytania.
 - Skrzynia: najpierw rozważano lewą szufladę i prawą skrzynię otwieraną od góry; ostatecznie obie części otwierane od góry (bez szuflad), żeby dało się wkładać rzeczy do samego dna.
 - Dodano cokół 8 cm z kratkami wentylacyjnymi pod całą zabudową.
+- Dostęp do regału jest tylko z boku (od strony skrzyń) — najniższa półka (chemia) przy samej podłodze byłaby więc trudna do sięgnięcia (trzeba by się schylić i sięgać w bok, zamiast z góry). Zdecydowano: regał nie ma własnego dna/cokołu, a stoi na skrzyni 2 (bez trzeciej, osobnej skrzyni/wieka). Wnętrze skrzyni 2 ciągnie się dalej pod regał, więc po otwarciu jej (jedynego) wieka sięga się ręką również pod regał. W tej głębszej, trudniej dostępnej części wygodnie zmieszczą się płaskie krzesła składane (wsuwane w głąb) — chemia zostaje tam, gdzie była, w szafie.
 
 ## 3. Ostateczny układ (od lewej do prawej)
 
 | Element | Wymiary | Przeznaczenie |
 |---|---|---|
 | Szafa za drzwiami | 107 × 140,5 × 105 (dwoje drzwi po ok. 53) | odkurzacze, mop, wiadro, chemia |
-| Dwie skrzynie otwierane od góry | po ok. 66 × 105, razem ok. 133 szer., wys. 45 z cokołem | duże rzeczy i krzesła składane; na wiekach siedzisko z poduszkami |
-| Regał obrócony bokiem | 45 szer., do 220 wys. (+8 cokół), 5 równych półek po ok. 44 cm, głębokość 105 (dostęp z boku, od strony skrzyń) | rzadko używane, pudła, akcesoria, zapasy, chemia (od góry do dołu) |
-| Cokół | 8 wys. | kratki wentylacyjne pod szafą, skrzyniami i regałem |
+| Skrzynia 1 (otwierana od góry) | ok. 66 × 105, wys. 45 z cokołem | duże rzeczy; na wieku siedzisko z poduszkami |
+| Skrzynia 2 (otwierana od góry, wnętrze ciągnie się dalej pod regał) | wieko ok. 67 × 105, wys. 45 z cokołem; wnętrze głębsze o dalsze ~45 (pod stałym dnem regału) | krzesła składane (wsuwane w głąb, pod regał) i duże rzeczy; na wieku siedzisko z poduszkami |
+| Regał obrócony bokiem (stoi na skrzyni 2, bez własnego dna/cokołu) | 45 szer. × 105 głęb., 4 równe półki po ok. 45,75 cm, razem ze skrzynią 2 (45 wys.) do łącznej wys. 228 | rzadko używane, pudła, akcesoria, zapasy (od góry do dołu), dostęp z boku |
+| Cokół | 8 wys. | kratki wentylacyjne pod szafą i skrzyniami (regał nie ma własnego cokołu — stoi na skrzyni 2) |
 
 Szerokości w poziomie: 107 (szafa) + ~133 (skrzynie) + ~45 (regał) = 285 (cała wnęka).
 
@@ -35,16 +37,19 @@ Szerokości w poziomie: 107 (szafa) + ~133 (skrzynie) + ~45 (regał) = 285 (cał
 - Wieka skrzyń: zawiasy z ogranicznikiem otwarcia ok. 80–85° (ze względu na skos sufitu nad lewą skrzynią), siłowniki gazowe lub amortyzatory.
 - Poduszka siedziska przymocowana do wieka. Poduszki oparcia luźne, zdejmowane przed otwarciem skrzyni.
 - Czytanie: siedzi się plecami do regału, z głową po prawej (tam sufit ok. 200 cm). Po lewej sufit jest niski (ok. 140–150 cm) — tam nogi. Wyciągnąć się na całą długość siedziska (133 cm) się nie da.
-- Regał ma dostęp z boku (od strony skrzyń), nie koliduje z otwieranymi drzwiami wejściowymi do pokoju.
+- Regał (półki) ma dostęp z boku (od strony skrzyń), nie koliduje z otwieranymi drzwiami wejściowymi do pokoju.
+- Regał nie ma własnego dna/cokołu — stoi na górnej płycie skrzyni 2, która służy jako jego podstawa. Wnętrze skrzyni 2 ciągnie się pod regał; dostęp do tej części tylko przez istniejące wieko skrzyni 2 (sięganie w głąb), bez dodatkowego, osobnego wieka. Wieko skrzyni 2 nie zmienia rozmiaru (ok. 67 cm) — głębsze jest tylko wnętrze.
+- Konstrukcyjnie skrzynia 2 to jedna skrzynka 112 szer. (67 pod wiekiem + 45 pod regałem) × 105 × 45: górna płyta nad jej właściwą częścią (67 cm) to ruchome wieko na zawiasach, a górna płyta pod regałem (45 cm) to płyta stała (nieotwierana), na której posadowiony jest regał. Obie części mają wspólne, nieprzegrodzone wnętrze.
 - Kratki wentylacyjne cokołu: tylko w froncie (pod szafą, skrzyniami i regałem) — bez kratek na bokach.
 
 ## 5. Decyzje potwierdzone
 
 1. **Szerokość regału** — 45 cm, skrzynie razem 133 cm szer. (jak w szkicu).
-2. **Układ półek w regale** — 5 równych półek po ok. 44 cm wysokości (rzadko używane / pudła / akcesoria / zapasy / chemia, od góry do dołu), w świetle do 220 cm + 8 cm cokołu.
+2. **Układ regału** — 4 równe półki po ok. 45,75 cm nad skrzynią 2 (rzadko używane / pudła / akcesoria / zapasy, od góry do dołu), dostęp z boku. Razem ze skrzynią 2 (45 cm) do łącznej wys. 228 cm, jak dotąd.
 3. **Wysokość siedziska** — 45 cm, z cokołem 8 cm pod skrzyniami (skrzynie ok. 37 cm w świetle).
 4. **Kratki wentylacyjne** — tylko w froncie cokołu.
+5. **Regał stoi na skrzyni 2** — bez własnej, osobnej skrzyni/wieka. Dostęp z boku przy samej podłodze był niewygodny, więc dolna „półka" (dawniej chemia) zniknęła — jej miejsce zajęło wnętrze skrzyni 2, rozciągnięte pod regał i dostępne przez jej istniejące wieko. Chemia zostaje w szafie; w głębszej części skrzyni 2 wygodnie zmieszczą się krzesła składane.
 
 ## 6. Status fazy
 
-Faza analizy: **zakończona** — wygląd, układ i wszystkie wymiary ustalone i potwierdzone. Można przejść do modelu `.scad` (zgodnie z `AGENTS.md`).
+Faza analizy: **zakończona** — wygląd, układ i wszystkie wymiary ustalone i potwierdzone, w tym zmiana z pkt. 5 (regał stojący na skrzyni 2). `spec/preview.png` zaktualizowany pod ten układ. Można przejść do modelu `.scad` (zgodnie z `AGENTS.md`).
