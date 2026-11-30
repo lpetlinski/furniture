@@ -57,6 +57,7 @@ Poniższe standardy obowiązują nowe pliki i aktualizacje istniejących. Nie mi
 2. Zdefiniuj najpierw moduł rysujący ściany i inne ograniczenia otoczenia (nie będące meblem) i zaznacz go wizualnie (np. inny kolor/przezroczystość), tak by było jasne, że to nie produkt.
 3. Mebel rysuj po module ścian, z zachowaniem ograniczeń formatek (grubości i maksymalne wymiary — patrz "Standardy formatek" wyżej). Korpus i fronty muszą być w oddzielnych modułach.
 4. Wszystkie płyty rysuj przy pomocy modułu z `libs/plyta.scad` (`use <../libs/plyta.scad>`) — nie twórz równoległych sposobów rysowania płyt wewnątrz pliku mebla.
+5. Dobrym przykładem stylu kodu (podział na moduły, konsekwentne korzystanie z `plyta()`) jest `duza_garderoba/duza_garderoba.scad` — warto do niego zaglądnąć przed napisaniem nowego pliku `.scad`.
 
 ## Struktura `.ai/`
 
