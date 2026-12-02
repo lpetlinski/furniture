@@ -1,0 +1,12 @@
+---
+name: regal-obrocony-bokiem-tyl-vs-bok
+description: Dla mebla z dostępem "z boku" (nie z przodu pokoju) "tył" to strona naprzeciw otwarcia, nie strona przy prawdziwej ścianie tylnej pomieszczenia
+metadata:
+  type: lessons
+---
+
+W module `regal_korpus()` (`wneka_pod_schodami.scad`) regał jest "obrócony bokiem" — jego otwarcie (dostęp do półek) jest po stronie X, nie po stronie Y jak u reszty mebli w tym pliku (szafa, skrzynie mają otwarcie/front w stronę pokoju, czyli +Y). Pierwsza wersja modułu mimo to przypisała "tył" (płyta HDF 3mm) do panelu przy ścianie TYLNEJ POMIESZCZENIA (Y=0) — czyli skopiowała konwencję z pozostałych modułów (tył = strona przy prawdziwej ścianie tylnej) bez sprawdzenia, czy to w ogóle ma sens dla TEGO mebla. W efekcie panel przy prawdziwej ścianie (X niskie, czyli faktyczny tył regału — strona naprzeciw jego własnego otwarcia) dostał grubość 18mm (ścianka), a panel, który dla tego mebla jest funkcjonalnie BOKIEM (bo leży równolegle do osi otwarcia, nie naprzeciw niej), dostał 3mm (HDF) — czyli odwrotnie niż powinno być.
+
+**Przyczyna:** "tył" szafki/regału to zawsze strona NAPRZECIW jego własnego otwarcia/frontu — nie strona, która akurat pokrywa się z prawdziwą ścianą tylną pomieszczenia. Dla mebli z otwarciem w stronę pokoju (+Y) te dwie rzeczy przypadkiem się zgadzają (tył mebla = Y=0 = ściana tylna pomieszczenia), więc błąd nie był widoczny przy szafie/skrzyniach. Dla mebla obróconego bokiem (otwarcie w stronę X) już nie — tył mebla jest przy X niskie (ściana boczna pomieszczenia), a obie strony Y (przy ścianie tylnej i zwrócona do pokoju) są funkcjonalnie BOKAMI tego mebla, nie jego przodem/tyłem.
+
+**Co zrobić inaczej następnym razem:** zanim przypisze się grubości (T vs TB) i oś zakładki HDF dla modułu z nietypową orientacją otwarcia, trzeba najpierw ustalić — rysując to na papierze/w głowie jako prostą skrzynkę z jednym otwartym bokiem — która ścianka jest NAPRZECIW otwarcia (to jest "tył", HDF, 3mm) a które dwie są równoległe do osi otwarcia (to są "boki", 18mm, pełna wysokość/szerokość, REDUKOWANE w kierunku prostopadłym do otwarcia — czyli to półki/wieńce trzeba zwężyć o grubość tych dwóch boków, nie odwrotnie). Nie kopiuj mechanicznie przypisania "tył = strona przy ścianie pokoju" z innych modułów w tym samym pliku, jeśli dany mebel ma inną orientację otwarcia. Zweryfikować renderem z osobnymi kolorami dla każdego panelu (patrz jak w tym zadaniu) zamiast ufać jednolitemu kolorowi całego modułu — przy jednym kolorze błędu takiego nie widać na oko.

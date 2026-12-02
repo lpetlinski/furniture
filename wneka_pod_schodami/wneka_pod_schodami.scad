@@ -148,23 +148,28 @@ module regal_korpus() {
     z0 = H_SKRZYNIA;
     topZ = H_REGAL;
     wys = topZ - T - z0;
-    szer_pelna = SZ_REGAL - T; // zredukowana o grubość bocznej ścianki przy ścianie (otwarta strona od skrzyń, bez własnej ścianki)
 
-    // bok przy ścianie prawej (X niskie)
-    plyta([T, D, wys], [X_REGAL, 0, z0]);
-    // tył (HDF), zakładka tylko na bok przy ścianie — otwarta strona (od skrzyń) bez zakładki, żeby nie wystawać poza regał
-    plyta_hdf_tyl(szer_pelna, wys, X_REGAL + T, z0, zaklad_lewo = true, zaklad_prawo = false);
-    // front zwrócony do pokoju (zamknięty — dostęp jest z boku, nie z przodu)
-    plyta([szer_pelna, T, wys], [X_REGAL + T, D - T, z0]);
-    // góra — na całą szerokość regału (wieniec górny), spoczywa na boku przy ścianie
+    // Regał jest "obrócony bokiem": jego funkcjonalny tył to strona NAPRZECIW otwarcia
+    // (czyli strona przy ścianie, X niskie), a obie ścianki "przód/tył" w sensie osi Y
+    // (przy ścianie tylnej wnęki i zwrócona do pokoju) są tu funkcjonalnie BOKAMI regału —
+    // dostęp jest z trzeciej strony (otwarty bok od skrzyń, X wysokie).
+
+    // tył (HDF) — strona przy ścianie, naprzeciw otwartego boku od skrzyń;
+    // zakładka na obie ścianki boczne (Y) i na wieńce (góra / płyta stała skrzyni 2)
+    plyta([TB, D - 2*T + 2*ZAK, wys + 2*ZAK], [X_REGAL, T - ZAK, z0 - ZAK]);
+    // ścianka boczna przy ścianie tylnej wnęki (lewa, patrząc od strony skrzyń)
+    plyta([SZ_REGAL, T, wys], [X_REGAL, 0, z0]);
+    // ścianka boczna zwrócona do pokoju (prawa, patrząc od strony skrzyń) — zamknięta, dostęp jest z boku, nie z przodu
+    plyta([SZ_REGAL, T, wys], [X_REGAL, D - T, z0]);
+    // góra — na całą szerokość i głębokość regału (wieniec górny), spoczywa na obu ściankach bocznych
     plyta([SZ_REGAL, D, T], [X_REGAL, 0, topZ - T]);
 
     // 3 środkowe półki (razem z płytą stałą skrzyni 2 i górą dają 4 równe przestrzenie po 45,75cm)
-    // zredukowane o grubość bocznej ścianki — otwarta strona (od skrzyń) sięga do samego brzegu regału
+    // zredukowane o grubość obu ścianek bocznych (Y) — otwarty bok (od skrzyń, X wysokie) sięga do samego brzegu regału
     wysokosc_polki = (topZ - z0) / 4;
     for (i = [1 : 1 : 3]) {
         poziom = z0 + i * wysokosc_polki;
-        plyta([szer_pelna, D, T], [X_REGAL + T, 0, poziom - T]);
+        plyta([SZ_REGAL, D - 2*T, T], [X_REGAL, T, poziom - T]);
     }
 }
 
