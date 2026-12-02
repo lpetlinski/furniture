@@ -15,6 +15,9 @@ T = 1.8;           // grubość płyty korpusowej (18mm)
 TB = 0.3;          // grubość HDF tyłu (3mm)
 H_COKOL = 8;       // wysokość cokołu
 ZAK = 0.75 * T;    // zakładka płyty HDF na wieńce/ścianki (żeby dało się przybić, ale nie wystawała poza mebel)
+D_KORP = D - TB;   // głębokość korpusu (wieńce/ścianki/wieko) — tył HDF jest doklejony od zewnątrz, od strony ściany, więc korpus jest o jego grubość krótszy, żeby całość (korpus + tył) zmieściła się w głębokości D
+LUZ_WIEKA = 0.5;           // 5mm luzu z każdej strony wieka, żeby nie obcierało o otaczające meble
+GL_LISTWY_ZAWIASOWEJ = 10; // głębokość stałej listwy z tyłu wieka, na której przykręcane są zawiasy
 
 // Kolejność od X=0 (prawa strona wnęki, ściana z drzwiami) do X=W (lewa strona, szafa)
 X_REGAL = 0;         SZ_REGAL = 45;
@@ -84,14 +87,14 @@ module szafa_korpus() {
     z_sciana = z0 + T;
     wys = topZ - 2*T - z0;
 
-    // wieniec dolny — na całą szerokość i głębokość szafy; ścianki boczne stoją na nim (nie na nóżkach/wkrętach)
-    plyta([SZ_SZAFA, D, T], [X_SZAFA, 0, z0]);
+    // wieniec dolny — na całą szerokość i głębokość korpusu (D_KORP); ścianki boczne stoją na nim (nie na nóżkach/wkrętach)
+    plyta([SZ_SZAFA, D_KORP, T], [X_SZAFA, TB, z0]);
     // wieniec górny — na całą szerokość szafy, sięga do ściany lewej (bez odstępu)
-    plyta([SZ_SZAFA, D, T], [X_SZAFA, 0, topZ - T]);
+    plyta([SZ_SZAFA, D_KORP, T], [X_SZAFA, TB, topZ - T]);
     // ścianki boczne
-    plyta([T, D, wys], [X_SZAFA, 0, z_sciana]);
-    plyta([T, D, wys], [X_SZAFA + SZ_SZAFA - T, 0, z_sciana]);
-    // tył HDF, z zakładką na wieńce i ścianki (żeby dało się przybić, bez wystawania poza szafę)
+    plyta([T, D_KORP, wys], [X_SZAFA, TB, z_sciana]);
+    plyta([T, D_KORP, wys], [X_SZAFA + SZ_SZAFA - T, TB, z_sciana]);
+    // tył HDF, doklejony od zewnątrz (od ściany, Y=0) — korpus zaczyna się za nim, od Y=TB (patrz D_KORP)
     plyta_hdf_tyl(SZ_SZAFA - 2*T, wys, X_SZAFA + T, z_sciana);
 }
 
@@ -101,8 +104,8 @@ module szafa_fronty() {
     szczelina = 0.4;
     szer_drzwi = (SZ_SZAFA - szczelina) / 2;
 
-    plyta([szer_drzwi, T, wys], [X_SZAFA, D, z0]);
-    plyta([szer_drzwi, T, wys], [X_SZAFA + szer_drzwi + szczelina, D, z0]);
+    front_frezowany([szer_drzwi, T, wys], [X_SZAFA, D, z0]);
+    front_frezowany([szer_drzwi, T, wys], [X_SZAFA + szer_drzwi + szczelina, D, z0]);
 }
 
 // === Skrzynie 1 i 2 (otwierane od góry, wspólne wnętrze skrzyni 2 ciągnie się pod regał) ===
@@ -113,12 +116,14 @@ module skrzynka_box(x0, szer) {
     z_sciana = z0 + T;
     wys = topZ - 2*T - z0;
 
-    // wieniec dolny — na całą szerokość i głębokość skrzyni; ścianki boczne stoją na nim
-    plyta([szer, D, T], [x0, 0, z0]);
+    // wieniec dolny — na całą szerokość i głębokość korpusu (D_KORP); ścianki boczne stoją na nim
+    plyta([szer, D_KORP, T], [x0, TB, z0]);
     // ścianki boczne
-    plyta([T, D, wys], [x0, 0, z_sciana]);
-    plyta([T, D, wys], [x0 + szer - T, 0, z_sciana]);
-    // tył HDF, z zakładką na wieniec dolny i ścianki
+    plyta([T, D_KORP, wys], [x0, TB, z_sciana]);
+    plyta([T, D_KORP, wys], [x0 + szer - T, TB, z_sciana]);
+    // front (zwrócony do pokoju) — frezowany, widoczny
+    front_frezowany([szer - 2*T, T, wys], [x0 + T, D - T, z_sciana]);
+    // tył HDF, doklejony od zewnątrz (od ściany, Y=0) — korpus zaczyna się za nim, od Y=TB
     plyta_hdf_tyl(szer - 2*T, wys, x0 + T, z_sciana);
 }
 
@@ -129,15 +134,29 @@ module skrzynie_korpus() {
 
 module skrzynie_wieka() {
     topZ = H_SKRZYNIA;
-    plyta([SZ_SKRZ1, D, T], [X_SKRZ1, 0, topZ - T]);
-    plyta([SZ_WIEKO2, D, T], [X_SKRZ2 + SZ_PLYTA2, 0, topZ - T]);
+    listwa_zawiasowa(X_SKRZ1, SZ_SKRZ1, topZ);
+    wieko(X_SKRZ1, SZ_SKRZ1, topZ);
+    listwa_zawiasowa(X_SKRZ2 + SZ_PLYTA2, SZ_WIEKO2, topZ);
+    wieko(X_SKRZ2 + SZ_PLYTA2, SZ_WIEKO2, topZ);
+}
+
+// stała listwa z tyłu otworu skrzyni (nieotwierana), na której przykręcane są zawiasy wieka —
+// wieko samo jest pomniejszone o jej głębokość, bo zawias potrzebuje pełnego, stałego oparcia
+module listwa_zawiasowa(x0, szer, topZ) {
+    plyta([szer, GL_LISTWY_ZAWIASOWEJ, T], [x0, TB, topZ - T]);
+}
+
+// wieko skrzyni: pomniejszone o 5mm luzu z każdej strony (żeby nie obcierało o sąsiednie meble)
+// i o głębokość listwy zawiasowej od tyłu (patrz listwa_zawiasowa)
+module wieko(x0, szer, topZ) {
+    plyta([szer - 2*LUZ_WIEKA, D_KORP - GL_LISTWY_ZAWIASOWEJ, T], [x0 + LUZ_WIEKA, TB + GL_LISTWY_ZAWIASOWEJ, topZ - T]);
 }
 
 // płyta stała nad częścią skrzyni 2, na której stoi regał (nieotwierana, więc liczy się do korpusu, nie do wiek)
 // pełni też rolę wieńca dolnego dla regału — regał stoi na niej, nie na nóżkach
 module skrzynia2_plyta_stala() {
     topZ = H_SKRZYNIA;
-    plyta([SZ_PLYTA2, D, T], [X_SKRZ2, 0, topZ - T]);
+    plyta([SZ_PLYTA2, D_KORP, T], [X_SKRZ2, TB, topZ - T]);
 }
 
 // === Regał (stoi na skrzyni 2, dostęp z boku — otwarta strona zwrócona w stronę skrzyń) ===
@@ -148,6 +167,8 @@ module regal_korpus() {
     z0 = H_SKRZYNIA;
     topZ = H_REGAL;
     wys = topZ - T - z0;
+    x_korp = X_REGAL + TB; // korpus regału zaczyna się za tyłem HDF (doklejonym od ściany, patrz D_KORP)
+    sz_korp = SZ_REGAL - TB;
 
     // Regał jest "obrócony bokiem": jego funkcjonalny tył to strona NAPRZECIW otwarcia
     // (czyli strona przy ścianie, X niskie), a obie ścianki "przód/tył" w sensie osi Y
@@ -158,18 +179,18 @@ module regal_korpus() {
     // zakładka na obie ścianki boczne (Y) i na wieńce (góra / płyta stała skrzyni 2)
     plyta([TB, D - 2*T + 2*ZAK, wys + 2*ZAK], [X_REGAL, T - ZAK, z0 - ZAK]);
     // ścianka boczna przy ścianie tylnej wnęki (lewa, patrząc od strony skrzyń)
-    plyta([SZ_REGAL, T, wys], [X_REGAL, 0, z0]);
-    // ścianka boczna zwrócona do pokoju (prawa, patrząc od strony skrzyń) — zamknięta, dostęp jest z boku, nie z przodu
-    plyta([SZ_REGAL, T, wys], [X_REGAL, D - T, z0]);
+    plyta([sz_korp, T, wys], [x_korp, 0, z0]);
+    // ścianka boczna zwrócona do pokoju (prawa, patrząc od strony skrzyń) — zamknięta, widoczna, dostęp jest z boku, nie z przodu
+    front_frezowany([sz_korp, T, wys], [x_korp, D - T, z0]);
     // góra — na całą szerokość i głębokość regału (wieniec górny), spoczywa na obu ściankach bocznych
-    plyta([SZ_REGAL, D, T], [X_REGAL, 0, topZ - T]);
+    plyta([sz_korp, D, T], [x_korp, 0, topZ - T]);
 
     // 3 środkowe półki (razem z płytą stałą skrzyni 2 i górą dają 4 równe przestrzenie po 45,75cm)
     // zredukowane o grubość obu ścianek bocznych (Y) — otwarty bok (od skrzyń, X wysokie) sięga do samego brzegu regału
     wysokosc_polki = (topZ - z0) / 4;
     for (i = [1 : 1 : 3]) {
         poziom = z0 + i * wysokosc_polki;
-        plyta([SZ_REGAL, D - 2*T, T], [X_REGAL, T, poziom - T]);
+        plyta([sz_korp, D - 2*T, T], [x_korp, T, poziom - T]);
     }
 }
 
@@ -215,7 +236,7 @@ module siedzisko() {
     x0 = X_SKRZ2 + SZ_PLYTA2; // początek wieka skrzyni 2 (pomijając część pod regałem)
     szer = SZ_WIEKO2 + SZ_SKRZ1;
     wys_poduszki = 8;
-    translate([x0, 0, H_SKRZYNIA]) {
-        cube([szer, D, wys_poduszki]);
+    translate([x0, TB, H_SKRZYNIA]) {
+        cube([szer, D_KORP, wys_poduszki]);
     }
 }

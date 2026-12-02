@@ -13,3 +13,4 @@ Zasady prowadzenia tego pliku i katalogu `.ai/lessons/` opisane są w `AGENTS.md
 - 2026-11-30 — render OpenSCAD bez X (xvfb-run) i mirror lewo-prawo widoku z przodu → [lessons/openscad-render-bez-x-i-mirror.md](lessons/openscad-render-bez-x-i-mirror.md)
 - 2026-12-02 — dlaczego "lewo/prawo" ze specyfikacji trzeba mapować na X w odwrotnej kolejności dla kamery "obserwator w pokoju" → [lessons/openscad-x-lewo-prawo-kamera.md](lessons/openscad-x-lewo-prawo-kamera.md)
 - 2026-12-02 — dla mebla z dostępem "z boku" tył to strona naprzeciw otwarcia, nie strona przy prawdziwej ścianie tylnej pomieszczenia → [lessons/regal-obrocony-bokiem-tyl-vs-bok.md](lessons/regal-obrocony-bokiem-tyl-vs-bok.md)
+- 2026-12-02 — skrzynia otwierana od góry potrzebuje 4 ścianek (dno/wieniec + 2 boki + przód) + tył HDF, nie 3 → [lessons/skrzynia-brakujaca-sciana-przednia.md](lessons/skrzynia-brakujaca-sciana-przednia.md)
