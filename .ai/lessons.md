@@ -11,3 +11,4 @@ Zasady prowadzenia tego pliku i katalogu `.ai/lessons/` opisane są w `AGENTS.md
 -->
 - 2026-11-30 — cokół rysowany jako lity klocek zamiast płyty 18mm na kant → [lessons/cokol-plyta-nie-lity-klocek.md](lessons/cokol-plyta-nie-lity-klocek.md)
 - 2026-11-30 — render OpenSCAD bez X (xvfb-run) i mirror lewo-prawo widoku z przodu → [lessons/openscad-render-bez-x-i-mirror.md](lessons/openscad-render-bez-x-i-mirror.md)
+- 2026-12-02 — dlaczego "lewo/prawo" ze specyfikacji trzeba mapować na X w odwrotnej kolejności dla kamery "obserwator w pokoju" → [lessons/openscad-x-lewo-prawo-kamera.md](lessons/openscad-x-lewo-prawo-kamera.md)

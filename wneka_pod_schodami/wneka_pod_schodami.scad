@@ -1,18 +1,28 @@
 use <../libs/plyta.scad>
 
 // Wymiary wnęki i konstrukcji (cm), patrz wneka_pod_schodami.md
+//
+// Orientacja osi X: obserwator stojący w pokoju i patrzący na wnękę ma kamerę
+// forward=-Y, up=+Z — przy takim ustawieniu "prawo" na ekranie odpowiada
+// kierunkowi -X (patrz .ai/lessons/openscad-x-lewo-prawo-kamera.md). Dlatego
+// X rośnie od strony PRAWEJ (ściana z drzwiami, regał) do strony LEWEJ
+// (szafa) — czyli wzrost X = ruch w lewo na renderze "z przodu", a nie w
+// prawo. To jest zamierzone i zweryfikowane renderem; nie "poprawiaj" tego
+// z powrotem bez ponownego sprawdzenia kamerą.
 W = 285;           // cała szerokość wnęki
 D = 105;           // głębokość wnęki
 T = 1.8;           // grubość płyty korpusowej (18mm)
 TB = 0.3;          // grubość HDF tyłu (3mm)
 H_COKOL = 8;       // wysokość cokołu
+ZAK = 0.75 * T;    // zakładka płyty HDF na wieńce/ścianki (żeby dało się przybić, ale nie wystawała poza mebel)
 
-X_SZAFA = 0;        SZ_SZAFA = 107;      H_SZAFA = 140.5;
-X_SKRZ1 = 107;       SZ_SKRZ1 = 66;
-X_SKRZ2 = 173;       SZ_SKRZ2 = 112;     // 67 (wieko) + 45 (pod regałem)
-SZ_WIEKO2 = 67;      SZ_PLYTA2 = 45;
+// Kolejność od X=0 (prawa strona wnęki, ściana z drzwiami) do X=W (lewa strona, szafa)
+X_REGAL = 0;         SZ_REGAL = 45;
+X_SKRZ2 = 0;         SZ_SKRZ2 = 112;      // 45 (płyta stała pod regałem) + 67 (wieko)
+SZ_PLYTA2 = 45;      SZ_WIEKO2 = 67;      // plyta2 sąsiaduje z regałem (X niskie), wieko2 ze skrzynią 1 (X wysokie)
+X_SKRZ1 = X_SKRZ2 + SZ_SKRZ2;   SZ_SKRZ1 = 66;              // 112
+X_SZAFA = X_SKRZ1 + SZ_SKRZ1;   SZ_SZAFA = 107;  H_SZAFA = 140.5;   // 178
 H_SKRZYNIA = 45;                          // wysokość skrzyń (z cokołem)
-X_REGAL = 240;       SZ_REGAL = 45;
 H_REGAL = 228;                             // całkowita wysokość regału ze skrzynią 2
 
 sciany();
@@ -36,7 +46,7 @@ module sciany() {
         translate([-grubosc, -grubosc, -1]) {
             cube([W + 2*grubosc, D + 2*grubosc, 1]);
         }
-        // ściana lewa
+        // ściana prawa (z drzwiami wejściowymi) — przy regale, X niskie
         translate([-grubosc, 0, 0]) {
             cube([grubosc, D, wys_sciany]);
         }
@@ -44,39 +54,45 @@ module sciany() {
         translate([0, -grubosc, 0]) {
             cube([W, grubosc, wys_sciany]);
         }
-        // ściana prawa
+        // ściana lewa — przy szafie, X wysokie
         translate([W, 0, 0]) {
             cube([grubosc, D, wys_sciany]);
         }
-        // sufit skośny (schody) — od 140,5 na odcinku [0,107], dalej skos do 255 przy prawej ścianie
+        // sufit skośny (schody) — płasko na 140,5 na odcinku szafy [X_SZAFA,W], dalej skos w dół do 255 przy ścianie prawej (X=0)
         rotate([90, 0, 0]) {
             translate([0, 0, -D]) {
                 linear_extrude(height = D) {
-                    polygon([[0, H_SZAFA], [X_SKRZ1, H_SZAFA], [W, 255], [W, wys_sciany], [0, wys_sciany]]);
+                    polygon([[X_SZAFA, H_SZAFA], [W, H_SZAFA], [W, wys_sciany], [0, wys_sciany], [0, 255]]);
                 }
             }
         }
     }
 
-    // zasięg otwartych drzwi wejściowych w prawej ścianie (85cm) — adnotacja, nie element mebla
+    // zasięg otwartych drzwi wejściowych w prawej ścianie (85cm, przy X=0) — adnotacja, nie element mebla
     color([1, 0, 0, 0.25]) {
-        translate([W - 85, D, 0]) {
+        translate([0, D, 0]) {
             cube([85, 85, 0.3]);
         }
     }
 }
 
-// === Szafa za drzwiami (odkurzacze, mop, wiadro, chemia) ===
+// === Szafa za drzwiami (odkurzacze, mop, wiadro, chemia) — w rogu przy ścianie lewej i tylnej ===
 
 module szafa_korpus() {
     z0 = H_COKOL;
-    wys = H_SZAFA - T - z0;
+    topZ = H_SZAFA;
+    z_sciana = z0 + T;
+    wys = topZ - 2*T - z0;
 
-    plyta([T, D, wys], [X_SZAFA, 0, z0]);
-    plyta([T, D, wys], [X_SZAFA + SZ_SZAFA - T, 0, z0]);
-    plyta([SZ_SZAFA - 2*T, D, T], [X_SZAFA + T, 0, z0]);
-    plyta([SZ_SZAFA - 2*T, D, T], [X_SZAFA + T, 0, H_SZAFA - T]);
-    plyta([SZ_SZAFA - 2*T, TB, wys - T], [X_SZAFA + T, 0, z0 + T]);
+    // wieniec dolny — na całą szerokość i głębokość szafy; ścianki boczne stoją na nim (nie na nóżkach/wkrętach)
+    plyta([SZ_SZAFA, D, T], [X_SZAFA, 0, z0]);
+    // wieniec górny — na całą szerokość szafy, sięga do ściany lewej (bez odstępu)
+    plyta([SZ_SZAFA, D, T], [X_SZAFA, 0, topZ - T]);
+    // ścianki boczne
+    plyta([T, D, wys], [X_SZAFA, 0, z_sciana]);
+    plyta([T, D, wys], [X_SZAFA + SZ_SZAFA - T, 0, z_sciana]);
+    // tył HDF, z zakładką na wieńce i ścianki (żeby dało się przybić, bez wystawania poza szafę)
+    plyta_hdf_tyl(SZ_SZAFA - 2*T, wys, X_SZAFA + T, z_sciana);
 }
 
 module szafa_fronty() {
@@ -94,12 +110,16 @@ module szafa_fronty() {
 module skrzynka_box(x0, szer) {
     z0 = H_COKOL;
     topZ = H_SKRZYNIA;
-    wys = topZ - T - z0;
+    z_sciana = z0 + T;
+    wys = topZ - 2*T - z0;
 
-    plyta([T, D, wys], [x0, 0, z0]);
-    plyta([T, D, wys], [x0 + szer - T, 0, z0]);
-    plyta([szer - 2*T, D, T], [x0 + T, 0, z0]);
-    plyta([szer - 2*T, TB, wys - T], [x0 + T, 0, z0 + T]);
+    // wieniec dolny — na całą szerokość i głębokość skrzyni; ścianki boczne stoją na nim
+    plyta([szer, D, T], [x0, 0, z0]);
+    // ścianki boczne
+    plyta([T, D, wys], [x0, 0, z_sciana]);
+    plyta([T, D, wys], [x0 + szer - T, 0, z_sciana]);
+    // tył HDF, z zakładką na wieniec dolny i ścianki
+    plyta_hdf_tyl(szer - 2*T, wys, x0 + T, z_sciana);
 }
 
 module skrzynie_korpus() {
@@ -110,13 +130,14 @@ module skrzynie_korpus() {
 module skrzynie_wieka() {
     topZ = H_SKRZYNIA;
     plyta([SZ_SKRZ1, D, T], [X_SKRZ1, 0, topZ - T]);
-    plyta([SZ_WIEKO2, D, T], [X_SKRZ2, 0, topZ - T]);
+    plyta([SZ_WIEKO2, D, T], [X_SKRZ2 + SZ_PLYTA2, 0, topZ - T]);
 }
 
 // płyta stała nad częścią skrzyni 2, na której stoi regał (nieotwierana, więc liczy się do korpusu, nie do wiek)
+// pełni też rolę wieńca dolnego dla regału — regał stoi na niej, nie na nóżkach
 module skrzynia2_plyta_stala() {
     topZ = H_SKRZYNIA;
-    plyta([SZ_PLYTA2, D, T], [X_SKRZ2 + SZ_WIEKO2, 0, topZ - T]);
+    plyta([SZ_PLYTA2, D, T], [X_SKRZ2, 0, topZ - T]);
 }
 
 // === Regał (stoi na skrzyni 2, dostęp z boku — otwarta strona zwrócona w stronę skrzyń) ===
@@ -127,23 +148,34 @@ module regal_korpus() {
     z0 = H_SKRZYNIA;
     topZ = H_REGAL;
     wys = topZ - T - z0;
-    szer_pelna = SZ_REGAL - T; // zredukowana o grubość prawego boku (lewa strona otwarta, bez własnego boku)
+    szer_pelna = SZ_REGAL - T; // zredukowana o grubość bocznej ścianki przy ścianie (otwarta strona od skrzyń, bez własnej ścianki)
 
-    // tył (HDF)
-    plyta([szer_pelna, TB, wys], [X_REGAL, 0, z0]);
+    // bok przy ścianie prawej (X niskie)
+    plyta([T, D, wys], [X_REGAL, 0, z0]);
+    // tył (HDF), zakładka tylko na bok przy ścianie — otwarta strona (od skrzyń) bez zakładki, żeby nie wystawać poza regał
+    plyta_hdf_tyl(szer_pelna, wys, X_REGAL + T, z0, zaklad_lewo = true, zaklad_prawo = false);
     // front zwrócony do pokoju (zamknięty — dostęp jest z boku, nie z przodu)
-    plyta([szer_pelna, T, wys], [X_REGAL, D - T, z0]);
-    // prawy bok (przy ścianie)
-    plyta([T, D, wys], [X_REGAL + SZ_REGAL - T, 0, z0]);
-    // góra
+    plyta([szer_pelna, T, wys], [X_REGAL + T, D - T, z0]);
+    // góra — na całą szerokość regału (wieniec górny), spoczywa na boku przy ścianie
     plyta([SZ_REGAL, D, T], [X_REGAL, 0, topZ - T]);
 
     // 3 środkowe półki (razem z płytą stałą skrzyni 2 i górą dają 4 równe przestrzenie po 45,75cm)
+    // zredukowane o grubość bocznej ścianki — otwarta strona (od skrzyń) sięga do samego brzegu regału
     wysokosc_polki = (topZ - z0) / 4;
     for (i = [1 : 1 : 3]) {
         poziom = z0 + i * wysokosc_polki;
-        plyta([szer_pelna, D, T], [X_REGAL, 0, poziom - T]);
+        plyta([szer_pelna, D, T], [X_REGAL + T, 0, poziom - T]);
     }
+}
+
+// Płyta HDF tyłu z zakładką 3/4 grubości T na otaczające wieńce/ścianki (żeby dało się ją przybić),
+// ale bez wystawania poza obrys mebla. szer_wew/wys_wew to wymiary wnęki (światła) między ściankami
+// i wieńcami; x0/z0 to narożnik tej wnęki (bez zakładki). zaklad_lewo/prawo pozwala wyłączyć zakładkę
+// po stronie, która nie ma własnej ścianki (otwarty bok, np. w regale).
+module plyta_hdf_tyl(szer_wew, wys_wew, x0, z0, zaklad_lewo = true, zaklad_prawo = true) {
+    dx0 = zaklad_lewo ? ZAK : 0;
+    dx1 = zaklad_prawo ? ZAK : 0;
+    plyta([szer_wew + dx0 + dx1, TB, wys_wew + 2*ZAK], [x0 - dx0, 0, z0 - ZAK]);
 }
 
 // === Cokół (listwy, z kratkami wentylacyjnymi tylko w froncie) ===
@@ -175,9 +207,10 @@ module kratka_wentylacyjna(x0, szer, wsuniecie) {
 // === Siedzisko na wiekach skrzyń (poduszka, element dekoracyjny — nie formatka) ===
 
 module siedzisko() {
-    szer = SZ_SKRZ1 + SZ_WIEKO2;
+    x0 = X_SKRZ2 + SZ_PLYTA2; // początek wieka skrzyni 2 (pomijając część pod regałem)
+    szer = SZ_WIEKO2 + SZ_SKRZ1;
     wys_poduszki = 8;
-    translate([X_SKRZ1, 0, H_SKRZYNIA]) {
+    translate([x0, 0, H_SKRZYNIA]) {
         cube([szer, D, wys_poduszki]);
     }
 }

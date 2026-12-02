@@ -41,6 +41,7 @@ Szerokości w poziomie: 107 (szafa) + ~133 (skrzynie) + ~45 (regał) = 285 (cał
 - Regał nie ma własnego dna/cokołu — stoi na górnej płycie skrzyni 2, która służy jako jego podstawa. Wnętrze skrzyni 2 ciągnie się pod regał; dostęp do tej części tylko przez istniejące wieko skrzyni 2 (sięganie w głąb), bez dodatkowego, osobnego wieka. Wieko skrzyni 2 nie zmienia rozmiaru (ok. 67 cm) — głębsze jest tylko wnętrze.
 - Konstrukcyjnie skrzynia 2 to jedna skrzynka 112 szer. (67 pod wiekiem + 45 pod regałem) × 105 × 45: górna płyta nad jej właściwą częścią (67 cm) to ruchome wieko na zawiasach, a górna płyta pod regałem (45 cm) to płyta stała (nieotwierana), na której posadowiony jest regał. Obie części mają wspólne, nieprzegrodzone wnętrze.
 - Kratki wentylacyjne cokołu: tylko w froncie (pod szafą, skrzyniami i regałem) — bez kratek na bokach.
+- Konstrukcja szafy i skrzyń: wieńce dolne (płyta 18mm na całą szerokość i głębokość danego elementu) spoczywają na cokole, a ścianki boczne stoją NA wieńcu dolnym (nie bezpośrednio na nóżkach/wkrętach) — ciężar mebla przenosi się przez płytę, nie przez punktowe mocowania. Analogicznie wieniec górny szafy jest na całą szerokość i dochodzi do ściany lewej (szafa stoi w rogu). Płyta HDF tyłu zachodzi na wieńce i ścianki boczne na 3/4 grubości 18mm (żeby dało się ją przybić), ale nie wystaje poza obrys mebla.
 
 ## 5. Decyzje potwierdzone
 
