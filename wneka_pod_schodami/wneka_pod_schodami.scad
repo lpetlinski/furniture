@@ -26,7 +26,7 @@ SZ_PLYTA2 = 45;      SZ_WIEKO2 = 67;      // plyta2 sąsiaduje z regałem (X nis
 X_SKRZ1 = X_SKRZ2 + SZ_SKRZ2;   SZ_SKRZ1 = 66;              // 112
 X_SZAFA = X_SKRZ1 + SZ_SKRZ1;   SZ_SZAFA = 107;  H_SZAFA = 140.5;   // 178
 H_SKRZYNIA = 45;                          // wysokość skrzyń (z cokołem)
-H_REGAL = 228;                             // całkowita wysokość regału ze skrzynią 2
+H_REGAL = 225;                             // całkowita wysokość regału ze skrzynią 2 — ograniczona skosem sufitu: przy otwartym/dalszym brzegu regału (X=SZ_REGAL=45, licząc od ściany) skos daje tylko ok. 226cm, więc 225cm zostawia ok. 1cm luzu (dawniej błędnie 228cm, czyli nad skosem)
 
 sciany();
 
@@ -104,8 +104,10 @@ module szafa_fronty() {
     szczelina = 0.4;
     szer_drzwi = (SZ_SZAFA - szczelina) / 2;
 
-    front_frezowany([szer_drzwi, T, wys], [X_SZAFA, D, z0]);
-    front_frezowany([szer_drzwi, T, wys], [X_SZAFA + szer_drzwi + szczelina, D, z0]);
+    // drzwi wpuszczane (nie nakładane) — kończą się na tej samej głębokości Y = D co front
+    // skrzyni i widoczny bok regału (wspólna, płaska linia frontu całej zabudowy)
+    front_frezowany([szer_drzwi, T, wys], [X_SZAFA, D - T, z0]);
+    front_frezowany([szer_drzwi, T, wys], [X_SZAFA + szer_drzwi + szczelina, D - T, z0]);
 }
 
 // === Skrzynie 1 i 2 (otwierane od góry, wspólne wnętrze skrzyni 2 ciągnie się pod regał) ===

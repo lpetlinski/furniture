@@ -26,7 +26,7 @@ Schemat poglądowy z wymiarami: [`spec/preview.png`](./spec/preview.png).
 | Szafa za drzwiami | 107 × 140,5 × 105 (dwoje drzwi po ok. 53) | odkurzacze, mop, wiadro, chemia |
 | Skrzynia 1 (otwierana od góry) | ok. 66 × 105, wys. 45 z cokołem | duże rzeczy; na wieku siedzisko z poduszkami |
 | Skrzynia 2 (otwierana od góry, wnętrze ciągnie się dalej pod regał) | wieko ok. 67 × 105, wys. 45 z cokołem; wnętrze głębsze o dalsze ~45 (pod stałym dnem regału) | krzesła składane (wsuwane w głąb, pod regał) i duże rzeczy; na wieku siedzisko z poduszkami |
-| Regał obrócony bokiem (stoi na skrzyni 2, bez własnego dna/cokołu) | 45 szer. × 105 głęb., 4 równe półki po ok. 45,75 cm, razem ze skrzynią 2 (45 wys.) do łącznej wys. 228 | rzadko używane, pudła, akcesoria, zapasy (od góry do dołu), dostęp z boku |
+| Regał obrócony bokiem (stoi na skrzyni 2, bez własnego dna/cokołu) | 45 szer. × 105 głęb., 4 równe półki po 45 cm, razem ze skrzynią 2 (45 wys.) do łącznej wys. 225 (ograniczone skosem sufitu, patrz pkt 2 w sekcji 5) | rzadko używane, pudła, akcesoria, zapasy (od góry do dołu), dostęp z boku |
 | Cokół | 8 wys. | kratki wentylacyjne pod szafą i skrzyniami (regał nie ma własnego cokołu — stoi na skrzyni 2) |
 
 Szerokości w poziomie: 107 (szafa) + ~133 (skrzynie) + ~45 (regał) = 285 (cała wnęka).
@@ -46,11 +46,12 @@ Szerokości w poziomie: 107 (szafa) + ~133 (skrzynie) + ~45 (regał) = 285 (cał
 - Korpus skrzyni ma 4 ścianki (dno pełni wieniec dolny, 2 boki, przód) + tył HDF — wcześniejsza wersja modelu nie miała ścianki przedniej (błąd wykryty przy przeglądzie).
 - Wieko skrzyni jest pomniejszone o 5 mm luzu z każdej strony (żeby nie obcierało o sąsiednie korpusy), a z tyłu (głębokość 10 cm) zamiast wieka jest stała listwa przykręcona do korpusu, na której montuje się zawiasy (zawias potrzebuje stałego, pełnego oparcia, nie krawędzi otwieranej płyty).
 - Fronty frezowane: front szafy, front skrzyni (ten dodany w tym punkcie) i widoczny bok regału (ten zwrócony do pokoju) mają podwójny frez w kształcie ramki, odsunięty ok. 10 cm od krawędzi — czysto dekoracyjny detal, nie zmienia wymiarów formatek.
+- Wspólna płaszczyzna frontów: front szafy (drzwi), front skrzyni i widoczny bok regału kończą się na tej samej głębokości Y (drzwi szafy są wpuszczane, nie nakładane na korpus) — cała zabudowa ma jedną, płaską linię frontu, bez przeskoków między elementami.
 
 ## 5. Decyzje potwierdzone
 
 1. **Szerokość regału** — 45 cm, skrzynie razem 133 cm szer. (jak w szkicu).
-2. **Układ regału** — 4 równe półki po ok. 45,75 cm nad skrzynią 2 (rzadko używane / pudła / akcesoria / zapasy, od góry do dołu), dostęp z boku. Razem ze skrzynią 2 (45 cm) do łącznej wys. 228 cm, jak dotąd.
+2. **Układ regału** — 4 równe półki po 45 cm nad skrzynią 2 (rzadko używane / pudła / akcesoria / zapasy, od góry do dołu), dostęp z boku. Razem ze skrzynią 2 (45 cm) do łącznej wys. 225 cm (nie 228, jak wcześniej) — przy otwartym/dalszym brzegu regału (45 cm od ściany) skos sufitu daje tylko ok. 226 cm, więc 228 cm by kolidowało; 225 cm zostawia ok. 1 cm luzu.
 3. **Wysokość siedziska** — 45 cm, z cokołem 8 cm pod skrzyniami (skrzynie ok. 37 cm w świetle).
 4. **Kratki wentylacyjne** — tylko w froncie cokołu.
 5. **Regał stoi na skrzyni 2** — bez własnej, osobnej skrzyni/wieka. Dostęp z boku przy samej podłodze był niewygodny, więc dolna „półka" (dawniej chemia) zniknęła — jej miejsce zajęło wnętrze skrzyni 2, rozciągnięte pod regał i dostępne przez jej istniejące wieko. Chemia zostaje w szafie; w głębszej części skrzyni 2 wygodnie zmieszczą się krzesła składane.
