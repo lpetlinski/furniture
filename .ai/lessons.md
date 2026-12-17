@@ -16,3 +16,4 @@ Zasady prowadzenia tego pliku i katalogu `.ai/lessons/` opisane są w `AGENTS.md
 - 2026-12-02 — skrzynia otwierana od góry potrzebuje 4 ścianek (dno/wieniec + 2 boki + przód) + tył HDF, nie 3 → [lessons/skrzynia-brakujaca-sciana-przednia.md](lessons/skrzynia-brakujaca-sciana-przednia.md)
 - 2026-12-02 — element pod skosem trzeba sprawdzić na całym jego rzucie (zwłaszcza na najdalszym brzegu), nie tylko przy ścianie → [lessons/skos-sufitu-sprawdzic-na-calym-rzucie-elementu.md](lessons/skos-sufitu-sprawdzic-na-calym-rzucie-elementu.md)
 - 2026-12-17 — korpus pod sam sufit trzeba podzielić, jeśli przekątna boku (H×D) przekracza wysokość pomieszczenia → [lessons/korpus-pod-sufit-przekatna-przy-stawianiu.md](lessons/korpus-pod-sufit-przekatna-przy-stawianiu.md)
+- 2026-12-17 — OpenSCAD w Dockerze (brak openscad/EGL na maszynie): uruchamiać z `docker run --init`, bo xvfb-run jako PID 1 wisi → [lessons/openscad-docker-init-xvfb.md](lessons/openscad-docker-init-xvfb.md)

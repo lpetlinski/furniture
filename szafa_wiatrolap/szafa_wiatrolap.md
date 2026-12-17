@@ -69,6 +69,8 @@ Oznaczenia: **[ustalone]** — potwierdzone przez użytkownika; **[propozycja]**
 
 ## 8. Status fazy
 
-Faza analizy: **w toku** — 2026-12-17 potwierdzone: głębokość 60, widoczny cokół 8, podział na moduł 0–205 + nadstawkę, ramka frezu szuflad 4–5. Potwierdzone też: zawiasy (pkt 6), wentylacja tylko w cokole, bez LED, szafa wsunięta do tylnej ściany (41 wolnej wnęki przed frontem). Otwarte: uchwyty i sprawy dla wykonawcy z pkt 7. Użytkownik wstrzymał przejście do modelu `.scad` — nie zaczynać fazy 2 bez jego zgody.
+Faza analizy: **zamknięta** (2026-12-17) — użytkownik zatwierdził przejście do modelu; blenda przy ścianach bocznych i pozostałe punkty z pkt 7 do ustalenia później z wykonawcą.
+
+Faza 2 (model): `szafa_wiatrolap.scad`, lista formatek: `formatki.md`, rzuty: `render/` (definicje w `render.txt`). Założenia przyjęte w modelu tam, gdzie spec zostawia otwarte pytania: szczelina montażowa 0,5 przy ścianach bocznych i suficie (bez blendy), 3 osobne korpusy na kolumnę (6 boków), półki prawej sekcji jak na schemacie, zawiasy boczne w drzwiach górnych, bez uchwytów, cokół cofnięty 4 cm za lico korpusu, skrzynki szuflad na prowadnicach 500 mm.
 
 Uwaga: w repo jest starszy, niezgodny ze standardami plik `wiatrolap.scad/wiatrolap.scad` (mury wiatrołapu, szafa, siedzisko) — może zawierać wymiary otoczenia przydatne w fazie 2.

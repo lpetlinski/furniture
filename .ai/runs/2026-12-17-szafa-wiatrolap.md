@@ -1,6 +1,6 @@
 # Szafa w wiatrołapie
 
-- Cel: zaprojektować szafę do wnęki w wiatrołapie (167 × 101 × 275) — faza analizy: specyfikacja + schemat, potem model OpenSCAD i formatki.
+- Cel: zaprojektować szafę do wnęki w wiatrołapie (167 × 101 × 275) — specyfikacja + schemat, model OpenSCAD, formatki i rzuty.
 - Specyfikacja mebla: [szafa_wiatrolap/szafa_wiatrolap.md](../../szafa_wiatrolap/szafa_wiatrolap.md)
 - Status: in-progress
 
@@ -19,3 +19,7 @@ Decyzje: zawiasy jak w propozycji (lewe z lewej, środkowe i prawe z prawej, cic
 ## 2026-12-17 (4)
 
 Użytkownik zaakceptował, że otwarte drzwi wystają ok. 15 cm poza wnękę — wpisane do spec jako ustalone. Sprawa blendy (skrajne drzwi otwierają się tylko do ok. 90° przy ścianach bocznych) zostaje otwarta dla wykonawcy. Model `.scad` nadal wstrzymany do zgody użytkownika.
+
+## 2026-12-17 (5)
+
+Faza 2: `szafa_wiatrolap.scad` (3 kolumny × moduł dolny 8–205 + nadstawka 205–274,5, cokół z wentylacją, półki, drążki, skrzynki szuflad, fronty z pojedynczym frezem, lustro w kieszeni), `formatki.md` (z echo `plyta()`), `render.txt` + 36 rzutów. W `libs/plyta.scad` nowy parametr `podwojny` w `front_frezowany()` (domyślnie jak dotąd). OpenSCAD tylko w Dockerze; pułapka: `xvfb-run` jako PID 1 wisi, potrzebne `docker run --init` (wniosek w lessons; po drodze dwie błędne hipotezy, cofnięte). Sufit w otoczeniu jako obrys, bo płyta zasłaniała rzut z góry. Otwarte: blenda, uchwyty, punkty z pkt 7 specyfikacji.

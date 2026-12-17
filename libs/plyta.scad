@@ -15,7 +15,8 @@ module plyta(v, t) {
 // dwie równoległe linie frezu w odstępie `odstep_frezow`). Parametry v/t jak w plyta():
 // v = [szer, T, wys], t = narożnik formatki. Widoczna (frezowana) strona to ta po stronie
 // +Y lokalnego układu formatki (czyli strona v[1], zwykle zewnętrzna/widoczna strona frontu).
-module front_frezowany(v, t, ramka = 10, szer_frezu = 0.4, odstep_frezow = 0.6, glebokosc_frezu = 0.3) {
+// podwojny = false daje pojedynczą linię frezu (jedna ramka w odległości `ramka` od krawędzi).
+module front_frezowany(v, t, ramka = 10, szer_frezu = 0.4, odstep_frezow = 0.6, glebokosc_frezu = 0.3, podwojny = true) {
     szer = v[0];
     gl = v[1];
     wys = v[2];
@@ -23,7 +24,7 @@ module front_frezowany(v, t, ramka = 10, szer_frezu = 0.4, odstep_frezow = 0.6, 
         difference() {
             plyta(v);
             ramka_frezu(szer, wys, gl, ramka, szer_frezu, glebokosc_frezu);
-            ramka_frezu(szer, wys, gl, ramka + odstep_frezow, szer_frezu, glebokosc_frezu);
+            if (podwojny) ramka_frezu(szer, wys, gl, ramka + odstep_frezow, szer_frezu, glebokosc_frezu);
         }
     }
 }
