@@ -25,6 +25,7 @@ Każdy mebel albo grupa mebli (np. wyposażenie jednego pomieszczenia) ma własn
 │   └── preview.png       # schemat poglądowy gotowego mebla z wymiarami, z fazy analizy
 ├── <nazwa_mebla>.scad    # model OpenSCAD: ograniczenia otoczenia (ściany, sufit...) + sam mebel
 ├── formatki.md           # lista formatek
+├── render.txt            # definicje rzutów (kamery) dla skilla render-mebla
 ├── render/               # rzuty/rendery wygenerowane z modelu
 │   └── <nazwa_mebla>-01.png, -02.png, ...  # ponumerowane, jeśli jest więcej niż jeden rzut
 └── ...                   # dodatkowe zasoby (np. heightmapy, moduły pomocnicze)
@@ -67,6 +68,7 @@ Poniższe standardy obowiązują nowe pliki i aktualizacje istniejących. Nie mi
 9. **Grubość tyłu (HDF) trzeba odjąć od głębokości korpusu, nie dokładać.** Jeśli tył jest doklejony od zewnątrz (od strony ściany), a nie wpuszczony we frez w ściankach, to wieńce/ścianki/wieko korpusu muszą być krótsze o tę grubość (np. `D_KORP = D - TB`), żeby korpus + tył razem zmieściły się w dostępnej głębokości (nie wystawały poza nią). Dotyczy to osi, w której leży tył danego modułu — dla modułu "obróconego bokiem" (patrz pkt 8) to może być inna oś niż głębokość Y.
 10. **Checklista ścian "skrzynki".** Każdy moduł typu "skrzynka" (box) — niezależnie od tego, czy otwiera się od góry, z boku czy ma drzwi z przodu — ma z definicji 4 ścianki (dno/wieniec dolny + 2 boki + przód) + tył (+ ewentualnie wieko/góra). Przy pisaniu takiego modułu wypisz tę listę jako checklistę i sprawdź, że każda pozycja ma odpowiadające wywołanie `plyta()` — brakującą ściankę (najczęściej przednią, bo jest zasłonięta na typowych renderach) łatwo przeoczyć, patrz `.ai/lessons/skrzynia-brakujaca-sciana-przednia.md`.
 11. **Skos sufitu: sprawdź wysokość na całym rzucie elementu, nie tylko przy ścianie.** Jeśli skos zależy od X (albo Y), wysokość dostępna NIE jest stała na szerokości/głębokości elementu — policz ją jako funkcję i sprawdź przy WSZYSTKICH krawędziach rzutu elementu (zwłaszcza najdalszej od wysokiego końca skosu), nie tylko tam, gdzie skos jest najwyższy. Zostaw margines (np. 1cm) na niedokładności rzeczywistej powierzchni. Patrz `.ai/lessons/skos-sufitu-sprawdzic-na-calym-rzucie-elementu.md`.
+12. **Przełącznik otoczenia.** Otoczenie (ściany, sufit, adnotacje) rysuj warunkowo: `POKAZ_OTOCZENIE = true;` i `if (POKAZ_OTOCZENIE) sciany();`. Rendery bez otoczenia powstają przez `-D POKAZ_OTOCZENIE=false` — korzysta z tego skill `render-mebla` (`.claude/skills/render-mebla/`), który renderuje komplet rzutów mebla według `<nazwa_mebla>/render.txt` (a gdy go nie ma — definiuje rzuty i zapisuje je w tym pliku).
 
 ## Struktura `.ai/`
 

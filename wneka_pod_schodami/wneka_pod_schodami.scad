@@ -28,7 +28,9 @@ X_SZAFA = X_SKRZ1 + SZ_SKRZ1;   SZ_SZAFA = 107;  H_SZAFA = 140.5;   // 178
 H_SKRZYNIA = 45;                          // wysokość skrzyń (z cokołem)
 H_REGAL = 225;                             // całkowita wysokość regału ze skrzynią 2 — ograniczona skosem sufitu: przy otwartym/dalszym brzegu regału (X=SZ_REGAL=45, licząc od ściany) skos daje tylko ok. 226cm, więc 225cm zostawia ok. 1cm luzu (dawniej błędnie 228cm, czyli nad skosem)
 
-sciany();
+POKAZ_OTOCZENIE = true;   // false = sam mebel, bez ścian/sufitu/adnotacji (używane przy renderach: -D POKAZ_OTOCZENIE=false)
+
+if (POKAZ_OTOCZENIE) sciany();
 
 color("LightSkyBlue") szafa_korpus();
 color("SkyBlue")      szafa_fronty();
