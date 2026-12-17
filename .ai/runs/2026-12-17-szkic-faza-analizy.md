@@ -2,7 +2,7 @@
 
 - Cel: dopisać do `AGENTS.md` wymóg generowania szkicu poglądowego skryptem `spec/szkic.py` (Python stdlib → HTML z SVG), na wzór `polki_pokoj/spec/szkic.py` z brancha `cez/7f70f5bf`. Ustalić jedną komendę SVG → `spec/preview.png` i zrobić skill `szkic-mebla`, który tworzy i odświeża szkic.
 - Specyfikacja mebla: nie dotyczy (zasady pracy i narzędzie)
-- Status: in-progress
+- Status: done
 
 ## 2026-12-17
 
@@ -13,3 +13,7 @@ Zapis do `.claude/skills/` jest zablokowany w tej sesji, więc pliki skilla (`SK
 ## 2026-12-17 (2)
 
 Na prośbę użytkownika szkic HTML też trafia do repo jako `spec/szkic.html`, commitowany razem ze `szkic.py`, `preview.png` i specyfikacją, i zawsze generowany, nigdy edytowany ręcznie. Kopia nadal ląduje w `$CEZ_ARTIFACTS_DIR/<mebel>-szkic.html`. Poprawione `AGENTS.md` (podsekcja „Szkic poglądowy”, drzewo katalogu, nazewnictwo, podsumowanie) oraz `szkic_mebla.py` i `SKILL.md` w artefaktach (usunięta opcja `--wyjscie`). Do zrobienia bez zmian: skopiować skill do `.claude/skills/szkic-mebla/` i sprawdzić `--preview` po instalacji `librsvg2-bin`.
+
+## 2026-12-17 (3)
+
+Pliki skilla skopiowane przez użytkownika do `.claude/skills/szkic-mebla/` i dodane do repo; zgodne bajt w bajt z przetestowaną wersją, skill wykrywany przez Claude Code. `rsvg-convert` (librsvg2-bin 2.61.3) jest już zainstalowany: `--preview` sprawdzony na szablonie i na `polki_pokoj/spec/szkic.py` (kod 0, poprawne PNG). Poprawki układu szablonu: górny wymiar szerokości nad ścianą, krótszy opis otoczenia. Zadanie zakończone.
