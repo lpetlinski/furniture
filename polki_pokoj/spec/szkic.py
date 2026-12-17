@@ -5,7 +5,7 @@ import sys
 S=2.4; W=287; H=275; M=60
 L0=0.5; R0=286.5; TOP=274; T=1.8; NOZ=10; PODZ=160; P="#e8d2a8"
 WNEKA_P=133.5          # prawa krawędź szafki pod wnęką (0,5 luzu do biurka na 134)
-PRZEGRODY=[133.5,210]  # prawe lica przegród części wiszącej
+PRZEGRODY=[133.5,210]  # styki szafek wiszących 4a|4b|4c
 out=[]
 def X(x): return M+x*S
 def Y(z): return M+(H-z)*S
@@ -66,13 +66,17 @@ rect(55+T,zs,WNEKA_P-T,zs+T,P)
 text(94.25,(NOZ+T+zs)/2-3,f"segr. {zs-NOZ-T:.1f}",9); text(94.25,(zs+T+76.5-T)/2-3,f"pudełka {76.5-T-zs-T:.1f}",9)
 mid=(55+WNEKA_P)/2
 door(55,NOZ+0.2,mid-0.15,76.5-T-0.2,"P"); door(mid+0.15,NOZ+0.2,WNEKA_P,76.5-T-0.2,"L")
-# ---------- moduł 4: część wisząca 55–286,5 × 160–274 ----------
-rect(55,PODZ,R0,PODZ+T,P); rect(55,TOP-T,R0,TOP,P)
-rect(55,PODZ+T,55+T,TOP-T,P)
-for a in PRZEGRODY+[R0]: rect(a-T,PODZ+T,a,TOP-T,P)
-for z0,z1 in shelves(55+T,PRZEGRODY[0]-T,PODZ,TOP,4): text(94.25,(z0+z1)/2-3,f"książki {z1-z0:.1f}",9)
-for x0,x1 in [(PRZEGRODY[0],PRZEGRODY[1]-T),(PRZEGRODY[1],R0-T)]:
-    for z0,z1 in shelves(x0,x1,PODZ,TOP,3): text((x0+x1)/2,(z0+z1)/2-3,f"pudła {z1-z0:.1f}",9)
+# ---------- moduły 4a/4b/4c: trzy osobne szafki wiszące 160–274 ----------
+# każda ma własne dwa boki (półki przykręcane wkrętami przez własny bok)
+def wiszaca(x0,x1,n,opis,nazwa):
+    rect(x0,PODZ,x1,PODZ+T,P); rect(x0,TOP-T,x1,TOP,P)
+    rect(x0,PODZ+T,x0+T,TOP-T,P); rect(x1-T,PODZ+T,x1,TOP-T,P)
+    for z0,z1 in shelves(x0+T,x1-T,PODZ,TOP,n): text((x0+x1)/2,(z0+z1)/2-3,f"{opis} {z1-z0:.1f}",9)
+    text((x0+x1)/2,PODZ+4,f"{nazwa}: {x1-x0-2*T:.1f} w świetle",8,"#555")
+xs=[55]+PRZEGRODY+[R0]
+wiszaca(xs[0],xs[1],4,"książki","4a")
+wiszaca(xs[1],xs[2],3,"pudła","4b")
+wiszaca(xs[2],xs[3],3,"pudła","4c")
 
 # ---------- wymiary ----------
 for x0,x1,l in [(0.5,55,"54,5"),(55,133.5,"78,5"),(134,248,"biurko 114"),(249,287,"38")]:
@@ -115,7 +119,7 @@ svg=(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox=
      +"".join(out)+'</svg>')
 html=f'''<!doctype html><html lang="pl"><meta charset="utf-8"><title>Półki w pokoju – szkic roboczy</title>
 <body style="font-family:sans-serif;background:#fff;margin:20px">
-<h2>Półki w pokoju: szkic roboczy v3</h2>
+<h2>Półki w pokoju: szkic roboczy v4</h2>
 <p>Widok z przodu i przekrój boczny kolumny, wymiary w cm. Szare i przerywane linie to otoczenie, nie produkt. Kolor brązowy to płyta 18 mm, ciemniejsze prostokąty z uchwytem to drzwiczki, zielony to HDF.
-Moduły: (1) kolumna dolna 10–160, (2) kolumna górna 160–274, (3) szafka pod wnęką 10–76,5, (4) część wisząca 55–286,5 × 160–274.</p>{svg}</body></html>'''
+Moduły: (1) kolumna dolna 10–160, (2) kolumna górna 160–274, (3) szafka pod wnęką 10–76,5, (4a, 4b, 4c) trzy szafki wiszące 55–286,5 × 160–274.</p>{svg}</body></html>'''
 open(sys.argv[1],"w").write(html)

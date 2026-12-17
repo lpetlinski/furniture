@@ -19,3 +19,7 @@ Wpisano odpowiedzi użytkownika: narożniki z obu stron (luz 0,5 przy każdej ś
 ### 2026-12-17 (3)
 
 Pomiar: do biurka 134, więc szafka pod wnęką ma 78,5, a przegrody modułu 4 są na 133,5 i 210. Szyba komputera po lewej, potwierdzone. Przez ogrzewanie podłogowe moduły stoją na nóżkach 10 bez osłony. Nóżki zabrały jedno piętro segregatorów, więc podział przeniesiono 150 → 160 (wariant A). Cała kolumna jest na segregatory, z drzwiczkami także w module 2. Odsunięcie 2 cm od ściany jest zamaskowane bokami 32 do ściany i HDF cofniętym o 2 cm; to świadome odstępstwo od reguły 7 (zakładka HDF na zewnątrz). Dopisano wniosek o ogrzewaniu podłogowym. Do zrobienia: `spec/preview.png` (brak narzędzi PNG) i zamknięcie fazy.
+
+### 2026-12-17 (4)
+
+Na prośbę użytkownika część wiszącą (moduł 4) podzielono na 3 osobne szafki 4a/4b/4c z własnymi bokami. Powody: półki mają być przykręcone wkrętami przez boki, a przy wspólnej przegrodzie i półkach na tej samej wysokości wkręty z obu stron kolidują; do tego szafka 231,5 × 114 w jednym kawałku jest trudna w montażu. Wspólna listwa nośna wyznacza jedną linię dla wszystkich trzech. W świetle: 74,9 / 72,9 / 72,9. Zaktualizowano spec i `spec/szkic.py`. Do zrobienia: `spec/preview.png`.
