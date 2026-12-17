@@ -9,9 +9,11 @@ Działanie:
   - jeśli nie istnieje -> definiuje rzuty (kalibruje kamery tak, by mebel zajmował 90% kadru),
     zapisuje je w render.txt, a potem je renderuje.
 
-Wymaganie wobec pliku .scad: zmienna `POKAZ_OTOCZENIE = true;` i wywołanie
-`if (POKAZ_OTOCZENIE) sciany();` (ściany, sufit, adnotacje - wszystko, co nie jest meblem).
-Dla rzutów bez otoczenia skrypt przekazuje `-D POKAZ_OTOCZENIE=false`.
+Wymagania wobec pliku .scad - dwa przełączniki:
+  `POKAZ_OTOCZENIE = true;` + `if (POKAZ_OTOCZENIE) sciany();` (ściany, sufit, adnotacje),
+  `POKAZ_FRONTY = true;` + `if (POKAZ_FRONTY) { ...fronty... }` (drzwi, wieka, szuflady).
+Rzuty bez otoczenia / bez frontów dostają `-D POKAZ_OTOCZENIE=false` / `-D POKAZ_FRONTY=false`.
+Wszystkie rzuty mają włączone pokazywanie krawędzi (`--view=edges`).
 
 OpenSCAD: polecenie z $OPENSCAD (domyślnie `openscad`); jeśli nie ma $DISPLAY, a jest
 `xvfb-run`, polecenie jest opakowane w `xvfb-run -a`. Sam Python 3 (stdlib), bez zależności.
@@ -28,6 +30,7 @@ import tempfile
 import zlib
 
 ZMIENNA_OTOCZENIA = "POKAZ_OTOCZENIE"
+ZMIENNA_FRONTOW = "POKAZ_FRONTY"
 ROZMIAR = (1600, 1200)            # rozmiar finalnych rzutów (px)
 ROZMIAR_KALIBRACJI = (400, 300)   # ta sama proporcja, mniejszy -> szybsza kalibracja
 WYPELNIENIE = 0.90                # część kadru zajmowana przez mebel (w ograniczającym wymiarze)
@@ -68,12 +71,14 @@ def openscad(plik_scad, wyjscie, argumenty):
         sys.exit(f"Błąd openscad ({' '.join(cmd)}):\n{bledy}")
 
 
-def argumenty_rzutu(oko, cel, projekcja, otoczenie, rozmiar):
+def argumenty_rzutu(oko, cel, projekcja, otoczenie, fronty, rozmiar):
     kamera = ",".join(f"{v:.3f}" for v in tuple(oko) + tuple(cel))
-    arg = [f"--camera={kamera}", f"--projection={projekcja}",
+    arg = [f"--camera={kamera}", f"--projection={projekcja}", "--view=edges",
            f"--imgsize={rozmiar[0]},{rozmiar[1]}", f"--colorscheme={SCHEMAT}"]
     if not otoczenie:
         arg += ["-D", f"{ZMIENNA_OTOCZENIA}=false"]
+    if not fronty:
+        arg += ["-D", f"{ZMIENNA_FRONTOW}=false"]
     return arg
 
 
@@ -201,7 +206,7 @@ def kalibruj(plik_scad, projekcja, kierunek, cel, mn, mx, tmp):
     wyp = None
     for _ in range(15):
         oko = dodaj(cel, razy(kierunek, odl))
-        openscad(plik_scad, png, argumenty_rzutu(oko, cel, projekcja, False, ROZMIAR_KALIBRACJI))
+        openscad(plik_scad, png, argumenty_rzutu(oko, cel, projekcja, False, True, ROZMIAR_KALIBRACJI))
         bb = obwiednia_pikseli(png)
         if bb is None:
             odl *= 2.0
@@ -243,9 +248,10 @@ def definiuj(katalog, plik_scad, przod):
 
     linie = [
         f"# Rzuty mebla {nazwa} - zdefiniowane przez skill render-mebla (.claude/skills/render-mebla).",
-        "# Kamery skalibrowane tak, by sam mebel (bez otoczenia) był wyśrodkowany i zajmował ok. 90% kadru.",
+        "# Kamery skalibrowane tak, by sam mebel (bez otoczenia, z frontami) był wyśrodkowany i zajmował ok. 90% kadru;",
+        "# seria bez frontów używa tych samych kamer. Wszystkie rzuty z pokazanymi krawędziami (--view=edges).",
         "# Po zmianie wymiarów mebla usuń ten plik i uruchom skill ponownie, żeby przeliczyć kamery.",
-        "# Wiersz: NN | opis | projekcja (o = ortogonalna, p = perspektywa) | otoczenie (tak/nie) | oko x,y,z | cel x,y,z",
+        "# Wiersz: NN | opis | projekcja (o = ortogonalna, p = perspektywa) | otoczenie (tak/nie) | fronty (tak/nie) | oko x,y,z | cel x,y,z",
         f"# Wynik: render/{nazwa}-NN.png",
         f"plik = {os.path.basename(plik_scad)}",
         f"przod = {przod}",
@@ -253,15 +259,17 @@ def definiuj(katalog, plik_scad, przod):
     ]
     grupy = [[k for k in kamery if k[1] == "o"], [k for k in kamery if k[1] == "p"]]
     nr = 1
-    for grupa in grupy:
-        for otoczenie in (True, False):
-            for opis, proj, oko, cel in grupa:
-                rodzaj = "rzut " if proj == "o" else ""
-                linie.append(" | ".join([
-                    f"{nr:02d}", f"{rodzaj}{opis}, {'z otoczeniem' if otoczenie else 'bez otoczenia'}",
-                    proj, "tak" if otoczenie else "nie",
-                    ",".join(f"{v:.2f}" for v in oko), ",".join(f"{v:.2f}" for v in cel)]))
-                nr += 1
+    for fronty in (True, False):
+        for grupa in grupy:
+            for otoczenie in (True, False):
+                for opis, proj, oko, cel in grupa:
+                    rodzaj = "rzut " if proj == "o" else ""
+                    pelny = (f"{rodzaj}{opis}, {'z otoczeniem' if otoczenie else 'bez otoczenia'}, "
+                             f"{'z frontami' if fronty else 'bez frontów'}")
+                    linie.append(" | ".join([
+                        f"{nr:02d}", pelny, proj, "tak" if otoczenie else "nie", "tak" if fronty else "nie",
+                        ",".join(f"{v:.2f}" for v in oko), ",".join(f"{v:.2f}" for v in cel)]))
+                    nr += 1
     with open(os.path.join(katalog, "render.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(linie) + "\n")
 
@@ -275,8 +283,13 @@ def wczytaj(katalog):
             if not linia or linia.startswith("#"):
                 continue
             if "|" in linia:
-                nr, opis, proj, otoczenie, oko, cel = [p.strip() for p in linia.split("|")]
+                pola = [p.strip() for p in linia.split("|")]
+                if len(pola) != 7:
+                    sys.exit(f"render.txt: zły wiersz (oczekiwane 7 pól, stary format?): {linia}\n"
+                             "Usuń render.txt i uruchom skill ponownie, żeby zdefiniować rzuty od nowa.")
+                nr, opis, proj, otoczenie, fronty, oko, cel = pola
                 rzuty.append(dict(nr=nr, opis=opis, proj=proj, otoczenie=(otoczenie == "tak"),
+                                  fronty=(fronty == "tak"),
                                   oko=[float(v) for v in oko.split(",")],
                                   cel=[float(v) for v in cel.split(",")]))
             else:
@@ -294,15 +307,17 @@ def renderuj(katalog):
     os.makedirs(os.path.join(katalog, "render"), exist_ok=True)
     for r in rzuty:
         wyj = os.path.join(katalog, "render", f"{nazwa}-{r['nr']}.png")
-        openscad(plik_scad, wyj, argumenty_rzutu(r["oko"], r["cel"], r["proj"], r["otoczenie"], rozmiar))
+        openscad(plik_scad, wyj, argumenty_rzutu(r["oko"], r["cel"], r["proj"], r["otoczenie"], r["fronty"], rozmiar))
         print(f"{wyj}  - {r['opis']}", flush=True)
 
 
 def sprawdz_zmienna(plik_scad):
     with open(plik_scad, encoding="utf-8") as f:
-        if ZMIENNA_OTOCZENIA not in f.read():
-            sys.exit(f"{plik_scad}: brak zmiennej {ZMIENNA_OTOCZENIA}. Dodaj `{ZMIENNA_OTOCZENIA} = true;` "
-                     f"i rysuj otoczenie przez `if ({ZMIENNA_OTOCZENIA}) sciany();` (patrz SKILL.md).")
+        tresc = f.read()
+    for zmienna, co in ((ZMIENNA_OTOCZENIA, "otoczenie (sciany())"), (ZMIENNA_FRONTOW, "fronty")):
+        if zmienna not in tresc:
+            sys.exit(f"{plik_scad}: brak zmiennej {zmienna}. Dodaj `{zmienna} = true;` "
+                     f"i rysuj {co} warunkowo: `if ({zmienna}) ...` (patrz SKILL.md).")
 
 
 def znajdz_scad(katalog, plik):
