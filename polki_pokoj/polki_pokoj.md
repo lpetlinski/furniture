@@ -35,7 +35,7 @@ Status fazy: **zamknięta** (2026-12-17). Schemat poglądowy z wymiarami: [`spec
 |---|---|---|---|---|
 | 1. Kolumna dolna (na nóżkach) | 0,5–55 | 10–160 | 4 × ok. 35,2: segregatory | 2 drzwiczki ok. 54,5 × 75, styk na osi półki ok. 85 |
 | 2. Kolumna górna (stoi na module 1) | 0,5–55 | 160–274 | 3 × ok. 35,6: segregatory | 1 drzwiczki ok. 54,5 × 114 |
-| 3. Szafka pod wnęką (na nóżkach) | 55–133,5 | 10–76,5 | dół ok. 35,2: segregatory; góra ok. 25,9: pudełka (półka w linii z kolumną) | 2 drzwiczki ok. 39 × 66, pod blatem |
+| 3. Szafka pod wnęką (na nóżkach) | 55–133,5 | 10–76,5 | dół ok. 35,2: segregatory; góra ok. 25,9: pudełka (półka w linii z kolumną) | 2 drzwiczki ok. 39 × 64,4, pod blatem; blat wysunięty do lica drzwiczek (31,5 głęb.) |
 | Wnęka na komputer | 55–133,5 | 76,5–160 | komputer na blacie modułu 3, bez frontu | — |
 | Biurko (istniejące) | 134–248 | — | bez zabudowy po bokach | — |
 | Szafka (istniejąca) | ok. 249–287 | 0–60 | — | — |
@@ -85,9 +85,11 @@ Ciepło z podłogi wchodzi pod meble przez otwarte nóżki, nagrzewa się za ple
 - **Kolumna (moduły 1 + 2):**
   - Pełna segregatorów jest ciężka i wysoka (274), z ciężarem także na samej górze. Moduły 1 i 2 są skręcone ze sobą, a **oba przykręcone do ściany** (zabezpieczenie przed przewróceniem).
   - Górne piętra (do ok. 272) wymagają podnóżka.
+- **Listwa nośna a boki do ściany:** wspólna listwa nośna (płyta 18 mm, 231,5 × 10, tuż pod wieńcem górnym) leży w kanale 2 cm za HDF. Boki szafek 4a–4c mają w tylnym górnym rogu wycięcie 2 × 10, przez które przechodzi listwa. W każdej szafce przed HDF, pod wieńcem górnym, jest wewnętrzna listwa montażowa 18 mm × 10. Szafkę przykręca się wkrętami przez nią i HDF do listwy nośnej.
 - **Szafki 4a–4c:** wiszą. Do porothermu kotwy chemiczne z tulejami siatkowymi M8–M10, wiercenie bez udaru. Wspólna listwa nośna na całą szerokość (ok. 231) z punktami co 40–50 cm wyznacza jedną poziomą linię dla wszystkich trzech szafek. Montaż kolejno: każda szafka jest dosuwana, przykręcana do listwy (bez zawieszek, więc nie potrzeba luzu na podnoszenie) i skręcana z sąsiednią.
 - **Półki:** przykręcone na stałe wkrętami przez boki własnej szafki (nie na podpórkach). Na stykach szafek nie ma kolizji wkrętów, bo każda półka ma swój bok.
 - **Rozpiętość półek:** w szafkach wiszących ok. 73–75 w świetle. Przy książkach do rozważenia listwa wzmacniająca pod tylną krawędzią.
+- **Listwa maskująca za blatem wnęki:** płyta 12 mm, 74,9 × 2,3, wyjmowana, z otworami wentylacyjnymi lub przepustem kablowym, równo z blatem.
 - **Kable:** przepust z wnęki do kanału za HDF i poziomy kanał w szczelinie 2 cm za szafkami 4a–4c.
 - **Formatki:**
   - Najdłuższa płyta to bok modułu 1, 150. Wieńce szafek wiszących mają 78,5 i 76,5, więc pojedynczą płytę łatwo przenieść i zamontować.
