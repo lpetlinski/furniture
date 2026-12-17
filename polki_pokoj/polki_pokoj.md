@@ -1,72 +1,72 @@
 # Półki w pokoju – specyfikacja (faza analizy, WERSJA ROBOCZA)
 
-Zabudowa ściany z biurkiem: kolumna na segregatory, wnęka na komputer z szafką pod spodem i wisząca część górna nad wnęką, biurkiem i istniejącą szafką. Wszystkie wymiary są w cm. X liczymy od lewej krawędzi ściany, tak jak widzi ją osoba stojąca w pokoju.
+Zabudowa ściany z biurkiem: kolumna na segregatory, szafka z drzwiczkami pod wnęką na komputer i wisząca część górna nad wnęką, biurkiem i istniejącą szafką. Wszystkie wymiary są w cm. X liczymy od lewej krawędzi ściany, tak jak widzi ją osoba stojąca w pokoju.
 
-Status fazy: **otwarta**. Trwa dyskusja, a schematu `spec/preview.png` jeszcze nie ma.
+Status fazy: **otwarta**. Zostały 2 punkty do potwierdzenia (sekcja 6). Szkic widoku z przodu generuje `spec/szkic.py` (SVG w HTML); `spec/preview.png` powstanie po zamknięciu analizy.
 
 ## 1. Dane wejściowe
 
-- Ściana: 287 × 275, porotherm.
+- Ściana: 287 × 275, porotherm, **narożniki z obu stron** (ściany boczne po lewej i prawej).
 - Biurko: 114 × 61, blat na 76,5. Nad nim dwa monitory 27" (dół ok. 103, góra ok. 139).
-- Istniejąca szafka: 38 szer., 60 wys., przy prawym końcu ściany.
+- Istniejąca szafka: 38 szer., 60 wys., przy prawej ścianie.
 - Komputer: 45 (wys.) × 50 (głęb.) × 19 (szer.). Stoi pionowo, obrócony bokiem: wzdłuż ściany ma 50, w głąb 19. Front i napęd CD patrzą w prawo, szyba w stronę pokoju, porty na górze.
-- Bilans szerokości: 55 (kolumna) + 80 (wnęka) + 114 (biurko) + 38 (szafka) = 287, czyli cała ściana bez zapasu.
+- Bilans szerokości: 55 (kolumna) + 80 (wnęka) + 114 (biurko) + 38 (szafka) = 287, czyli cała ściana.
 
-## 2. Układ (od lewej do prawej), propozycja robocza
+## 2. Przebieg dyskusji
 
-| Element | X | Wysokość | Głębokość | Przeznaczenie |
-|---|---|---|---|---|
-| Kolumna (stojąca) | 0–55 | 0–272 | 30 | 7 przedziałów: 4 dolne na segregatory, 3 górne na pudła |
-| Szafka pod wnęką (stojąca) | 55–135 | 0–76,5 | 30 | na dole segregatory, wyżej pudełka |
-| Wnęka na komputer (bez frontu) | 55–135 | 76,5–150 | 30 | komputer na blacie szafki |
-| Biurko (istniejące) | 135–249 | — | 61 | bez zabudowy po bokach |
-| Półka nad szafką | 249–287 | blat na 95 | ok. 30 | laptop, Switch 2 |
-| Część górna (wisząca) | 55–287 | 150–272 | 30 (do ustalenia) | 3 przedziały: 55–135 / 135–215 / 215–287 |
+- Wejście zakładało górę mebla na 275, czyli pod sam sufit. Kolumny 30 × 275 nie da się jednak podnieść z pozycji leżącej, bo jej przekątna to ok. 276,6. **Ustalono podział mebla na dwie części w pionie**: moduł dolny do 150 i górny od 150. Każdy z nich da się postawić bez problemu, więc góra może zostać na 274, z 1 cm luzu na nierówności sufitu.
+- Książki nad wnęką: wejściowe 3 × 25 + 2 × 33 nie mieszczą się w 125 cm. **Wybrano 4 równe piętra na książki** (ok. 28,7 w świetle).
+- Półki nad biurkiem na 150 / 185 / 220 / 255 zostawiłyby pod górą bezużyteczne piętro ok. 13 cm. Zastąpiono je 3 piętrami po ok. 39, w tych samych liniach co górna kolumna.
+- **Drzwiczki:** dolna kolumna (0–150) i szafka pod wnęką mają drzwiczki. Górna kolumna i cała część wisząca są otwarte.
+- **Głębokość części górnej: 30**, tak jak kolumna.
+- **Półka na 95 nad szafką: zrezygnowano.**
+- Narożniki z obu stron, więc przy każdej ścianie bocznej jest luz 0,5, zakryty listwą maskującą.
 
-Szkic roboczy widoku z przodu z tymi liniami jest w artefaktach zadania (`polki_pokoj-szkic.html`). Do repozytorium trafi jako `spec/preview.png` po zamknięciu analizy.
+## 3. Układ (od lewej do prawej)
 
-### Wspólne linie poziome (propozycja)
+| Moduł | X | Z | Głęb. | Przedziały (w świetle) | Front |
+|---|---|---|---|---|---|
+| 1. Kolumna dolna (stojąca) | 0,5–55 | 0–150 | 30 | 4: 2 × 35,55 (0–76,5), 2 × 34,95 (76,5–150): segregatory | 2 drzwiczki po ok. 54,5 × 76: dolne 0–76,5, górne 76,5–150 |
+| 2. Kolumna górna (stoi na module 1) | 0,5–55 | 150–274 | 30 | 3 × ok. 38,9: pudła, rzadko używane | otwarta |
+| 3. Szafka pod wnęką (stojąca) | 55–135 | 0–76,5 | 30 | 2 × 35,55: segregatory na dole, pudełka wyżej | 2 drzwiczki po ok. 40 × 74,5, pod blatem |
+| Wnęka na komputer | 55–135 | 76,5–150 | 30 | komputer na blacie modułu 3, bez frontu | — |
+| Biurko (istniejące) | 135–249 | — | 61 | bez zabudowy po bokach | — |
+| Szafka (istniejąca) | 249–287 | 0–60 | — | — | — |
+| 4. Część wisząca | 55–286,5 | 150–274 | 30 | 3 przedziały, opis niżej | otwarta |
 
-Półki kolumny, szafki pod wnęką i części górnej leżą na tych samych wysokościach, więc cała ściana czyta się jako jeden mebel:
+Część wisząca (moduł 4): ścianki boczne na X = 55 i 286,5, przegrody na 135 i 215.
 
-- 0: wieniec dolny bez cokołu (ewentualnie nóżki regulowane ok. 1 cm). Przy cokole 8 cm segregatory (32 cm) nie zmieszczą się w dwóch przedziałach poniżej 76,5.
-- ok. 38: półka (kolumna i szafka pod wnęką).
-- 76,5: blat szafki pod wnęką, równo z blatem biurka, i półka w kolumnie.
-- ok. 114: półka w kolumnie.
-- 150: dno części górnej i półka w kolumnie.
-- ok. 191 i ok. 231: półki w kolumnie i w przedziałach nad biurkiem.
-- 272: góra całości.
+- **55–135, nad wnęką: książki.** 4 piętra po ok. 28,7 w świetle, półki pełnej głębokości.
+- **135–215 i 215–286,5, nad biurkiem: pudła.** Po 3 piętra po ok. 38,9 w świetle, półki w liniach ok. 191 i ok. 231, tak jak w kolumnie górnej.
 
-Wychodzą z tego przedziały w świetle: ok. 35,5 (dwa dolne), ok. 35,8 (dwa nad blatem) i ok. 38,3 (trzy górne). Segregator A4 ma 32 × 28,5, więc się mieści.
+### Linie poziome
 
-## 3. Problemy znalezione przy przeliczaniu wejścia
+- 0: wieniec dolny modułów 1 i 3 bez cokołu. Przy cokole 8 cm segregatory (32 cm) nie zmieszczą się w dwóch przedziałach poniżej 76,5. Do wypoziomowania nóżki regulowane albo podkładki.
+- 76,5: półka w module 1 i blat modułu 3, równo z blatem biurka.
+- 150: podział. Wieniec górny modułu 1 i wieniec dolny modułu 2 leżą jeden na drugim, dno modułu 4 jest na tej samej wysokości.
+- ok. 191 i ok. 231: półki w module 2 i w przedziałach modułu 4 nad biurkiem.
+- 274: góra modułów 2 i 4, z 1 cm luzu do sufitu.
 
-1. **Góra na 275 = sufit.** Mebel na pełną wysokość nie da się postawić. Kolumnę o głębokości 30 i wysokości 275 trzeba podnosić z pozycji leżącej, a jej przekątna to √(275² + 30²) ≈ 276,6, więc zaczepi o sufit. Do tego dochodzą nierówności podłogi i sufitu. Część wisząca potrzebuje z kolei luzu na nasunięcie na listwę lub zawieszki (ok. 1,5–2 cm). Propozycja: góra na 272, a szczelinę do sufitu zostawić albo zakryć blendą.
-2. **Książki nad wnęką się nie mieszczą.** Między 150 a 275 jest 125 cm. Trzy piętra po 25 i dwa po 33 w świetle plus 5 płyt dają ok. 150. Przy górze na 272 w świetle zostaje ok. 118,4. Możliwe warianty:
-   - (A, proponowany) 3 piętra po ok. 25 i 1 piętro ok. 38. Półka nad książkami trafia w linię ok. 231 z resztą ściany.
-   - (B) 4 piętra po ok. 28 (same książki).
-   - (C) 3 piętra po ok. 25 i 2 niskie po ok. 18.
-3. **Półki nad biurkiem na 150 / 185 / 220 / 255 przy górze 272.** Ostatnie piętro miałoby ok. 13 cm w świetle, więc jest bezużyteczne. Propozycja: 3 piętra po ok. 38 (półki na ok. 191 i ok. 231), w tych samych liniach co kolumna.
-4. **Komputer we wnęce: 8 + 50 + 27 = 85, a wnęka ma 80.** Gdy komputer stoi 8 cm od ścianki kolumny, front kończy się na X = 113, czyli ok. 22 cm przed krawędzią biurka (135), nie 27. Na tackę CD to wystarczy, bo wysuwa się na ok. 15 cm. Za tyłem są tylne porty (zasilanie, karta graficzna), więc 8 cm to rozsądne minimum i nie należy go zmniejszać.
-5. **Biurko i szafka zajmują ścianę bez zapasu.** Jeżeli po obu stronach ściany są ściany boczne (narożniki), mebel nie może mieć szerokości 287 co do milimetra. Potrzebny jest luz rzędu 0,5–1 cm z każdej strony, zakryty listwą lub blendą. Jeśli z któregoś boku jest otwarta przestrzeń, problem znika.
-6. **Monitory.** Dwa ekrany 27" 16:9 mają razem ok. 123 cm szerokości, a biurko 114. Pewnie stoją pod kątem albo wystają. Nie przeszkadza to zabudowie, bo dno części górnej na 150 jest 11 cm nad górą monitorów.
-7. **Szyba komputera.** Front patrzy w prawo, więc w stronę pokoju zwrócony jest lewy bok obudowy (patrząc od frontu). Większość obudów ma szybę właśnie po lewej, ale trzeba to sprawdzić na konkretnej obudowie.
+### Komputer we wnęce
 
-## 4. Konstrukcja i mocowanie (z danych wejściowych)
+Komputer stoi 8 cm od lewej ścianki wnęki (tylne porty i kable), na X = 63–113, z 22 cm do krawędzi biurka. Na wysuniętą tackę CD (ok. 15) to wystarczy. Wejściowe „27 cm do biurka” było niemożliwe: 8 + 50 + 27 = 85 > 80. Góra komputera jest na ok. 121,5, więc do dna części wiszącej na 150 zostaje ok. 28,5 nad portami.
 
-- Korpus z płyty 18 mm, tył HDF 3 mm. Ciężkie rzeczy na dole, lekkie wysoko.
-- Kolumna i szafka pod wnęką stoją na podłodze. Kolumnę trzeba dodatkowo przykręcić do ściany (zabezpieczenie przed przewróceniem).
-- Część górna wisi. Do porothermu kotwy chemiczne z tulejami siatkowymi M8–M10, wiercenie bez udaru. Mocowanie przez listwę nośną z punktami co 40–50 cm, nie na dwóch punktach.
-- Kable: przepust w tylnej ściance wnęki i poziomy kanał z tyłu.
-- Rozpiętość półek części górnej to ok. 78 cm w świetle. Przy 18 mm i książkach na granicy akceptowalnego ugięcia (kilka mm). Do rozważenia listwa wzmacniająca pod tylną krawędzią półek z książkami.
+## 4. Konstrukcja i mocowanie
 
-## 5. Do ustalenia z użytkownikiem
+- Korpusy z płyty 18 mm, tył HDF 3 mm. Ciężkie rzeczy (segregatory) na dole, lekkie wysoko.
+- Każdy moduł jest osobnym korpusem z własnymi ściankami bocznymi. Na styku kolumny i modułów 3 i 4 (X = 55) stoją więc dwie ścianki 18 mm obok siebie. Do skręcenia ze sobą.
+- Drzwiczki nakładane na korpus 30. Front modułów 1 i 3 wystaje więc o 1,8 przed część otwartą (moduły 2 i 4). Korpusu nie da się spłycić do 28,2: segregator ma 28,5 głębokości, a w świetle zostałoby 27,9.
+- Moduł 2 stoi na module 1: skręcone ze sobą i przykręcone do ściany. Moduł 1 też przykręcony do ściany (zabezpieczenie przed przewróceniem).
+- Moduł 4 wisi. Do porothermu kotwy chemiczne z tulejami siatkowymi M8–M10, wiercenie bez udaru. Mocowanie przez listwę nośną w korpusie, z punktami co 40–50 cm, nie na dwóch punktach. Moduł skręcany przez listwę bezpośrednio do kotew, bez zawieszek, więc nie potrzeba luzu na podnoszenie.
+- Rozpiętość półek w module 4 to ok. 78 w świetle. Przy książkach do rozważenia listwa wzmacniająca pod tylną krawędzią półki.
+- Kable: przepust w tylnej ściance wnęki (HDF modułu 3 lub osobna płyta tylna wnęki) i poziomy kanał z tyłu.
+- Formatki: najdłuższa płyta to wieniec moduł 4, ok. 231,5 < 280 (arkusz forplyt.pl), więc się mieści.
 
-1. Czy ściana jest między dwiema ścianami bocznymi (narożniki z obu stron)? Od tego zależą luzy montażowe (pkt 3.5).
-2. Czy po lewej od biurka jest naprawdę 135 cm wolnego (bez szczelin przy szafce)? Trzeba zmierzyć na miejscu.
-3. Czy dolne części (kolumna 0–150, szafka pod wnęką) mają drzwiczki, czy zostają otwarte?
-4. Wariant książek nad wnęką (pkt 3.2: A / B / C).
-5. Góra mebla na 272 zamiast 275 (pkt 3.1), z blendą do sufitu czy bez?
-6. Głębokość części górnej: 30 jak kolumna (jedna płaszczyzna frontów) czy płycej (25)? Półki na książki pełne czy płytsze (18–20)?
-7. Jak zamocować półkę na 95 nad szafką: na wsporniku ukrytym w ścianie, czy na bocznej ściance zwisającej z części górnej? Czy pudełko na gry stoi na szafce, czy na tej półce?
-8. Czy szyba komputera jest po lewej stronie obudowy (patrząc od frontu)? (pkt 3.7)
+## 5. Uwagi o komputerze
+
+Front patrzy w prawo, więc w stronę pokoju zwrócony jest lewy bok obudowy (patrząc od frontu). W większości obudów szyba jest właśnie tam.
+
+## 6. Do potwierdzenia
+
+1. Pomiar na miejscu: czy od lewej ściany do lewej krawędzi biurka jest naprawdę 135 (bez szczelin przy szafce)? Od tego zależy szerokość modułu 3 i wnęki.
+2. Czy szyba komputera jest po lewej stronie obudowy (patrząc od frontu)?

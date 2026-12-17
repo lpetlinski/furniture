@@ -11,3 +11,7 @@ Status: in-progress
 ### 2026-12-17
 
 Faza analizy, pierwsza iteracja. Zapisano dane wejściowe i roboczy układ we wspólnych liniach poziomych (0 / ~38 / 76,5 / ~114 / 150 / ~191 / ~231 / 272). Przeliczenie wejścia wykazało kilka sprzeczności: góra na 275 = sufit (mebla nie da się postawić), książki 3×25 + 2×33 nie mieszczą się w 125 cm, półka na 255 tuż pod górą, 8 + 50 + 27 = 85 > 80 we wnęce. Opisano je w sekcji 3 specyfikacji razem z propozycjami. Szkic widoku z przodu jest na razie tylko artefaktem HTML, bo w środowisku nie ma narzędzi do PNG (ImageMagick, Pillow, openscad). Do zrobienia: odpowiedzi na pytania z sekcji 5, a potem `spec/preview.png`.
+
+### 2026-12-17 (2)
+
+Wpisano odpowiedzi użytkownika: narożniki z obu stron (luz 0,5 przy każdej ścianie bocznej), podział mebla w pionie na moduł dolny do 150 i górny do 274, książki 4 × ~28,7, drzwiczki w kolumnie dolnej i szafce pod wnęką, głębokość części górnej 30, rezygnacja z półki na 95. Specyfikacja przepisana na 4 moduły ze wspólnymi liniami poziomymi. Generator szkicu przeniesiono do repo (`polki_pokoj/spec/szkic.py`), bo katalog tymczasowy został wyczyszczony. Do zrobienia: pomiar 135 cm i strona szyby, potem `spec/preview.png` i zamknięcie fazy analizy.
