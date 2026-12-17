@@ -12,7 +12,8 @@ Oznaczenia: **[ustalone]** — potwierdzone przez użytkownika; **[propozycja]**
 - Szafa od ściany do ściany i od podłogi do sufitu, drzwi uchylne. **[ustalone]**
 - Głębokość szafy: **60 z frontem** (korpus ok. 58 = 57,7 płyta + 0,3 HDF, front ok. 2). **[ustalone]**
 - **Szafa wsunięta do końca wnęki — tyłem do tylnej ściany.** Przed frontami zostaje ok. 41 wolnej wnęki (część wiatrołapu); z tyłu nie ma pustej przestrzeni. **[ustalone]**
-- Drzwi ok. 55,5 szer. są szersze niż wolna część wnęki (41): otwarte o 90° wystają ok. 15 poza lico wnęki. Drzwi przy ścianach bocznych (lewe — zawias z lewej, prawe — zawias z prawej) po otwarciu kładą się wzdłuż ściany wnęki — kąt otwarcia ok. 90°; żeby nie obijały ściany ani się o nią nie zakleszczały, potrzebna blenda/odsunięcie od ściany (ok. 3–5) albo zawiasy z ogranicznikiem. **[do decyzji z wykonawcą]**
+- Drzwi ok. 55,5 szer. są szersze niż wolna część wnęki (41): otwarte o 90° wystają ok. 15 poza lico wnęki — to jest w porządku. **[ustalone]**
+- Drzwi przy ścianach bocznych (lewe — zawias z lewej, prawe — zawias z prawej) po otwarciu kładą się wzdłuż ściany wnęki — kąt otwarcia ok. 90°; żeby nie obijały ściany ani się o nią nie zakleszczały, potrzebna blenda/odsunięcie od ściany (ok. 3–5) albo zawiasy z ogranicznikiem. **[do decyzji z wykonawcą]**
 - Podział na 3 równe sekcje po ok. 55,5 (oś). Światło sekcji: przy 4 bokach 18 mm ok. 53,3; przy 3 osobnych korpusach (6 boków) ok. 52. **[ustalone: 3 równe sekcje]**
 - Korpus z płyty 18 mm, tył HDF 3 mm doklejony od zewnątrz (głębokość korpusu pomniejszona o 0,3 — reguła 9 w `AGENTS.md`).
 - **Podział korpusu na dwa moduły w pionie: dolny 0–205 i nadstawka 205–275.** **[ustalone]** Powód: korpusu o wys. ok. 273 i głęb. ok. 58 nie da się postawić we wnęce o wys. 275 (przekątna boku ok. 279 > 275). Podział na wysokości 205 pokrywa się z podziałem frontów i z półką na 205 (wieniec górny modułu dolnego / dolny nadstawki).

@@ -15,3 +15,7 @@ Użytkownik potwierdził: głębokość 60 z frontem, widoczny cokół 8 (fronty
 ## 2026-12-17 (3)
 
 Decyzje: zawiasy jak w propozycji (lewe z lewej, środkowe i prawe z prawej, ciche domykanie), wentylacja tylko w cokole, bez LED, uchwyty — pytanie otwarte. Zmiana układu: szafa wsunięta do tylnej ściany, a 41 cm wolnej wnęki zostaje przed frontami (wcześniej zakładałem odwrotnie). Uwaga dopisana do spec: drzwi 55,5 > 41, a skrajne drzwi przy ścianach bocznych otwierają się tylko do ok. 90°, więc potrzebna blenda. Spec i preview zaktualizowane. Do zrobienia: użytkownik wstrzymał model `.scad` — czekać na jego zgodę.
+
+## 2026-12-17 (4)
+
+Użytkownik zaakceptował, że otwarte drzwi wystają ok. 15 cm poza wnękę — wpisane do spec jako ustalone. Sprawa blendy (skrajne drzwi otwierają się tylko do ok. 90° przy ścianach bocznych) zostaje otwarta dla wykonawcy. Model `.scad` nadal wstrzymany do zgody użytkownika.
