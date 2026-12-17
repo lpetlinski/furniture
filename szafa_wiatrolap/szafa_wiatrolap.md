@@ -10,7 +10,9 @@ Oznaczenia: **[ustalone]** — potwierdzone przez użytkownika; **[propozycja]**
 
 - Wnęka: szerokość 167, głębokość 101, wysokość 275; dostęp tylko od frontu. **[ustalone]**
 - Szafa od ściany do ściany i od podłogi do sufitu, drzwi uchylne. **[ustalone]**
-- Głębokość szafy: **60 z frontem** (korpus ok. 58 = 57,7 płyta + 0,3 HDF, front ok. 2); z tyłu zostaje ok. 41. **[ustalone]**
+- Głębokość szafy: **60 z frontem** (korpus ok. 58 = 57,7 płyta + 0,3 HDF, front ok. 2). **[ustalone]**
+- **Szafa wsunięta do końca wnęki — tyłem do tylnej ściany.** Przed frontami zostaje ok. 41 wolnej wnęki (część wiatrołapu); z tyłu nie ma pustej przestrzeni. **[ustalone]**
+- Drzwi ok. 55,5 szer. są szersze niż wolna część wnęki (41): otwarte o 90° wystają ok. 15 poza lico wnęki. Drzwi przy ścianach bocznych (lewe — zawias z lewej, prawe — zawias z prawej) po otwarciu kładą się wzdłuż ściany wnęki — kąt otwarcia ok. 90°; żeby nie obijały ściany ani się o nią nie zakleszczały, potrzebna blenda/odsunięcie od ściany (ok. 3–5) albo zawiasy z ogranicznikiem. **[do decyzji z wykonawcą]**
 - Podział na 3 równe sekcje po ok. 55,5 (oś). Światło sekcji: przy 4 bokach 18 mm ok. 53,3; przy 3 osobnych korpusach (6 boków) ok. 52. **[ustalone: 3 równe sekcje]**
 - Korpus z płyty 18 mm, tył HDF 3 mm doklejony od zewnątrz (głębokość korpusu pomniejszona o 0,3 — reguła 9 w `AGENTS.md`).
 - **Podział korpusu na dwa moduły w pionie: dolny 0–205 i nadstawka 205–275.** **[ustalone]** Powód: korpusu o wys. ok. 273 i głęb. ok. 58 nie da się postawić we wnęce o wys. 275 (przekątna boku ok. 279 > 275). Podział na wysokości 205 pokrywa się z podziałem frontów i z półką na 205 (wieniec górny modułu dolnego / dolny nadstawki).
@@ -47,25 +49,25 @@ Oznaczenia: **[ustalone]** — potwierdzone przez użytkownika; **[propozycja]**
 
 - Fronty: MDF lakierowany, mat, kolor jak ściany (Flügger Dawn 01). Potrzebny kod NCS albo próbka lakieru na płycie — lakier wychodzi inaczej niż farba. **[ustalone]**
 - Frez: lekki rowek ok. 3–5 mm w formie ramki ok. 6–8 cm od krawędzi. **[ustalone]** Na frontach szuflad (ok. 21 wys.) ten sam frez, ale mniejsza ramka: 4–5 cm od krawędzi. **[ustalone]**
-- Uchwyty: wąskie listwy mosiężne, na szufladach u góry frontu. **[propozycja]** Uchwyty drzwi — nieustalone. **[do decyzji]**
+- Uchwyty: **pytanie otwarte**, do ustalenia (szuflady i drzwi). Na schemacie dla orientacji: wąskie listwy mosiężne u góry frontów szuflad. **[do decyzji]**
+- Wentylacja: szczeliny tylko w cokole. **[ustalone]**
+- Oświetlenie LED: nie. **[ustalone]**
 - Podłoga: beżowe płytki drewnopodobne, mat (otoczenie, nie produkt).
 
-## 6. Propozycje niepotwierdzone
+## 6. Zawiasy
 
-- Zawiasy: lewe drzwi z lewej, środkowe i prawe z prawej, z cichym domykaniem (drzwi 155 — 3 zawiasy, drzwi 70 — 2 zawiasy).
-- Oświetlenie LED w środku z czujnikiem otwarcia drzwi.
-- Wentylacja: szczeliny w cokole i przy górze (mokre kurtki).
+- Lewe drzwi z lewej, środkowe i prawe z prawej, z cichym domykaniem (drzwi 155 — 3 zawiasy, drzwi 70 — 2 zawiasy). **[ustalone]**
 
 ## 7. Do rozstrzygnięcia z wykonawcą
 
-- Pozostała głębokość (ok. 41 przy szafie 60): pusta z tylną ścianką do wyjęcia (np. dostęp do instalacji) czy głębokie szuflady.
+- Blenda/odsunięcie drzwi od ścian bocznych wnęki (patrz pkt 1).
 - Pojemność: przy 55,5 na sekcję ok. 5–6 grubych kurtek na drążek (razem ok. 10–12).
 - Ubrania do 110 — dłuższe płaszcze (ok. 120–130) się nie zmieszczą.
 - Drzwi górne (70): zawiasy boczne czy podnośniki otwierające do góry (pantografu w obecnym układzie nie ma).
-- Wysokości półek prawej sekcji, uchwyty drzwi, szczeliny przy ścianach i suficie.
+- Wysokości półek prawej sekcji, uchwyty (szuflady i drzwi), szczeliny przy ścianach i suficie.
 
 ## 8. Status fazy
 
-Faza analizy: **w toku** — 2026-12-17 potwierdzone: głębokość 60, widoczny cokół 8, podział na moduł 0–205 + nadstawkę, ramka frezu szuflad 4–5. Otwarte zostają tylko propozycje z pkt 6 i sprawy dla wykonawcy z pkt 7.
+Faza analizy: **w toku** — 2026-12-17 potwierdzone: głębokość 60, widoczny cokół 8, podział na moduł 0–205 + nadstawkę, ramka frezu szuflad 4–5. Potwierdzone też: zawiasy (pkt 6), wentylacja tylko w cokole, bez LED, szafa wsunięta do tylnej ściany (41 wolnej wnęki przed frontem). Otwarte: uchwyty i sprawy dla wykonawcy z pkt 7. Użytkownik wstrzymał przejście do modelu `.scad` — nie zaczynać fazy 2 bez jego zgody.
 
 Uwaga: w repo jest starszy, niezgodny ze standardami plik `wiatrolap.scad/wiatrolap.scad` (mury wiatrołapu, szafa, siedzisko) — może zawierać wymiary otoczenia przydatne w fazie 2.

@@ -72,10 +72,11 @@ t(X(W + 8) + 35, Y(62) + 5, '62', 'class="n"'); t(X(W + 8) + 35, Y(190) + 5, '19
 t(X(W + 8) + 35, Y(130), 'lustro', 'class="n"');
 // legenda
 const ly = Y(0) + 140;
-r(fx - 60, ly, 14, 22, 'fill="#c0392b"'); t(fx - 38, ly + 17, 'zawiasy (propozycja): lewe drzwi z lewej, środkowe i prawe z prawej', 'class="n"');
-r(fx - 60, ly + 34, 28, 6, 'fill="#b08d3c"'); t(fx - 22, ly + 43, 'uchwyt — listwa mosiężna u góry frontu szuflady (propozycja)', 'class="n"');
+r(fx - 60, ly, 14, 22, 'fill="#c0392b"'); t(fx - 38, ly + 17, 'zawiasy: lewe drzwi z lewej, środkowe i prawe z prawej, ciche domykanie', 'class="n"');
+r(fx - 60, ly + 34, 28, 6, 'fill="#b08d3c"'); t(fx - 22, ly + 43, 'uchwyt — listwa mosiężna u góry frontu szuflady (propozycja; uchwyty do ustalenia)', 'class="n"');
 r(fx - 60, ly + 58, 28, 18, 'fill="none" stroke="#9a9184" stroke-width="1.5"'); t(fx - 22, ly + 73, 'frez-ramka 3–5 mm: drzwi ok. 6–8 cm, szuflady 4–5 cm od krawędzi', 'class="n"');
-t(fx - 60, ly + 105, 'Fronty: MDF lakierowany mat, kolor jak ściany (Flügger Dawn 01).', 'class="n"');
+t(fx - 60, ly + 100, 'Wentylacja: szczeliny tylko w cokole. Bez oświetlenia LED.', 'class="n"');
+t(fx - 60, ly + 122, 'Fronty: MDF lakierowany mat, kolor jak ściany (Flügger Dawn 01).', 'class="n"');
 
 // ---------- PRZEKRÓJ BOCZNY (sekcja lewa/środkowa) ----------
 const sx = 1060, sy0 = 1060;
@@ -84,21 +85,20 @@ t(sx - 40, 60, 'Przekrój — sekcja lewa i środkowa (cm)', 'class="h"');
 r(SX(-8), SY(H + 6), 8 * S, (H + 6) * S, 'class="wall"');
 r(SX(-8), SY(H + 6), (D + 20) * S, 6 * S, 'class="wall"');
 r(SX(-8), SY(0), (D + 20) * S, 4 * S, 'class="floor"');
-t(SX(-8) - 6, SY(140), 'ściana tylna wnęki', 'class="n" text-anchor="end"');
-const k0 = D - SZ;                     // początek szafy (tył)
+t(SX(-8) - 6, SY(140), 'ściana tylna', 'class="n" text-anchor="end"');
+const k0 = 0, F = SZ;                  // szafa wsunięta do tylnej ściany; F = lico frontów
 // pusta przestrzeń
-r(SX(0), SY(H), k0 * S, H * S, 'fill="url(#hatch)" stroke="#aaa" stroke-dasharray="6 5"');
-t(SX(k0 / 2), SY(150), 'pusta', 'class="n" text-anchor="middle"');
-t(SX(k0 / 2), SY(143), 'przestrzeń', 'class="n" text-anchor="middle"');
-t(SX(k0 / 2), SY(133), '≈41', 'class="l" text-anchor="middle"');
-t(SX(k0 / 2), SY(124), '(do decyzji)', 'class="n" text-anchor="middle"');
+r(SX(F), SY(H), (D - F) * S, H * S, 'fill="url(#hatch)" stroke="#aaa" stroke-dasharray="6 5"');
+t(SX((F + D) / 2), SY(150), 'wolna część', 'class="n" text-anchor="middle"');
+t(SX((F + D) / 2), SY(143), 'wnęki', 'class="n" text-anchor="middle"');
+t(SX((F + D) / 2), SY(133), '≈41', 'class="l" text-anchor="middle"');
 // korpus
 r(SX(k0), SY(H), (SZ - 2) * S, H * S, 'fill="#f6f2ec" ' + STK);
 r(SX(k0), SY(H), 0.6 * S, H * S, 'fill="#8a7a66"');      // tył HDF
 // wieniec / półki
 const shelf = y => r(SX(k0), SY(y + 1.8), (SZ - 2) * S, 1.8 * S, 'fill="#c9b79c" stroke="#6b5a44"');
 [COK, 50, 180, 205, 240].forEach(shelf); shelf(H - 1.8);
-r(SX(k0 + 3), SY(0) - COK * S, (SZ - 5) * S, COK * S, 'fill="#cfcac2" ' + STK);
+r(SX(k0), SY(0) - COK * S, (SZ - 4) * S, COK * S, 'fill="#cfcac2" ' + STK);
 // szuflady
 [[COK + 1.8, 19], [COK + 21, 19]].forEach(([y, h]) => r(SX(k0 + 4), SY(y + h - 2), (SZ - 8) * S, (h - 4) * S, 'fill="#e8dcc8" stroke="#8a7a66"'));
 t(SX(k0 + SZ / 2), SY(COK + 9), 'buty', 'class="n" text-anchor="middle"');
@@ -110,31 +110,31 @@ t(SX(k0 + SZ / 2), SY(115), 'ubrania', 'class="n" text-anchor="middle"');
 t(SX(k0 + SZ / 2), SY(108), 'do 110', 'class="n" text-anchor="middle"');
 t(SX(k0 + SZ / 2), SY(101), '(dół ≈55)', 'class="n" text-anchor="middle"');
 // fronty
-r(SX(D - 2), SY(H - 0.3), 2 * S, (H - COK - 0.6) * S, 'fill="#e9e3da" ' + STK);
-[50, 205].forEach(y => l(SX(D - 2), SY(y), SX(D), SY(y), 'stroke="#fff" stroke-width="2"'));
-t(SX(D) + 8, SY(14), 'front', 'class="n"');
+r(SX(F - 2), SY(H - 0.3), 2 * S, (H - COK - 0.6) * S, 'fill="#e9e3da" ' + STK);
+[50, 205].forEach(y => l(SX(F - 2), SY(y), SX(F), SY(y), 'stroke="#fff" stroke-width="2"'));
+t(SX(F) + 8, SY(14), 'front', 'class="n"');
 // wymiary
 const rx = SX(D) + 60;
 [[0, COK, '8'], [COK, 50, ''], [50, 165, '165 drążek'], [165, 180, '180'], [180, 205, '205'], [205, 240, '240'], [240, H, '275']].forEach(([a, b]) => l(rx - 6, SY(b), rx + 6, SY(b), 'stroke="#444"'));
 l(rx, SY(0), rx, SY(H), 'stroke="#444" stroke-width="1.5"');
 [[COK, '8'], [50, '50'], [165, '165 — drążek'], [180, '180 — półka'], [205, '205 — półka / podział modułów'], [240, '240 — półka'], [H, '275']].forEach(([y, s]) => t(rx + 12, SY(y) + 5, s, 'class="n"'));
-hdim(SX(0), SX(k0), SY(H) - 45, '≈41');
-hdim(SX(k0), SX(D), SY(H) - 45, '60 (z frontem)');
+hdim(SX(0), SX(F), SY(H) - 45, '60 (z frontem)');
+hdim(SX(F), SX(D), SY(H) - 45, '≈41');
 hdim(SX(0), SX(D), SY(0) + 45, '101 (głębokość wnęki)');
 t(SX(D) + 14, SY(0) + 30, 'pokój →', 'class="n"');
 
 // ---------- WIDOK Z GÓRY ----------
-const px = 140, py0 = 1470;           // lewy górny róg wnęki (tył)
+const px = 140, py0 = 1510;           // lewy górny róg wnęki (tył)
 const PX = c => px + c * S, PY = d => py0 + d * S; // d od tyłu
-t(px - 60, 1340, 'Widok z góry (cm)', 'class="h"');
+t(px - 60, 1390, 'Widok z góry (cm)', 'class="h"');
 r(PX(-8), PY(-8), (W + 16) * S, 8 * S, 'class="wall"');
 r(PX(-8), PY(0), 8 * S, D * S, 'class="wall"');
 r(PX(W), PY(0), 8 * S, D * S, 'class="wall"');
-r(PX(0), PY(0), W * S, k0 * S, 'fill="url(#hatch)" stroke="#aaa" stroke-dasharray="6 5"');
-t(PX(W / 2), PY(k0 / 2) + 6, 'pusta przestrzeń ≈41 (do decyzji z wykonawcą)', 'class="n" text-anchor="middle"');
+r(PX(0), PY(F), W * S, (D - F) * S, 'fill="url(#hatch)" stroke="#aaa" stroke-dasharray="6 5"');
+t(PX(W / 2), PY(F + 10), 'wolna część wnęki ≈41', 'class="n" text-anchor="middle"');
 for (let c = 0; c < 3; c++) {
   r(PX(c * col), PY(k0), col * S, (SZ - 2) * S, 'fill="#f6f2ec" ' + STK);
-  r(PX(c * col + .3), PY(D - 2), (col - .6) * S, 2 * S, 'fill="#e9e3da" ' + STK);
+  r(PX(c * col + .3), PY(F - 2), (col - .6) * S, 2 * S, 'fill="#e9e3da" ' + STK);
 }
 t(PX(col * .5), PY(k0 + 24), 'drążek', 'class="n" text-anchor="middle"');
 t(PX(col * 1.5), PY(k0 + 24), 'drążek', 'class="n" text-anchor="middle"');
@@ -142,19 +142,20 @@ t(PX(col * 2.5), PY(k0 + 30), 'półki', 'class="n" text-anchor="middle"');
 l(PX(3), PY(k0 + 29), PX(col - 3), PY(k0 + 29), 'stroke="#888" stroke-width="3"');
 l(PX(col + 3), PY(k0 + 29), PX(2 * col - 3), PY(k0 + 29), 'stroke="#888" stroke-width="3"');
 // łuki otwarcia drzwi (propozycja)
-const arc = (hx, dir) => { const R = col * S, cx = PX(hx), cy = PY(D); const ex = cx + dir * R; o.push(`<path d="M ${ex} ${cy} A ${R} ${R} 0 0 ${dir > 0 ? 1 : 0} ${cx} ${cy + R}" fill="none" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>`); l(cx, cy, cx, cy + R, 'stroke="#c0392b" stroke-width="2"'); };
+const arc = (hx, dir) => { const R = col * S, cx = PX(hx), cy = PY(F); const ex = cx + dir * R; o.push(`<path d="M ${ex} ${cy} A ${R} ${R} 0 0 ${dir > 0 ? 1 : 0} ${cx} ${cy + R}" fill="none" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>`); l(cx, cy, cx, cy + R, 'stroke="#c0392b" stroke-width="2"'); };
 arc(0, 1); arc(2 * col, -1); arc(W, -1);
-t(PX(W) + 40, PY(D + 40), 'łuki otwarcia drzwi', 'class="n"');
-t(PX(W) + 40, PY(D + 40) + 22, '(zawiasy — propozycja)', 'class="n"');
+t(PX(W) + 40, PY(D + 10), 'łuki otwarcia drzwi', 'class="n"');
+t(PX(W) + 40, PY(D + 10) + 22, '(ciche domykanie)', 'class="n"');
 hdim(PX(0), PX(W), PY(-8) - 20, '167');
 vdim(PX(-8) - 18, PY(0), PY(D), '101', -1);
-vdim(PX(W + 8) + 25, PY(k0), PY(D), '60', 1);
-t(PX(W / 2), PY(D + 62), 'pokój / wiatrołap ↓', 'class="n" text-anchor="middle"');
+vdim(PX(W + 8) + 25, PY(0), PY(F), '60', 1);
+vdim(PX(W + 8) + 25, PY(F), PY(D), '≈41', 1);
+t(PX(W / 2), PY(D + 30), 'pokój / wiatrołap ↓', 'class="n" text-anchor="middle"');
 
 // ---------- PRAWA SEKCJA (szkic wnętrza) ----------
-const qx = 1180, qy0 = 2070;
+const qx = 1180, qy0 = 2100;
 const QY = c => qy0 - c * 2.4, QX = c => qx + c * 2.4;
-t(qx - 120, 1340, 'Wnętrze prawej sekcji (propozycja, cm)', 'class="h"');
+t(qx - 120, 1390, 'Wnętrze prawej sekcji (propozycja, cm)', 'class="h"');
 r(QX(0), QY(H), col * 2.4, H * 2.4, 'fill="#f6f2ec" ' + STK);
 r(QX(0), QY(COK), col * 2.4, COK * 2.4, 'fill="#cfcac2"');
 [[COK, 21], [COK + 21, 21]].forEach(([y, h]) => r(QX(2), QY(y + h - 1), (col - 4) * 2.4, (h - 2) * 2.4, 'fill="#e8dcc8" stroke="#8a7a66"'));
@@ -166,7 +167,7 @@ t(QX(col) + 70, QY(130), 'półki co ≈25 cm', 'class="n"');
 t(QX(col) + 70, QY(130) + 22, '(do potwierdzenia', 'class="n"');
 t(QX(col) + 70, QY(130) + 44, 'z wykonawcą)', 'class="n"');
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="2110" viewBox="0 0 1900 2110">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="2150" viewBox="0 0 1900 2150">
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#444" stroke-width="1.5"/></marker>
 <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" stroke="#ddd" stroke-width="3"/></pattern>
