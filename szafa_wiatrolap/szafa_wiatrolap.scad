@@ -36,8 +36,8 @@ Z_SZUFLADY = 50;                // górna krawędź pasa szuflad (2 szuflady)
 Z_SZUFLADA_SRODEK = H_COKOL + (Z_SZUFLADY - H_COKOL) / 2;   // podział frontów szuflad (2 × 21)
 SZCZ = 0.3;                     // szczelina między frontami
 
-Z_DRAZEK = 165;                 // oś drążka (sekcje lewa i środkowa)
-POLKI_DRAZEK = [180];           // półki nad drążkiem (górna płaszczyzna); 205 = wieniec modułu dolnego
+Z_DRAZEK = 165;                 // oś drążka (wspólna część wieszakowa: sekcje lewa + środkowa)
+Z_POLKA_DRAZEK = 180;           // półka nad drążkiem (górna płaszczyzna); 205 = wieniec modułu dolnego
 POLKI_PRAWA = [80, 105, 130, 155, 180];  // półki prawej sekcji (do potwierdzenia z wykonawcą)
 Z_POLKA_GORNA = 240;            // półka w nadstawce (wszystkie sekcje)
 
@@ -45,7 +45,19 @@ LUSTRO = [33, 128];             // szer × wys lustra na środkowych drzwiach
 Z_LUSTRO = 62;                  // dolna krawędź lustra
 GL_LUSTRA = 0.4;                // lustro 4 mm wpuszczone w kieszeń frontu
 
-function x_kol(s) = W - LUZ - (s + 1) * SZ_KOL;   // lewa krawędź (niższe X) korpusu sekcji s (0 = lewa)
+function x_kol(s) = W - LUZ - (s + 1) * SZ_KOL;   // lewa krawędź (niższe X) kolumny frontów s (0 = lewa)
+
+// Moduł dolny: sekcje lewa i środkowa to JEDEN korpus wieszakowy (wspólna przestrzeń na kurtki,
+// bez przegrody w strefie 50–180), sekcja prawa — osobny korpus. Nadstawki: 3 osobne, jak fronty.
+X_WIESZ = x_kol(1);             // korpus wieszakowy: od X_WIESZ do W - LUZ
+SZ_WIESZ = 2 * SZ_KOL;
+X_SRODEK = x_kol(0);            // oś przegród środkowych = styk frontów sekcji lewej i środkowej
+
+// światło między bokiem a przegrodą dla szuflad sekcji s: [x początku, szerokość]
+function swiatlo_szuflad(s) =
+    s == 0 ? [X_SRODEK + T/2, SZ_KOL - 1.5*T] :
+    s == 1 ? [X_WIESZ + T,    SZ_KOL - 1.5*T] :
+             [x_kol(2) + T,   SZ_SWIATLO];
 
 POKAZ_OTOCZENIE = true;   // false = sam mebel, bez ścian/sufitu/podłogi (renderowanie: -D POKAZ_OTOCZENIE=false)
 POKAZ_FRONTY = true;      // false = bez frontów i szuflad, widać wnętrza (renderowanie: -D POKAZ_FRONTY=false)
@@ -53,11 +65,13 @@ POKAZ_FRONTY = true;      // false = bez frontów i szuflad, widać wnętrza (re
 if (POKAZ_OTOCZENIE) sciany();
 
 color("DimGray") cokol();
+color("BurlyWood") korpus_dolny();
+color("Wheat")     wnetrze_wieszakowe();
+color("Wheat")     polki_prawe();
+color("Silver")    drazek();
 for (s = [0 : 2]) {
-    color("BurlyWood") korpus_dolny(s);
-    color("Tan")       nadstawka(s);
-    color("Wheat")     polki(s);
-    color("Silver")    if (s < 2) drazek(s);
+    color("Tan")   nadstawka(s);
+    color("Wheat") polka_nadstawki(s);
 }
 if (POKAZ_FRONTY) {
     for (s = [0 : 2]) {
@@ -103,8 +117,8 @@ module cokol() {
     }
     // listwa tylna
     plyta([szer, T, H_COKOL], [LUZ, TB, 0]);
-    // poprzeczki pod bokami korpusów (na końcach i na stykach kolumn)
-    for (x = [LUZ, LUZ + SZ_KOL - T, LUZ + SZ_KOL, LUZ + 2*SZ_KOL - T, LUZ + 2*SZ_KOL, W - LUZ - T])
+    // poprzeczki pod bokami korpusów dolnych i pod przegrodą środkową korpusu wieszakowego
+    for (x = [LUZ, X_WIESZ - T, X_WIESZ, X_SRODEK - T/2, W - LUZ - T])
         plyta([T, y_przod - TB - T, H_COKOL], [x, TB + T, 0]);
 }
 
@@ -113,36 +127,57 @@ module cokol() {
 // Skrzynka korpusu: wieniec dolny i górny na całą szerokość i głębokość, boki stoją na wieńcu dolnym,
 // tył HDF doklejony od zewnątrz z zakładką ZAK na boki i wieńce.
 // Checklista: wieniec dolny, wieniec górny, bok lewy, bok prawy, tył HDF (przód = fronty).
-module skrzynka_korpusu(x0, z0, z1) {
+module skrzynka_korpusu(x0, szer, z0, z1) {
     wys_boku = z1 - z0 - 2*T;
-    plyta([SZ_KOL, D_KORP, T], [x0, TB, z0]);                       // wieniec dolny
-    plyta([SZ_KOL, D_KORP, T], [x0, TB, z1 - T]);                   // wieniec górny
+    plyta([szer, D_KORP, T], [x0, TB, z0]);                         // wieniec dolny
+    plyta([szer, D_KORP, T], [x0, TB, z1 - T]);                     // wieniec górny
     plyta([T, D_KORP, wys_boku], [x0, TB, z0 + T]);                 // bok
-    plyta([T, D_KORP, wys_boku], [x0 + SZ_KOL - T, TB, z0 + T]);    // bok
-    plyta([SZ_SWIATLO + 2*ZAK, TB, wys_boku + 2*ZAK], [x0 + T - ZAK, 0, z0 + T - ZAK]);   // tył HDF
+    plyta([T, D_KORP, wys_boku], [x0 + szer - T, TB, z0 + T]);      // bok
+    plyta([szer - 2*T + 2*ZAK, TB, wys_boku + 2*ZAK], [x0 + T - ZAK, 0, z0 + T - ZAK]);   // tył HDF
 }
 
-// moduł dolny 8–205 (górny wieniec = "półka 205"), stoi na cokole
-module korpus_dolny(s) {
-    skrzynka_korpusu(x_kol(s), H_COKOL, Z_PODZIAL);
+// moduł dolny 8–205 (górny wieniec = "półka 205"), stoi na cokole:
+// korpus wieszakowy (sekcje lewa + środkowa) i korpus sekcji prawej
+module korpus_dolny() {
+    skrzynka_korpusu(X_WIESZ, SZ_WIESZ, H_COKOL, Z_PODZIAL);
+    skrzynka_korpusu(x_kol(2), SZ_KOL, H_COKOL, Z_PODZIAL);
 }
 
 // nadstawka 205–274,5 (osobny korpus, bo korpusu 273 × 58 nie da się postawić pod sufitem 275)
 module nadstawka(s) {
-    skrzynka_korpusu(x_kol(s), Z_PODZIAL, Z_GORA);
+    skrzynka_korpusu(x_kol(s), SZ_KOL, Z_PODZIAL, Z_GORA);
 }
 
-// półki: stała nad szufladami (50), półki nad drążkiem / prawej sekcji, półka w nadstawce (240)
-module polki(s) {
-    x = x_kol(s) + T;
-    for (z = concat([Z_SZUFLADY], s < 2 ? POLKI_DRAZEK : POLKI_PRAWA, [Z_POLKA_GORNA]))
-        plyta([SZ_SWIATLO, D_KORP, T], [x, TB, z - T]);
+// Wnętrze korpusu wieszakowego: półka 50 nad szufladami i półka 180 nad drążkiem na całą szerokość
+// (ok. 107), przegroda środkowa tylko w strefie szuflad (8–50, do niej mocowane są prowadnice)
+// i między półką 180 a wieńcem 205 — łączy obie płyty w sztywną "belkę", która nie ugina się na
+// rozpiętości 107 i przenosi styk nadstawek. Strefa wieszaków 50–180 jest wspólna, bez przegrody.
+module wnetrze_wieszakowe() {
+    x = X_WIESZ + T;
+    szer = SZ_WIESZ - 2*T;
+    plyta([szer, D_KORP, T], [x, TB, Z_SZUFLADY - T]);                                  // półka 50
+    plyta([szer, D_KORP, T], [x, TB, Z_POLKA_DRAZEK - T]);                              // półka 180
+    plyta([T, D_KORP, Z_SZUFLADY - T - (H_COKOL + T)], [X_SRODEK - T/2, TB, H_COKOL + T]);   // przegroda szuflad
+    plyta([T, D_KORP, Z_PODZIAL - T - Z_POLKA_DRAZEK], [X_SRODEK - T/2, TB, Z_POLKA_DRAZEK]); // przegroda nad półką 180
 }
 
-// drążek na ubrania (okucie, nie formatka) — Ø2,5, na środku głębokości korpusu
-module drazek(s) {
-    translate([x_kol(s) + T, TB + D_KORP / 2, Z_DRAZEK])
-        rotate([0, 90, 0]) cylinder(d = 2.5, h = SZ_SWIATLO, $fn = 24);
+// półki sekcji prawej: stała nad szufladami (50) i półki co ok. 25
+module polki_prawe() {
+    for (z = concat([Z_SZUFLADY], POLKI_PRAWA))
+        plyta([SZ_SWIATLO, D_KORP, T], [x_kol(2) + T, TB, z - T]);
+}
+
+module polka_nadstawki(s) {
+    plyta([SZ_SWIATLO, D_KORP, T], [x_kol(s) + T, TB, Z_POLKA_GORNA - T]);
+}
+
+// drążek na ubrania (okucie, nie formatka) — owalny/Ø2,5 stalowy, na całą szerokość korpusu
+// wieszakowego, ze środkowym wspornikiem przykręconym do półki 180 (pod przegrodą)
+module drazek() {
+    szer = SZ_WIESZ - 2*T;
+    y = TB + D_KORP / 2;
+    translate([X_WIESZ + T, y, Z_DRAZEK]) rotate([0, 90, 0]) cylinder(d = 2.5, h = szer, $fn = 24);
+    translate([X_SRODEK - 1, y - 1, Z_DRAZEK]) cube([2, 2, Z_POLKA_DRAZEK - T - Z_DRAZEK]);   // wspornik środkowy
 }
 
 // === Fronty (nakładane, 3 kolumny × 3 pasy, frez-ramka 3–5 mm) ===
@@ -178,15 +213,16 @@ module lustro() {
             cube([LUSTRO[0], GL_LUSTRA, LUSTRO[1]]);
 }
 
-// === Skrzynki szuflad (2 na sekcję, prowadnice pełnego wysuwu 1,3 cm z każdej strony) ===
+// === Skrzynki szuflad (2 na sekcję, między bokiem a bokiem/przegrodą, prowadnice pełnego wysuwu 1,3 cm z każdej strony) ===
 // Checklista skrzynki: dno HDF, bok lewy, bok prawy, przód, tył (front zewnętrzny jest w fronty()).
 
 module szuflady_skrzynki(s) {
     prowadnica = 1.3;
-    szer = SZ_SWIATLO - 2*prowadnica;
+    sw = swiatlo_szuflad(s);
+    szer = sw[1] - 2*prowadnica;
     gl = 50;                    // prowadnice 500 mm
     wys = 15;
-    x = x_kol(s) + T + prowadnica;
+    x = sw[0] + prowadnica;
     for (z0 = [H_COKOL + T + 1, Z_SZUFLADA_SRODEK + 1.5])
         skrzynka_szuflady(x, Y_FRONT - gl, z0, szer, gl, wys);
 }

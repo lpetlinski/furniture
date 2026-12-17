@@ -23,3 +23,7 @@ Użytkownik zaakceptował, że otwarte drzwi wystają ok. 15 cm poza wnękę —
 ## 2026-12-17 (5)
 
 Faza 2: `szafa_wiatrolap.scad` (3 kolumny × moduł dolny 8–205 + nadstawka 205–274,5, cokół z wentylacją, półki, drążki, skrzynki szuflad, fronty z pojedynczym frezem, lustro w kieszeni), `formatki.md` (z echo `plyta()`), `render.txt` + 36 rzutów. W `libs/plyta.scad` nowy parametr `podwojny` w `front_frezowany()` (domyślnie jak dotąd). OpenSCAD tylko w Dockerze; pułapka: `xvfb-run` jako PID 1 wisi, potrzebne `docker run --init` (wniosek w lessons; po drodze dwie błędne hipotezy, cofnięte). Sufit w otoczeniu jako obrys, bo płyta zasłaniała rzut z góry. Otwarte: blenda, uchwyty, punkty z pkt 7 specyfikacji.
+
+## 2026-12-17 (6)
+
+Na prośbę użytkownika strefa wieszaków sekcji lewej i środkowej jest wspólna: w module dolnym jeden korpus wieszakowy (110,7 szer.) + osobny korpus prawy; jeden drążek ok. 107 ze wspornikiem środkowym. Przegroda środkowa tylko przy szufladach (prowadnice) i między półką 180 a wieńcem 205 (usztywnienie płyt o rozpiętości 107, przeniesienie styku nadstawek). Fronty i 3 nadstawki bez zmian. Spec, preview, formatki, rendery zaktualizowane.

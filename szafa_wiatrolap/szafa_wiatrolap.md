@@ -14,19 +14,25 @@ Oznaczenia: **[ustalone]** — potwierdzone przez użytkownika; **[propozycja]**
 - **Szafa wsunięta do końca wnęki — tyłem do tylnej ściany.** Przed frontami zostaje ok. 41 wolnej wnęki (część wiatrołapu); z tyłu nie ma pustej przestrzeni. **[ustalone]**
 - Drzwi ok. 55,5 szer. są szersze niż wolna część wnęki (41): otwarte o 90° wystają ok. 15 poza lico wnęki — to jest w porządku. **[ustalone]**
 - Drzwi przy ścianach bocznych (lewe — zawias z lewej, prawe — zawias z prawej) po otwarciu kładą się wzdłuż ściany wnęki — kąt otwarcia ok. 90°; żeby nie obijały ściany ani się o nią nie zakleszczały, potrzebna blenda/odsunięcie od ściany (ok. 3–5) albo zawiasy z ogranicznikiem. **[do decyzji z wykonawcą]**
-- Podział na 3 równe sekcje po ok. 55,5 (oś). Światło sekcji: przy 4 bokach 18 mm ok. 53,3; przy 3 osobnych korpusach (6 boków) ok. 52. **[ustalone: 3 równe sekcje]**
+- Podział na 3 równe sekcje po ok. 55,5 (oś). Podział dotyczy frontów (3 kolumny); w środku sekcje lewa i środkowa tworzą wspólną część wieszakową (pkt 2). **[ustalone]**
 - Korpus z płyty 18 mm, tył HDF 3 mm doklejony od zewnątrz (głębokość korpusu pomniejszona o 0,3 — reguła 9 w `AGENTS.md`).
 - **Podział korpusu na dwa moduły w pionie: dolny 0–205 i nadstawka 205–275.** **[ustalone]** Powód: korpusu o wys. ok. 273 i głęb. ok. 58 nie da się postawić we wnęce o wys. 275 (przekątna boku ok. 279 > 275). Podział na wysokości 205 pokrywa się z podziałem frontów i z półką na 205 (wieniec górny modułu dolnego / dolny nadstawki).
 - Cokół 8 cm, widoczny, cofnięty za lico frontów; fronty szuflad 2 × ok. 21 (pas 8–50). **[ustalone]**
 - U góry i przy ścianach potrzebne listwy maskujące / szczelina montażowa (ok. 0,5–1) — dokładne wartości do ustalenia z wykonawcą po pomiarze (ściany rzadko są w pionie). **[do decyzji]**
 
-## 2. Wnętrze: dwie lewe sekcje (identyczne)
+## 2. Wnętrze: dwie lewe sekcje — wspólna część wieszakowa
+
+Strefa wieszaków (50–180) jest **wspólna dla sekcji lewej i środkowej, bez przegrody** (zmiana 2026-12-17). **[ustalone]** Konstrukcyjnie w module dolnym sekcje lewa i środkowa to jeden korpus szer. ok. 110,7 (światło ok. 107); sekcja prawa ma osobny korpus. Przegroda środkowa (18 mm, w osi styku frontów) jest tylko:
+- w strefie szuflad 8–50 — do niej mocowane są prowadnice; dzięki temu szuflady w tych sekcjach są nieco szersze (światło ok. 52,6),
+- między półką 180 a wieńcem 205 — łączy obie płyty w sztywną „belkę”, która nie ugina się na rozpiętości ok. 107 i przenosi styk nadstawek.
+
+Nadstawki (205–275) zostają 3 osobne, zgodnie z podziałem frontów.
 
 | Element | Wysokość od podłogi | Uwagi |
 |---|---|---|
-| Szuflady na buty | 8–50 nad cokołem 8 (2 szt., fronty po ok. 21) | szer. ok. 50, prowadnice pełnego wysuwu **[ustalone]** |
-| Drążek | ok. 165 | ubrania do 110 (dół ok. 55 nad podłogą) **[ustalone]** |
-| Półka | ok. 180 | **[ustalone]** |
+| Szuflady na buty | 8–50 nad cokołem 8 (2 szt. na sekcję, fronty po ok. 21) | szer. ok. 50, prowadnice pełnego wysuwu **[ustalone]** |
+| Drążek | ok. 165 | jeden, na całą szerokość części wieszakowej (ok. 107), stalowy, ze wspornikiem środkowym przykręconym do półki 180; ubrania do 110 (dół ok. 55 nad podłogą) **[ustalone]** |
+| Półka | ok. 180 | jedna, na całą szerokość części wieszakowej **[ustalone]** |
 | Półka | ok. 205 | tylko ze stołka; = podział modułów **[ustalone]** |
 | Półka | ok. 240 | tylko ze stołka **[ustalone]** |
 
@@ -40,7 +46,7 @@ Oznaczenia: **[ustalone]** — potwierdzone przez użytkownika; **[propozycja]**
 | Pas | Wysokość | Fronty | Za nimi |
 |---|---|---|---|
 | Dolny | 0–50 | 2 fronty szuflad w każdej kolumnie, razem 6 | buty / czapki, rękawiczki |
-| Środkowy | 50–205 (ok. 155) | 3 drzwi | drążki, półki prawej sekcji, półka 180 |
+| Środkowy | 50–205 (ok. 155) | 3 drzwi | wspólna część wieszakowa (drążek, półka 180), półki prawej sekcji |
 | Górny | 205–275 (ok. 70) | 3 drzwi | półki 205 i 240 |
 
 - Szerokość frontu ok. 55,5 minus szczeliny (ok. 0,3). **[ustalone]**
@@ -62,7 +68,7 @@ Oznaczenia: **[ustalone]** — potwierdzone przez użytkownika; **[propozycja]**
 ## 7. Do rozstrzygnięcia z wykonawcą
 
 - Blenda/odsunięcie drzwi od ścian bocznych wnęki (patrz pkt 1).
-- Pojemność: przy 55,5 na sekcję ok. 5–6 grubych kurtek na drążek (razem ok. 10–12).
+- Pojemność: wspólny drążek ok. 107 — ok. 10–12 grubych kurtek (bez przegrody nieco więcej niż przy dwóch osobnych drążkach).
 - Ubrania do 110 — dłuższe płaszcze (ok. 120–130) się nie zmieszczą.
 - Drzwi górne (70): zawiasy boczne czy podnośniki otwierające do góry (pantografu w obecnym układzie nie ma).
 - Wysokości półek prawej sekcji, uchwyty (szuflady i drzwi), szczeliny przy ścianach i suficie.
@@ -71,6 +77,6 @@ Oznaczenia: **[ustalone]** — potwierdzone przez użytkownika; **[propozycja]**
 
 Faza analizy: **zamknięta** (2026-12-17) — użytkownik zatwierdził przejście do modelu; blenda przy ścianach bocznych i pozostałe punkty z pkt 7 do ustalenia później z wykonawcą.
 
-Faza 2 (model): `szafa_wiatrolap.scad`, lista formatek: `formatki.md`, rzuty: `render/` (definicje w `render.txt`). Założenia przyjęte w modelu tam, gdzie spec zostawia otwarte pytania: szczelina montażowa 0,5 przy ścianach bocznych i suficie (bez blendy), 3 osobne korpusy na kolumnę (6 boków), półki prawej sekcji jak na schemacie, zawiasy boczne w drzwiach górnych, bez uchwytów, cokół cofnięty 4 cm za lico korpusu, skrzynki szuflad na prowadnicach 500 mm.
+Faza 2 (model): `szafa_wiatrolap.scad`, lista formatek: `formatki.md`, rzuty: `render/` (definicje w `render.txt`). Założenia przyjęte w modelu tam, gdzie spec zostawia otwarte pytania: szczelina montażowa 0,5 przy ścianach bocznych i suficie (bez blendy), w module dolnym korpus wieszakowy (sekcje lewa + środkowa) i osobny korpus prawej sekcji, 3 osobne nadstawki, półki prawej sekcji jak na schemacie, zawiasy boczne w drzwiach górnych, bez uchwytów, cokół cofnięty 4 cm za lico korpusu, skrzynki szuflad na prowadnicach 500 mm.
 
 Uwaga: w repo jest starszy, niezgodny ze standardami plik `wiatrolap.scad/wiatrolap.scad` (mury wiatrołapu, szafa, siedzisko) — może zawierać wymiary otoczenia przydatne w fazie 2.

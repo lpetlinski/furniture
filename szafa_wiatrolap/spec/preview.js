@@ -81,7 +81,7 @@ t(fx - 60, ly + 122, 'Fronty: MDF lakierowany mat, kolor jak ściany (Flügger D
 // ---------- PRZEKRÓJ BOCZNY (sekcja lewa/środkowa) ----------
 const sx = 1060, sy0 = 1060;
 const SX = d => sx + d * S, SY = Y;   // d = odległość od tylnej ściany wnęki
-t(sx - 40, 60, 'Przekrój — sekcja lewa i środkowa (cm)', 'class="h"');
+t(sx - 40, 60, 'Przekrój — część wieszakowa (cm)', 'class="h"');
 r(SX(-8), SY(H + 6), 8 * S, (H + 6) * S, 'class="wall"');
 r(SX(-8), SY(H + 6), (D + 20) * S, 6 * S, 'class="wall"');
 r(SX(-8), SY(0), (D + 20) * S, 4 * S, 'class="floor"');
@@ -132,15 +132,13 @@ r(PX(-8), PY(0), 8 * S, D * S, 'class="wall"');
 r(PX(W), PY(0), 8 * S, D * S, 'class="wall"');
 r(PX(0), PY(F), W * S, (D - F) * S, 'fill="url(#hatch)" stroke="#aaa" stroke-dasharray="6 5"');
 t(PX(W / 2), PY(F + 10), 'wolna część wnęki ≈41', 'class="n" text-anchor="middle"');
-for (let c = 0; c < 3; c++) {
-  r(PX(c * col), PY(k0), col * S, (SZ - 2) * S, 'fill="#f6f2ec" ' + STK);
-  r(PX(c * col + .3), PY(F - 2), (col - .6) * S, 2 * S, 'fill="#e9e3da" ' + STK);
-}
-t(PX(col * .5), PY(k0 + 24), 'drążek', 'class="n" text-anchor="middle"');
-t(PX(col * 1.5), PY(k0 + 24), 'drążek', 'class="n" text-anchor="middle"');
+r(PX(0), PY(k0), 2 * col * S, (SZ - 2) * S, 'fill="#f6f2ec" ' + STK);   // korpus wieszakowy (sekcje lewa + środkowa)
+r(PX(2 * col), PY(k0), col * S, (SZ - 2) * S, 'fill="#f6f2ec" ' + STK);
+l(PX(col), PY(k0), PX(col), PY(SZ - 2), 'stroke="#999" stroke-dasharray="5 5"');   // przegroda tylko przy szufladach i nad półką 180
+for (let c = 0; c < 3; c++) r(PX(c * col + .3), PY(F - 2), (col - .6) * S, 2 * S, 'fill="#e9e3da" ' + STK);
+t(PX(col), PY(k0 + 24), 'wspólny drążek ≈107', 'class="n" text-anchor="middle"');
 t(PX(col * 2.5), PY(k0 + 30), 'półki', 'class="n" text-anchor="middle"');
-l(PX(3), PY(k0 + 29), PX(col - 3), PY(k0 + 29), 'stroke="#888" stroke-width="3"');
-l(PX(col + 3), PY(k0 + 29), PX(2 * col - 3), PY(k0 + 29), 'stroke="#888" stroke-width="3"');
+l(PX(3), PY(k0 + 29), PX(2 * col - 3), PY(k0 + 29), 'stroke="#888" stroke-width="3"');
 // łuki otwarcia drzwi (propozycja)
 const arc = (hx, dir) => { const R = col * S, cx = PX(hx), cy = PY(F); const ex = cx + dir * R; o.push(`<path d="M ${ex} ${cy} A ${R} ${R} 0 0 ${dir > 0 ? 1 : 0} ${cx} ${cy + R}" fill="none" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>`); l(cx, cy, cx, cy + R, 'stroke="#c0392b" stroke-width="2"'); };
 arc(0, 1); arc(2 * col, -1); arc(W, -1);
