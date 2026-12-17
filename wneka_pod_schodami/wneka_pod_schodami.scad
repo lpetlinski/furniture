@@ -29,16 +29,19 @@ H_SKRZYNIA = 45;                          // wysokość skrzyń (z cokołem)
 H_REGAL = 225;                             // całkowita wysokość regału ze skrzynią 2 — ograniczona skosem sufitu: przy otwartym/dalszym brzegu regału (X=SZ_REGAL=45, licząc od ściany) skos daje tylko ok. 226cm, więc 225cm zostawia ok. 1cm luzu (dawniej błędnie 228cm, czyli nad skosem)
 
 POKAZ_OTOCZENIE = true;   // false = sam mebel, bez ścian/sufitu/adnotacji (używane przy renderach: -D POKAZ_OTOCZENIE=false)
+POKAZ_FRONTY = true;      // false = bez frontów (drzwi szafy, wieka skrzyń + leżące na nich siedzisko), widać wnętrza korpusów
 
 if (POKAZ_OTOCZENIE) sciany();
 
 color("LightSkyBlue") szafa_korpus();
-color("SkyBlue")      szafa_fronty();
 color("BurlyWood")    skrzynie_korpus();
-color("SandyBrown")   skrzynie_wieka();
 color("PaleGreen")    regal_korpus();
 color("DimGray")      cokol();
-color("LightPink")    siedzisko();
+if (POKAZ_FRONTY) {
+    color("SkyBlue")    szafa_fronty();
+    color("SandyBrown") skrzynie_wieka();
+    color("LightPink")  siedzisko();
+}
 
 // === Ograniczenia otoczenia (nie produkt) ===
 
@@ -134,13 +137,14 @@ module skrzynka_box(x0, szer) {
 module skrzynie_korpus() {
     skrzynka_box(X_SKRZ1, SZ_SKRZ1);
     skrzynka_box(X_SKRZ2, SZ_SKRZ2);
+    // listwy zawiasowe są stałe (nieotwierane), więc należą do korpusu, nie do frontów
+    listwa_zawiasowa(X_SKRZ1, SZ_SKRZ1, H_SKRZYNIA);
+    listwa_zawiasowa(X_SKRZ2 + SZ_PLYTA2, SZ_WIEKO2, H_SKRZYNIA);
 }
 
 module skrzynie_wieka() {
     topZ = H_SKRZYNIA;
-    listwa_zawiasowa(X_SKRZ1, SZ_SKRZ1, topZ);
     wieko(X_SKRZ1, SZ_SKRZ1, topZ);
-    listwa_zawiasowa(X_SKRZ2 + SZ_PLYTA2, SZ_WIEKO2, topZ);
     wieko(X_SKRZ2 + SZ_PLYTA2, SZ_WIEKO2, topZ);
 }
 

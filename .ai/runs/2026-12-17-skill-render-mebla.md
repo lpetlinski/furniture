@@ -2,7 +2,7 @@
 
 - Cel: skill, który renderuje komplet rzutów mebla — z `<mebel>/render.txt`, a gdy go nie ma, najpierw definiuje rzuty (6 orto z otoczeniem i bez + 3 perspektywy, mebel na 90% kadru) i zapisuje je w `render.txt`.
 - Specyfikacja mebla: nie dotyczy (narzędzie); testowane na [wneka_pod_schodami/wneka_pod_schodami.md](../../wneka_pod_schodami/wneka_pod_schodami.md)
-- Status: done
+- Status: in-progress
 
 ## 2026-12-17
 
@@ -11,3 +11,7 @@ Skrypt `render_mebla.py` + `SKILL.md` napisane i przetestowane na `wneka_pod_sch
 ## 2026-12-17 (2)
 
 Pliki skilla (`SKILL.md`, `render_mebla.py`) skopiowane przez użytkownika do `.claude/skills/render-mebla/` (sesja agenta nie miała prawa zapisu do `.claude/`) i dodane do repo. Sprawdzone: pliki identyczne z przetestowaną wersją, skill wykrywany przez Claude Code. Zadanie zakończone.
+
+## 2026-12-17 (3)
+
+Rozszerzenie na prośbę użytkownika: druga seria rzutów bez frontów (19–36, te same kamery co 01–18) i krawędzie we wszystkich renderach (`--view=edges`). Nowy przełącznik `POKAZ_FRONTY` w `wneka_pod_schodami.scad`; listwy zawiasowe przeniesione z `skrzynie_wieka()` do `skrzynie_korpus()` (są stałe, więc to korpus) — siedzisko ukrywane razem z frontami, bo leży na wiekach. `render.txt` wnęki zdefiniowany od nowa (nowa kolumna "fronty"), 36 rzutów. Zapis do `.claude/` znów zablokowany — nowa wersja skilla czeka w artefaktach na skopiowanie przez użytkownika.
