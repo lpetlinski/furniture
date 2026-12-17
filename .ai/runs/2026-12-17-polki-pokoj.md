@@ -23,3 +23,7 @@ Pomiar: do biurka 134, więc szafka pod wnęką ma 78,5, a przegrody modułu 4 s
 ### 2026-12-17 (4)
 
 Na prośbę użytkownika część wiszącą (moduł 4) podzielono na 3 osobne szafki 4a/4b/4c z własnymi bokami. Powody: półki mają być przykręcone wkrętami przez boki, a przy wspólnej przegrodzie i półkach na tej samej wysokości wkręty z obu stron kolidują; do tego szafka 231,5 × 114 w jednym kawałku jest trudna w montażu. Wspólna listwa nośna wyznacza jedną linię dla wszystkich trzech. W świetle: 74,9 / 72,9 / 72,9. Zaktualizowano spec i `spec/szkic.py`. Do zrobienia: `spec/preview.png`.
+
+### 2026-12-17 (5)
+
+Wygenerowano `spec/preview.png` z `spec/szkic.py`: skrypt zapisuje teraz także czyste SVG (rozszerzenie .svg), a konwersję robi `rsvg-convert -b white -z 1.5`. Poprawiono kadr: dodano tytuł i legendę w SVG, odsunięto rysunek od tytułu i poszerzono płótno, bo przekrój boczny był ucięty. Faza analizy zamknięta. Do zrobienia: faza 2, model `polki_pokoj.scad`.

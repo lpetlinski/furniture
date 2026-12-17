@@ -1,6 +1,7 @@
 # Szkic poglądowy półek w pokoju – faza analizy.
 # Widok z przodu + przekrój boczny kolumny i szafki pod wnęką.
-# Użycie: python3 szkic.py <wyjście.html>   (SVG w HTML; wymiary w cm)
+# Użycie: python3 szkic.py <wyjście.html|wyjście.svg>   (wymiary w cm)
+# preview.png:  python3 szkic.py /tmp/p.svg && rsvg-convert -b white -z 1.5 /tmp/p.svg -o spec/preview.png
 import sys
 S=2.4; W=287; H=275; M=60
 L0=0.5; R0=286.5; TOP=274; T=1.8; NOZ=10; PODZ=160; P="#e8d2a8"
@@ -8,7 +9,7 @@ WNEKA_P=133.5          # prawa krawędź szafki pod wnęką (0,5 luzu do biurka 
 PRZEGRODY=[133.5,210]  # styki szafek wiszących 4a|4b|4c
 out=[]
 def X(x): return M+x*S
-def Y(z): return M+(H-z)*S
+def Y(z): return M+40+(H-z)*S   # +40: miejsce na tytuł
 def rect(x0,z0,x1,z1,fill,stroke="#333",sw=1,dash=None,op=1):
     d=f' stroke-dasharray="{dash}"' if dash else ''
     out.append(f'<rect x="{X(x0):.1f}" y="{Y(z1):.1f}" width="{(x1-x0)*S:.1f}" height="{(z1-z0)*S:.1f}" fill="{fill}" fill-opacity="{op}" stroke="{stroke}" stroke-width="{sw}"{d}/>')
@@ -113,7 +114,9 @@ PT(36,NOZ+4,"nóżki 10, przód",9); PT(36,NOZ-6,"bez osłony",9)
 PT(36,PODZ+3,"drzwi 1,8",9)
 PT(0,-12,"0",9,"#c00"); PT(32,-12,"32",9,"#c00","middle"); PT(33.8,-24,"33,8",9,"#c00","middle")
 
-w=int(OX+180); h=int(2*M+H*S)
+out.append(f'<text x="{M}" y="24" font-size="16" font-weight="bold" font-family="DejaVu Sans">Półki w pokoju – widok z przodu i przekrój boczny kolumny (wymiary w cm)</text>')
+out.append(f'<text x="{M}" y="42" font-size="10" fill="#666" font-family="DejaVu Sans">szare/przerywane = otoczenie (nie produkt) · brązowe = płyta 18 mm · drzwiczki z uchwytem · zielone = HDF</text>')
+w=int(OX+300); h=int(2*M+H*S+100)
 svg=(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
      '<defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#d33"/></marker></defs>'
      +"".join(out)+'</svg>')
@@ -122,4 +125,4 @@ html=f'''<!doctype html><html lang="pl"><meta charset="utf-8"><title>Półki w p
 <h2>Półki w pokoju: szkic roboczy v4</h2>
 <p>Widok z przodu i przekrój boczny kolumny, wymiary w cm. Szare i przerywane linie to otoczenie, nie produkt. Kolor brązowy to płyta 18 mm, ciemniejsze prostokąty z uchwytem to drzwiczki, zielony to HDF.
 Moduły: (1) kolumna dolna 10–160, (2) kolumna górna 160–274, (3) szafka pod wnęką 10–76,5, (4a, 4b, 4c) trzy szafki wiszące 55–286,5 × 160–274.</p>{svg}</body></html>'''
-open(sys.argv[1],"w").write(html)
+open(sys.argv[1],"w").write(svg if sys.argv[1].endswith(".svg") else html)

@@ -1,4 +1,4 @@
-# Półki w pokoju – specyfikacja (faza analizy, WERSJA ROBOCZA)
+# Półki w pokoju – specyfikacja (faza analizy)
 
 Zabudowa ściany z biurkiem obejmuje:
 - kolumnę na segregatory z drzwiczkami na całej wysokości,
@@ -7,7 +7,7 @@ Zabudowa ściany z biurkiem obejmuje:
 
 Wszystkie wymiary są w cm. X liczymy od lewej ściany, tak jak widzi ją osoba stojąca w pokoju. Y to odległość od ściany tylnej. Z to wysokość od podłogi.
 
-Status fazy: **otwarta**. Wszystkie pytania do użytkownika są zamknięte. Zostało wygenerowanie `spec/preview.png` (sekcja 7). Szkic roboczy generuje `spec/szkic.py` (SVG w HTML): widok z przodu i przekrój boczny kolumny.
+Status fazy: **zamknięta** (2026-12-17). Schemat poglądowy z wymiarami: [`spec/preview.png`](./spec/preview.png), czyli widok z przodu i przekrój boczny kolumny. Generuje go `spec/szkic.py`, a komenda jest w nagłówku skryptu. Po każdej zmianie ustaleń wygeneruj go ponownie.
 
 ## 1. Dane wejściowe
 
@@ -101,4 +101,4 @@ Brak. Wszystkie pytania użytkownika są zamknięte.
 
 ## 7. Zamknięcie fazy
 
-Zostało wygenerowanie `spec/preview.png` z `spec/szkic.py`. W obecnym środowisku nie ma narzędzi do konwersji SVG → PNG (ImageMagick, rsvg-convert, Pillow, openscad).
+Faza analizy jest zamknięta. Wygenerowano `spec/preview.png`: `python3 spec/szkic.py /tmp/p.svg && rsvg-convert -b white -z 1.5 /tmp/p.svg -o spec/preview.png`. Następny krok to model OpenSCAD (`polki_pokoj.scad`).
