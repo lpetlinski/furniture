@@ -15,3 +15,7 @@ Faza analizy, pierwsza iteracja. Zapisano dane wejściowe i roboczy układ we ws
 ### 2026-12-17 (2)
 
 Wpisano odpowiedzi użytkownika: narożniki z obu stron (luz 0,5 przy każdej ścianie bocznej), podział mebla w pionie na moduł dolny do 150 i górny do 274, książki 4 × ~28,7, drzwiczki w kolumnie dolnej i szafce pod wnęką, głębokość części górnej 30, rezygnacja z półki na 95. Specyfikacja przepisana na 4 moduły ze wspólnymi liniami poziomymi. Generator szkicu przeniesiono do repo (`polki_pokoj/spec/szkic.py`), bo katalog tymczasowy został wyczyszczony. Do zrobienia: pomiar 135 cm i strona szyby, potem `spec/preview.png` i zamknięcie fazy analizy.
+
+### 2026-12-17 (3)
+
+Pomiar: do biurka 134, więc szafka pod wnęką ma 78,5, a przegrody modułu 4 są na 133,5 i 210. Szyba komputera po lewej, potwierdzone. Przez ogrzewanie podłogowe moduły stoją na nóżkach 10 bez osłony. Nóżki zabrały jedno piętro segregatorów, więc podział przeniesiono 150 → 160 (wariant A). Cała kolumna jest na segregatory, z drzwiczkami także w module 2. Odsunięcie 2 cm od ściany jest zamaskowane bokami 32 do ściany i HDF cofniętym o 2 cm; to świadome odstępstwo od reguły 7 (zakładka HDF na zewnątrz). Dopisano wniosek o ogrzewaniu podłogowym. Do zrobienia: `spec/preview.png` (brak narzędzi PNG) i zamknięcie fazy.

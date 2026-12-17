@@ -1,75 +1,121 @@
-# Szkic poglądowy (widok z przodu) półek w pokoju – faza analizy.
+# Szkic poglądowy półek w pokoju – faza analizy.
+# Widok z przodu + przekrój boczny kolumny i szafki pod wnęką.
 # Użycie: python3 szkic.py <wyjście.html>   (SVG w HTML; wymiary w cm)
 import sys
 S=2.4; W=287; H=275; M=60
-L0=0.5; R0=286.5; TOP=274; T=1.8; P="#e8d2a8"
+L0=0.5; R0=286.5; TOP=274; T=1.8; NOZ=10; PODZ=160; P="#e8d2a8"
+WNEKA_P=133.5          # prawa krawędź szafki pod wnęką (0,5 luzu do biurka na 134)
+PRZEGRODY=[133.5,210]  # prawe lica przegród części wiszącej
+out=[]
 def X(x): return M+x*S
 def Y(z): return M+(H-z)*S
-out=[]
 def rect(x0,z0,x1,z1,fill,stroke="#333",sw=1,dash=None,op=1):
     d=f' stroke-dasharray="{dash}"' if dash else ''
     out.append(f'<rect x="{X(x0):.1f}" y="{Y(z1):.1f}" width="{(x1-x0)*S:.1f}" height="{(z1-z0)*S:.1f}" fill="{fill}" fill-opacity="{op}" stroke="{stroke}" stroke-width="{sw}"{d}/>')
-def text(x,z,t,size=11,color="#222"):
-    out.append(f'<text x="{X(x):.1f}" y="{Y(z):.1f}" font-size="{size}" text-anchor="middle" fill="{color}" font-family="DejaVu Sans, sans-serif">{t}</text>')
+def text(x,z,t,size=11,color="#222",anchor="middle"):
+    out.append(f'<text x="{X(x):.1f}" y="{Y(z):.1f}" font-size="{size}" text-anchor="{anchor}" fill="{color}" font-family="DejaVu Sans, sans-serif">{t}</text>')
 def hline(z,label):
     out.append(f'<line x1="{X(W)+8}" y1="{Y(z):.1f}" x2="{X(W)+22}" y2="{Y(z):.1f}" stroke="#c00"/>')
     out.append(f'<text x="{X(W)+26}" y="{Y(z)+4:.1f}" font-size="10" fill="#c00" font-family="DejaVu Sans">{label}</text>')
 def door(x0,z0,x1,z1,hinge):
-    # hinge = strona zawiasów (L/P); uchwyt po przeciwnej stronie
     rect(x0+0.15,z0+0.15,x1-0.15,z1-0.15,"#c9a86a","#5a4220",1.2,op=0.55)
     hx = x1-4 if hinge=="L" else x0+4
     out.append(f'<line x1="{X(hx):.1f}" y1="{Y((z0+z1)/2+6):.1f}" x2="{X(hx):.1f}" y2="{Y((z0+z1)/2-6):.1f}" stroke="#222" stroke-width="3"/>')
+def legs(x0,x1):
+    for x in (x0+3,x1-5): rect(x,0,x+2,NOZ,"#777","#333")
+def shelves(x0,x1,z_bottom,z_top,n):
+    """n przedziałów równych w świetle między wieńcem dolnym (z_bottom) a górnym (z_top); zwraca listę (z0,z1) świateł."""
+    clear=(z_top-z_bottom-2*T-(n-1)*T)/n
+    z=z_bottom+T; out_=[]
+    for i in range(n):
+        out_.append((z,z+clear)); z+=clear
+        if i<n-1: rect(x0,z,x1,z+T,P); z+=T
+    return out_
 
-# --- otoczenie (nie produkt) ---
+# ---------- otoczenie (nie produkt) ----------
 rect(0,0,W,H,"#f4f4f4","#999",1,"6,4")
 rect(-4,0,0,H,"#bbb","#999"); rect(W,0,W+4,H,"#bbb","#999")
-text(W/2,-28,"narożniki z obu stron: luz 0,5 przy każdej ścianie bocznej, szczelina 1 cm pod sufitem",10,"#888")
+text(W/2,-30,"narożniki z obu stron: luz 0,5 przy ścianach bocznych; 1 cm pod sufitem; podłoga drewniana z ogrzewaniem",10,"#888")
 rect(249,0,287,60,"#ddd","#888",1,"4,3"); text(268,30,"szafka",10,"#666"); text(268,22,"(istn.) 38",9,"#666")
-rect(135,73.5,249,76.5,"#ccc","#888",1,"4,3"); rect(137,0,140,73.5,"#ccc","#888",1,"4,3"); rect(244,0,247,73.5,"#ccc","#888",1,"4,3")
-text(192,60,"biurko 114 × 61, blat 76,5",10,"#666")
-rect(135.5,103,192,139,"#bbb","#777",1,"4,3"); rect(192,103,248.5,139,"#bbb","#777",1,"4,3")
-text(192,120,"2 × monitor 27&quot; (103–139)",10,"#555")
+rect(134,73.5,248,76.5,"#ccc","#888",1,"4,3"); rect(136,0,139,73.5,"#ccc","#888",1,"4,3"); rect(243,0,246,73.5,"#ccc","#888",1,"4,3")
+text(191,60,"biurko 114 × 61, blat 76,5",10,"#666")
+rect(134.5,103,191,139,"#bbb","#777",1,"4,3"); rect(191,103,247.5,139,"#bbb","#777",1,"4,3")
+text(191,120,"2 × monitor 27&quot; (103–139)",10,"#555")
 rect(63,76.5,113,121.5,"#9db4d0","#335",1); text(88,100,"PC 50×45",10); text(88,90,"tył ← → front",9)
 
-# --- moduł 1: kolumna dolna 0,5–55 × 0–150 (drzwiczki) ---
-for a,b in [(L0,L0+T),(55-T,55)]: rect(a,0,b,150,P)
-for z in [0,37.35,74.7,112.35,148.2]: rect(L0+T,z,55-T,z+T,P)
-door(L0,0.2,55,76.35,"L"); door(L0,76.65,55,149.85,"L")
-text(27.75,40,"segregatory",9); text(27.75,113,"segregatory",9)
-# --- moduł 2: kolumna górna 0,5–55 × 150–274 (otwarta) ---
-for a,b in [(L0,L0+T),(55-T,55)]: rect(a,150,b,TOP,P)
-for z in [150,190.73,231.47,272.2]: rect(L0+T,z,55-T,z+T,P)
-for z0,z1 in [(151.8,190.73),(192.53,231.47),(233.27,272.2)]: text(27.75,(z0+z1)/2-3,"pudła ~39",9)
-# --- moduł 3: szafka pod wnęką 55–135 × 0–76,5 (drzwiczki) ---
-for a,b in [(55,55+T),(135-T,135)]: rect(a,0,b,76.5,P)
-for z in [0,37.35,74.7]: rect(55+T,z,135-T,z+T,P)
-door(55,0.2,94.85,74.5,"P"); door(95.15,0.2,135,74.5,"L")
-text(95,30,"segr. / pudełka",9)
-# --- moduł 4: część wisząca 55–286,5 × 150–274 ---
-rect(55,150,R0,150+T,P); rect(55,272.2,R0,TOP,P)
-rect(55,150+T,55+T,272.2,P)
-for a in [135-T,215-T,R0-T]: rect(a,150+T,a+T,272.2,P)
-for z in [180.55,211.1,241.65]: rect(55+T,z,135-T,z+T,P)
-for z0,z1 in [(151.8,180.55),(182.35,211.1),(212.9,241.65),(243.45,272.2)]: text(95,(z0+z1)/2-3,"książki ~28,7",9)
-for x0,x1 in [(135,215-T),(215,R0-T)]:
-    for z in [190.73,231.47]: rect(x0,z,x1,z+T,P)
-    for z0,z1 in [(151.8,190.73),(192.53,231.47),(233.27,272.2)]: text((x0+x1)/2,(z0+z1)/2-3,"pudła ~39",9)
+# ---------- moduł 1: kolumna dolna (nóżki 10, segregatory, drzwiczki) ----------
+legs(L0,55)
+for a,b in [(L0,L0+T),(55-T,55)]: rect(a,NOZ,b,PODZ,P)
+rect(L0+T,NOZ,55-T,NOZ+T,P); rect(L0+T,PODZ-T,55-T,PODZ,P)
+k1=shelves(L0+T,55-T,NOZ,PODZ,4)
+for z0,z1 in k1: text(27.75,(z0+z1)/2-3,f"segr. {z1-z0:.1f}",9)
+zd=k1[1][1]+T/2  # styk drzwiczek na osi półki
+door(L0,NOZ+0.2,55,zd-0.15,"L"); door(L0,zd+0.15,55,PODZ-0.2,"L")
+# ---------- moduł 2: kolumna górna (segregatory, drzwiczki) ----------
+for a,b in [(L0,L0+T),(55-T,55)]: rect(a,PODZ,b,TOP,P)
+rect(L0+T,PODZ,55-T,PODZ+T,P); rect(L0+T,TOP-T,55-T,TOP,P)
+k2=shelves(L0+T,55-T,PODZ,TOP,3)
+for z0,z1 in k2: text(27.75,(z0+z1)/2-3,f"segr. {z1-z0:.1f}",9)
+door(L0,PODZ+0.2,55,TOP-0.2,"L")
+# ---------- moduł 3: szafka pod wnęką (nóżki, drzwiczki) ----------
+legs(55,WNEKA_P)
+for a,b in [(55,55+T),(WNEKA_P-T,WNEKA_P)]: rect(a,NOZ,b,76.5,P)
+rect(55+T,NOZ,WNEKA_P-T,NOZ+T,P); rect(55,76.5-T,WNEKA_P,76.5,P)
+zs=k1[0][1]   # półka w linii z kolumną
+rect(55+T,zs,WNEKA_P-T,zs+T,P)
+text(94.25,(NOZ+T+zs)/2-3,f"segr. {zs-NOZ-T:.1f}",9); text(94.25,(zs+T+76.5-T)/2-3,f"pudełka {76.5-T-zs-T:.1f}",9)
+mid=(55+WNEKA_P)/2
+door(55,NOZ+0.2,mid-0.15,76.5-T-0.2,"P"); door(mid+0.15,NOZ+0.2,WNEKA_P,76.5-T-0.2,"L")
+# ---------- moduł 4: część wisząca 55–286,5 × 160–274 ----------
+rect(55,PODZ,R0,PODZ+T,P); rect(55,TOP-T,R0,TOP,P)
+rect(55,PODZ+T,55+T,TOP-T,P)
+for a in PRZEGRODY+[R0]: rect(a-T,PODZ+T,a,TOP-T,P)
+for z0,z1 in shelves(55+T,PRZEGRODY[0]-T,PODZ,TOP,4): text(94.25,(z0+z1)/2-3,f"książki {z1-z0:.1f}",9)
+for x0,x1 in [(PRZEGRODY[0],PRZEGRODY[1]-T),(PRZEGRODY[1],R0-T)]:
+    for z0,z1 in shelves(x0,x1,PODZ,TOP,3): text((x0+x1)/2,(z0+z1)/2-3,f"pudła {z1-z0:.1f}",9)
 
-# --- wymiary ---
-for x0,x1 in [(0,55),(55,135),(135,249),(249,287)]:
+# ---------- wymiary ----------
+for x0,x1,l in [(0.5,55,"54,5"),(55,133.5,"78,5"),(134,248,"biurko 114"),(249,287,"38")]:
     out.append(f'<line x1="{X(x0)}" y1="{Y(0)+18}" x2="{X(x1)}" y2="{Y(0)+18}" stroke="#c00"/>')
-    text((x0+x1)/2,-12,f"{x1-x0:g}",11,"#c00")
-for x0,x1,l in [(0.5,55,"54,5"),(55,135,"80"),(135,215,"80"),(215,286.5,"71,5")]:
+    text((x0+x1)/2,-12,l,11,"#c00")
+for x0,x1,l in [(55,133.5,"78,5"),(133.5,210,"76,5"),(210,286.5,"76,5")]:
     out.append(f'<line x1="{X(x0)}" y1="{Y(H)-14}" x2="{X(x1)}" y2="{Y(H)-14}" stroke="#06c"/>')
     text((x0+x1)/2,H+8,l,11,"#06c")
-for z,l in [(274,"274 góra"),(231.47,"~233"),(190.73,"~193"),(150,"150 podział"),(121.5,"121,5 góra PC"),(76.5,"76,5 blat"),(37.35,"~39")]:
+for z,l in [(274,"274 góra"),(PODZ,"160 podział"),(121.5,"121,5 góra PC"),(76.5,"76,5 blat"),(NOZ,"10 nóżki")]:
     hline(z,l)
 
-w=int(2*M+W*S+100); h=int(2*M+H*S)
-svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'+"".join(out)+'</svg>'
+# ---------- przekrój boczny (Y = odległość od ściany) ----------
+OX=M+W*S+150
+def PX(y): return OX+y*S*1.6
+def PR(y0,z0,y1,z1,fill,stroke="#333",dash=None,op=1):
+    d=f' stroke-dasharray="{dash}"' if dash else ''
+    out.append(f'<rect x="{PX(y0):.1f}" y="{Y(z1):.1f}" width="{(y1-y0)*S*1.6:.1f}" height="{(z1-z0)*S:.1f}" fill="{fill}" fill-opacity="{op}" stroke="{stroke}"{d}/>')
+def PT(y,z,t,size=10,color="#222",anchor="start"):
+    out.append(f'<text x="{PX(y):.1f}" y="{Y(z):.1f}" font-size="{size}" text-anchor="{anchor}" fill="{color}" font-family="DejaVu Sans">{t}</text>')
+PR(-4,0,0,H,"#bbb","#999")
+PT(0,H+20,"przekrój boczny kolumny (ściana po lewej)",11)
+PR(0,0,34,0.01,"#000")
+PR(0,NOZ,32,TOP,"#f3e6cc","#999",None,0.6)                 # obrys boku (do ściany)
+PR(2,NOZ,2.3,TOP,"#6a4","#363")                            # HDF cofnięty 2 cm
+for z in [NOZ, PODZ-T, PODZ, TOP-T]+[z1 for _,z1 in k1[:-1]]+[z1 for _,z1 in k2[:-1]]:
+    PR(2.3,z,32,z+T,P)
+PR(32,NOZ,33.8,PODZ,"#c9a86a","#5a4220"); PR(32,PODZ,33.8,TOP,"#c9a86a","#5a4220")
+for y in (3,27): PR(y,0,y+1.5,NOZ,"#777")
+for z in (NOZ+3,140,250):
+    out.append(f'<line x1="{PX(1)}" y1="{Y(z)}" x2="{PX(1)}" y2="{Y(z+18)}" stroke="#d33" stroke-width="2" marker-end="url(#a)"/>')
+PT(36,TOP-6,"bok 32 do ściany",9); PT(36,TOP-18,"zasłania szczelinę",9)
+PT(36,200,"HDF cofnięty 2 cm:",9); PT(36,188,"kanał powietrza",9); PT(36,176,"i kabli za plecami",9)
+PT(36,NOZ+4,"nóżki 10, przód",9); PT(36,NOZ-6,"bez osłony",9)
+PT(36,PODZ+3,"drzwi 1,8",9)
+PT(0,-12,"0",9,"#c00"); PT(32,-12,"32",9,"#c00","middle"); PT(33.8,-24,"33,8",9,"#c00","middle")
+
+w=int(OX+180); h=int(2*M+H*S)
+svg=(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
+     '<defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#d33"/></marker></defs>'
+     +"".join(out)+'</svg>')
 html=f'''<!doctype html><html lang="pl"><meta charset="utf-8"><title>Półki w pokoju – szkic roboczy</title>
 <body style="font-family:sans-serif;background:#fff;margin:20px">
-<h2>Półki w pokoju: szkic roboczy v2 (po odpowiedziach)</h2>
-<p>Widok z przodu, wymiary w cm. Szare i przerywane linie to otoczenie, nie produkt. Kolor brązowy to płyta 18 mm, ciemniejsze prostokąty z uchwytem to drzwiczki.
-Moduły: (1) kolumna dolna 0–150, (2) kolumna górna 150–274, (3) szafka pod wnęką 0–76,5, (4) część wisząca 55–286,5 × 150–274.</p>{svg}</body></html>'''
+<h2>Półki w pokoju: szkic roboczy v3</h2>
+<p>Widok z przodu i przekrój boczny kolumny, wymiary w cm. Szare i przerywane linie to otoczenie, nie produkt. Kolor brązowy to płyta 18 mm, ciemniejsze prostokąty z uchwytem to drzwiczki, zielony to HDF.
+Moduły: (1) kolumna dolna 10–160, (2) kolumna górna 160–274, (3) szafka pod wnęką 10–76,5, (4) część wisząca 55–286,5 × 160–274.</p>{svg}</body></html>'''
 open(sys.argv[1],"w").write(html)
