@@ -77,7 +77,11 @@ module otoczenie() {
         translate([-g, -g, 0])  cube([W + 2*g, g, H]);          // ściana tylna (porotherm)
         translate([-g, 0, 0])   cube([g, 120, H]);               // ściana prawa (x_spec = 287)
         translate([W, 0, 0])    cube([g, 120, H]);               // ściana lewa (x_spec = 0)
-        translate([-g, -g, H])  cube([W + 2*g, 120 + g, 1]);    // sufit
+        // sufit (275) — tylko ramka 5 cm przy ścianach, żeby nie zasłaniał mebla w rzucie z góry
+        difference() {
+            translate([-g, -g, H]) cube([W + 2*g, 120 + g, 1]);
+            translate([5, 5, H - 1]) cube([W - 10, 120, 3]);
+        }
     }
     // istniejące meble i sprzęt — szare/niebieskie, półprzezroczyste
     color([0.55, 0.55, 0.55, 0.5]) {

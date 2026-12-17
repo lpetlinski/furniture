@@ -31,3 +31,7 @@ Wygenerowano `spec/preview.png` z `spec/szkic.py`: skrypt zapisuje teraz także 
 ### 2026-12-17 (6)
 
 Faza 2: utworzono `polki_pokoj/polki_pokoj.scad`. Zawiera otoczenie (ściany, sufit, biurko, monitory, istniejącą szafkę, komputer), wspólny moduł `korpus()` dla modułów 1, 2, 3 i 4a–4c, osobne moduły frontów oraz przełączniki POKAZ_OTOCZENIE i POKAZ_FRONTY. X = 287 − x_spec, a render z przodu potwierdził kolumnę po lewej. HDF jest wpuszczony 2 cm od ściany, to świadome odstępstwo od reguły 7. Przy modelowaniu wyszło, że wspólna listwa nośna koliduje z bokami dochodzącymi do ściany. Rozwiązanie: wycięcia 2 × 10 w bokach szafek wiszących i wewnętrzne listwy montażowe; dopisano je do specyfikacji, razem z listwą maskującą 12 mm i blatem wysuniętym do lica drzwiczek. Formatki sprawdzono z echo `plyta()`, wszystkie mieszczą się w arkuszach. Do zrobienia: rzuty (render-mebla), potem faza 3 (`formatki.md`).
+
+### 2026-12-17 (7)
+
+Rzuty: skill render-mebla zdefiniował kamery w `polki_pokoj/render.txt` i wyrenderował 36 rzutów do `polki_pokoj/render/`. W pierwszym przebiegu pełna płyta sufitu zasłaniała mebel w rzucie z góry z otoczeniem. Sufit narysowano jako ramkę 5 cm przy ścianach, a rzuty wyrenderowano ponownie z tymi samymi kamerami. Dopisano wniosek do `.ai/lessons/`. Do zrobienia: przegląd rzutów przez użytkownika, potem faza 3 (`formatki.md`).
