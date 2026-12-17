@@ -7,3 +7,7 @@
 ## 2026-12-17
 
 Spisane ustalenia użytkownika do `szafa_wiatrolap.md` (z oznaczeniem ustalone/propozycja/do decyzji) i narysowany `spec/preview.png` (front, przekrój, widok z góry, wnętrze prawej sekcji). Brak matplotlib/rsvg/openscad na maszynie — schemat generowany skryptem node + @resvg/resvg-js (`spec/preview.js`). Nowe propozycje: głębokość 60 z frontem, cokół 8, podział korpusu na moduł 0–205 + nadstawkę 205–275 (korpusu 273 × 58 nie da się postawić pod sufitem 275). Do zrobienia: potwierdzenie otwartych punktów, potem model `.scad`.
+
+## 2026-12-17 (2)
+
+Użytkownik potwierdził: głębokość 60 z frontem, widoczny cokół 8 (fronty szuflad 2 × ok. 21), podział korpusu na moduł 0–205 + nadstawkę, ramka frezu na szufladach 4–5 cm. Spec i `spec/preview.png` zaktualizowane. Pułapka: katalog tymczasowy z resvg został wyczyszczony między turami — trzeba go instalować od nowa (`NODE_PATH=.../node_modules node szafa_wiatrolap/spec/preview.js <out.png>`). Do zrobienia: propozycje z pkt 6 (zawiasy, LED, wentylacja, uchwyty) i decyzja o zamknięciu fazy analizy.

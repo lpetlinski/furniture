@@ -33,7 +33,7 @@ for (let i = 0; i < 12; i++) r(X(6 + i * 13.3), Y(COK - 2.5), 7 * S, 3 * S, 'fil
 const front = (x, y, w, h, fill = '#e9e3da') => {
   const g = 0.3;
   r(X(x + g), Y(y + h - g), (w - 2 * g) * S, (h - 2 * g) * S, `fill="${fill}" ${STK}`);
-  const f = Math.min(7, h * 0.22);
+  const f = h < 50 ? 4.5 : 7;     // ramka frezu: szuflady 4–5, drzwi 6–8
   r(X(x + f), Y(y + h - f), (w - 2 * f) * S, (h - 2 * f) * S, 'fill="none" stroke="#9a9184" stroke-width="1.5"');
 };
 for (let c = 0; c < 3; c++) {
@@ -74,7 +74,7 @@ t(X(W + 8) + 35, Y(130), 'lustro', 'class="n"');
 const ly = Y(0) + 140;
 r(fx - 60, ly, 14, 22, 'fill="#c0392b"'); t(fx - 38, ly + 17, 'zawiasy (propozycja): lewe drzwi z lewej, środkowe i prawe z prawej', 'class="n"');
 r(fx - 60, ly + 34, 28, 6, 'fill="#b08d3c"'); t(fx - 22, ly + 43, 'uchwyt — listwa mosiężna u góry frontu szuflady (propozycja)', 'class="n"');
-r(fx - 60, ly + 58, 28, 18, 'fill="none" stroke="#9a9184" stroke-width="1.5"'); t(fx - 22, ly + 73, 'frez-ramka 3–5 mm, ok. 6–8 cm od krawędzi', 'class="n"');
+r(fx - 60, ly + 58, 28, 18, 'fill="none" stroke="#9a9184" stroke-width="1.5"'); t(fx - 22, ly + 73, 'frez-ramka 3–5 mm: drzwi ok. 6–8 cm, szuflady 4–5 cm od krawędzi', 'class="n"');
 t(fx - 60, ly + 105, 'Fronty: MDF lakierowany mat, kolor jak ściany (Flügger Dawn 01).', 'class="n"');
 
 // ---------- PRZEKRÓJ BOCZNY (sekcja lewa/środkowa) ----------

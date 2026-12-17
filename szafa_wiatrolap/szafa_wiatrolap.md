@@ -10,18 +10,18 @@ Oznaczenia: **[ustalone]** — potwierdzone przez użytkownika; **[propozycja]**
 
 - Wnęka: szerokość 167, głębokość 101, wysokość 275; dostęp tylko od frontu. **[ustalone]**
 - Szafa od ściany do ściany i od podłogi do sufitu, drzwi uchylne. **[ustalone]**
-- Głębokość szafy: 50–60 **[ustalone jako zakres]**. Na schemacie przyjęto 60 z frontem (korpus ok. 58 = 57,7 płyta + 0,3 HDF, front ok. 2) — drążek na wieszaki wymaga min. ok. 55 w świetle. **[propozycja]**
+- Głębokość szafy: **60 z frontem** (korpus ok. 58 = 57,7 płyta + 0,3 HDF, front ok. 2); z tyłu zostaje ok. 41. **[ustalone]**
 - Podział na 3 równe sekcje po ok. 55,5 (oś). Światło sekcji: przy 4 bokach 18 mm ok. 53,3; przy 3 osobnych korpusach (6 boków) ok. 52. **[ustalone: 3 równe sekcje]**
 - Korpus z płyty 18 mm, tył HDF 3 mm doklejony od zewnątrz (głębokość korpusu pomniejszona o 0,3 — reguła 9 w `AGENTS.md`).
-- **Podział korpusu na dwa moduły w pionie: dolny 0–205 i nadstawka 205–275.** **[propozycja]** Powód: korpusu o wys. ok. 273 i głęb. ok. 58 nie da się postawić we wnęce o wys. 275 (przekątna boku ok. 279 > 275). Podział na wysokości 205 pokrywa się z podziałem frontów i z półką na 205 (wieniec górny modułu dolnego / dolny nadstawki).
-- Cokół 8 cm, cofnięty za lico frontów. **[propozycja]** — patrz pkt 6.
+- **Podział korpusu na dwa moduły w pionie: dolny 0–205 i nadstawka 205–275.** **[ustalone]** Powód: korpusu o wys. ok. 273 i głęb. ok. 58 nie da się postawić we wnęce o wys. 275 (przekątna boku ok. 279 > 275). Podział na wysokości 205 pokrywa się z podziałem frontów i z półką na 205 (wieniec górny modułu dolnego / dolny nadstawki).
+- Cokół 8 cm, widoczny, cofnięty za lico frontów; fronty szuflad 2 × ok. 21 (pas 8–50). **[ustalone]**
 - U góry i przy ścianach potrzebne listwy maskujące / szczelina montażowa (ok. 0,5–1) — dokładne wartości do ustalenia z wykonawcą po pomiarze (ściany rzadko są w pionie). **[do decyzji]**
 
 ## 2. Wnętrze: dwie lewe sekcje (identyczne)
 
 | Element | Wysokość od podłogi | Uwagi |
 |---|---|---|
-| Szuflady na buty | 0–50 (2 szt., po ok. 25 z cokołem) | szer. ok. 50, prowadnice pełnego wysuwu **[ustalone]** |
+| Szuflady na buty | 8–50 nad cokołem 8 (2 szt., fronty po ok. 21) | szer. ok. 50, prowadnice pełnego wysuwu **[ustalone]** |
 | Drążek | ok. 165 | ubrania do 110 (dół ok. 55 nad podłogą) **[ustalone]** |
 | Półka | ok. 180 | **[ustalone]** |
 | Półka | ok. 205 | tylko ze stołka; = podział modułów **[ustalone]** |
@@ -46,7 +46,7 @@ Oznaczenia: **[ustalone]** — potwierdzone przez użytkownika; **[propozycja]**
 ## 5. Wykończenie
 
 - Fronty: MDF lakierowany, mat, kolor jak ściany (Flügger Dawn 01). Potrzebny kod NCS albo próbka lakieru na płycie — lakier wychodzi inaczej niż farba. **[ustalone]**
-- Frez: lekki rowek ok. 3–5 mm w formie ramki ok. 6–8 cm od krawędzi. **[ustalone]** Na frontach szuflad (ok. 21 wys.) ramka 6–8 cm zostawia tylko ok. 5–9 cm pola — do decyzji, czy na szufladach mniejszy odstęp (np. 4–5), czy bez frezu. **[do decyzji]**
+- Frez: lekki rowek ok. 3–5 mm w formie ramki ok. 6–8 cm od krawędzi. **[ustalone]** Na frontach szuflad (ok. 21 wys.) ten sam frez, ale mniejsza ramka: 4–5 cm od krawędzi. **[ustalone]**
 - Uchwyty: wąskie listwy mosiężne, na szufladach u góry frontu. **[propozycja]** Uchwyty drzwi — nieustalone. **[do decyzji]**
 - Podłoga: beżowe płytki drewnopodobne, mat (otoczenie, nie produkt).
 
@@ -55,7 +55,6 @@ Oznaczenia: **[ustalone]** — potwierdzone przez użytkownika; **[propozycja]**
 - Zawiasy: lewe drzwi z lewej, środkowe i prawe z prawej, z cichym domykaniem (drzwi 155 — 3 zawiasy, drzwi 70 — 2 zawiasy).
 - Oświetlenie LED w środku z czujnikiem otwarcia drzwi.
 - Wentylacja: szczeliny w cokole i przy górze (mokre kurtki).
-- Cokół 8 cm: dolny pas 0–50 obejmuje cokół, więc fronty szuflad wychodzą po ok. 21 (nie 25). Alternatywa: fronty do ok. 1 nad podłogą, zasłaniające cokół (2 × ok. 24,5) — wtedy wentylacja nie przez cokół.
 
 ## 7. Do rozstrzygnięcia z wykonawcą
 
@@ -63,10 +62,10 @@ Oznaczenia: **[ustalone]** — potwierdzone przez użytkownika; **[propozycja]**
 - Pojemność: przy 55,5 na sekcję ok. 5–6 grubych kurtek na drążek (razem ok. 10–12).
 - Ubrania do 110 — dłuższe płaszcze (ok. 120–130) się nie zmieszczą.
 - Drzwi górne (70): zawiasy boczne czy podnośniki otwierające do góry (pantografu w obecnym układzie nie ma).
-- Wysokości półek prawej sekcji, frez na szufladach, uchwyty drzwi, szczeliny przy ścianach i suficie.
+- Wysokości półek prawej sekcji, uchwyty drzwi, szczeliny przy ścianach i suficie.
 
 ## 8. Status fazy
 
-Faza analizy: **w toku** — układ i główne wymiary ustalone, ale głębokość szafy (50–60), cokół, podział korpusu na moduły i pozycje z pkt 6–7 czekają na potwierdzenie. Nie przechodzić do modelu `.scad`, dopóki nie zostaną zamknięte.
+Faza analizy: **w toku** — 2026-12-17 potwierdzone: głębokość 60, widoczny cokół 8, podział na moduł 0–205 + nadstawkę, ramka frezu szuflad 4–5. Otwarte zostają tylko propozycje z pkt 6 i sprawy dla wykonawcy z pkt 7.
 
 Uwaga: w repo jest starszy, niezgodny ze standardami plik `wiatrolap.scad/wiatrolap.scad` (mury wiatrołapu, szafa, siedzisko) — może zawierać wymiary otoczenia przydatne w fazie 2.
