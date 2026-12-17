@@ -18,7 +18,7 @@ Jeśli w trakcie fazy 2 lub 3 okazuje się, że ustalony wygląd trzeba zmienić
 
 Wzorcowy przykład: `polki_pokoj/spec/szkic.py`. Szkic tworzy i odświeża skill `szkic-mebla` (`.claude/skills/szkic-mebla/`). Zawiera on szablon `szablon_szkic.py` z gotowymi funkcjami i skrypt `szkic_mebla.py`, który generuje szkic do artefaktów i robi z niego `preview.png`.
 
-1. **Generator.** W katalogu mebla powstaje `spec/szkic.py`: skrypt w czystym Pythonie (tylko biblioteka standardowa), który zapisuje plik HTML z osadzonym SVG. Uruchomienie: `python3 spec/szkic.py <wyjście.html>`. Skrypt jest w repo, żeby szkic dało się odtworzyć po każdej zmianie ustaleń. Wygenerowanego HTML-a nie commitujemy.
+1. **Generator.** W katalogu mebla powstaje `spec/szkic.py`: skrypt w czystym Pythonie (tylko biblioteka standardowa), który zapisuje plik HTML z osadzonym SVG. Uruchomienie: `python3 spec/szkic.py <wyjście.html>`. Wynik zapisujemy w `spec/szkic.html` i commitujemy razem ze skryptem: skrypt pozwala odtworzyć szkic po każdej zmianie ustaleń, a HTML pozwala go obejrzeć w repo bez uruchamiania czegokolwiek. `spec/szkic.html` zawsze ma odpowiadać aktualnemu `spec/szkic.py`, więc nie edytuj go ręcznie, tylko generuj.
 2. **Zawartość szkicu:**
    - widok z przodu od strony pokoju: lewo i prawo tak, jak widzi obserwator (x=0 to lewa ściana; to inna konwencja niż oś X w OpenSCAD, patrz reguła 6 w "Standardach pliku OpenSCAD");
    - przekrój boczny, gdy głębokość jest istotna (tył, szczeliny, drzwiczki, nóżki);
@@ -26,9 +26,9 @@ Wzorcowy przykład: `polki_pokoj/spec/szkic.py`. Szkic tworzy i odświeża skill
    - płyty 18 mm w kolorze drewna, drzwiczki półprzezroczyste z zaznaczonym uchwytem, HDF innym kolorem;
    - wymiary w cm: szerokości modułów (osobno dół i góra), linie poziome z wysokościami z prawej strony i wymiar w świetle wpisany w każdy przedział.
 3. **Obliczenia w skrypcie.** Wymiary w świetle skrypt liczy sam z parametrów (wysokość, grubość płyty, liczba przedziałów), np. funkcją, która rozkłada n równych przedziałów między wieńcami (`przedzialy()` w szablonie). Nie wpisuje się ich ręcznie, żeby szkic pozostał spójny ze specyfikacją po zmianach. Parametry wpisuje się raz, na górze skryptu.
-4. **Gdzie pokazać.** Po każdej iteracji analizy szkic trafia do katalogu artefaktów sesji: `$CEZ_ARTIFACTS_DIR/<nazwa_mebla>-szkic.html`, żeby użytkownik widział go od razu. Komenda: `python3 .claude/skills/szkic-mebla/szkic_mebla.py <nazwa_mebla>`.
+4. **Gdzie pokazać.** Po każdej iteracji analizy szkic trafia do `spec/szkic.html` w repo, a jego kopia do katalogu artefaktów sesji: `$CEZ_ARTIFACTS_DIR/<nazwa_mebla>-szkic.html`, żeby użytkownik widział go od razu. Komenda: `python3 .claude/skills/szkic-mebla/szkic_mebla.py <nazwa_mebla>`.
 5. **`spec/preview.png`.** Przy zamknięciu fazy analizy powstaje z tego samego szkicu przez konwersję SVG → PNG narzędziem `rsvg-convert` (pakiet `librsvg2-bin`). Komenda: `python3 .claude/skills/szkic-mebla/szkic_mebla.py <nazwa_mebla> --preview`. Skrypt wycina `<svg>` z HTML i wywołuje `rsvg-convert --background-color=white -o <nazwa_mebla>/spec/preview.png <szkic.svg>`. W tekstach szkicu używaj więc tylko encji XML (`&amp; &lt; &gt; &quot;`) albo znaków Unicode, nie `&nbsp;`. Jeśli `rsvg-convert` nie jest zainstalowany, powiedz o tym użytkownikowi i poproś o instalację (`sudo apt install librsvg2-bin`). Nie pomijaj tego kroku i nie zastępuj PNG innym obrazkiem.
-6. **Aktualizacja.** Zmiana ustaleń w trakcie fazy 2 lub 3 oznacza aktualizację `spec/szkic.py`, ponowne wygenerowanie szkicu i `spec/preview.png`. To samo dotyczy specyfikacji `<nazwa_mebla>.md`. Wszystkie trzy pliki commitujemy razem.
+6. **Aktualizacja.** Zmiana ustaleń w trakcie fazy 2 lub 3 oznacza aktualizację `spec/szkic.py`, ponowne wygenerowanie `spec/szkic.html` i `spec/preview.png`. To samo dotyczy specyfikacji `<nazwa_mebla>.md`. Wszystkie cztery pliki commitujemy razem.
 
 ## Struktura katalogu mebla
 
@@ -39,6 +39,7 @@ Każdy mebel albo grupa mebli (np. wyposażenie jednego pomieszczenia) ma własn
 ├── <nazwa_mebla>.md      # specyfikacja z fazy analizy (wymiary, wygląd, ustalenia) — jedyne miejsce, gdzie żyje
 ├── spec/
 │   ├── szkic.py          # generator szkicu poglądowego (Python stdlib → HTML z SVG), parametry ze specyfikacji
+│   ├── szkic.html        # szkic wygenerowany przez szkic.py (commitowany, nie edytowany ręcznie)
 │   └── preview.png       # schemat poglądowy gotowego mebla z wymiarami: szkic.py → SVG → PNG (rsvg-convert)
 ├── <nazwa_mebla>.scad    # model OpenSCAD: ograniczenia otoczenia (ściany, sufit...) + sam mebel
 ├── formatki.md           # lista formatek
@@ -62,7 +63,7 @@ Poniższe standardy obowiązują nowe pliki i aktualizacje istniejących. Nie mi
 
 1. Plik `.scad` ma tę samą nazwę co katalog mebla: `<nazwa_mebla>/<nazwa_mebla>.scad`.
 2. Specyfikacja (plik z fazy analizy) to plik `.md` o tej samej nazwie co katalog: `<nazwa_mebla>/<nazwa_mebla>.md`.
-3. Schemat poglądowy gotowego mebla z wymiarami (powstaje razem ze specyfikacją w fazie analizy) to plik `<nazwa_mebla>/spec/preview.png`. Generuje go skrypt `<nazwa_mebla>/spec/szkic.py` (patrz "Szkic poglądowy" wyżej). Roboczy szkic HTML trafia do `$CEZ_ARTIFACTS_DIR/<nazwa_mebla>-szkic.html`, nie do repo.
+3. Schemat poglądowy gotowego mebla z wymiarami (powstaje razem ze specyfikacją w fazie analizy) to plik `<nazwa_mebla>/spec/preview.png`. Generuje go skrypt `<nazwa_mebla>/spec/szkic.py` (patrz "Szkic poglądowy" wyżej), który zapisuje szkic w `<nazwa_mebla>/spec/szkic.html`; ten plik też jest w repo.
 4. Rzuty trzymają się w podkatalogu `render/` katalogu mebla i nazywają się tak jak katalog; jeśli jest ich więcej niż jeden, numerujemy je, np. `render/<nazwa_mebla>-01.png`, `render/<nazwa_mebla>-02.png`. Przy jednym rzucie numer można pominąć.
 5. Lista formatek to zawsze plik `formatki.md` w katalogu mebla.
 
@@ -139,7 +140,7 @@ Trzy zasady z [10 tips from Boris Cherny](https://ykdojo.github.io/claude-code-t
 ## Podsumowanie obowiązków agenta
 
 - Zaczynasz zadanie dotyczące mebla → ustal, w której fazie jest (analiza / model OpenSCAD / rzuty i formatki); nie przechodź do modelu, zanim faza analizy nie jest zamknięta specyfikacją z wymiarami i schematem `spec/preview.png` wygenerowanym przez `spec/szkic.py` (skill `szkic-mebla`).
-- Każda iteracja analizy → zaktualizuj `spec/szkic.py` i pokaż szkic w `$CEZ_ARTIFACTS_DIR/<nazwa_mebla>-szkic.html`.
+- Każda iteracja analizy → zaktualizuj `spec/szkic.py` i wygeneruj ponownie `spec/szkic.html` (commitowany) i pokaż jego kopię w `$CEZ_ARTIFACTS_DIR/<nazwa_mebla>-szkic.html`.
 - Zaczynasz zadanie → sprawdź, czy w katalogu mebla istnieje `<nazwa_mebla>.md`; jeśli zadanie jest kontynuacją, znajdź i przeczytaj istniejący plik w `.ai/runs/`.
 - Pierwszy commit zadania → utwórz `.ai/runs/YYYY-MM-DD-slug.md` z nagłówkiem (cel, link do spec, `Status: in-progress`).
 - Każdy kolejny commit → dopisz 2–5-liniowy wpis do tego samego pliku, w tym samym commicie co zmiany kodu.
