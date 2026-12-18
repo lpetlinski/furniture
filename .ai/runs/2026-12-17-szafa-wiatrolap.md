@@ -31,3 +31,7 @@ Na prośbę użytkownika strefa wieszaków sekcji lewej i środkowej jest wspól
 ## 2026-12-18
 
 Naniesione ustalenia z wykonawcą (rysunek od użytkownika): blendy 3 cm przy obu ścianach i pod sufitem (kolumny frontów 53,7 zamiast 55,5, korpus do 272), korpus wieszakowy także w nadstawce, bez przegrody nad półką 180 i bez wspornika drążka (drążek owalny 30 × 15), w prawej sekcji 2 szuflady wewnętrzne 50–105 zamiast półki 80, z listwą dystansową po stronie zawiasów. Spec, preview, formatki, rendery zaktualizowane. Pułapka: wcześniejsze uzasadnienie podziału na moduły liczyło przekątną z cokołem — korpus 264 bez cokołu zmieściłby się (przekątna ok. 270); poprawione w spec i lessons, podział zostaje z powodów montażowych. Otwarte: uchwyty, drzwi górne (zawiasy/podnośniki).
+
+## 2026-12-18 (2)
+
+Użytkownik zapytał o listwę dystansową w prawej sekcji (dodaną przeze mnie, nie było jej na rysunku) — po wyjaśnieniu zdecydował: zostaje. W spec dopisane uzasadnienie (dolny zawias ok. 60 cm w strefie szuflad, kąt otwarcia drzwi przy ścianie ok. 90–100°). Model bez zmian.

@@ -38,7 +38,7 @@ Półki 180 i 240 mają rozpiętość ok. 103,7 bez podparcia w środku — na l
 ## 3. Wnętrze: prawa sekcja
 
 - Dół: 2 szuflady do 50 cm (żeby szczeliny frontów pasowały do lewych sekcji), w środku organizery na czapki i rękawiczki. **[ustalone]**
-- **Za drzwiami, 50–105: 2 szuflady wewnętrzne** (zamiast półki 80), każda ok. 26,5 wys. **[ustalone z wykonawcą 2026-12-18]** Fronty wewnętrzne z płyty korpusowej, cofnięte ok. 2 za lico korpusu; po stronie zawiasów (prawa ściana — drzwi prawe mają zawiasy z prawej) listwa dystansowa 18 mm, żeby szuflady mijały zawiasy i krawędź drzwi otwartych ok. 90°. Prowadnice pełnego wysuwu 450 mm.
+- **Za drzwiami, 50–105: 2 szuflady wewnętrzne** (zamiast półki 80), każda ok. 26,5 wys. **[ustalone z wykonawcą 2026-12-18]** Fronty wewnętrzne z płyty korpusowej, cofnięte ok. 2 za lico korpusu; po stronie zawiasów (prawa ściana — drzwi prawe mają zawiasy z prawej) listwa dystansowa 18 mm. **[ustalone 2026-12-18]** Po co: dolny zawias drzwi 155 wypada ok. 60 cm, czyli w strefie szuflad, a jego płytka i ramię wystają do wnętrza; drzwi przy ścianie (blenda 3 + ściana) otwierają się tylko ok. 90–100°, więc ich krawędź częściowo zasłania otwór. Listwa odsuwa szuflady od boku i oba problemy znikają niezależnie od rozstawu zawiasów. Prowadnice pełnego wysuwu 450 mm.
 - Półki nad szufladami wewnętrznymi: 105, 130, 155, 180, 205 (wieniec) i 240 w nadstawce. **[ustalone]** Półki na kołkach (regulowane) ułatwią późniejszą korektę.
 
 ## 4. Fronty: 3 kolumny × 3 pasy
