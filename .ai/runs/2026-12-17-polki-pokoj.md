@@ -52,3 +52,7 @@ Zmiany od użytkownika:
 - Drukarka (42,5 × 16/34 × 31/41) stoi w kolumnie za drzwiczkami. Decyzja użytkownika z 3 wariantów; pozostałe miejsca odpadły z powodu szerokości lub portów PC. Kolumna ma przez to boki 34 (w środku 31,7). Przedziały modułu 1: 34,5 / 34,5 / 37,5 (drukarka) / 34,5.
 
 Zaktualizowano kolejno spec (pkt 2.10, tabele, sekcje 4–5), `spec/szkic.py` i `preview.png`, a potem model: parametr `gl` w `korpus()`, `polki_swiatla()` z `assert` sumy, fronty szuflady, drukarka w otoczeniu. Formatki sprawdzono w echo, rzuty wyrenderowano ponownie. Do zrobienia: przegląd, faza 3.
+
+### 2026-12-18 (4)
+
+Szafka pod wnęką (moduł 3) pogłębiona do 34, tak jak kolumna. Fronty modułów stojących są teraz w jednej linii (35,8 od ściany). W modelu jedna stała GL = 34 dla modułów 1–3 (usunięto GL_KOL). Szuflada dostała prowadnice 30 zamiast 25, bo wnętrze ma 31,7. Spec zaktualizowana; szkic bez zmian (przekrój i tak pokazywał kolumnę 34). Rzuty wyrenderowane ponownie. Do zrobienia: przegląd, faza 3.

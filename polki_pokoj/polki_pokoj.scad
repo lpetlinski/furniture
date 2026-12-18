@@ -24,8 +24,8 @@ T = 1.8;            // płyta korpusowa i fronty 18 mm
 TB = 0.3;           // HDF 3 mm
 FREZ = 0.8;         // głębokość frezu w boku na HDF
 SZCZ = 2;           // kanał powietrza/kabli między ścianą a HDF
-GL = 32;            // głębokość boków szafki pod wnęką (do ściany)
-GL_KOL = 34;        // głębokość boków kolumny (moduły 1, 2): w środku 31,7 — mieści drukarkę 31 za drzwiczkami
+GL = 34;            // głębokość boków modułów stojących 1, 2, 3 (do ściany): w środku 31,7 — mieści drukarkę 31
+                    // za drzwiczkami kolumny; szafka pod wnęką ma tę samą głębokość, fronty w jednej linii
 GL_W = 20 + SZCZ + TB; // głębokość boków szafek wiszących: półki 20 + kanał + HDF = 22,3
 Y_KORP = SZCZ + TB; // od tej głębokości zaczynają się wieńce i półki (przed HDF)
 function d_pol(gl) = gl - Y_KORP; // głębokość wieńców i półek przy bokach o głębokości gl
@@ -171,12 +171,12 @@ module korpus(r, z0, z1, z_polek, gl = GL, wiszacy = false, dol_miedzy = false, 
 
 // === Moduł 1: kolumna dolna (3 przedziały na segregatory + przedział na drukarkę, drzwiczki) ===
 module kolumna_dolna_korpus() {
-    korpus(KOL, NOZ, PODZ, POLKI_KOL1, gl = GL_KOL, gora_miedzy = true);   // wieniec górny między bokami (styk z modułem 2)
+    korpus(KOL, NOZ, PODZ, POLKI_KOL1, gora_miedzy = true);   // wieniec górny między bokami (styk z modułem 2)
 }
 
 // === Moduł 2: kolumna górna (stoi na module 1; segregatory, 3 przedziały, drzwiczki) ===
 module kolumna_gorna_korpus() {
-    korpus(KOL, PODZ, TOP, polki(PODZ, TOP, 3), gl = GL_KOL, dol_miedzy = true);    // wieniec dolny między bokami (styk z modułem 1)
+    korpus(KOL, PODZ, TOP, polki(PODZ, TOP, 3), dol_miedzy = true);    // wieniec dolny między bokami (styk z modułem 1)
 }
 
 // === Moduł 3: szafka pod wnęką (segregatory za drzwiczkami + szuflada); wieniec górny = blat wnęki ===
@@ -209,7 +209,7 @@ module szafki_wiszace_korpus() {
 
 // === Nóżki regulowane 10 cm pod modułami 1 i 3 (nie formatki) ===
 module nozki() {
-    for (m = [[KOL, GL_KOL], [SZ3, GL]])
+    for (m = [[KOL, GL], [SZ3, GL]])
         for (xs = [m[0][0] + 4, m[0][1] - 4], y = [Y_KORP + 3, m[1] - 4])
             translate([xm(xs), y, 0]) cylinder(h = NOZ, r = 1.5, $fn = 24);
 }
@@ -225,10 +225,10 @@ module drzwiczki(a, b, z0, z1, gl = GL) {
 module kolumna_fronty() {
     // moduł 1: dwoje drzwiczek, styk na osi drugiej półki (ok. 83,5); drukarka za górnymi; zawiasy po lewej (od ściany)
     z_styk = POLKI_KOL1[1] + T/2;
-    drzwiczki(KOL[0], KOL[1], NOZ, z_styk, GL_KOL);
-    drzwiczki(KOL[0], KOL[1], z_styk, PODZ, GL_KOL);
+    drzwiczki(KOL[0], KOL[1], NOZ, z_styk);
+    drzwiczki(KOL[0], KOL[1], z_styk, PODZ);
     // moduł 2: jedne drzwiczki na całą wysokość
-    drzwiczki(KOL[0], KOL[1], PODZ, TOP, GL_KOL);
+    drzwiczki(KOL[0], KOL[1], PODZ, TOP);
 }
 
 module szafka_pod_wneka_fronty() {
@@ -244,11 +244,11 @@ module szafka_pod_wneka_fronty() {
 }
 
 // Skrzynka szuflady (rusza się z frontem, więc należy do frontów): płyta 16 mm, dno HDF 3 mm,
-// prowadnice kulkowe pełnego wysuwu 25 cm (luz 1,3 cm na stronę).
+// prowadnice kulkowe pełnego wysuwu 30 cm (luz 1,3 cm na stronę).
 module szuflada_skrzynka() {
     t16 = 1.6;
     luz_prow = 1.3;
-    gl = 25;
+    gl = 30;
     wys = 20;
     sz = szer(SZ3) - 2*T - 2*luz_prow;     // szerokość zewnętrzna skrzynki
     x0 = x0m(SZ3) + T + luz_prow;
