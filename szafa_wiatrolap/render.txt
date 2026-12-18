@@ -1,0 +1,45 @@
+# Rzuty mebla szafa_wiatrolap - zdefiniowane przez skill render-mebla (.claude/skills/render-mebla).
+# Kamery skalibrowane tak, by sam mebel (bez otoczenia, z frontami) był wyśrodkowany i zajmował ok. 90% kadru;
+# seria bez frontów używa tych samych kamer. Wszystkie rzuty z pokazanymi krawędziami (--view=edges).
+# Po zmianie wymiarów mebla usuń ten plik i uruchom skill ponownie, żeby przeliczyć kamery.
+# Wiersz: NN | opis | projekcja (o = ortogonalna, p = perspektywa) | otoczenie (tak/nie) | fronty (tak/nie) | oko x,y,z | cel x,y,z
+# Wynik: render/szafa_wiatrolap-NN.png
+plik = szafa_wiatrolap.scad
+przod = +Y
+rozmiar = 1600,1200
+01 | rzut z przodu, z otoczeniem, z frontami | o | tak | tak | 83.50,798.74,137.25 | 83.50,30.00,137.25
+02 | rzut z tyłu, z otoczeniem, z frontami | o | tak | tak | 83.50,-738.74,137.25 | 83.50,30.00,137.25
+03 | rzut z lewej, z otoczeniem, z frontami | o | tak | tak | 852.24,30.00,137.25 | 83.50,30.00,137.25
+04 | rzut z prawej, z otoczeniem, z frontami | o | tak | tak | -685.24,30.00,137.25 | 83.50,30.00,137.25
+05 | rzut z góry, z otoczeniem, z frontami | o | tak | tak | 83.50,30.35,485.36 | 83.50,30.00,137.25
+06 | rzut z dołu, z otoczeniem, z frontami | o | tak | tak | 83.50,30.35,-210.86 | 83.50,30.00,137.25
+07 | rzut z przodu, bez otoczenia, z frontami | o | nie | tak | 83.50,798.74,137.25 | 83.50,30.00,137.25
+08 | rzut z tyłu, bez otoczenia, z frontami | o | nie | tak | 83.50,-738.74,137.25 | 83.50,30.00,137.25
+09 | rzut z lewej, bez otoczenia, z frontami | o | nie | tak | 852.24,30.00,137.25 | 83.50,30.00,137.25
+10 | rzut z prawej, bez otoczenia, z frontami | o | nie | tak | -685.24,30.00,137.25 | 83.50,30.00,137.25
+11 | rzut z góry, bez otoczenia, z frontami | o | nie | tak | 83.50,30.35,485.36 | 83.50,30.00,137.25
+12 | rzut z dołu, bez otoczenia, z frontami | o | nie | tak | 83.50,30.35,-210.86 | 83.50,30.00,137.25
+13 | perspektywa z przodu na wprost, z otoczeniem, z frontami | p | tak | tak | 83.50,825.62,137.25 | 83.50,30.00,137.25
+14 | perspektywa 45° od lewej, z otoczeniem, z frontami | p | tak | tak | 682.09,623.99,137.25 | 85.80,27.70,137.25
+15 | perspektywa 45° od prawej, z otoczeniem, z frontami | p | tak | tak | -515.09,623.99,137.25 | 81.20,27.70,137.25
+16 | perspektywa z przodu na wprost, bez otoczenia, z frontami | p | nie | tak | 83.50,825.62,137.25 | 83.50,30.00,137.25
+17 | perspektywa 45° od lewej, bez otoczenia, z frontami | p | nie | tak | 682.09,623.99,137.25 | 85.80,27.70,137.25
+18 | perspektywa 45° od prawej, bez otoczenia, z frontami | p | nie | tak | -515.09,623.99,137.25 | 81.20,27.70,137.25
+19 | rzut z przodu, z otoczeniem, bez frontów | o | tak | nie | 83.50,798.74,137.25 | 83.50,30.00,137.25
+20 | rzut z tyłu, z otoczeniem, bez frontów | o | tak | nie | 83.50,-738.74,137.25 | 83.50,30.00,137.25
+21 | rzut z lewej, z otoczeniem, bez frontów | o | tak | nie | 852.24,30.00,137.25 | 83.50,30.00,137.25
+22 | rzut z prawej, z otoczeniem, bez frontów | o | tak | nie | -685.24,30.00,137.25 | 83.50,30.00,137.25
+23 | rzut z góry, z otoczeniem, bez frontów | o | tak | nie | 83.50,30.35,485.36 | 83.50,30.00,137.25
+24 | rzut z dołu, z otoczeniem, bez frontów | o | tak | nie | 83.50,30.35,-210.86 | 83.50,30.00,137.25
+25 | rzut z przodu, bez otoczenia, bez frontów | o | nie | nie | 83.50,798.74,137.25 | 83.50,30.00,137.25
+26 | rzut z tyłu, bez otoczenia, bez frontów | o | nie | nie | 83.50,-738.74,137.25 | 83.50,30.00,137.25
+27 | rzut z lewej, bez otoczenia, bez frontów | o | nie | nie | 852.24,30.00,137.25 | 83.50,30.00,137.25
+28 | rzut z prawej, bez otoczenia, bez frontów | o | nie | nie | -685.24,30.00,137.25 | 83.50,30.00,137.25
+29 | rzut z góry, bez otoczenia, bez frontów | o | nie | nie | 83.50,30.35,485.36 | 83.50,30.00,137.25
+30 | rzut z dołu, bez otoczenia, bez frontów | o | nie | nie | 83.50,30.35,-210.86 | 83.50,30.00,137.25
+31 | perspektywa z przodu na wprost, z otoczeniem, bez frontów | p | tak | nie | 83.50,825.62,137.25 | 83.50,30.00,137.25
+32 | perspektywa 45° od lewej, z otoczeniem, bez frontów | p | tak | nie | 682.09,623.99,137.25 | 85.80,27.70,137.25
+33 | perspektywa 45° od prawej, z otoczeniem, bez frontów | p | tak | nie | -515.09,623.99,137.25 | 81.20,27.70,137.25
+34 | perspektywa z przodu na wprost, bez otoczenia, bez frontów | p | nie | nie | 83.50,825.62,137.25 | 83.50,30.00,137.25
+35 | perspektywa 45° od lewej, bez otoczenia, bez frontów | p | nie | nie | 682.09,623.99,137.25 | 85.80,27.70,137.25
+36 | perspektywa 45° od prawej, bez otoczenia, bez frontów | p | nie | nie | -515.09,623.99,137.25 | 81.20,27.70,137.25

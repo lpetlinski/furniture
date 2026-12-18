@@ -68,3 +68,7 @@ Zmiany od użytkownika:
 - Szafka pod wnęką: zamiast drzwiczek i półki są 3 szuflady o równych frontach (ok. 21,6, skrzynki 72,3 × 35 × 15); segregatory są tylko w kolumnie.
 
 W modelu dodano moduł `blenda()` (korpus), a `szuflada_skrzynka(z0, wys)` jest teraz sparametryzowana. Zaktualizowano spec, `szkic.py` i `preview.png`; formatki sprawdzono w echo, rzuty wyrenderowano ponownie. Do zrobienia: przegląd, faza 3.
+
+### 2026-12-18 (7)
+
+Na prośbę użytkownika scalono `main` do gałęzi zadania przed wypchnięciem: przyszła szafa w wiatrołapie i skill `szkic-mebla`. Konflikt był tylko w `.ai/lessons.md`; zostały wpisy z obu stron. Według nowej zasady z `AGENTS.md` dodano `polki_pokoj/spec/szkic.html`. `preview.png` wygenerowano ponownie skryptem skilla (`szkic_mebla.py polki_pokoj --preview`). Do zrobienia: faza 3 (`formatki.md`).

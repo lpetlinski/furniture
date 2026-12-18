@@ -1,0 +1,45 @@
+# Szafa w wiatrołapie
+
+- Cel: zaprojektować szafę do wnęki w wiatrołapie (167 × 101 × 275) — specyfikacja + schemat, model OpenSCAD, formatki i rzuty.
+- Specyfikacja mebla: [szafa_wiatrolap/szafa_wiatrolap.md](../../szafa_wiatrolap/szafa_wiatrolap.md)
+- Status: in-progress
+
+## 2026-12-17
+
+Spisane ustalenia użytkownika do `szafa_wiatrolap.md` (z oznaczeniem ustalone/propozycja/do decyzji) i narysowany `spec/preview.png` (front, przekrój, widok z góry, wnętrze prawej sekcji). Brak matplotlib/rsvg/openscad na maszynie — schemat generowany skryptem node + @resvg/resvg-js (`spec/preview.js`). Nowe propozycje: głębokość 60 z frontem, cokół 8, podział korpusu na moduł 0–205 + nadstawkę 205–275 (korpusu 273 × 58 nie da się postawić pod sufitem 275). Do zrobienia: potwierdzenie otwartych punktów, potem model `.scad`.
+
+## 2026-12-17 (2)
+
+Użytkownik potwierdził: głębokość 60 z frontem, widoczny cokół 8 (fronty szuflad 2 × ok. 21), podział korpusu na moduł 0–205 + nadstawkę, ramka frezu na szufladach 4–5 cm. Spec i `spec/preview.png` zaktualizowane. Pułapka: katalog tymczasowy z resvg został wyczyszczony między turami — trzeba go instalować od nowa (`NODE_PATH=.../node_modules node szafa_wiatrolap/spec/preview.js <out.png>`). Do zrobienia: propozycje z pkt 6 (zawiasy, LED, wentylacja, uchwyty) i decyzja o zamknięciu fazy analizy.
+
+## 2026-12-17 (3)
+
+Decyzje: zawiasy jak w propozycji (lewe z lewej, środkowe i prawe z prawej, ciche domykanie), wentylacja tylko w cokole, bez LED, uchwyty — pytanie otwarte. Zmiana układu: szafa wsunięta do tylnej ściany, a 41 cm wolnej wnęki zostaje przed frontami (wcześniej zakładałem odwrotnie). Uwaga dopisana do spec: drzwi 55,5 > 41, a skrajne drzwi przy ścianach bocznych otwierają się tylko do ok. 90°, więc potrzebna blenda. Spec i preview zaktualizowane. Do zrobienia: użytkownik wstrzymał model `.scad` — czekać na jego zgodę.
+
+## 2026-12-17 (4)
+
+Użytkownik zaakceptował, że otwarte drzwi wystają ok. 15 cm poza wnękę — wpisane do spec jako ustalone. Sprawa blendy (skrajne drzwi otwierają się tylko do ok. 90° przy ścianach bocznych) zostaje otwarta dla wykonawcy. Model `.scad` nadal wstrzymany do zgody użytkownika.
+
+## 2026-12-17 (5)
+
+Faza 2: `szafa_wiatrolap.scad` (3 kolumny × moduł dolny 8–205 + nadstawka 205–274,5, cokół z wentylacją, półki, drążki, skrzynki szuflad, fronty z pojedynczym frezem, lustro w kieszeni), `formatki.md` (z echo `plyta()`), `render.txt` + 36 rzutów. W `libs/plyta.scad` nowy parametr `podwojny` w `front_frezowany()` (domyślnie jak dotąd). OpenSCAD tylko w Dockerze; pułapka: `xvfb-run` jako PID 1 wisi, potrzebne `docker run --init` (wniosek w lessons; po drodze dwie błędne hipotezy, cofnięte). Sufit w otoczeniu jako obrys, bo płyta zasłaniała rzut z góry. Otwarte: blenda, uchwyty, punkty z pkt 7 specyfikacji.
+
+## 2026-12-17 (6)
+
+Na prośbę użytkownika strefa wieszaków sekcji lewej i środkowej jest wspólna: w module dolnym jeden korpus wieszakowy (110,7 szer.) + osobny korpus prawy; jeden drążek ok. 107 ze wspornikiem środkowym. Przegroda środkowa tylko przy szufladach (prowadnice) i między półką 180 a wieńcem 205 (usztywnienie płyt o rozpiętości 107, przeniesienie styku nadstawek). Fronty i 3 nadstawki bez zmian. Spec, preview, formatki, rendery zaktualizowane.
+
+## 2026-12-18
+
+Naniesione ustalenia z wykonawcą (rysunek od użytkownika): blendy 3 cm przy obu ścianach i pod sufitem (kolumny frontów 53,7 zamiast 55,5, korpus do 272), korpus wieszakowy także w nadstawce, bez przegrody nad półką 180 i bez wspornika drążka (drążek owalny 30 × 15), w prawej sekcji 2 szuflady wewnętrzne 50–105 zamiast półki 80, z listwą dystansową po stronie zawiasów. Spec, preview, formatki, rendery zaktualizowane. Pułapka: wcześniejsze uzasadnienie podziału na moduły liczyło przekątną z cokołem — korpus 264 bez cokołu zmieściłby się (przekątna ok. 270); poprawione w spec i lessons, podział zostaje z powodów montażowych. Otwarte: uchwyty, drzwi górne (zawiasy/podnośniki).
+
+## 2026-12-18 (2)
+
+Użytkownik zapytał o listwę dystansową w prawej sekcji (dodaną przeze mnie, nie było jej na rysunku) — po wyjaśnieniu zdecydował: zostaje. W spec dopisane uzasadnienie (dolny zawias ok. 60 cm w strefie szuflad, kąt otwarcia drzwi przy ścianie ok. 90–100°). Model bez zmian.
+
+## 2026-12-18 (3)
+
+Ustalenia: drzwi górne otwierane do boku (zwykłe zawiasy, bez podnośników), w drzwiach normalne uchwyty. W modelu nowy moduł `uchwyty_drzwi()` (pionowe ok. 16 cm, 4 cm od krawędzi otwierania; położenie do potwierdzenia z wykonawcą), uchwyty szuflad wciąż otwarte. Gałąź przesunięta (ff) do `main` z nowymi zasadami szkicu (`spec/szkic.py`) — schemat tej szafy wciąż z `spec/preview.js`, migracja do decyzji użytkownika. Rendery już natywnym OpenSCAD.
+
+## 2026-12-18 (4)
+
+Uchwyty szuflad takie same jak w drzwiach (rozstaw 128 mm), poziomo na środku frontu, w polu wewnątrz ramki frezu — moduł `uchwyty_szuflad()`. Spec, formatki (12 uchwytów), preview i rendery zaktualizowane. Otwarte: tylko model uchwytów i dokładne położenie uchwytów drzwi (z wykonawcą).
