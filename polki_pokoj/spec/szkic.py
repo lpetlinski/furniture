@@ -4,7 +4,8 @@
 # preview.png:  python3 szkic.py /tmp/p.svg && rsvg-convert -b white -z 1.5 /tmp/p.svg -o spec/preview.png
 import sys
 S=2.4; W=287; H=275; M=60
-L0=0.5; R0=286.5; TOP=274; T=1.8; NOZ=10; PODZ=160; P="#e8d2a8"
+L0=3; BLENDA=3; R0=286.5; TOP=274;   # kolumna 3 cm od lewej ściany, w szczelinie blenda
+T=1.8; NOZ=10; PODZ=160; P="#e8d2a8"
 WNEKA_P=133.5          # prawa krawędź szafki pod wnęką (0,5 luzu do biurka na 134)
 PRZEGRODY=[133.5,210]  # styki szafek wiszących 4a|4b|4c
 out=[]
@@ -45,7 +46,7 @@ K1=[34.5,34.5,37.5,34.5]  # światła modułu 1: segr., segr., drukarka, segr.
 # ---------- otoczenie (nie produkt) ----------
 rect(0,0,W,H,"#f4f4f4","#999",1,"6,4")
 rect(-4,0,0,H,"#bbb","#999"); rect(W,0,W+4,H,"#bbb","#999")
-text(W/2,-30,"narożniki z obu stron: luz 0,5 przy ścianach bocznych; 1 cm pod sufitem; podłoga drewniana z ogrzewaniem",10,"#888")
+text(W/2,-30,"narożniki z obu stron: blenda 3 przy lewej ścianie, luz 0,5 przy prawej; 1 cm pod sufitem; podłoga drewniana z ogrzewaniem",10,"#888")
 rect(249,0,287,60,"#ddd","#888",1,"4,3"); text(268,30,"szafka",10,"#666"); text(268,22,"(istn.) 38",9,"#666")
 rect(134,73.5,248,76.5,"#ccc","#888",1,"4,3"); rect(136,0,139,73.5,"#ccc","#888",1,"4,3"); rect(243,0,246,73.5,"#ccc","#888",1,"4,3")
 text(191,60,"biurko 114 × 61, blat 76,5",10,"#666")
@@ -72,18 +73,17 @@ rect(L0+T,PODZ,55-T,PODZ+T,P); rect(L0+T,TOP-T,55-T,TOP,P)
 k2=shelves(L0+T,55-T,PODZ,TOP,3)
 for z0,z1 in k2: text(27.75,(z0+z1)/2-3,f"segr. {z1-z0:.1f}",9)
 door(L0,PODZ+0.2,55,TOP-0.2,"L")
-# ---------- moduł 3: szafka pod wnęką (nóżki, drzwiczki) ----------
+rect(0,NOZ,BLENDA,TOP,"#b08850","#5a4220",1.2)   # blenda 3 cm przy lewej ścianie (w płaszczyźnie drzwiczek)
+# ---------- moduł 3: szafka pod wnęką (nóżki, 3 szuflady) ----------
 legs(55,WNEKA_P)
 for a,b in [(55,55+T),(WNEKA_P-T,WNEKA_P)]: rect(a,NOZ,b,76.5,P)
 rect(55+T,NOZ,WNEKA_P-T,NOZ+T,P); rect(55,76.5-T,WNEKA_P,76.5,P)
-zs=k1[0][1]   # półka w linii z kolumną
-rect(55+T,zs,WNEKA_P-T,zs+T,P)
-text(94.25,(NOZ+T+zs)/2-3,f"segr. {zs-NOZ-T:.1f}",9)
-mid=(55+WNEKA_P)/2; zsz=zs+T/2   # styk drzwiczek i frontu szuflady na osi półki
-door(55,NOZ+0.2,mid-0.15,zsz-0.15,"P"); door(mid+0.15,NOZ+0.2,WNEKA_P,zsz-0.15,"L")
-rect(55.15,zsz+0.15,WNEKA_P-0.15,76.5-T-0.15,"#c9a86a","#5a4220",1.2,op=0.55)     # front szuflady
-out.append(f'<line x1="{X(mid-8):.1f}" y1="{Y(70):.1f}" x2="{X(mid+8):.1f}" y2="{Y(70):.1f}" stroke="#222" stroke-width="3"/>')
-text(94.25,(zsz+76.5-T)/2-5,f"szuflada {76.5-T-zs-T:.1f}",9)
+mid=(55+WNEKA_P)/2; hf=(76.5-T-NOZ)/3   # 3 równe fronty szuflad pod blatem
+for i in range(3):
+    z0=NOZ+i*hf; z1=z0+hf
+    rect(55.15,z0+0.15,WNEKA_P-0.15,z1-0.15,"#c9a86a","#5a4220",1.2,op=0.55)
+    out.append(f'<line x1="{X(mid-8):.1f}" y1="{Y(z1-4):.1f}" x2="{X(mid+8):.1f}" y2="{Y(z1-4):.1f}" stroke="#222" stroke-width="3"/>')
+    text(94.25,(z0+z1)/2-4,f"szuflada (front {hf:.1f})",9)
 # ---------- moduły 4a/4b/4c: trzy osobne szafki wiszące 160–274 ----------
 # każda ma własne dwa boki (półki przykręcane wkrętami przez własny bok)
 def wiszaca(x0,x1,n,opis,nazwa):
@@ -97,7 +97,7 @@ wiszaca(xs[1],xs[2],3,"pudła","4b")
 wiszaca(xs[2],xs[3],3,"pudła","4c")
 
 # ---------- wymiary ----------
-for x0,x1,l in [(0.5,55,"54,5"),(55,133.5,"78,5"),(134,248,"biurko 114"),(249,287,"38")]:
+for x0,x1,l in [(0,3,"3"),(3,55,"52"),(55,133.5,"78,5"),(134,248,"biurko 114"),(249,287,"38")]:
     out.append(f'<line x1="{X(x0)}" y1="{Y(0)+18}" x2="{X(x1)}" y2="{Y(0)+18}" stroke="#c00"/>')
     text((x0+x1)/2,-12,l,11,"#c00")
 for x0,x1,l in [(55,133.5,"78,5"),(133.5,210,"76,5"),(210,286.5,"76,5")]:
@@ -143,7 +143,7 @@ svg=(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox=
      +"".join(out)+'</svg>')
 html=f'''<!doctype html><html lang="pl"><meta charset="utf-8"><title>Półki w pokoju – szkic roboczy</title>
 <body style="font-family:sans-serif;background:#fff;margin:20px">
-<h2>Półki w pokoju: szkic roboczy v5</h2>
+<h2>Półki w pokoju: szkic roboczy v6</h2>
 <p>Widok z przodu i przekrój boczny kolumny, wymiary w cm. Szare i przerywane linie to otoczenie, nie produkt. Kolor brązowy to płyta 18 mm, ciemniejsze prostokąty z uchwytem to drzwiczki, zielony to HDF.
-Moduły: (1) kolumna dolna 10–160, (2) kolumna górna 160–274, (3) szafka pod wnęką 10–76,5, (4a, 4b, 4c) trzy szafki wiszące 55–286,5 × 160–274.</p>{svg}</body></html>'''
+Moduły: (1) kolumna dolna 10–160, (2) kolumna górna 160–274, (3) szafka pod wnęką 10–76,5, (4a, 4b, 4c) trzy szafki wiszące; blenda 3 cm przy lewej ścianie; 55–286,5 × 160–274.</p>{svg}</body></html>'''
 open(sys.argv[1],"w").write(svg if sys.argv[1].endswith(".svg") else html)

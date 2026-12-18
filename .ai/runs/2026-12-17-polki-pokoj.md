@@ -60,3 +60,11 @@ Szafka pod wnęką (moduł 3) pogłębiona do 34, tak jak kolumna. Fronty moduł
 ### 2026-12-18 (5)
 
 Drukarka z rozłożonym podajnikiem potrzebuje ok. 39. Użytkownik wybrał 40 cm głębokości modułów stojących (1, 2, 3); jeśli zabraknie miejsca, otworzy drzwiczki. W środku jest 37,7, fronty stoją 41,8 od ściany, szafki wiszące są cofnięte o ok. 19,5. Szuflada dostała prowadnice 35. Zmieniono stałą GL = 40, spec, `szkic.py` (przekrój: bok 40, zaznaczony podajnik) i `preview.png`. Rzuty wyrenderowane ponownie. Do zrobienia: przegląd, faza 3.
+
+### 2026-12-18 (6)
+
+Zmiany od użytkownika:
+- Blenda 3 cm przy lewej ścianie (płyta 18 mm, 3 × 264, w płaszczyźnie drzwiczek), żeby drzwiczki kolumny otwierały się swobodnie. Kolumna ma przez to X 3–55 i szerokość 52 (48,4 w świetle, drukarka 42,5 się mieści).
+- Szafka pod wnęką: zamiast drzwiczek i półki są 3 szuflady o równych frontach (ok. 21,6, skrzynki 72,3 × 35 × 15); segregatory są tylko w kolumnie.
+
+W modelu dodano moduł `blenda()` (korpus), a `szuflada_skrzynka(z0, wys)` jest teraz sparametryzowana. Zaktualizowano spec, `szkic.py` i `preview.png`; formatki sprawdzono w echo, rzuty wyrenderowano ponownie. Do zrobienia: przegląd, faza 3.

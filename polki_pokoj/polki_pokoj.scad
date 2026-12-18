@@ -41,7 +41,8 @@ H_LISTWY = 10;      // wysokość listwy nośnej szafek wiszących
 Z_LISTWY = TOP - T - H_LISTWY; // listwa tuż pod wieńcem górnym
 
 // Zakresy modułów w x_spec (od lewej ściany), patrz specyfikacja sekcja 3
-KOL = [0.5, 55];          // moduły 1 i 2 (kolumna)
+KOL = [3, 55];            // moduły 1 i 2 (kolumna) — 3 cm od lewej ściany, w szczelinie blenda
+BLENDA = 3;               // szerokość blendy przy lewej ścianie (żeby drzwiczki kolumny otwierały się swobodnie)
 SZ3 = [55, 133.5];        // moduł 3 (szafka pod wnęką)
 W4A = [55, 133.5];        // szafka wisząca 4a (książki)
 W4B = [133.5, 210];       // szafka wisząca 4b (pudła)
@@ -71,6 +72,7 @@ if (POKAZ_OTOCZENIE) otoczenie();
 
 color("BurlyWood")   kolumna_dolna_korpus();
 color("Tan")         kolumna_gorna_korpus();
+color("Peru")        blenda();
 color("Wheat")       szafka_pod_wneka_korpus();
 color("NavajoWhite") szafki_wiszace_korpus();
 color("DimGray")     nozki();
@@ -180,10 +182,17 @@ module kolumna_gorna_korpus() {
     korpus(KOL, PODZ, TOP, polki(PODZ, TOP, 3), dol_miedzy = true);    // wieniec dolny między bokami (styk z modułem 1)
 }
 
-// === Moduł 3: szafka pod wnęką (segregatory za drzwiczkami + szuflada); wieniec górny = blat wnęki ===
+// === Blenda przy lewej ścianie: płyta 18 mm w płaszczyźnie drzwiczek kolumny, na całą wysokość kolumny ===
+// Zasłania 3 cm szczeliny między ścianą a kolumną; dzięki niej drzwiczki (zawiasy od strony ściany) otwierają się
+// ponad 90°, nie zahaczając o ścianę. Mocowana do boku kolumny przez listewki dystansowe (nie rysowane).
+module blenda() {
+    plyta([BLENDA, T, TOP - NOZ], [xm(BLENDA), GL, NOZ]);
+}
+
+// === Moduł 3: szafka pod wnęką (3 szuflady); wieniec górny = blat wnęki ===
 module szafka_pod_wneka_korpus() {
     // półka w linii z pierwszą półką kolumny
-    korpus(SZ3, NOZ, BLAT, [POLKI_KOL1[0]], gl_gory = d_pol(GL) + T);  // blat wysunięty do lica frontów
+    korpus(SZ3, NOZ, BLAT, [], gl_gory = d_pol(GL) + T);  // bez półek (same szuflady); blat wysunięty do lica frontów
     listwa_maskujaca_wneki();
 }
 
@@ -233,28 +242,23 @@ module kolumna_fronty() {
 }
 
 module szafka_pod_wneka_fronty() {
-    // styk drzwiczek i frontu szuflady na osi półki (w linii z pierwszą półką kolumny)
-    z_styk = POLKI_KOL1[0] + T/2;
-    srodek = (SZ3[0] + SZ3[1]) / 2;
-    // dwoje drzwiczek do przedziału na segregatory
-    drzwiczki(SZ3[0], srodek, NOZ, z_styk);
-    drzwiczki(srodek, SZ3[1], NOZ, z_styk);
-    // front szuflady na całą szerokość, pod blatem (blat wysunięty do lica frontów)
-    drzwiczki(SZ3[0], SZ3[1], z_styk, BLAT - T);
-    szuflada_skrzynka();
+    // 3 szuflady o równych frontach na całą szerokość, pod blatem (blat wysunięty do lica frontów)
+    h = (BLAT - T - NOZ) / 3;
+    for (i = [0 : 2]) {
+        drzwiczki(SZ3[0], SZ3[1], NOZ + i * h, NOZ + (i + 1) * h);
+        szuflada_skrzynka(NOZ + i * h + (i == 0 ? T : 0) + 1.5, 15);   // dolna — nad wieńcem dolnym
+    }
 }
 
 // Skrzynka szuflady (rusza się z frontem, więc należy do frontów): płyta 16 mm, dno HDF 3 mm,
-// prowadnice kulkowe pełnego wysuwu 35 cm (luz 1,3 cm na stronę).
-module szuflada_skrzynka() {
+// prowadnice kulkowe pełnego wysuwu 35 cm (luz 1,3 cm na stronę). z0 — spód skrzynki, wys — wysokość boków.
+module szuflada_skrzynka(z0, wys) {
     t16 = 1.6;
     luz_prow = 1.3;
     gl = 35;
-    wys = 20;
     sz = szer(SZ3) - 2*T - 2*luz_prow;     // szerokość zewnętrzna skrzynki
     x0 = x0m(SZ3) + T + luz_prow;
     y0 = GL - gl;                           // tył skrzynki; przód przy licu korpusu (GL)
-    z0 = POLKI_KOL1[0] + T + 1.5;           // 1,5 cm nad półką
     plyta([t16, gl, wys], [x0, y0, z0]);                    // bok
     plyta([t16, gl, wys], [x0 + sz - t16, y0, z0]);         // bok
     plyta([sz - 2*t16, t16, wys], [x0 + t16, y0, z0]);      // tył

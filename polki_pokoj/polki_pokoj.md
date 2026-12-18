@@ -34,15 +34,18 @@ Status fazy: **zamknięta** (2026-12-17). Schemat poglądowy z wymiarami: [`spec
     - **Drukarka jest w kolumnie, za drzwiczkami.** Inne miejsca odpadły: wnęka obok komputera ma tylko ok. 20 cm, nad komputerem zasłoniłaby porty, na istniejącej szafce jest za wąsko (ok. 38 cm), a szafka pod wnęką jest za płytka i za nisko. Żeby drukarka (31) zmieściła się za zamkniętymi drzwiczkami, kolumna ma boki 34 zamiast 32 (w środku 31,7). Trzeci przedział od dołu ma 37,5 w świetle (taca z kartkami 34). Pozostałe przedziały kolumny dolnej mają po 34,5. Kolumna ma teraz 6 przedziałów na segregatory zamiast 7.
     - **Szafka pod wnęką ma szufladę:** górny przedział (26,6) zamieniono na szufladę na prowadnicach.
     - **Szafka pod wnęką jest pogłębiona do 34**, tak samo jak kolumna, więc fronty wszystkich modułów stojących są w jednej linii.
+    - **Blenda 3 cm przy lewej ścianie.** Kolumna jest odsunięta od lewej ściany o 3 cm (X = 3–55, szerokość 52). Szczelinę zasłania blenda z płyty 18 mm w płaszczyźnie drzwiczek, 3 × 264 (od nóżek do góry kolumny), przykręcona do boku kolumny przez listewki dystansowe. Dzięki niej drzwiczki kolumny (zawiasy od strony ściany) otwierają się swobodnie, ponad 90°. W kolumnie jest 48,4 w świetle, więc drukarka (42,5) dalej się mieści.
+    - **Szafka pod wnęką ma same szuflady:** zamiast drzwiczek i półki są 3 szuflady o równych frontach (ok. 21,6). Segregatory są tylko w kolumnie.
     - **Moduły stojące (1, 2, 3) pogłębione do 40** (w środku 37,7). Drukarka z rozłożonym podajnikiem potrzebuje ok. 39. Jeśli przy drukowaniu zabraknie miejsca, wystarczy otworzyć drzwiczki (decyzja użytkownika). Fronty stoją 41,8 od ściany.
 
 ## 3. Układ (od lewej do prawej)
 
 | Moduł | X | Z | Przedziały (w świetle) | Front |
 |---|---|---|---|---|
-| 1. Kolumna dolna (na nóżkach), głęb. 40 | 0,5–55 | 10–160 | od dołu: 34,5 segregatory, 34,5 segregatory, **37,5 drukarka**, 34,5 segregatory | 2 drzwiczki: dolne ok. 54,5 × 73,5, górne ok. 54,5 × 76,5, styk na osi półki ok. 83,5; drukarka za górnymi |
-| 2. Kolumna górna (stoi na module 1), głęb. 40 | 0,5–55 | 160–274 | 3 × ok. 35,6: segregatory | 1 drzwiczki ok. 54,5 × 114 |
-| 3. Szafka pod wnęką (na nóżkach), głęb. 40 | 55–133,5 | 10–76,5 | dół 34,5: segregatory (półka w linii z kolumną, ok. 46,3); góra 26,6: **szuflada** | na dole 2 drzwiczki ok. 39 × 37; nad nimi front szuflady ok. 78,5 × 27,5, pod blatem; blat wysunięty do lica frontów (39,5 głęb.) |
+| Blenda (stała, płyta 18 mm) | 0–3 | 10–274 | zasłania szczelinę przy lewej ścianie | — |
+| 1. Kolumna dolna (na nóżkach), głęb. 40 | 3–55 | 10–160 | od dołu: 34,5 segregatory, 34,5 segregatory, **37,5 drukarka**, 34,5 segregatory | 2 drzwiczki: dolne ok. 52 × 73,5, górne ok. 52 × 76,5, styk na osi półki ok. 83,5; drukarka za górnymi |
+| 2. Kolumna górna (stoi na module 1), głęb. 40 | 3–55 | 160–274 | 3 × ok. 35,6: segregatory | 1 drzwiczki ok. 52 × 114 |
+| 3. Szafka pod wnęką (na nóżkach), głęb. 40 | 55–133,5 | 10–76,5 | bez półek: **3 szuflady** (skrzynki ok. 15 wys.) | 3 fronty szuflad ok. 78,5 × 21,6, pod blatem; blat wysunięty do lica frontów (39,5 głęb.) |
 | Wnęka na komputer | 55–133,5 | 76,5–160 | komputer na blacie modułu 3, bez frontu | — |
 | Biurko (istniejące) | 134–248 | — | bez zabudowy po bokach | — |
 | Szafka (istniejąca) | ok. 249–287 | 0–60 | — | — |
@@ -56,7 +59,7 @@ Szafki wiszące 4a, 4b i 4c to osobne korpusy, każdy ma własne boki, wieniec g
 
 - 0–10: nóżki regulowane, otwarte (bez cokołu).
 - 10: wieniec dolny modułów 1 i 3.
-- ok. 46,3: półka w module 1 i w module 3, w jednej linii (nad nią w module 3 szuflada).
+- ok. 46,3: półka w module 1.
 - ok. 82,6 i ok. 121,9: półki pod i nad przedziałem drukarki w module 1.
 - 76,5: blat modułu 3, równo z blatem biurka.
 - 160: podział. Wieniec górny modułu 1, wieniec dolny modułu 2 i dna szafek 4a–4c.
@@ -91,7 +94,7 @@ Ciepło z podłogi wchodzi pod meble przez otwarte nóżki, nagrzewa się za ple
 - **Materiały:** korpusy z płyty 18 mm, tył HDF 3 mm (wpuszczony, patrz sekcja 4). Drzwiczki 18 mm, nakładane.
 - **Moduły stojące (1, 3):** każdy jest osobnym korpusem z własnymi ściankami. Moduły 1 i 3 stoją na nóżkach regulowanych (wysokość 10, do poziomowania na drewnianej podłodze). Nóżki kładziemy pod wieńcem dolnym, na którym stoją ścianki boczne.
 - **Kolumna (moduły 1 + 2):**
-  - Na styku modułów (160) wieniec górny modułu 1 i wieniec dolny modułu 2 są wpuszczone między boki (50,9). Boki kolumny tworzą dzięki temu ciągłą linię przez podział (148,2 + 112,2). To decyzja wizualna, nośność się nie zmienia: moduł 1 dalej stoi bokami na pełnym wieńcu dolnym, a wieniec górny modułu 2 leży na bokach.
+  - Na styku modułów (160) wieniec górny modułu 1 i wieniec dolny modułu 2 są wpuszczone między boki (48,4). Boki kolumny tworzą dzięki temu ciągłą linię przez podział (148,2 + 112,2). To decyzja wizualna, nośność się nie zmienia: moduł 1 dalej stoi bokami na pełnym wieńcu dolnym, a wieniec górny modułu 2 leży na bokach.
   - Pełna segregatorów jest ciężka i wysoka (274), z ciężarem także na samej górze. Moduły 1 i 2 są skręcone ze sobą, a **oba przykręcone do ściany** (zabezpieczenie przed przewróceniem).
   - Górne piętra (do ok. 272) wymagają podnóżka.
   - Drukarka: kabel zasilający i USB przechodzą przez przepust w HDF do kanału za meblem. Przy drukowaniu górne drzwiczki modułu 1 są otwarte, bo wysunięta taca na kartki ma ok. 41.
@@ -100,14 +103,15 @@ Ciepło z podłogi wchodzi pod meble przez otwarte nóżki, nagrzewa się za ple
 - **Szafki 4a–4c:** wiszą. Do porothermu kotwy chemiczne z tulejami siatkowymi M8–M10, wiercenie bez udaru. Wspólna listwa nośna na całą szerokość (ok. 231) z punktami co 40–50 cm wyznacza jedną poziomą linię dla wszystkich trzech szafek. Montaż kolejno: każda szafka jest dosuwana, przykręcana do listwy (bez zawieszek, więc nie potrzeba luzu na podnoszenie) i skręcana z sąsiednią.
 - **Półki:** przykręcone na stałe wkrętami przez boki własnej szafki (nie na podpórkach). Na stykach szafek nie ma kolizji wkrętów, bo każda półka ma swój bok.
 - **Rozpiętość półek:** w szafkach wiszących ok. 73–75 w świetle. Przy książkach do rozważenia listwa wzmacniająca pod tylną krawędzią.
-- **Szuflada (moduł 3):** prowadnice kulkowe pełnego wysuwu 35 cm, skrzynka z płyty 16 mm (dno HDF 3 mm), ok. 72,3 × 35 × 20. Front nakładany 18 mm.
+- **Szuflady (moduł 3, 3 szt.):** prowadnice kulkowe pełnego wysuwu 35 cm, skrzynki z płyty 16 mm (dno HDF 3 mm), ok. 72,3 × 35 × 15. Fronty nakładane 18 mm, równe, ok. 21,6 wysokości.
 - **Listwa maskująca za blatem wnęki:** płyta 12 mm, 74,9 × 2,3, wyjmowana, z otworami wentylacyjnymi lub przepustem kablowym, równo z blatem.
 - **Kable:** przepust z wnęki do kanału za HDF i poziomy kanał w szczelinie 2 cm za szafkami 4a–4c.
 - **Formatki:**
   - Najdłuższa płyta korpusu to bok modułu 1, 148,2. Wieńce szafek wiszących mają 74,9 i 72,9, więc pojedynczą płytę łatwo przenieść i zamontować.
   - Boki: moduł 1 148,2 × 40, moduł 2 112,2 × 40, moduł 3 62,9 × 40, szafki 4a–4c 114 × 22,3.
   - Listwa nośna ok. 231 też mieści się w arkuszu 280.
-  - Największe drzwiczki: moduł 2, 54,5 × 114.
+  - Największe drzwiczki: moduł 2, 52 × 114.
+  - Blenda: 264 × 3.
 
 ## 6. Do potwierdzenia
 
