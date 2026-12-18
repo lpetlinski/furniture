@@ -39,7 +39,7 @@ def przedzialy(x0,x1,z_bottom,swiatla):
         out_.append((z,z+c)); z+=c
         if i<len(swiatla)-1: rect(x0,z,x1,z+T,P); z+=T
     return out_
-GL_KOL=34; GL_W=22.3   # głębokość boków: kolumna (drukarka 31 w środku), szafki wiszące (półki 20)
+GL_KOL=40; GL_W=22.3   # głębokość boków: kolumna (drukarka 31 w środku), szafki wiszące (półki 20)
 K1=[34.5,34.5,37.5,34.5]  # światła modułu 1: segr., segr., drukarka, segr.
 
 # ---------- otoczenie (nie produkt) ----------
@@ -122,17 +122,18 @@ PR(2,NOZ,2.3,TOP,"#6a4","#363")                            # HDF cofnięty 2 cm
 for z in [NOZ, PODZ-T, PODZ, TOP-T]+[z1 for _,z1 in k1[:-1]]+[z1 for _,z1 in k2[:-1]]:
     PR(2.3,z,GL_KOL,z+T,P)
 PR(2.3,k1[2][0],33.3,k1[2][0]+16,"#9db4d0","#335")         # drukarka 31 głęb.
+PR(33.3,k1[2][0]+10,41.3,k1[2][0]+11,"#9db4d0","#335",None,0.6)  # rozłożony podajnik (do ok. 39)
 PR(GL_KOL,NOZ,GL_KOL+T,PODZ,"#c9a86a","#5a4220"); PR(GL_KOL,PODZ,GL_KOL+T,TOP,"#c9a86a","#5a4220")
 PR(0,PODZ,GL_W,TOP,"none","#06c","4,3")                    # obrys szafek wiszących (za kolumną)
 for y in (3,27): PR(y,0,y+1.5,NOZ,"#777")
 for z in (NOZ+3,140,250):
     out.append(f'<line x1="{PX(1)}" y1="{Y(z)}" x2="{PX(1)}" y2="{Y(z+18)}" stroke="#d33" stroke-width="2" marker-end="url(#a)"/>')
-PT(38,TOP-30,"szafki wiszące 22,3",9,"#06c"); PT(38,TOP-42,"(półki 20) — niebieski obrys",9,"#06c")
-PT(38,TOP-6,"bok 34 do ściany",9); PT(38,TOP-18,"zasłania szczelinę",9)
-PT(38,200,"HDF cofnięty 2 cm:",9); PT(38,188,"kanał powietrza",9); PT(38,176,"i kabli za plecami",9)
-PT(38,NOZ+4,"nóżki 10, przód",9); PT(38,NOZ-6,"bez osłony",9)
-PT(38,PODZ+3,"drzwi 1,8",9); PT(38,k1[2][0]+5,"drukarka 31 w 31,7",9)
-PT(0,-12,"0",9,"#c00"); PT(GL_KOL,-12,"34",9,"#c00","middle"); PT(GL_KOL+T,-24,"35,8",9,"#c00","middle")
+PT(44,TOP-30,"szafki wiszące 22,3",9,"#06c"); PT(44,TOP-42,"(półki 20) — niebieski obrys",9,"#06c")
+PT(44,TOP-6,"bok 40 do ściany",9); PT(44,TOP-18,"zasłania szczelinę",9)
+PT(44,200,"HDF cofnięty 2 cm:",9); PT(44,188,"kanał powietrza",9); PT(44,176,"i kabli za plecami",9)
+PT(44,NOZ+4,"nóżki 10, przód",9); PT(44,NOZ-6,"bez osłony",9)
+PT(44,PODZ+3,"drzwi 1,8",9); PT(44,k1[2][0]+5,"drukarka 31 (39) w 37,7",9)
+PT(0,-12,"0",9,"#c00"); PT(GL_KOL,-12,"40",9,"#c00","middle"); PT(GL_KOL+T,-24,"41,8",9,"#c00","middle")
 
 out.append(f'<text x="{M}" y="24" font-size="16" font-weight="bold" font-family="DejaVu Sans">Półki w pokoju – widok z przodu i przekrój boczny kolumny (wymiary w cm)</text>')
 out.append(f'<text x="{M}" y="42" font-size="10" fill="#666" font-family="DejaVu Sans">szare/przerywane = otoczenie (nie produkt) · brązowe = płyta 18 mm · drzwiczki z uchwytem · zielone = HDF</text>')

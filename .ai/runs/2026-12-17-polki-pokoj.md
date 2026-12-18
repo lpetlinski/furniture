@@ -56,3 +56,7 @@ Zaktualizowano kolejno spec (pkt 2.10, tabele, sekcje 4–5), `spec/szkic.py` i 
 ### 2026-12-18 (4)
 
 Szafka pod wnęką (moduł 3) pogłębiona do 34, tak jak kolumna. Fronty modułów stojących są teraz w jednej linii (35,8 od ściany). W modelu jedna stała GL = 34 dla modułów 1–3 (usunięto GL_KOL). Szuflada dostała prowadnice 30 zamiast 25, bo wnętrze ma 31,7. Spec zaktualizowana; szkic bez zmian (przekrój i tak pokazywał kolumnę 34). Rzuty wyrenderowane ponownie. Do zrobienia: przegląd, faza 3.
+
+### 2026-12-18 (5)
+
+Drukarka z rozłożonym podajnikiem potrzebuje ok. 39. Użytkownik wybrał 40 cm głębokości modułów stojących (1, 2, 3); jeśli zabraknie miejsca, otworzy drzwiczki. W środku jest 37,7, fronty stoją 41,8 od ściany, szafki wiszące są cofnięte o ok. 19,5. Szuflada dostała prowadnice 35. Zmieniono stałą GL = 40, spec, `szkic.py` (przekrój: bok 40, zaznaczony podajnik) i `preview.png`. Rzuty wyrenderowane ponownie. Do zrobienia: przegląd, faza 3.

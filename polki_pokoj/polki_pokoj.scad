@@ -24,8 +24,9 @@ T = 1.8;            // płyta korpusowa i fronty 18 mm
 TB = 0.3;           // HDF 3 mm
 FREZ = 0.8;         // głębokość frezu w boku na HDF
 SZCZ = 2;           // kanał powietrza/kabli między ścianą a HDF
-GL = 34;            // głębokość boków modułów stojących 1, 2, 3 (do ściany): w środku 31,7 — mieści drukarkę 31
-                    // za drzwiczkami kolumny; szafka pod wnęką ma tę samą głębokość, fronty w jednej linii
+GL = 40;            // głębokość boków modułów stojących 1, 2, 3 (do ściany): w środku 37,7 — mieści drukarkę 31
+                    // (z rozłożonym podajnikiem ok. 39 — wtedy przy drukowaniu otwarte drzwiczki); szafka pod wnęką
+                    // ma tę samą głębokość, fronty w jednej linii
 GL_W = 20 + SZCZ + TB; // głębokość boków szafek wiszących: półki 20 + kanał + HDF = 22,3
 Y_KORP = SZCZ + TB; // od tej głębokości zaczynają się wieńce i półki (przed HDF)
 function d_pol(gl) = gl - Y_KORP; // głębokość wieńców i półek przy bokach o głębokości gl
@@ -244,11 +245,11 @@ module szafka_pod_wneka_fronty() {
 }
 
 // Skrzynka szuflady (rusza się z frontem, więc należy do frontów): płyta 16 mm, dno HDF 3 mm,
-// prowadnice kulkowe pełnego wysuwu 30 cm (luz 1,3 cm na stronę).
+// prowadnice kulkowe pełnego wysuwu 35 cm (luz 1,3 cm na stronę).
 module szuflada_skrzynka() {
     t16 = 1.6;
     luz_prow = 1.3;
-    gl = 30;
+    gl = 35;
     wys = 20;
     sz = szer(SZ3) - 2*T - 2*luz_prow;     // szerokość zewnętrzna skrzynki
     x0 = x0m(SZ3) + T + luz_prow;
