@@ -1,30 +1,43 @@
 // Formatka płyty: prostopadłościan v = [x, y, z] (cm) w narożniku t.
 //
 // Każde wywołanie wypisuje w logu linię, z której skill `formatki-mebla` buduje listę formatek:
-//   ECHO: "FORMATKA", <długość>, <szerokość>, <grubość>, <v>, <okleina>, <material>, <nazwa>
-// (grubość = najmniejszy wymiar v, długość >= szerokość = pozostałe dwa).
+//   ECHO: "FORMATKA", <długość>, <szerokość>, <grubość>, <okleina dł.>, <okleina szer.>, <material>, <nazwa>
+// (grubość = najmniejszy wymiar v, długość >= szerokość = pozostałe dwa; okleina = liczba
+// oklejonych krawędzi 0-2 na długości i na szerokości).
 //
-// okleina — które krawędzie okleić:
-//   undef (domyślnie) = automatycznie, liczy skill z geometrii całego mebla: oklejona jest każda
-//     krawędź poza tymi, które przylegają do innej płyty mebla (fronty nie zasłaniają krawędzi
-//     korpusu, bo się otwierają) i tymi od tyłu mebla; HDF/płyty < 8 mm nigdy nie są oklejane;
+// okleina — które krawędzie okleić; rozstrzygane tutaj, w pliku .scad mebla (skill tylko liczy):
+//   undef (domyślnie) = wszystkie 4 krawędzie, a dla płyt cieńszych niż 8 mm (HDF) — żadna;
 //   lista ścian formatki w jej układzie lokalnym (tym samym co v, przed transformacjami rodzica):
 //     "+X", "-X", "+Y", "-Y", "+Z", "-Z" — np. ["+Y"] = tylko krawędź od strony +Y;
-//     [] albo "brak" = bez okleiny, "wszystkie" = wszystkie 4 krawędzie.
-//   Ściany prostopadłe do grubości (lica) są ignorowane.
+//   "wszystkie" = 4 krawędzie, "brak" albo [] = bez okleiny.
+//   Ściany prostopadłe do grubości (lica) są pomijane.
 // material — opcjonalna nazwa materiału (np. "MDF lakierowany"); formatki grupowane są osobno
 //   dla każdego materiału i grubości. undef = "płyta <grubość> mm".
 // nazwa — opcjonalny opis elementu (np. "bok korpusu"), trafia do kolumny "Elementy".
 module plyta(v, t, okleina, material, nazwa) {
     grubosc = min(v);
-    reszta = (grubosc == v[0]) ? [v[1],v[2]] : (grubosc == v[1]) ? [v[0],v[2]] : [v[0],v[1]];
-    echo("FORMATKA", max(reszta), min(reszta), grubosc, v, okleina, material, nazwa);
+    os_grub = v[0] == grubosc ? 0 : v[1] == grubosc ? 1 : 2;
+    osie = [for (k = [0 : 2]) if (k != os_grub) k];
+    os_dl = v[osie[0]] >= v[osie[1]] ? osie[0] : osie[1];   // oś długości formatki
+    os_sz = osie[0] == os_dl ? osie[1] : osie[0];            // oś szerokości formatki
+    sciany = okleina_sciany(okleina == undef ? (grubosc < 0.8 ? "brak" : "wszystkie") : okleina);
+    for (s = sciany) assert(len([for (d = OKLEINA_SCIANY) if (d == s) d]) == 1,
+                            str("plyta(): nieznana ściana okleiny ", s, " (dozwolone: ", OKLEINA_SCIANY, ", \"wszystkie\", \"brak\")"));
+    // krawędź o normalnej wzdłuż osi szerokości biegnie wzdłuż długości -> krawędź długa
+    okl_dl = len([for (s = sciany) if (okleina_os(s) == os_sz) s]);
+    okl_sz = len([for (s = sciany) if (okleina_os(s) == os_dl) s]);
+    echo("FORMATKA", v[os_dl], v[os_sz], grubosc, okl_dl, okl_sz, material, nazwa);
     translate(t == undef ? [0, 0, 0] : t) {
-        // union() z jednym cube() jest znacznikiem formatki w drzewie CSG (openscad -o x.csg),
-        // po którym skill odnajduje jej położenie w układzie świata — nie usuwać.
-        union() cube(v);
+        cube(v);
     }
 }
+
+OKLEINA_SCIANY = ["+X", "-X", "+Y", "-Y", "+Z", "-Z"];
+function okleina_sciany(o) =
+    o == "wszystkie" ? OKLEINA_SCIANY :
+    o == "brak" ? [] :
+    is_string(o) ? [o] : o;
+function okleina_os(s) = s[1] == "X" ? 0 : s[1] == "Y" ? 1 : s[1] == "Z" ? 2 : -1;
 
 // Front z podwójnym frezem w kształcie ramki (dekoracyjna bruzda ok. `ramka` cm od krawędzi,
 // dwie równoległe linie frezu w odstępie `odstep_frezow`). Parametry v/t jak w plyta():
