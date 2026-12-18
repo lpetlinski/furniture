@@ -40,7 +40,7 @@ def przedzialy(x0,x1,z_bottom,swiatla):
         out_.append((z,z+c)); z+=c
         if i<len(swiatla)-1: rect(x0,z,x1,z+T,P); z+=T
     return out_
-GL_KOL=40; GL_W=22.3   # głębokość boków: kolumna (drukarka 31 w środku), szafki wiszące (półki 20)
+GL_KOL=40; GL_W=32.3   # głębokość boków: kolumna (drukarka 31 w środku), szafki wiszące (półki 30)
 K1=[34.5,34.5,37.5,34.5]  # światła modułu 1: segr., segr., drukarka, segr.
 
 # ---------- otoczenie (nie produkt) ----------
@@ -128,7 +128,7 @@ PR(0,PODZ,GL_W,TOP,"none","#06c","4,3")                    # obrys szafek wiszą
 for y in (3,27): PR(y,0,y+1.5,NOZ,"#777")
 for z in (NOZ+3,140,250):
     out.append(f'<line x1="{PX(1)}" y1="{Y(z)}" x2="{PX(1)}" y2="{Y(z+18)}" stroke="#d33" stroke-width="2" marker-end="url(#a)"/>')
-PT(44,TOP-30,"szafki wiszące 22,3",9,"#06c"); PT(44,TOP-42,"(półki 20) — niebieski obrys",9,"#06c")
+PT(44,TOP-30,"szafki wiszące 32,3",9,"#06c"); PT(44,TOP-42,"(półki 30) — niebieski obrys",9,"#06c")
 PT(44,TOP-6,"bok 40 do ściany",9); PT(44,TOP-18,"zasłania szczelinę",9)
 PT(44,200,"HDF cofnięty 2 cm:",9); PT(44,188,"kanał powietrza",9); PT(44,176,"i kabli za plecami",9)
 PT(44,NOZ+4,"nóżki 10, przód",9); PT(44,NOZ-6,"bez osłony",9)

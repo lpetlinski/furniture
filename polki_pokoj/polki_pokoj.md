@@ -30,7 +30,7 @@ Status fazy: **zamknięta** (2026-12-17). Schemat poglądowy z wymiarami: [`spec
 8. Po pomiarze 134 cm szafka pod wnęką ma 78,5 szer. (0,5 luzu do biurka). Przegrody części wiszącej przesunięto na 133,5 i 210, więc wyszły trzy prawie równe przedziały.
 9. **Część wisząca jest podzielona na 3 osobne szafki (4a, 4b, 4c), każda z własnymi dwoma bokami.** Półki mają być przykręcone na stałe wkrętami przez boki. Przy wspólnej przegrodzie i półkach na tej samej wysokości po obu stronach wkręty z obu stron trafiałyby w to samo miejsce. Do tego jedną szafkę 231,5 × 114 trudno podnieść i zawiesić. Na stykach są teraz dwa boki obok siebie (3,6), tak samo jak przy kolumnie.
 10. **Zmiany z 2026-12-18:**
-    - **Szafki wiszące są płytsze:** półki mają 20 cm, a cała szafka 22,3 od ściany (2 cm kanału i HDF). Nad biurkiem mniej przytłaczają. Duże albumy (> 20 cm) się nie zmieszczą.
+    - **Szafki wiszące są płytsze od modułów stojących:** półki mają 30 cm, a cała szafka 32,3 od ściany (2 cm kanału i HDF), czyli jest cofnięta o ok. 9,5 względem frontów kolumny i szafki pod wnęką. (Najpierw ustalono półki 20; potem pogłębiono je do 30, żeby mieściły się większe albumy i pudła.)
     - **Drukarka jest w kolumnie, za drzwiczkami.** Inne miejsca odpadły: wnęka obok komputera ma tylko ok. 20 cm, nad komputerem zasłoniłaby porty, na istniejącej szafce jest za wąsko (ok. 38 cm), a szafka pod wnęką jest za płytka i za nisko. Żeby drukarka (31) zmieściła się za zamkniętymi drzwiczkami, kolumna ma boki 34 zamiast 32 (w środku 31,7). Trzeci przedział od dołu ma 37,5 w świetle (taca z kartkami 34). Pozostałe przedziały kolumny dolnej mają po 34,5. Kolumna ma teraz 6 przedziałów na segregatory zamiast 7.
     - **Szafka pod wnęką ma szufladę:** górny przedział (26,6) zamieniono na szufladę na prowadnicach.
     - **Szafka pod wnęką jest pogłębiona do 34**, tak samo jak kolumna, więc fronty wszystkich modułów stojących są w jednej linii.
@@ -49,11 +49,11 @@ Status fazy: **zamknięta** (2026-12-17). Schemat poglądowy z wymiarami: [`spec
 | Wnęka na komputer | 55–133,5 | 76,5–160 | komputer na blacie modułu 3, bez frontu | — |
 | Biurko (istniejące) | 134–248 | — | bez zabudowy po bokach | — |
 | Szafka (istniejąca) | ok. 249–287 | 0–60 | — | — |
-| 4a. Szafka wisząca nad wnęką, głęb. 22,3 | 55–133,5 | 160–274 | 4 × ok. 26,2: książki; 74,9 w świetle | otwarta |
-| 4b. Szafka wisząca nad biurkiem, głęb. 22,3 | 133,5–210 | 160–274 | 3 × ok. 35,6: pudła; 72,9 w świetle | otwarta |
-| 4c. Szafka wisząca nad biurkiem/szafką, głęb. 22,3 | 210–286,5 | 160–274 | 3 × ok. 35,6: pudła; 72,9 w świetle | otwarta |
+| 4a. Szafka wisząca nad wnęką, głęb. 32,3 | 55–133,5 | 160–274 | 4 × ok. 26,2: książki; 74,9 w świetle | otwarta |
+| 4b. Szafka wisząca nad biurkiem, głęb. 32,3 | 133,5–210 | 160–274 | 3 × ok. 35,6: pudła; 72,9 w świetle | otwarta |
+| 4c. Szafka wisząca nad biurkiem/szafką, głęb. 32,3 | 210–286,5 | 160–274 | 3 × ok. 35,6: pudła; 72,9 w świetle | otwarta |
 
-Szafki wiszące 4a, 4b i 4c to osobne korpusy, każdy ma własne boki, wieniec górny i dolny. Stykają się bokami (dwie płyty po 1,8) i są skręcone ze sobą. Półki 4b i 4c leżą w tych samych liniach co półki modułu 2. W 4a są książki na półkach 20 cm.
+Szafki wiszące 4a, 4b i 4c to osobne korpusy, każdy ma własne boki, wieniec górny i dolny. Stykają się bokami (dwie płyty po 1,8) i są skręcone ze sobą. Półki 4b i 4c leżą w tych samych liniach co półki modułu 2. W 4a są książki na półkach 30 cm.
 
 ### Linie poziome
 
@@ -77,17 +77,17 @@ Szafki wiszące 4a, 4b i 4c to osobne korpusy, każdy ma własne boki, wieniec g
 
 Ciepło z podłogi wchodzi pod meble przez otwarte nóżki, nagrzewa się za plecami mebla i musi uchodzić w górę. Dlatego między HDF tyłu a ścianą jest kanał 2 cm. Z przodu nie może go być widać.
 
-- **Boki do ściany, HDF cofnięty.** Ścianki boczne dochodzą do ściany. Głębokość boków: moduły stojące (1, 2, 3) 40, szafki wiszące 22,3. HDF jest wpuszczony 2 cm od tylnej krawędzi boków (we frezie w bokach albo na listewkach). Wieńce i półki kończą się na HDF.
+- **Boki do ściany, HDF cofnięty.** Ścianki boczne dochodzą do ściany. Głębokość boków: moduły stojące (1, 2, 3) 40, szafki wiszące 32,3. HDF jest wpuszczony 2 cm od tylnej krawędzi boków (we frezie w bokach albo na listewkach). Wieńce i półki kończą się na HDF.
   - Szczelinę z boku zasłaniają boki, więc ani z pokoju, ani z wnęki nie widać jej w żadnym widoku.
-  - Wnętrze od frontu do HDF: moduły stojące 37,7 (drukarka 31, z rozłożonym podajnikiem ok. 39; segregatory 28,5), szafki wiszące 20.
+  - Wnętrze od frontu do HDF: moduły stojące 37,7 (drukarka 31, z rozłożonym podajnikiem ok. 39; segregatory 28,5), szafki wiszące 30.
 - **Dołem:** wieńce dolne modułów 1 i 3 kończą się na HDF. Za nimi zostaje szczelina wlotowa 2 cm, niewidoczna, bo jest pod meblem, z tyłu, na wysokości nóżek.
 - **Górą kolumny (274):** kanał wychodzi szczeliną za wieńcem górnym, 1 cm pod sufitem. Patrząc z dołu nie da się jej zobaczyć.
 - **Za blatem modułu 3 (dno wnęki na 76,5)** to jedyne miejsce, gdzie szczelinę widać z góry.
   - Rozwiązanie: wyjmowana listwa maskująca z otworami lub szczelinami wentylacyjnymi albo z przepustami.
   - Ta sama szczelina służy jako pionowy kanał kablowy z wnęki w dół.
-- **Szafki wiszące 4a–4c:** boki 22,3 do ściany, wieniec dolny też dochodzi do ściany. Pod nimi nie jest potrzebny wlot powietrza, a dołem nie widać szczeliny.
+- **Szafki wiszące 4a–4c:** boki 32,3 do ściany, wieniec dolny też dochodzi do ściany. Pod nimi nie jest potrzebny wlot powietrza, a dołem nie widać szczeliny.
   - W kanale 2 cm za HDF jest listwa nośna (płyta 18 mm), przykręcona do ściany kotwami. Jest tam też poziomy kanał kablowy.
-- **Wynik:** lica od ściany: fronty modułów stojących 41,8, w jednej linii, a szafki wiszące 22,3, cofnięte o ok. 19,5.
+- **Wynik:** lica od ściany: fronty modułów stojących 41,8, w jednej linii, a szafki wiszące 32,3, cofnięte o ok. 9,5.
 
 ## 5. Konstrukcja i mocowanie
 
@@ -108,7 +108,7 @@ Ciepło z podłogi wchodzi pod meble przez otwarte nóżki, nagrzewa się za ple
 - **Kable:** przepust z wnęki do kanału za HDF i poziomy kanał w szczelinie 2 cm za szafkami 4a–4c.
 - **Formatki:**
   - Najdłuższa płyta korpusu to bok modułu 1, 148,2. Wieńce szafek wiszących mają 74,9 i 72,9, więc pojedynczą płytę łatwo przenieść i zamontować.
-  - Boki: moduł 1 148,2 × 40, moduł 2 112,2 × 40, moduł 3 62,9 × 40, szafki 4a–4c 114 × 22,3.
+  - Boki: moduł 1 148,2 × 40, moduł 2 112,2 × 40, moduł 3 62,9 × 40, szafki 4a–4c 114 × 32,3.
   - Listwa nośna ok. 231 też mieści się w arkuszu 280.
   - Największe drzwiczki: moduł 2, 52 × 114.
   - Blenda: 264 × 3.

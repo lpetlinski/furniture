@@ -72,3 +72,9 @@ W modelu dodano moduł `blenda()` (korpus), a `szuflada_skrzynka(z0, wys)` jest 
 ### 2026-12-18 (7)
 
 Na prośbę użytkownika scalono `main` do gałęzi zadania przed wypchnięciem: przyszła szafa w wiatrołapie i skill `szkic-mebla`. Konflikt był tylko w `.ai/lessons.md`; zostały wpisy z obu stron. Według nowej zasady z `AGENTS.md` dodano `polki_pokoj/spec/szkic.html`. `preview.png` wygenerowano ponownie skryptem skilla (`szkic_mebla.py polki_pokoj --preview`). Do zrobienia: faza 3 (`formatki.md`).
+
+### 2026-12-18 (8)
+- Szafki wiszące 4a–4c pogłębione: półki 30 (było 20), boki 32,3 od ściany (`GL_W = 30 + SZCZ + TB`); cofnięcie względem frontów stojących ok. 9,5.
+- Zaktualizowane: spec, `spec/szkic.py` + `szkic.html` + `preview.png`, model, komplet renderów 01–36.
+- Formatki z echo: boki 114×32,3 (6), wieńce dolne 74,9/72,9×32,3, półki i wieńce górne ×30; openscad bez WARN/ERROR.
+- Do zrobienia: faza 3 (`formatki.md`).
