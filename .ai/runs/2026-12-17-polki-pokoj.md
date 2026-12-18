@@ -43,3 +43,12 @@ Poprawka od użytkownika: w szafkach wiszących 4a–4c wieńce dolny i górny s
 ### 2026-12-18 (2)
 
 Poprawka wizualna od użytkownika: w kolumnie wieniec górny modułu 1 i wieniec dolny modułu 2 są teraz wpuszczone między boki, więc boki kolumny tworzą ciągłą linię przez podział na 160. Boki mają teraz 148,2 i 112,2, wieńce na styku 50,9. `korpus()` dostał parametry `dol_miedzy` i `gora_miedzy` (`wiszacy` włącza oba). Rzuty wyrenderowane ponownie, spec uzupełniona. Do zrobienia: przegląd, faza 3.
+
+### 2026-12-18 (3)
+
+Zmiany od użytkownika:
+- Szafki wiszące mają półki 20 (boki 22,3 od ściany).
+- Szafka pod wnęką: górny przedział (26,6) zamieniono na szufladę (prowadnice 25, skrzynka z płyty 16 mm).
+- Drukarka (42,5 × 16/34 × 31/41) stoi w kolumnie za drzwiczkami. Decyzja użytkownika z 3 wariantów; pozostałe miejsca odpadły z powodu szerokości lub portów PC. Kolumna ma przez to boki 34 (w środku 31,7). Przedziały modułu 1: 34,5 / 34,5 / 37,5 (drukarka) / 34,5.
+
+Zaktualizowano kolejno spec (pkt 2.10, tabele, sekcje 4–5), `spec/szkic.py` i `preview.png`, a potem model: parametr `gl` w `korpus()`, `polki_swiatla()` z `assert` sumy, fronty szuflady, drukarka w otoczeniu. Formatki sprawdzono w echo, rzuty wyrenderowano ponownie. Do zrobienia: przegląd, faza 3.

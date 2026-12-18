@@ -32,6 +32,15 @@ def shelves(x0,x1,z_bottom,z_top,n):
         out_.append((z,z+clear)); z+=clear
         if i<n-1: rect(x0,z,x1,z+T,P); z+=T
     return out_
+def przedzialy(x0,x1,z_bottom,swiatla):
+    """przedziały o zadanych światłach nad wieńcem dolnym (z_bottom); rysuje półki, zwraca (z0,z1) świateł."""
+    z=z_bottom+T; out_=[]
+    for i,c in enumerate(swiatla):
+        out_.append((z,z+c)); z+=c
+        if i<len(swiatla)-1: rect(x0,z,x1,z+T,P); z+=T
+    return out_
+GL_KOL=34; GL_W=22.3   # głębokość boków: kolumna (drukarka 31 w środku), szafki wiszące (półki 20)
+K1=[34.5,34.5,37.5,34.5]  # światła modułu 1: segr., segr., drukarka, segr.
 
 # ---------- otoczenie (nie produkt) ----------
 rect(0,0,W,H,"#f4f4f4","#999",1,"6,4")
@@ -48,8 +57,13 @@ rect(63,76.5,113,121.5,"#9db4d0","#335",1); text(88,100,"PC 50×45",10); text(88
 legs(L0,55)
 for a,b in [(L0,L0+T),(55-T,55)]: rect(a,NOZ,b,PODZ,P)
 rect(L0+T,NOZ,55-T,NOZ+T,P); rect(L0+T,PODZ-T,55-T,PODZ,P)
-k1=shelves(L0+T,55-T,NOZ,PODZ,4)
-for z0,z1 in k1: text(27.75,(z0+z1)/2-3,f"segr. {z1-z0:.1f}",9)
+k1=przedzialy(L0+T,55-T,NOZ,K1)
+for i,(z0,z1) in enumerate(k1):
+    if i==2:
+        rect(27.75-21.25,z0,27.75+21.25,z0+16,"#9db4d0","#335",1)                 # drukarka 42,5 × 16
+        rect(27.75-10,z0+16,27.75+10,z0+34,"#fff","#335",1,"3,2",0.6)           # taca z papierem (do 34)
+        text(27.75,z0+5,f"drukarka {z1-z0:.1f}",9)
+    else: text(27.75,(z0+z1)/2-3,f"segr. {z1-z0:.1f}",9)
 zd=k1[1][1]+T/2  # styk drzwiczek na osi półki
 door(L0,NOZ+0.2,55,zd-0.15,"L"); door(L0,zd+0.15,55,PODZ-0.2,"L")
 # ---------- moduł 2: kolumna górna (segregatory, drzwiczki) ----------
@@ -64,9 +78,12 @@ for a,b in [(55,55+T),(WNEKA_P-T,WNEKA_P)]: rect(a,NOZ,b,76.5,P)
 rect(55+T,NOZ,WNEKA_P-T,NOZ+T,P); rect(55,76.5-T,WNEKA_P,76.5,P)
 zs=k1[0][1]   # półka w linii z kolumną
 rect(55+T,zs,WNEKA_P-T,zs+T,P)
-text(94.25,(NOZ+T+zs)/2-3,f"segr. {zs-NOZ-T:.1f}",9); text(94.25,(zs+T+76.5-T)/2-3,f"pudełka {76.5-T-zs-T:.1f}",9)
-mid=(55+WNEKA_P)/2
-door(55,NOZ+0.2,mid-0.15,76.5-T-0.2,"P"); door(mid+0.15,NOZ+0.2,WNEKA_P,76.5-T-0.2,"L")
+text(94.25,(NOZ+T+zs)/2-3,f"segr. {zs-NOZ-T:.1f}",9)
+mid=(55+WNEKA_P)/2; zsz=zs+T/2   # styk drzwiczek i frontu szuflady na osi półki
+door(55,NOZ+0.2,mid-0.15,zsz-0.15,"P"); door(mid+0.15,NOZ+0.2,WNEKA_P,zsz-0.15,"L")
+rect(55.15,zsz+0.15,WNEKA_P-0.15,76.5-T-0.15,"#c9a86a","#5a4220",1.2,op=0.55)     # front szuflady
+out.append(f'<line x1="{X(mid-8):.1f}" y1="{Y(70):.1f}" x2="{X(mid+8):.1f}" y2="{Y(70):.1f}" stroke="#222" stroke-width="3"/>')
+text(94.25,(zsz+76.5-T)/2-5,f"szuflada {76.5-T-zs-T:.1f}",9)
 # ---------- moduły 4a/4b/4c: trzy osobne szafki wiszące 160–274 ----------
 # każda ma własne dwa boki (półki przykręcane wkrętami przez własny bok)
 def wiszaca(x0,x1,n,opis,nazwa):
@@ -100,19 +117,22 @@ def PT(y,z,t,size=10,color="#222",anchor="start"):
 PR(-4,0,0,H,"#bbb","#999")
 PT(0,H+20,"przekrój boczny kolumny (ściana po lewej)",11)
 PR(0,0,34,0.01,"#000")
-PR(0,NOZ,32,TOP,"#f3e6cc","#999",None,0.6)                 # obrys boku (do ściany)
+PR(0,NOZ,GL_KOL,TOP,"#f3e6cc","#999",None,0.6)             # obrys boku (do ściany)
 PR(2,NOZ,2.3,TOP,"#6a4","#363")                            # HDF cofnięty 2 cm
 for z in [NOZ, PODZ-T, PODZ, TOP-T]+[z1 for _,z1 in k1[:-1]]+[z1 for _,z1 in k2[:-1]]:
-    PR(2.3,z,32,z+T,P)
-PR(32,NOZ,33.8,PODZ,"#c9a86a","#5a4220"); PR(32,PODZ,33.8,TOP,"#c9a86a","#5a4220")
+    PR(2.3,z,GL_KOL,z+T,P)
+PR(2.3,k1[2][0],33.3,k1[2][0]+16,"#9db4d0","#335")         # drukarka 31 głęb.
+PR(GL_KOL,NOZ,GL_KOL+T,PODZ,"#c9a86a","#5a4220"); PR(GL_KOL,PODZ,GL_KOL+T,TOP,"#c9a86a","#5a4220")
+PR(0,PODZ,GL_W,TOP,"none","#06c","4,3")                    # obrys szafek wiszących (za kolumną)
 for y in (3,27): PR(y,0,y+1.5,NOZ,"#777")
 for z in (NOZ+3,140,250):
     out.append(f'<line x1="{PX(1)}" y1="{Y(z)}" x2="{PX(1)}" y2="{Y(z+18)}" stroke="#d33" stroke-width="2" marker-end="url(#a)"/>')
-PT(36,TOP-6,"bok 32 do ściany",9); PT(36,TOP-18,"zasłania szczelinę",9)
-PT(36,200,"HDF cofnięty 2 cm:",9); PT(36,188,"kanał powietrza",9); PT(36,176,"i kabli za plecami",9)
-PT(36,NOZ+4,"nóżki 10, przód",9); PT(36,NOZ-6,"bez osłony",9)
-PT(36,PODZ+3,"drzwi 1,8",9)
-PT(0,-12,"0",9,"#c00"); PT(32,-12,"32",9,"#c00","middle"); PT(33.8,-24,"33,8",9,"#c00","middle")
+PT(38,TOP-30,"szafki wiszące 22,3",9,"#06c"); PT(38,TOP-42,"(półki 20) — niebieski obrys",9,"#06c")
+PT(38,TOP-6,"bok 34 do ściany",9); PT(38,TOP-18,"zasłania szczelinę",9)
+PT(38,200,"HDF cofnięty 2 cm:",9); PT(38,188,"kanał powietrza",9); PT(38,176,"i kabli za plecami",9)
+PT(38,NOZ+4,"nóżki 10, przód",9); PT(38,NOZ-6,"bez osłony",9)
+PT(38,PODZ+3,"drzwi 1,8",9); PT(38,k1[2][0]+5,"drukarka 31 w 31,7",9)
+PT(0,-12,"0",9,"#c00"); PT(GL_KOL,-12,"34",9,"#c00","middle"); PT(GL_KOL+T,-24,"35,8",9,"#c00","middle")
 
 out.append(f'<text x="{M}" y="24" font-size="16" font-weight="bold" font-family="DejaVu Sans">Półki w pokoju – widok z przodu i przekrój boczny kolumny (wymiary w cm)</text>')
 out.append(f'<text x="{M}" y="42" font-size="10" fill="#666" font-family="DejaVu Sans">szare/przerywane = otoczenie (nie produkt) · brązowe = płyta 18 mm · drzwiczki z uchwytem · zielone = HDF</text>')
@@ -122,7 +142,7 @@ svg=(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox=
      +"".join(out)+'</svg>')
 html=f'''<!doctype html><html lang="pl"><meta charset="utf-8"><title>Półki w pokoju – szkic roboczy</title>
 <body style="font-family:sans-serif;background:#fff;margin:20px">
-<h2>Półki w pokoju: szkic roboczy v4</h2>
+<h2>Półki w pokoju: szkic roboczy v5</h2>
 <p>Widok z przodu i przekrój boczny kolumny, wymiary w cm. Szare i przerywane linie to otoczenie, nie produkt. Kolor brązowy to płyta 18 mm, ciemniejsze prostokąty z uchwytem to drzwiczki, zielony to HDF.
 Moduły: (1) kolumna dolna 10–160, (2) kolumna górna 160–274, (3) szafka pod wnęką 10–76,5, (4a, 4b, 4c) trzy szafki wiszące 55–286,5 × 160–274.</p>{svg}</body></html>'''
 open(sys.argv[1],"w").write(svg if sys.argv[1].endswith(".svg") else html)

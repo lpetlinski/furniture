@@ -14,7 +14,7 @@ use <../libs/plyta.scad>
 //
 // Tył: ODSTĘPSTWO od reguły 7 z AGENTS.md (świadome, uzgodnione w specyfikacji, sekcja 4).
 // Z powodu ogrzewania podłogowego za meblem jest kanał powietrza SZCZ=2 cm: boki dochodzą do ściany
-// (głębokość GL=32), HDF jest wpuszczony we frez w bokach 2 cm od ściany, a wieńce i półki kończą
+// (głębokość boków GL_* — patrz niżej), HDF jest wpuszczony we frez w bokach 2 cm od ściany, a wieńce i półki kończą
 // się na HDF (nie ma zakładki HDF na zewnątrz korpusu).
 
 // === Wymiary ===
@@ -24,9 +24,11 @@ T = 1.8;            // płyta korpusowa i fronty 18 mm
 TB = 0.3;           // HDF 3 mm
 FREZ = 0.8;         // głębokość frezu w boku na HDF
 SZCZ = 2;           // kanał powietrza/kabli między ścianą a HDF
-GL = 32;            // głębokość boków (do ściany)
+GL = 32;            // głębokość boków szafki pod wnęką (do ściany)
+GL_KOL = 34;        // głębokość boków kolumny (moduły 1, 2): w środku 31,7 — mieści drukarkę 31 za drzwiczkami
+GL_W = 20 + SZCZ + TB; // głębokość boków szafek wiszących: półki 20 + kanał + HDF = 22,3
 Y_KORP = SZCZ + TB; // od tej głębokości zaczynają się wieńce i półki (przed HDF)
-D_POL = GL - Y_KORP; // głębokość wieńców i półek (29,7)
+function d_pol(gl) = gl - Y_KORP; // głębokość wieńców i półek przy bokach o głębokości gl
 SZCZ_FR = 0.3;      // szczelina między frontami / na obwodzie (po 0,15 z każdej strony)
 
 NOZ = 10;           // wysokość nóżek (otwarte, bez cokołu)
@@ -54,6 +56,14 @@ function szer(r) = r[1] - r[0];
 // z-bottomy n-1 półek dzielących przestrzeń między wieńcami [z0, z1] na n równych przedziałów w świetle
 function swiatlo(z0, z1, n) = (z1 - z0 - (n + 1) * T) / n;
 function polki(z0, z1, n) = [for (i = [1 : n - 1]) z0 + T + i * swiatlo(z0, z1, n) + (i - 1) * T];
+// z-doły półek dla zadanej listy świateł przedziałów (od dołu), nad wieńcem dolnym od z0
+function polki_swiatla(z0, sw) = [for (i = [1 : len(sw) - 1]) z0 + T + sum_do(sw, i) + (i - 1) * T];
+function sum_do(v, n) = n == 0 ? 0 : v[n - 1] + sum_do(v, n - 1);
+
+// Moduł 1: światła przedziałów od dołu — segregatory, segregatory, drukarka (taca z kartkami 34), segregatory
+SW_KOL1 = [34.5, 34.5, 37.5, 34.5];
+POLKI_KOL1 = polki_swiatla(NOZ, SW_KOL1);
+assert(abs(POLKI_KOL1[2] + T + SW_KOL1[3] + T - PODZ) < 0.01, "światła modułu 1 nie sumują się do wysokości modułu");
 
 // === Scena ===
 if (POKAZ_OTOCZENIE) otoczenie();
@@ -93,6 +103,8 @@ module otoczenie() {
         // istniejąca szafka 38 × 60 (x_spec 249–287)
         translate([xm(287), 0, 0]) cube([38, 40, 60]);
     }
+    // drukarka 42,5 × 31 × 16 (taca z kartkami do 34) — w przedziale 3 kolumny, za drzwiczkami
+    color([0.4, 0.55, 0.8, 0.6]) translate([xm((KOL[0] + KOL[1]) / 2 + 21.25), Y_KORP, POLKI_KOL1[1] + T]) cube([42.5, 31, 16]);
     // komputer 50 (wzdłuż ściany) × 19 (w głąb) × 45, na blacie modułu 3, 8 cm od lewej ścianki wnęki
     color([0.4, 0.55, 0.8, 0.6]) translate([xm(113), 8, BLAT]) cube([50, 19, 45]);
 }
@@ -106,7 +118,8 @@ module otoczenie() {
 //   w szafkach wiszących oba zawsze; w kolumnie na styku modułów 1 i 2 (ze względów wizualnych —
 //   boki kolumny tworzą ciągłą linię na wysokości podziału, nośność się nie zmienia, bo ciężar
 //   modułu 2 i tak schodzi przez boki modułu 1 na jego wieniec dolny)
-// gl_gory — głębokość wieńca górnego od frontu (domyślnie D_POL — kończy się na HDF)
+// gl      — głębokość boków (od ściany)
+// gl_gory — głębokość wieńca górnego od frontu (domyślnie d_pol(gl) — kończy się na HDF)
 //
 // Konstrukcja zależy od tego, gdzie idzie ciężar (AGENTS.md pkt 7):
 //  - stojący: wieńce na całą szerokość; boki stoją NA wieńcu dolnym, wieniec górny leży na bokach —
@@ -117,7 +130,9 @@ module otoczenie() {
 //
 // Checklista skrzynki (AGENTS.md pkt 10): wieniec dolny ✓, 2 boki ✓, wieniec górny ✓, tył HDF ✓,
 // przód = drzwiczki w modułach 1, 2, 3 (osobne moduły frontów) albo otwarty (szafki wiszące 4a–4c).
-module korpus(r, z0, z1, z_polek, wiszacy = false, dol_miedzy = false, gora_miedzy = false, gl_gory = D_POL) {
+module korpus(r, z0, z1, z_polek, gl = GL, wiszacy = false, dol_miedzy = false, gora_miedzy = false, gl_gory = undef) {
+    dp = d_pol(gl);
+    glg = gl_gory == undef ? dp : gl_gory;
     x0 = x0m(r);
     s = szer(r);
     dm = wiszacy || dol_miedzy;
@@ -131,43 +146,43 @@ module korpus(r, z0, z1, z_polek, wiszacy = false, dol_miedzy = false, gora_mied
 
     // wieniec dolny
     if (wiszacy)
-        plyta([sw(dm), GL, T], [xw(dm), 0, z0]);        // do ściany
+        plyta([sw(dm), gl, T], [xw(dm), 0, z0]);        // do ściany
     else
-        plyta([sw(dm), D_POL, T], [xw(dm), Y_KORP, z0]); // za nim szczelina wlotowa 2,3 cm
+        plyta([sw(dm), dp, T], [xw(dm), Y_KORP, z0]); // za nim szczelina wlotowa 2,3 cm
     // wieniec górny
-    plyta([sw(gm), gl_gory, T], [xw(gm), GL - gl_gory, z1 - T]);
-    // boki — do ściany (Y=0..GL), zasłaniają kanał za HDF; w wiszących wycięcie na listwę nośną
+    plyta([sw(gm), glg, T], [xw(gm), gl - glg, z1 - T]);
+    // boki — do ściany (Y=0..gl), zasłaniają kanał za HDF; w wiszących wycięcie na listwę nośną
     for (xb = [x0, x0 + s - T]) {
         if (wiszacy)
             difference() {
-                plyta([T, GL, h_bok], [xb, 0, z_bok]);
+                plyta([T, gl, h_bok], [xb, 0, z_bok]);
                 translate([xb - 0.1, -0.1, Z_LISTWY]) cube([T + 0.2, SZCZ + 0.1, H_LISTWY + 0.1]);
             }
         else
-            plyta([T, GL, h_bok], [xb, 0, z_bok]);
+            plyta([T, gl, h_bok], [xb, 0, z_bok]);
     }
     // tył HDF — we frezie w bokach, SZCZ od ściany (przybity do tylnych krawędzi wieńców);
     // w wiszących stoi na wieńcu dolnym, który dochodzi do ściany
     z_hdf0 = wiszacy ? z0 + T : z0;
     plyta([s - 2*T + 2*FREZ, TB, z1 - z_hdf0], [x0 + T - FREZ, SZCZ, z_hdf0]);
     // półki — stałe, przykręcane przez boki
-    for (zp = z_polek) plyta([s - 2*T, D_POL, T], [x0 + T, Y_KORP, zp]);
+    for (zp = z_polek) plyta([s - 2*T, dp, T], [x0 + T, Y_KORP, zp]);
 }
 
-// === Moduł 1: kolumna dolna (segregatory, 4 przedziały, drzwiczki) ===
+// === Moduł 1: kolumna dolna (3 przedziały na segregatory + przedział na drukarkę, drzwiczki) ===
 module kolumna_dolna_korpus() {
-    korpus(KOL, NOZ, PODZ, polki(NOZ, PODZ, 4), gora_miedzy = true);   // wieniec górny między bokami (styk z modułem 2)
+    korpus(KOL, NOZ, PODZ, POLKI_KOL1, gl = GL_KOL, gora_miedzy = true);   // wieniec górny między bokami (styk z modułem 2)
 }
 
 // === Moduł 2: kolumna górna (stoi na module 1; segregatory, 3 przedziały, drzwiczki) ===
 module kolumna_gorna_korpus() {
-    korpus(KOL, PODZ, TOP, polki(PODZ, TOP, 3), dol_miedzy = true);    // wieniec dolny między bokami (styk z modułem 1)
+    korpus(KOL, PODZ, TOP, polki(PODZ, TOP, 3), gl = GL_KOL, dol_miedzy = true);    // wieniec dolny między bokami (styk z modułem 1)
 }
 
-// === Moduł 3: szafka pod wnęką (segregatory + pudełka, drzwiczki); wieniec górny = blat wnęki ===
+// === Moduł 3: szafka pod wnęką (segregatory za drzwiczkami + szuflada); wieniec górny = blat wnęki ===
 module szafka_pod_wneka_korpus() {
     // półka w linii z pierwszą półką kolumny
-    korpus(SZ3, NOZ, BLAT, [polki(NOZ, PODZ, 4)[0]], gl_gory = D_POL + T);  // blat wysunięty do lica drzwiczek
+    korpus(SZ3, NOZ, BLAT, [POLKI_KOL1[0]], gl_gory = d_pol(GL) + T);  // blat wysunięty do lica frontów
     listwa_maskujaca_wneki();
 }
 
@@ -181,9 +196,9 @@ module listwa_maskujaca_wneki() {
 
 // === Moduły 4a–4c: trzy osobne szafki wiszące (otwarte) + wspólna listwa nośna ===
 module szafki_wiszace_korpus() {
-    korpus(W4A, PODZ, TOP, polki(PODZ, TOP, 4), wiszacy = true);
-    korpus(W4B, PODZ, TOP, polki(PODZ, TOP, 3), wiszacy = true);
-    korpus(W4C, PODZ, TOP, polki(PODZ, TOP, 3), wiszacy = true);
+    korpus(W4A, PODZ, TOP, polki(PODZ, TOP, 4), gl = GL_W, wiszacy = true);
+    korpus(W4B, PODZ, TOP, polki(PODZ, TOP, 3), gl = GL_W, wiszacy = true);
+    korpus(W4C, PODZ, TOP, polki(PODZ, TOP, 3), gl = GL_W, wiszacy = true);
     // wspólna listwa nośna na ścianie (kotwy chemiczne co 40–50 cm), przechodzi przez wycięcia w bokach
     plyta([W4C[1] - W4A[0], T, H_LISTWY], [xm(W4C[1]), 0, Z_LISTWY]);
     // wewnętrzne listwy montażowe (przed HDF, pod wieńcem górnym) — przez nie i HDF szafka jest
@@ -194,31 +209,54 @@ module szafki_wiszace_korpus() {
 
 // === Nóżki regulowane 10 cm pod modułami 1 i 3 (nie formatki) ===
 module nozki() {
-    for (r = [KOL, SZ3])
-        for (xs = [r[0] + 4, r[1] - 4], y = [Y_KORP + 3, GL - 4])
+    for (m = [[KOL, GL_KOL], [SZ3, GL]])
+        for (xs = [m[0][0] + 4, m[0][1] - 4], y = [Y_KORP + 3, m[1] - 4])
             translate([xm(xs), y, 0]) cylinder(h = NOZ, r = 1.5, $fn = 24);
 }
 
-// === Fronty (drzwiczki nakładane 18 mm, lico na Y = GL..GL+T) ===
+// === Fronty (drzwiczki i front szuflady nakładane 18 mm, lico na Y = gl..gl+T danego modułu) ===
 
 // drzwiczki na zakres x_spec [a,b] i wysokość [z0,z1], ze szczeliną SZCZ_FR/2 na obwodzie
-module drzwiczki(a, b, z0, z1) {
+module drzwiczki(a, b, z0, z1, gl = GL) {
     s = SZCZ_FR / 2;
-    plyta([b - a - 2*s, T, z1 - z0 - 2*s], [xm(b) + s, GL, z0 + s]);
+    plyta([b - a - 2*s, T, z1 - z0 - 2*s], [xm(b) + s, gl, z0 + s]);
 }
 
 module kolumna_fronty() {
-    // moduł 1: dwoje drzwiczek, styk na osi drugiej półki (ok. 85); zawiasy po lewej (od ściany)
-    z_styk = polki(NOZ, PODZ, 4)[1] + T/2;
-    drzwiczki(KOL[0], KOL[1], NOZ, z_styk);
-    drzwiczki(KOL[0], KOL[1], z_styk, PODZ);
+    // moduł 1: dwoje drzwiczek, styk na osi drugiej półki (ok. 83,5); drukarka za górnymi; zawiasy po lewej (od ściany)
+    z_styk = POLKI_KOL1[1] + T/2;
+    drzwiczki(KOL[0], KOL[1], NOZ, z_styk, GL_KOL);
+    drzwiczki(KOL[0], KOL[1], z_styk, PODZ, GL_KOL);
     // moduł 2: jedne drzwiczki na całą wysokość
-    drzwiczki(KOL[0], KOL[1], PODZ, TOP);
+    drzwiczki(KOL[0], KOL[1], PODZ, TOP, GL_KOL);
 }
 
 module szafka_pod_wneka_fronty() {
-    // dwoje drzwiczek pod blatem (blat wysunięty do lica drzwiczek)
+    // styk drzwiczek i frontu szuflady na osi półki (w linii z pierwszą półką kolumny)
+    z_styk = POLKI_KOL1[0] + T/2;
     srodek = (SZ3[0] + SZ3[1]) / 2;
-    drzwiczki(SZ3[0], srodek, NOZ, BLAT - T);
-    drzwiczki(srodek, SZ3[1], NOZ, BLAT - T);
+    // dwoje drzwiczek do przedziału na segregatory
+    drzwiczki(SZ3[0], srodek, NOZ, z_styk);
+    drzwiczki(srodek, SZ3[1], NOZ, z_styk);
+    // front szuflady na całą szerokość, pod blatem (blat wysunięty do lica frontów)
+    drzwiczki(SZ3[0], SZ3[1], z_styk, BLAT - T);
+    szuflada_skrzynka();
+}
+
+// Skrzynka szuflady (rusza się z frontem, więc należy do frontów): płyta 16 mm, dno HDF 3 mm,
+// prowadnice kulkowe pełnego wysuwu 25 cm (luz 1,3 cm na stronę).
+module szuflada_skrzynka() {
+    t16 = 1.6;
+    luz_prow = 1.3;
+    gl = 25;
+    wys = 20;
+    sz = szer(SZ3) - 2*T - 2*luz_prow;     // szerokość zewnętrzna skrzynki
+    x0 = x0m(SZ3) + T + luz_prow;
+    y0 = GL - gl;                           // tył skrzynki; przód przy licu korpusu (GL)
+    z0 = POLKI_KOL1[0] + T + 1.5;           // 1,5 cm nad półką
+    plyta([t16, gl, wys], [x0, y0, z0]);                    // bok
+    plyta([t16, gl, wys], [x0 + sz - t16, y0, z0]);         // bok
+    plyta([sz - 2*t16, t16, wys], [x0 + t16, y0, z0]);      // tył
+    plyta([sz - 2*t16, t16, wys], [x0 + t16, GL - t16, z0]); // przód wewnętrzny (do niego mocowany front)
+    plyta([sz, gl, TB], [x0, y0, z0 - TB]);                 // dno HDF
 }
