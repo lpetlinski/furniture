@@ -39,3 +39,7 @@ Rzuty: skill render-mebla zdefiniował kamery w `polki_pokoj/render.txt` i wyren
 ### 2026-12-18
 
 Poprawka od użytkownika: w szafkach wiszących 4a–4c wieńce dolny i górny są teraz wpuszczone między boki i przykręcone do nich, a boki mają pełną wysokość 114. Mocowanie jest na bokach i to one niosą ciężar. W modułach stojących zostaje jak było: boki na wieńcu dolnym. `korpus()` ma parametr `wiszacy` zamiast `dno_do_sciany` i `wyciecie_listwy`. Formatki sprawdzone w echo: 6 boków 114 × 32, wieńce 74,9 i 72,9. Rzuty wyrenderowane ponownie. Reguła 7 w AGENTS.md uzupełniona o szafki wiszące, dodano wniosek. Do zrobienia: przegląd rzutów, faza 3.
+
+### 2026-12-18 (2)
+
+Poprawka wizualna od użytkownika: w kolumnie wieniec górny modułu 1 i wieniec dolny modułu 2 są teraz wpuszczone między boki, więc boki kolumny tworzą ciągłą linię przez podział na 160. Boki mają teraz 148,2 i 112,2, wieńce na styku 50,9. `korpus()` dostał parametry `dol_miedzy` i `gora_miedzy` (`wiszacy` włącza oba). Rzuty wyrenderowane ponownie, spec uzupełniona. Do zrobienia: przegląd, faza 3.

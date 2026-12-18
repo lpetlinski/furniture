@@ -102,6 +102,10 @@ module otoczenie() {
 // z0, z1  — dół i góra korpusu (wieniec dolny od z0, wieniec górny kończy się na z1)
 // z_polek — lista z-dołów półek
 // wiszacy — szafka wisząca (4a–4c): inna konstrukcja niż stojąca, patrz niżej
+// dol_miedzy / gora_miedzy — wieniec dolny / górny wpuszczony między boki (zamiast na całą szerokość);
+//   w szafkach wiszących oba zawsze; w kolumnie na styku modułów 1 i 2 (ze względów wizualnych —
+//   boki kolumny tworzą ciągłą linię na wysokości podziału, nośność się nie zmienia, bo ciężar
+//   modułu 2 i tak schodzi przez boki modułu 1 na jego wieniec dolny)
 // gl_gory — głębokość wieńca górnego od frontu (domyślnie D_POL — kończy się na HDF)
 //
 // Konstrukcja zależy od tego, gdzie idzie ciężar (AGENTS.md pkt 7):
@@ -113,23 +117,25 @@ module otoczenie() {
 //
 // Checklista skrzynki (AGENTS.md pkt 10): wieniec dolny ✓, 2 boki ✓, wieniec górny ✓, tył HDF ✓,
 // przód = drzwiczki w modułach 1, 2, 3 (osobne moduły frontów) albo otwarty (szafki wiszące 4a–4c).
-module korpus(r, z0, z1, z_polek, wiszacy = false, gl_gory = D_POL) {
+module korpus(r, z0, z1, z_polek, wiszacy = false, dol_miedzy = false, gora_miedzy = false, gl_gory = D_POL) {
     x0 = x0m(r);
     s = szer(r);
-    // boki: stojący — między wieńcami; wiszący — na całą wysokość
-    z_bok = wiszacy ? z0 : z0 + T;
-    h_bok = wiszacy ? z1 - z0 : z1 - z0 - 2*T;
-    // wieńce: stojący — na całą szerokość; wiszący — między bokami
-    x_w = wiszacy ? x0 + T : x0;
-    s_w = wiszacy ? s - 2*T : s;
+    dm = wiszacy || dol_miedzy;
+    gm = wiszacy || gora_miedzy;
+    // boki: na wieńcu dolnym / pod wieńcem górnym, chyba że dany wieniec jest między bokami
+    z_bok = dm ? z0 : z0 + T;
+    h_bok = (gm ? z1 : z1 - T) - z_bok;
+    // wieńce: na całą szerokość albo między bokami
+    function xw(m) = m ? x0 + T : x0;
+    function sw(m) = m ? s - 2*T : s;
 
     // wieniec dolny
     if (wiszacy)
-        plyta([s_w, GL, T], [x_w, 0, z0]);        // do ściany
+        plyta([sw(dm), GL, T], [xw(dm), 0, z0]);        // do ściany
     else
-        plyta([s_w, D_POL, T], [x_w, Y_KORP, z0]); // za nim szczelina wlotowa 2,3 cm
+        plyta([sw(dm), D_POL, T], [xw(dm), Y_KORP, z0]); // za nim szczelina wlotowa 2,3 cm
     // wieniec górny
-    plyta([s_w, gl_gory, T], [x_w, GL - gl_gory, z1 - T]);
+    plyta([sw(gm), gl_gory, T], [xw(gm), GL - gl_gory, z1 - T]);
     // boki — do ściany (Y=0..GL), zasłaniają kanał za HDF; w wiszących wycięcie na listwę nośną
     for (xb = [x0, x0 + s - T]) {
         if (wiszacy)
@@ -150,12 +156,12 @@ module korpus(r, z0, z1, z_polek, wiszacy = false, gl_gory = D_POL) {
 
 // === Moduł 1: kolumna dolna (segregatory, 4 przedziały, drzwiczki) ===
 module kolumna_dolna_korpus() {
-    korpus(KOL, NOZ, PODZ, polki(NOZ, PODZ, 4));
+    korpus(KOL, NOZ, PODZ, polki(NOZ, PODZ, 4), gora_miedzy = true);   // wieniec górny między bokami (styk z modułem 2)
 }
 
 // === Moduł 2: kolumna górna (stoi na module 1; segregatory, 3 przedziały, drzwiczki) ===
 module kolumna_gorna_korpus() {
-    korpus(KOL, PODZ, TOP, polki(PODZ, TOP, 3));
+    korpus(KOL, PODZ, TOP, polki(PODZ, TOP, 3), dol_miedzy = true);    // wieniec dolny między bokami (styk z modułem 1)
 }
 
 // === Moduł 3: szafka pod wnęką (segregatory + pudełka, drzwiczki); wieniec górny = blat wnęki ===

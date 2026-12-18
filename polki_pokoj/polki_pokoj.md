@@ -83,6 +83,7 @@ Ciepło z podłogi wchodzi pod meble przez otwarte nóżki, nagrzewa się za ple
 - **Materiały:** korpusy z płyty 18 mm, tył HDF 3 mm (wpuszczony, patrz sekcja 4). Drzwiczki 18 mm, nakładane.
 - **Moduły stojące (1, 3):** każdy jest osobnym korpusem z własnymi ściankami. Moduły 1 i 3 stoją na nóżkach regulowanych (wysokość 10, do poziomowania na drewnianej podłodze). Nóżki kładziemy pod wieńcem dolnym, na którym stoją ścianki boczne.
 - **Kolumna (moduły 1 + 2):**
+  - Na styku modułów (160) wieniec górny modułu 1 i wieniec dolny modułu 2 są wpuszczone między boki (50,9). Boki kolumny tworzą dzięki temu ciągłą linię przez podział (148,2 + 112,2). To decyzja wizualna, nośność się nie zmienia: moduł 1 dalej stoi bokami na pełnym wieńcu dolnym, a wieniec górny modułu 2 leży na bokach.
   - Pełna segregatorów jest ciężka i wysoka (274), z ciężarem także na samej górze. Moduły 1 i 2 są skręcone ze sobą, a **oba przykręcone do ściany** (zabezpieczenie przed przewróceniem).
   - Górne piętra (do ok. 272) wymagają podnóżka.
 - **Listwa nośna a boki do ściany:** wspólna listwa nośna (płyta 18 mm, 231,5 × 10, tuż pod wieńcem górnym) leży w kanale 2 cm za HDF. Boki szafek 4a–4c mają w tylnym górnym rogu wycięcie 2 × 10, przez które przechodzi listwa. W każdej szafce przed HDF, pod wieńcem górnym, jest wewnętrzna listwa montażowa 18 mm × 10. Szafkę przykręca się wkrętami przez nią i HDF do listwy nośnej.
