@@ -38,7 +38,7 @@ Szczeliny między frontami 3 mm. Frez: pojedynczy rowek 3–5 mm w formie ramki 
 |---|---|---|---|
 | Front szuflady | 533,5 × 207 | 6 | 2 na kolumnę, pas 8–50 cm |
 | Drzwi środkowe | 1547 × 533,5 | 3 | pas 50–205 cm; 3 zawiasy z cichym domykaniem; środkowe z kieszenią na lustro |
-| Drzwi górne | 667 × 533,5 | 3 | pas 205–272 cm; 2 zawiasy (albo podnośniki — do ustalenia z wykonawcą) |
+| Drzwi górne | 667 × 533,5 | 3 | pas 205–272 cm; otwierane do boku, 2 zawiasy |
 | Blenda boczna | 2750 × 30 | 2 | od podłogi do sufitu, przy obu ścianach |
 | Blenda górna | 1610 × 30 | 1 | pod sufitem, między blendami bocznymi |
 
@@ -65,4 +65,4 @@ Szerokości skrzynek zakładają prowadnice pełnego wysuwu (dolne 500 mm, wewn�
 - Drążek stalowy owalny 30 × 15, dł. ok. 1037 mm — 1 szt. (na 165 cm), bez wspornika środkowego.
 - Prowadnice pełnego wysuwu: 500 mm — 6 kpl., 450 mm — 2 kpl.
 - Zawiasy z cichym domykaniem — 15 szt. (3 drzwi × 3 + 3 drzwi × 2).
-- Uchwyty — do ustalenia.
+- Uchwyty drzwi — 6 szt., normalne pionowe, rozstaw 128 mm (model do ustalenia); uchwyty szuflad — do ustalenia.

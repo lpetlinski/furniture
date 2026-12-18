@@ -46,6 +46,8 @@ for (let c = 0; c < 3; c++) {
   front(x, 50, col, 155);
   front(x, 205, col, H - BL - 205);
 }
+// uchwyty drzwi: pionowe, 4 cm od krawędzi otwierania (lewe drzwi — zawias z lewej, uchwyt z prawej)
+[0, 1, 2].forEach(c => [100, 210].forEach(z => { const x = c === 0 ? (c + 1) * col - 4 : c * col + 4; r(XF(x) - 2, Y(z + 16), 4, 16 * S, 'fill="#8a6d1f"'); }));
 // lustro
 r(XF(col + (col - 33) / 2), Y(190), 33 * S, 128 * S, 'fill="#cfe3ee" stroke="#5a8aa5" stroke-width="2"');
 l(XF(col + 16), Y(150), XF(col + 26), Y(165), 'stroke="#fff" stroke-width="3"');
@@ -80,7 +82,7 @@ t(X(W + 8) + 35, Y(130), 'lustro', 'class="n"');
 // legenda
 const ly = Y(0) + 140;
 r(fx - 60, ly, 14, 22, 'fill="#c0392b"'); t(fx - 38, ly + 17, 'zawiasy: lewe drzwi z lewej, środkowe i prawe z prawej, ciche domykanie', 'class="n"');
-r(fx - 60, ly + 34, 28, 6, 'fill="#b08d3c"'); t(fx - 22, ly + 43, 'uchwyt — listwa mosiężna u góry frontu szuflady (propozycja; uchwyty do ustalenia)', 'class="n"');
+r(fx - 60, ly + 34, 28, 6, 'fill="#b08d3c"'); t(fx - 22, ly + 43, 'uchwyty: drzwi — normalne pionowe (ustalone); szuflady — listwa mosiężna (propozycja)', 'class="n"');
 r(fx - 60, ly + 58, 28, 18, 'fill="none" stroke="#9a9184" stroke-width="1.5"'); t(fx - 22, ly + 73, 'frez-ramka 3–5 mm: drzwi ok. 6–8 cm, szuflady 4–5 cm od krawędzi', 'class="n"');
 r(fx - 60, ly + 84, 28, 8, 'fill="#ddd6cb" ' + STK); t(fx - 22, ly + 93, 'blendy 3 cm: przy obu ścianach (od podłogi do sufitu) i pod sufitem', 'class="n"');
 t(fx - 60, ly + 122, 'Wentylacja: szczeliny tylko w cokole. Bez oświetlenia LED.', 'class="n"');

@@ -56,26 +56,27 @@ Półki 180 i 240 mają rozpiętość ok. 103,7 bez podparcia w środku — na l
 
 - Fronty: MDF lakierowany, mat, kolor jak ściany (Flügger Dawn 01). Potrzebny kod NCS albo próbka lakieru na płycie — lakier wychodzi inaczej niż farba. **[ustalone]**
 - Frez: lekki rowek ok. 3–5 mm w formie ramki ok. 6–8 cm od krawędzi. **[ustalone]** Na frontach szuflad (ok. 21 wys.) ten sam frez, ale mniejsza ramka: 4–5 cm od krawędzi. **[ustalone]**
-- Uchwyty: **pytanie otwarte**, do ustalenia (szuflady i drzwi). Na schemacie dla orientacji: wąskie listwy mosiężne u góry frontów szuflad. **[do decyzji]**
+- Uchwyty drzwi: **normalne uchwyty** (nie push, nie frezowane). **[ustalone 2026-12-18]** Model i schemat: pionowy uchwyt ok. 16 cm (rozstaw 128 mm), ok. 4 cm od krawędzi po stronie otwierania — drzwi środkowego pasa ok. 100–116 od podłogi, drzwi górne przy dolnej krawędzi (ok. 210–226). Model uchwytu i dokładne położenie **[do ustalenia z wykonawcą]**.
+- Uchwyty szuflad: nieustalone; na schemacie dla orientacji wąskie listwy mosiężne u góry frontów. **[do decyzji]**
 - Wentylacja: szczeliny tylko w cokole. **[ustalone]**
 - Oświetlenie LED: nie. **[ustalone]**
 - Podłoga: beżowe płytki drewnopodobne, mat (otoczenie, nie produkt).
 
 ## 6. Zawiasy
 
-- Lewe drzwi z lewej, środkowe i prawe z prawej, z cichym domykaniem (drzwi 155 — 3 zawiasy, drzwi 70 — 2 zawiasy). **[ustalone]**
+- Lewe drzwi z lewej, środkowe i prawe z prawej, z cichym domykaniem (drzwi 155 — 3 zawiasy, drzwi górne — 2 zawiasy). **[ustalone]**
+- Drzwi górne (ok. 67) otwierane do boku, na zwykłych zawiasach — bez podnośników. **[ustalone 2026-12-18]**
 
 ## 7. Do rozstrzygnięcia z wykonawcą
 
 - Pojemność: wspólny drążek ok. 104 — ok. 10–12 grubych kurtek (bez przegrody nieco więcej niż przy dwóch osobnych drążkach).
 - Ubrania do 110 — dłuższe płaszcze (ok. 120–130) się nie zmieszczą.
-- Drzwi górne (70): zawiasy boczne czy podnośniki otwierające do góry (pantografu w obecnym układzie nie ma).
-- Uchwyty (szuflady i drzwi).
+- Uchwyty szuflad; model i położenie uchwytów drzwi.
 
 ## 8. Status fazy
 
 Faza analizy: **zamknięta** (2026-12-17) — użytkownik zatwierdził przejście do modelu. 2026-12-18 naniesione ustalenia z wykonawcą: blendy 3 cm, bez przegród w części wieszakowej (także w nadstawce), 2 szuflady wewnętrzne w prawej sekcji.
 
-Faza 2 (model): `szafa_wiatrolap.scad`, lista formatek: `formatki.md`, rzuty: `render/` (definicje w `render.txt`). Założenia przyjęte w modelu tam, gdzie spec zostawia otwarte pytania: blendy 3 cm (boczne od podłogi do sufitu), korpus wieszakowy (sekcje lewa + środkowa) i korpus prawej sekcji w obu modułach, zawiasy boczne w drzwiach górnych, bez uchwytów, cokół cofnięty 4 cm za lico korpusu, skrzynki szuflad na prowadnicach 500 mm.
+Faza 2 (model): `szafa_wiatrolap.scad`, lista formatek: `formatki.md`, rzuty: `render/` (definicje w `render.txt`). Założenia przyjęte w modelu tam, gdzie spec zostawia otwarte pytania: blendy 3 cm (boczne od podłogi do sufitu), korpus wieszakowy (sekcje lewa + środkowa) i korpus prawej sekcji w obu modułach, uchwyty drzwi pionowe ok. 16 cm przy krawędzi otwierania, szuflady w modelu bez uchwytów, cokół cofnięty 4 cm za lico korpusu, skrzynki szuflad na prowadnicach 500 mm.
 
 Uwaga: w repo jest starszy, niezgodny ze standardami plik `wiatrolap.scad/wiatrolap.scad` (mury wiatrołapu, szafa, siedzisko) — może zawierać wymiary otoczenia przydatne w fazie 2.

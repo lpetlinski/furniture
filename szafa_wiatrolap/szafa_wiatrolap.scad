@@ -80,6 +80,7 @@ if (POKAZ_FRONTY) {
         color("Linen")      fronty(s);
     }
     color("SandyBrown") szuflady_wewnetrzne();
+    color("DarkGoldenrod") uchwyty_drzwi();
     lustro();
 }
 
@@ -263,5 +264,17 @@ module szuflady_wewnetrzne() {
         z = Z_SZUFL_WEW[0] + i * wys_slotu;
         plyta([sw - 0.4, T, wys_slotu - 0.4], [x0 + 0.2, y_front, z + 0.2]);         // front wewnętrzny
         skrzynka_szuflady(x0 + prowadnica, y_front - gl, z + 1, sw - 2*prowadnica, gl, 15);
+    }
+}
+
+// === Uchwyty drzwi (okucia, nie formatki) ===
+// Normalne uchwyty pionowe ok. 16 cm (rozstaw 128 mm), 4 cm od krawędzi po stronie otwierania:
+// drzwi lewe mają zawiasy z lewej (wysokie X), więc uchwyt przy niskim X; środkowe i prawe — odwrotnie.
+// Wysokości: drzwi środkowego pasa 100–116, drzwi górne przy dolnej krawędzi 210–226 (do ustalenia z wykonawcą).
+module uchwyty_drzwi() {
+    dl = 16;
+    for (s = [0 : 2], z0 = [100, Z_PODZIAL + 5]) {
+        x = s == 0 ? x_kol(s) + 4 : x_kol(s) + SZ_KOL - 4;
+        translate([x - 0.6, Y_FRONT + TF, z0]) cube([1.2, 3, dl]);
     }
 }
