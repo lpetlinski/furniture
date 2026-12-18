@@ -1,33 +1,51 @@
 #!/usr/bin/env python3
-# Szkic poglądowy – wiatrołap, siedzisko (faza analizy, na razie tylko otoczenie).
+# Szkic poglądowy – wiatrołap, siedzisko (faza analizy).
 # Użycie: python3 spec/szkic.py <wyjście.html>     (HTML z osadzonym SVG; wymiary w cm)
 #
 # Widok: rozwinięcie dwóch ścian od strony pomieszczenia.
-#  - ściana główna (350 × 275): x = 0 w lewym narożniku, rośnie w prawo tak, jak widzi obserwator,
-#  - ściana lewa (prostopadła): rozłożona na lewo od narożnika, czyli x = −(odległość od narożnika).
+#  - ściana główna (z drzwiami do garażu, 350 × 275): x = 0 w lewym narożniku, rośnie w prawo tak, jak widzi obserwator,
+#  - ściana lewa (z drzwiami wejściowymi): rozłożona na lewo od narożnika, czyli x = −(odległość od narożnika).
 #    Tak widzi ją obserwator, który odwraca się w lewo: narożnik ma po prawej ręce.
-# Pod spodem rzut z góry (y = odległość od ściany głównej w głąb pomieszczenia).
+# Pod spodem rzut z góry (y = odległość od ściany głównej w głąb wiatrołapu), z prawej przekrój siedziska dla dorosłych.
 # Tylko biblioteka standardowa. Teksty: tylko encje XML albo Unicode, bez &nbsp;.
 import sys
 
 # ---------- PARAMETRY (ze specyfikacji wiatrolap_siedzisko.md) ----------
 TYTUL = "Wiatrołap – siedzisko"
 W = 350; H = 275                    # ściana główna
-GAR_X0, GAR_W, GAR_H = 224, 87, 207  # drzwi do garażu (od lewego narożnika)
+GAR_X0, GAR_W, GAR_H = 224, 87, 207  # drzwi do garażu (od lewego narożnika), otwierane do garażu
 ZAB_W, ZAB_D, ZAB_H = 22, 18, 18     # zabudowa w lewym górnym narożniku
-WE_X0, WE_W, WE_H = 41, 140, 219     # drzwi wejściowe na ścianie lewej (od narożnika)
+WE_X0, WE_W, WE_H = 41, 140, 219     # drzwi wejściowe na ścianie lewej (od narożnika), otwierane na zewnątrz
 L_POKAZ = WE_X0 + WE_W + 25          # ile ściany lewej pokazać (długość nieznana)
-# osprzęt na ścianie lewej: (od narożnika, szer., od podłogi, wys., opis); wymiary w [] przyjęte, do potwierdzenia
+# osprzęt na ścianie lewej: (od narożnika, szer., od podłogi, wys., opis)
 GNIAZDKO = (20, 8, 30, 8, "gniazdko")
 WLACZNIKI = (23, 8, 103, 3 * 8, "3 włączniki")
 ROZDZ = (0, 18.5, 101, 20, "rozdzielnica")
 ALARM = (4, 12, 138, 11, "alarm")
 
+T = 1.8; TB = 0.3                   # płyta 18 mm, HDF 3 mm
+NOZ = 10                            # nóżki (ogrzewanie podłogowe)
+SZCZ = 2                            # szczelina za siedziskami (ogrzewanie podłogowe)
+# słupek w narożniku: x 0..SL_W wzdłuż ściany głównej, y 0..SL_D wzdłuż ściany lewej
+SL_W = ZAB_W                        # w linii zabudowy pod sufitem
+SL_D = 22                           # zakrywa rozdzielnicę 18,5 + drzwi; do sprawdzenia z gniazdkiem (20 od rogu)
+SL_TOP = H - ZAB_H                  # pod zabudowę
+SL_DRZWI = [10, 90, 175, SL_TOP]    # podział frontów słupka (dół / rozdzielnica+alarm / góra)
+# siedziska (od lewej): (szerokość, wysokość siedziska, liczba poziomów na buty, opis)
+SIEDZ = [(80, 45, 2, "dorośli"), (80, 33, 1, "dzieci")]
+SIEDZ_D = 40                        # głębokość siedziska z HDF
+# płyta na wieszaki i półka
+PL_Z0, PL_Z1 = 45, 195              # płyta 18 mm na ścianie: od siedziska do półki
+POLKA_D = 30                        # głębokość półki na szaliki/czapki (wierzch = PL_Z1)
+HAK_DOR, HAK_DZ = 170, 115          # wysokość rzędów haczyków: dorośli, dzieci
+HAK_ROZST = 20                      # rozstaw haczyków
+
 S = 2.0                 # px na cm
 M = 70                  # margines
 XL = -L_POKAZ           # lewy brzeg rysunku (cm)
+DREWNO = "#e8d2a8"; DRZWI = "#c9a86a"; HDF = "#6a4"
 OTOCZ_FILL = "#ddd"; OTOCZ_STROKE = "#888"; KRESKA = "4,3"
-WYM = "#c00"; WYM2 = "#06c"
+WYM = "#c00"; WYM2 = "#06c"; KOLIZJA = "#e00"
 TOP = 40                # px na tytuł
 
 out = []
@@ -47,6 +65,10 @@ def line(px0, py0, px1, py1, color, sw=1, dash=None):
 def ptext(px, py, t, size=10, color="#222", anchor="middle"):
     out.append(f'<text x="{px:.1f}" y="{py:.1f}" font-size="{size}" text-anchor="{anchor}" fill="{color}" '
                f'font-family="DejaVu Sans, sans-serif">{t}</text>')
+def prect(px, py, pw, ph, fill, stroke="#333", dash=None, op=1, sw=1):
+    d = f' stroke-dasharray="{dash}"' if dash else ''
+    out.append(f'<rect x="{px:.1f}" y="{py:.1f}" width="{pw:.1f}" height="{ph:.1f}" fill="{fill}" '
+               f'fill-opacity="{op}" stroke="{stroke}" stroke-width="{sw}"{d}/>')
 def otoczenie(x0, z0, x1, z1, opis=None, size=9):
     rect(x0, z0, x1, z1, OTOCZ_FILL, OTOCZ_STROKE, 1, KRESKA)
     if opis: text((x0 + x1) / 2, (z0 + z1) / 2 - 3, opis, size, "#555")
@@ -56,6 +78,22 @@ def otwor(x0, z0, x1, z1, opis, zt=None):
     zt = (z0 + z1) / 2 if zt is None else zt
     text((x0 + x1) / 2, zt + 6, opis, 11, "#555")
     text((x0 + x1) / 2, zt - 10, f"{cm(x1 - x0)} × {cm(z1 - z0)}", 10, "#555")
+def plyta(x0, z0, x1, z1): rect(x0, z0, x1, z1, DREWNO)
+def drzwi(x0, z0, x1, z1, zawias):
+    """Drzwiczki półprzezroczyste; uchwyt po stronie przeciwnej do zawiasu ("L"/"P" – strona obserwatora)."""
+    rect(x0 + 0.15, z0 + 0.15, x1 - 0.15, z1 - 0.15, DRZWI, "#5a4220", 1.2, op=0.55)
+    hx = x1 - 3 if zawias == "L" else x0 + 3
+    zc = (z0 + z1) / 2
+    line(X(hx), Y(zc + 5), X(hx), Y(zc - 5), "#222", 3)
+def nozki(x0, x1):
+    for x in (x0 + 3, x1 - 5): rect(x, 0, x + 2, NOZ, "#777", "#333")
+def przedzialy(z_dol, z_gora, n):
+    """n równych przedziałów w świetle między wieńcem dolnym (spód na z_dol) a górnym (wierzch na z_gora)."""
+    swiatlo = (z_gora - z_dol - 2 * T - (n - 1) * T) / n
+    wynik, z = [], z_dol + T
+    for _ in range(n):
+        wynik.append((z, z + swiatlo)); z += swiatlo + T
+    return wynik
 def wymiar(x0, x1, z, etykieta, kolor=WYM, dy=18):
     yy = Y(z) + dy
     line(X(x0), yy, X(x1), yy, kolor)
@@ -69,73 +107,163 @@ def poziom(xp, z, etykieta, lewo=False):
     else:
         line(X(xp) + 8, Y(z), X(xp) + 22, Y(z), WYM)
         ptext(X(xp) + 26, Y(z) + 4, etykieta, 10, WYM, "start")
-def cm(v): return f"{v:g}".replace(".", ",")
+def cm(v): return f"{round(v, 1):g}".replace(".", ",")
+def hak(x, z):
+    out.append(f'<circle cx="{X(x):.1f}" cy="{Y(z):.1f}" r="3" fill="#444"/>')
+    line(X(x), Y(z), X(x), Y(z - 4), "#444", 2)
+
+# ---------- ŚCIANA GŁÓWNA (otoczenie) ----------
+rect(0, 0, W, H, "#f4f4f4", "#999", 1, "6,4")
+rect(W, 0, W + 4, H, "#bbb", "#999")                                   # narożnik po prawej
+text(W / 2, H + 8, f"ŚCIANA GŁÓWNA {cm(W)} × {cm(H)}", 12, "#333")
+otwor(GAR_X0, 0, GAR_X0 + GAR_W, GAR_H, "drzwi do garażu", zt=150)
+text(GAR_X0 + GAR_W / 2, 125, "otwierane do garażu", 9, "#777")
+otoczenie(0, H - ZAB_H, ZAB_W, H)
+text(ZAB_W + 2, H - ZAB_H / 2 - 3, f"zabudowa {cm(ZAB_W)} × {cm(ZAB_H)}, głęb. {cm(ZAB_D)}", 9, "#555", "start")
+
+# ---------- NAROŻNIK ----------
+line(X(0), Y(H) - 26, X(0), Y(0) + 10, "#333", 2.5)
+ptext(X(0), Y(H) - 30, "narożnik 90°", 10, "#333")
+
+# ---------- ŚCIANA LEWA (rozwinięta, otoczenie) ----------
+rect(XL, 0, 0, H, "#ececec", "#999", 1, "6,4")
+text(XL / 2, H + 8, "ŚCIANA LEWA (rozwinięta)", 12, "#333")
+otwor(-WE_X0 - WE_W, 0, -WE_X0, WE_H, "drzwi wejściowe", zt=195)
+text(-WE_X0 - WE_W / 2, 172, "otwierane na zewnątrz", 9, "#777")
 def osprzet(el):
-    """Element na ścianie lewej: od narożnika d, szer. w → x od −d−w do −d."""
     d, w, z, h, opis = el
     otoczenie(-d - w, z, -d, z + h)
     return (-d - w, -d, z, h, opis)
-
-# ---------- ŚCIANA GŁÓWNA ----------
-rect(0, 0, W, H, "#f4f4f4", "#999", 1, "6,4")
-rect(W, 0, W + 4, H, "#bbb", "#999")                                   # ściana po prawej (nieznana)
-text(W / 2, H + 8, f"ŚCIANA GŁÓWNA {cm(W)} × {cm(H)}", 12, "#333")
-otwor(GAR_X0, 0, GAR_X0 + GAR_W, GAR_H, "drzwi do garażu")
-otoczenie(0, H - ZAB_H, ZAB_W, H)
-text(ZAB_W + 2, H - ZAB_H / 2 - 3, f"zabudowa {cm(ZAB_W)} × {cm(ZAB_H)}, głęb. {cm(ZAB_D)}", 9, "#555", "start")
-wymiar(0, GAR_X0, 0, cm(GAR_X0))
-wymiar(GAR_X0, GAR_X0 + GAR_W, 0, cm(GAR_W))
-wymiar(GAR_X0 + GAR_W, W, 0, cm(W - GAR_X0 - GAR_W))
-wymiar(0, W, 0, cm(W), WYM2, dy=38)
-for z, l in [(H, "sufit"), (H - ZAB_H, "spód zabudowy"), (GAR_H, "drzwi garaż")]:
-    poziom(W + 4, z, f"{cm(z)} {l}")
-
-# ---------- NAROŻNIK ----------
-line(X(0), Y(H) - 10, X(0), Y(0) + 10, "#333", 2.5)
-ptext(X(0), Y(H) - 14, "narożnik 90°", 10, "#333")
-
-# ---------- ŚCIANA LEWA (rozwinięta) ----------
-rect(XL, 0, 0, H, "#ececec", "#999", 1, "6,4")
-text(XL / 2, H + 8, "ŚCIANA LEWA (rozwinięta, długość ?)", 12, "#333")
-otwor(-WE_X0 - WE_W, 0, -WE_X0, WE_H, "drzwi wejściowe", zt=185)
 els = [osprzet(e) for e in (GNIAZDKO, WLACZNIKI, ROZDZ, ALARM)]
-for z in (103 + 8, 103 + 16):                                         # podział 3 włączników
+for z in (103 + 8, 103 + 16):
     line(X(-WLACZNIKI[0] - WLACZNIKI[1]), Y(z), X(-WLACZNIKI[0]), Y(z), OTOCZ_STROKE)
-# osprzęt mieści się w wąskim pasie 0–41, więc opisy kładziemy w polu drzwi, z linią do elementu
 for (x0, x1, z, h, opis), zl in zip(els, (36, 125, 85, 150)):
     py = Y(zl); px = X(-WE_X0 - 4)
     line(X(x0), Y(z + h / 2), px + 2, py - 3, "#888", 0.8)
     ptext(px, py, f"{opis} {cm(x1 - x0)}×{cm(h)}, {cm(-x1)} od rogu, {cm(z)} od podł.", 9, "#444", "end")
+# słupek widziany z boku na tle ściany lewej (półprzezroczysty, żeby było widać, co zakrywa)
+rect(-SL_D, NOZ, 0, SL_TOP, DREWNO, "#5a4220", 1.2, op=0.35)
+text(-SL_D / 2, SL_TOP + 3, "słupek", 9, "#5a4220")
+# kolizja słupka z gniazdkiem: gniazdko zaczyna się 20 od rogu, słupek ma SL_D
+if SL_D > GNIAZDKO[0]:
+    rect(-SL_D, GNIAZDKO[2] - 1, -GNIAZDKO[0], GNIAZDKO[2] + GNIAZDKO[3] + 1, KOLIZJA, KOLIZJA, 1.5, op=0.5)
+    ptext(X(-WE_X0 - 4), Y(22), f"kolizja: słupek {cm(SL_D)} zakrywa {cm(SL_D - GNIAZDKO[0])} gniazdka", 9, KOLIZJA, "end")
+# siedzisko dla dorosłych w głębi (między obserwatorem a ścianą lewą, 22 od niej): tylko obrys
+rect(-SZCZ - SIEDZ_D, 0, -SZCZ, SIEDZ[0][1], "none", "#5a4220", 1, "3,3")
+text(-SZCZ - SIEDZ_D / 2, SIEDZ[0][1] + 3, "siedzisko (w głębi)", 8, "#5a4220")
 wymiar(-WE_X0, 0, 0, cm(WE_X0))
 wymiar(-WE_X0 - WE_W, -WE_X0, 0, cm(WE_W))
+wymiar(-SL_D, 0, H, f"słupek {cm(SL_D)}", WYM2, dy=-14)
 poziom(XL, WE_H, f"{cm(WE_H)} drzwi wej.", lewo=True)
 poziom(XL, H, f"{cm(H)}", lewo=True)
 
-# ---------- RZUT Z GÓRY ----------
-GL = L_POKAZ                                # ile pokazać w głąb
-PY0 = Y(0) + 90                             # linia ściany głównej na rzucie (px)
-def PY(y): return PY0 + y * S
-ptext(X(W / 2), PY0 - 14, "RZUT Z GÓRY (pomieszczenie poniżej ściany głównej)", 12, "#333")
-out.append(f'<rect x="{X(0):.1f}" y="{PY(-4):.1f}" width="{W*S:.1f}" height="{4*S:.1f}" fill="#bbb" stroke="#999"/>')
-out.append(f'<rect x="{X(-4):.1f}" y="{PY(-4):.1f}" width="{4*S:.1f}" height="{(GL+4)*S:.1f}" fill="#bbb" stroke="#999"/>')
-# otwory w ścianach na rzucie
-out.append(f'<rect x="{X(GAR_X0):.1f}" y="{PY(-4):.1f}" width="{GAR_W*S:.1f}" height="{4*S:.1f}" fill="#fff" stroke="#666" stroke-dasharray="8,4"/>')
-ptext(X(GAR_X0 + GAR_W / 2), PY(-4) - 4, "garaż", 9, "#555")
-out.append(f'<rect x="{X(-4):.1f}" y="{PY(WE_X0):.1f}" width="{4*S:.1f}" height="{WE_W*S:.1f}" fill="#fff" stroke="#666" stroke-dasharray="8,4"/>')
-ptext(X(-6), PY(WE_X0 + WE_W / 2), "wejście", 9, "#555", "end")
-out.append(f'<rect x="{X(0):.1f}" y="{PY(0):.1f}" width="{ZAB_W*S:.1f}" height="{ZAB_D*S:.1f}" fill="{OTOCZ_FILL}" stroke="{OTOCZ_STROKE}" stroke-dasharray="{KRESKA}"/>')
-ptext(X(ZAB_W) + 4, PY(ZAB_D / 2) + 4, f"zabudowa pod sufitem {cm(ZAB_W)}×{cm(ZAB_D)}", 9, "#555", "start")
-ptext(X(W / 2), PY(GL / 2), "wiatrołap (głębokość pomieszczenia ?)", 11, "#999")
-ptext(X(-6), PY(WE_X0 / 2) + 4, f"{cm(WE_X0)}", 10, WYM, "end")
+# ---------- MEBEL: słupek w narożniku ----------
+# korpus: bok prawy, wieniec dolny i górny; z lewej ściana z rozdzielnicą (bez boku), tył – ściana główna
+nozki(0, SL_W)
+plyta(0, NOZ, SL_W, NOZ + T); plyta(0, SL_TOP - T, SL_W, SL_TOP)
+plyta(SL_W - T, NOZ + T, SL_W, SL_TOP - T)
+for (z0, z1), zaw in zip(zip(SL_DRZWI, SL_DRZWI[1:]), ("L", "P", "P")):
+    drzwi(0, z0 + 0.2, SL_W, z1 - 0.2, zaw)
+for (z0, z1), opis in zip(zip(SL_DRZWI, SL_DRZWI[1:]), ("schowek", "rozdz.+alarm", "schowek")):
+    text(SL_W / 2, (z0 + z1) / 2 + 9, opis, 7, "#333")
 
-w = int(X(W + 4) + 170); h = int(PY(GL) + M)
+# ---------- MEBEL: siedziska z miejscem na buty ----------
+x = SL_W
+siedz_x = []
+for szer, wys, n, opis in SIEDZ:
+    x0, x1 = x, x + szer
+    siedz_x.append((x0, x1))
+    nozki(x0, x1)
+    plyta(x0, NOZ, x1, NOZ + T)                       # wieniec dolny (pierwszy poziom na buty)
+    plyta(x0, wys - T, x1, wys)                       # siedzisko
+    plyta(x0, NOZ + T, x0 + T, wys - T); plyta(x1 - T, NOZ + T, x1, wys - T)
+    p = przedzialy(NOZ, wys, n)
+    for i, (z0, z1) in enumerate(p):
+        if i < n - 1: plyta(x0 + T, z1, x1 - T, z1 + T)
+        text((x0 + x1) / 2, (z0 + z1) / 2 - 3, f"buty {cm(z1 - z0)}", 9)
+    text((x0 + x1) / 2, wys + 4, f"siedzisko – {opis}", 10, "#5a4220")
+    x = x1
+SIEDZ_KONIEC = x
+
+# ---------- MEBEL: płyta na wieszaki i półka ----------
+PL_X0, PL_X1 = SL_W, SIEDZ_KONIEC
+rect(PL_X0, PL_Z0, PL_X1, PL_Z1 - T, DREWNO, "#333", 1, op=0.6)
+plyta(PL_X0, PL_Z1 - T, PL_X1, PL_Z1)
+text((PL_X0 + PL_X1) / 2, PL_Z1 + 4, f"półka otwarta na szaliki i czapki, głęb. {cm(POLKA_D)}", 10, "#5a4220")
+text((PL_X0 + PL_X1) / 2, 140, "płyta 18 mm na ścianie pod haczyki", 10, "#5a4220")
+(d0, d1), (k0, k1) = siedz_x
+for xx in range(int(d0 + 10), int(d1), HAK_ROZST): hak(xx, HAK_DOR)
+for xx in range(int(k0 + 10), int(k1), HAK_ROZST): hak(xx, HAK_DOR); hak(xx, HAK_DZ)
+
+# ---------- WYMIARY (cm) ----------
+wymiar(0, SL_W, 0, cm(SL_W))
+for x0, x1 in siedz_x: wymiar(x0, x1, 0, cm(x1 - x0))
+wymiar(SIEDZ_KONIEC, GAR_X0, 0, cm(GAR_X0 - SIEDZ_KONIEC))
+wymiar(GAR_X0, GAR_X0 + GAR_W, 0, cm(GAR_W))
+wymiar(GAR_X0 + GAR_W, W, 0, cm(W - GAR_X0 - GAR_W))
+wymiar(0, W, 0, cm(W), WYM2, dy=38)
+poziomy = [(H, "sufit"), (SL_TOP, "góra słupka / spód zabudowy"), (GAR_H, "drzwi garaż"), (PL_Z1, "półka"),
+           (HAK_DOR, "haczyki dorośli"), (HAK_DZ, "haczyki dzieci"), (SIEDZ[0][1], "siedzisko dorośli"),
+           (SIEDZ[1][1], "siedzisko dzieci"), (NOZ, "nóżki")]
+for z, l in poziomy: poziom(W + 4, z, f"{cm(z)} {l}")
+
+# ---------- PRZEKRÓJ: siedzisko dla dorosłych + płyta + półka ----------
+SP = 1.0
+OX = X(W + 4) + 230
+def PX(y): return OX + y * S * SP
+def PR(y0, z0, y1, z1, fill, stroke="#333", dash=None, op=1):
+    prect(PX(y0), Y(z1), (y1 - y0) * S * SP, (z1 - z0) * S, fill, stroke, dash, op)
+PR(-4, 0, 0, H, "#bbb", "#999")
+ptext(PX(0), Y(H) - 14, "przekrój: siedzisko dorośli", 11, "#333", "start")
+wys = SIEDZ[0][1]; n = SIEDZ[0][2]
+y0, y1 = SZCZ, SZCZ + SIEDZ_D
+PR(y0, NOZ, y0 + TB, wys, HDF, "#363")                                 # HDF od strony ściany
+PR(y0 + TB, NOZ, y1, wys, "#f3e6cc", "#999", None, 0.6)                # obrys boku
+for z in [NOZ, wys - T] + [b for _, b in przedzialy(NOZ, wys, n)[:-1]]:
+    PR(y0 + TB, z, y1, z + T, DREWNO)
+for y in (y0 + 3, y1 - 5): PR(y, 0, y + 1.5, NOZ, "#777")
+PR(0, PL_Z0, T, PL_Z1 - T, DREWNO)                                      # płyta na ścianie
+PR(T, PL_Z1 - T, POLKA_D, PL_Z1, DREWNO)                                # półka
+for z in (HAK_DOR,):
+    out.append(f'<path d="M {PX(T):.1f} {Y(z):.1f} h 10 v 8" fill="none" stroke="#444" stroke-width="2"/>')
+PR(-0.01, 0, SZCZ, 0.01, "none")
+ptext(PX(y1) + 6, Y(wys) + 4, f"głęb. {cm(SIEDZ_D)} + szczelina {cm(SZCZ)}", 9, "#333", "start")
+ptext(PX(POLKA_D) + 6, Y(PL_Z1) + 4, f"półka {cm(POLKA_D)}", 9, "#333", "start")
+ptext(PX(T) + 14, Y(HAK_DOR) + 4, "haczyk", 9, "#333", "start")
+
+# ---------- RZUT Z GÓRY ----------
+GL = L_POKAZ
+PY0 = Y(0) + 90
+def PY(y): return PY0 + y * S
+ptext(X(W / 2), PY0 - 14, "RZUT Z GÓRY (wiatrołap poniżej ściany głównej)", 12, "#333")
+prect(X(0), PY(-4), W * S, 4 * S, "#bbb", "#999")
+prect(X(W), PY(-4), 4 * S, (GL + 4) * S, "#bbb", "#999")
+prect(X(-4), PY(-4), 4 * S, (GL + 4) * S, "#bbb", "#999")
+prect(X(GAR_X0), PY(-4), GAR_W * S, 4 * S, "#fff", "#666", "8,4")
+ptext(X(GAR_X0 + GAR_W / 2), PY(-4) - 4, "garaż", 9, "#555")
+prect(X(-4), PY(WE_X0), 4 * S, WE_W * S, "#fff", "#666", "8,4")
+ptext(X(-6), PY(WE_X0 + WE_W / 2), "wejście", 9, "#555", "end")
+ptext(X(-6), PY(WE_X0 / 2) + 4, f"{cm(WE_X0)}", 10, WYM, "end")
+# meble
+prect(X(0), PY(0), SL_W * S, SL_D * S, DREWNO, "#333")
+ptext(X(SL_W / 2), PY(SL_D / 2) + 4, "słupek", 9)
+prect(X(0), PY(SL_D), SL_W * S, T * S, DRZWI, "#5a4220", None, 0.55)
+for (x0, x1), (_, _, _, opis) in zip(siedz_x, SIEDZ):
+    prect(X(x0), PY(SZCZ), (x1 - x0) * S, SIEDZ_D * S, DREWNO, "#333")
+    ptext(X((x0 + x1) / 2), PY(SZCZ + SIEDZ_D / 2) + 4, f"siedzisko {opis}", 10)
+prect(X(PL_X0), PY(0), (PL_X1 - PL_X0) * S, POLKA_D * S, "none", "#5a4220", "6,3")
+ptext(X(PL_X1) + 4, PY(POLKA_D) - 4, "półka nad (przerywana)", 9, "#5a4220", "start")
+ptext(X(W / 2) + 60, PY(GL / 2) + 40, "wiatrołap; naprzeciw: wnęka z szafą (szafa_wiatrolap)", 11, "#999")
+
+w = int(PX(POLKA_D + 20) + 140); h = int(PY(GL) + M)
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
        '<rect width="100%" height="100%" fill="#fff"/>'
-       f'<text x="{ML}" y="{M - 20}" font-size="16" font-family="DejaVu Sans, sans-serif" fill="#222">{TYTUL}: otoczenie (wymiary w cm)</text>'
+       f'<text x="{ML}" y="{M - 20}" font-size="16" font-family="DejaVu Sans, sans-serif" fill="#222">{TYTUL}: propozycja (wymiary w cm)</text>'
        + "".join(out) + '</svg>')
 html = f'''<!doctype html><html lang="pl"><meta charset="utf-8"><title>{TYTUL} – szkic</title>
 <body style="font-family:sans-serif;background:#fff;margin:20px">
 <h2>{TYTUL}: szkic poglądowy</h2>
-<p>Rozwinięcie ściany lewej i głównej od strony pomieszczenia oraz rzut z góry, wymiary w cm.
-Szare i przerywane linie to otoczenie, nie produkt. Mebel jeszcze nie jest narysowany.</p>{svg}</body></html>'''
+<p>Rozwinięcie ściany lewej i głównej od strony wiatrołapu, przekrój siedziska i rzut z góry, wymiary w cm.
+Szare i przerywane linie to otoczenie, nie produkt. Brązowy to płyta 18 mm, półprzezroczyste prostokąty z uchwytem to drzwiczki,
+zielony to HDF, czerwone pole to kolizja do rozstrzygnięcia.</p>{svg}</body></html>'''
 open(sys.argv[1], "w", encoding="utf-8").write(html)
