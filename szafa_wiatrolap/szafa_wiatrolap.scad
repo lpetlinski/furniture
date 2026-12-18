@@ -81,6 +81,7 @@ if (POKAZ_FRONTY) {
     }
     color("SandyBrown") szuflady_wewnetrzne();
     color("DarkGoldenrod") uchwyty_drzwi();
+    color("DarkGoldenrod") uchwyty_szuflad();
     lustro();
 }
 
@@ -277,4 +278,12 @@ module uchwyty_drzwi() {
         x = s == 0 ? x_kol(s) + 4 : x_kol(s) + SZ_KOL - 4;
         translate([x - 0.6, Y_FRONT + TF, z0]) cube([1.2, 3, dl]);
     }
+}
+
+// Uchwyty szuflad: te same co w drzwiach (ok. 16 cm, rozstaw 128 mm), poziomo, na środku frontu
+// (w polu wewnątrz ramki frezu)
+module uchwyty_szuflad() {
+    dl = 16;
+    for (s = [0 : 2], z = [(H_COKOL + Z_SZUFLADA_SRODEK) / 2, (Z_SZUFLADA_SRODEK + Z_SZUFLADY) / 2])
+        translate([x_kol(s) + (SZ_KOL - dl) / 2, Y_FRONT + TF, z - 0.6]) cube([dl, 3, 1.2]);
 }

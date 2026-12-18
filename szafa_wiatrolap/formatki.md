@@ -65,4 +65,4 @@ Szerokości skrzynek zakładają prowadnice pełnego wysuwu (dolne 500 mm, wewn�
 - Drążek stalowy owalny 30 × 15, dł. ok. 1037 mm — 1 szt. (na 165 cm), bez wspornika środkowego.
 - Prowadnice pełnego wysuwu: 500 mm — 6 kpl., 450 mm — 2 kpl.
 - Zawiasy z cichym domykaniem — 15 szt. (3 drzwi × 3 + 3 drzwi × 2).
-- Uchwyty drzwi — 6 szt., normalne pionowe, rozstaw 128 mm (model do ustalenia); uchwyty szuflad — do ustalenia.
+- Uchwyty — 12 szt., jeden model, rozstaw 128 mm (model do ustalenia z wykonawcą): 6 w drzwiach (pionowo), 6 w szufladach (poziomo, na środku frontu).

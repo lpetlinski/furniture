@@ -42,7 +42,7 @@ const front = (x, y, w, h, fill = '#e9e3da') => {
 for (let c = 0; c < 3; c++) {
   const x = c * col;
   front(x, COK, col, 21); front(x, COK + 21, col, 21);
-  [COK + 21, COK + 42].forEach(top => r(XF(x + col / 2 - 12), Y(top - 2.5), 24 * S, 0.9 * S, 'fill="#b08d3c" stroke="#7a5f20"'));
+  [COK + 10.5, COK + 31.5].forEach(zc => r(XF(x + col / 2 - 8), Y(zc) - 2, 16 * S, 4, 'fill="#8a6d1f"'));   // uchwyt szuflady, na środku
   front(x, 50, col, 155);
   front(x, 205, col, H - BL - 205);
 }
@@ -63,7 +63,6 @@ t(XF(col * 2.5), Y(128), 'drzwi', 'class="l" text-anchor="middle"');
 t(XF(col * 1.5), Y(240), 'drzwi górne', 'class="n" text-anchor="middle"');
 t(XF(col * 0.5), Y(240), 'drzwi górne', 'class="n" text-anchor="middle"');
 t(XF(col * 2.5), Y(240), 'drzwi górne', 'class="n" text-anchor="middle"');
-for (let c = 0; c < 3; c++) { t(XF(col * (c + .5)), Y(COK + 9), 'szuflada', 'class="n" text-anchor="middle"'); t(XF(col * (c + .5)), Y(COK + 30), 'szuflada', 'class="n" text-anchor="middle"'); }
 // wymiary
 hdim(XF(0), XF(col), Y(0) + 45, '≈53,7'); hdim(XF(col), XF(2 * col), Y(0) + 45, '≈53,7'); hdim(XF(2 * col), XF(KW), Y(0) + 45, '≈53,7');
 hdim(X(0), X(W), Y(0) + 95, '167 (cała wnęka)');
@@ -82,7 +81,7 @@ t(X(W + 8) + 35, Y(130), 'lustro', 'class="n"');
 // legenda
 const ly = Y(0) + 140;
 r(fx - 60, ly, 14, 22, 'fill="#c0392b"'); t(fx - 38, ly + 17, 'zawiasy: lewe drzwi z lewej, środkowe i prawe z prawej, ciche domykanie', 'class="n"');
-r(fx - 60, ly + 34, 28, 6, 'fill="#b08d3c"'); t(fx - 22, ly + 43, 'uchwyty: drzwi — normalne pionowe (ustalone); szuflady — listwa mosiężna (propozycja)', 'class="n"');
+r(fx - 60, ly + 34, 28, 6, 'fill="#8a6d1f"'); t(fx - 22, ly + 43, 'uchwyty (rozstaw 128 mm): drzwi — pionowo, szuflady — poziomo na środku frontu', 'class="n"');
 r(fx - 60, ly + 58, 28, 18, 'fill="none" stroke="#9a9184" stroke-width="1.5"'); t(fx - 22, ly + 73, 'frez-ramka 3–5 mm: drzwi ok. 6–8 cm, szuflady 4–5 cm od krawędzi', 'class="n"');
 r(fx - 60, ly + 84, 28, 8, 'fill="#ddd6cb" ' + STK); t(fx - 22, ly + 93, 'blendy 3 cm: przy obu ścianach (od podłogi do sufitu) i pod sufitem', 'class="n"');
 t(fx - 60, ly + 122, 'Wentylacja: szczeliny tylko w cokole. Bez oświetlenia LED.', 'class="n"');

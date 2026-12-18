@@ -39,3 +39,7 @@ Użytkownik zapytał o listwę dystansową w prawej sekcji (dodaną przeze mnie,
 ## 2026-12-18 (3)
 
 Ustalenia: drzwi górne otwierane do boku (zwykłe zawiasy, bez podnośników), w drzwiach normalne uchwyty. W modelu nowy moduł `uchwyty_drzwi()` (pionowe ok. 16 cm, 4 cm od krawędzi otwierania; położenie do potwierdzenia z wykonawcą), uchwyty szuflad wciąż otwarte. Gałąź przesunięta (ff) do `main` z nowymi zasadami szkicu (`spec/szkic.py`) — schemat tej szafy wciąż z `spec/preview.js`, migracja do decyzji użytkownika. Rendery już natywnym OpenSCAD.
+
+## 2026-12-18 (4)
+
+Uchwyty szuflad takie same jak w drzwiach (rozstaw 128 mm), poziomo na środku frontu, w polu wewnątrz ramki frezu — moduł `uchwyty_szuflad()`. Spec, formatki (12 uchwytów), preview i rendery zaktualizowane. Otwarte: tylko model uchwytów i dokładne położenie uchwytów drzwi (z wykonawcą).
