@@ -101,28 +101,38 @@ module otoczenie() {
 // r       — zakres [lewo, prawo] w x_spec
 // z0, z1  — dół i góra korpusu (wieniec dolny od z0, wieniec górny kończy się na z1)
 // z_polek — lista z-dołów półek
-// dno_do_sciany — wieniec dolny dochodzi do ściany (szafki wiszące; brak wlotu powietrza od dołu)
-// wyciecie_listwy — wycięcie w tylnym górnym rogu boków na listwę nośną (szafki wiszące)
+// wiszacy — szafka wisząca (4a–4c): inna konstrukcja niż stojąca, patrz niżej
 // gl_gory — głębokość wieńca górnego od frontu (domyślnie D_POL — kończy się na HDF)
+//
+// Konstrukcja zależy od tego, gdzie idzie ciężar (AGENTS.md pkt 7):
+//  - stojący: wieńce na całą szerokość; boki stoją NA wieńcu dolnym, wieniec górny leży na bokach —
+//    ciężar przechodzi przez wieńce na nóżki;
+//  - wiszący: boki na całą wysokość, wieńce dolny i górny WPUSZCZONE MIĘDZY boki i przykręcone do nich —
+//    szafka wisi na bokach (listwa nośna w wycięciach boków), więc wieńce i półki obciążają boki.
+//    Wieniec dolny dochodzi do ściany (brak wlotu powietrza od dołu, nie widać szczeliny).
 //
 // Checklista skrzynki (AGENTS.md pkt 10): wieniec dolny ✓, 2 boki ✓, wieniec górny ✓, tył HDF ✓,
 // przód = drzwiczki w modułach 1, 2, 3 (osobne moduły frontów) albo otwarty (szafki wiszące 4a–4c).
-module korpus(r, z0, z1, z_polek, dno_do_sciany = false, wyciecie_listwy = false, gl_gory = D_POL) {
+module korpus(r, z0, z1, z_polek, wiszacy = false, gl_gory = D_POL) {
     x0 = x0m(r);
     s = szer(r);
-    z_bok = z0 + T;
-    h_bok = z1 - T - z_bok;
+    // boki: stojący — między wieńcami; wiszący — na całą wysokość
+    z_bok = wiszacy ? z0 : z0 + T;
+    h_bok = wiszacy ? z1 - z0 : z1 - z0 - 2*T;
+    // wieńce: stojący — na całą szerokość; wiszący — między bokami
+    x_w = wiszacy ? x0 + T : x0;
+    s_w = wiszacy ? s - 2*T : s;
 
-    // wieniec dolny — na całą szerokość; boki stoją na nim (AGENTS.md pkt 7)
-    if (dno_do_sciany)
-        plyta([s, GL, T], [x0, 0, z0]);
+    // wieniec dolny
+    if (wiszacy)
+        plyta([s_w, GL, T], [x_w, 0, z0]);        // do ściany
     else
-        plyta([s, D_POL, T], [x0, Y_KORP, z0]);   // za nim szczelina wlotowa 2,3 cm
-    // wieniec górny — na całą szerokość, na bokach
-    plyta([s, gl_gory, T], [x0, GL - gl_gory, z1 - T]);
-    // boki — do ściany (Y=0..GL), zasłaniają kanał za HDF
+        plyta([s_w, D_POL, T], [x_w, Y_KORP, z0]); // za nim szczelina wlotowa 2,3 cm
+    // wieniec górny
+    plyta([s_w, gl_gory, T], [x_w, GL - gl_gory, z1 - T]);
+    // boki — do ściany (Y=0..GL), zasłaniają kanał za HDF; w wiszących wycięcie na listwę nośną
     for (xb = [x0, x0 + s - T]) {
-        if (wyciecie_listwy)
+        if (wiszacy)
             difference() {
                 plyta([T, GL, h_bok], [xb, 0, z_bok]);
                 translate([xb - 0.1, -0.1, Z_LISTWY]) cube([T + 0.2, SZCZ + 0.1, H_LISTWY + 0.1]);
@@ -130,8 +140,9 @@ module korpus(r, z0, z1, z_polek, dno_do_sciany = false, wyciecie_listwy = false
         else
             plyta([T, GL, h_bok], [xb, 0, z_bok]);
     }
-    // tył HDF — we frezie w bokach, SZCZ od ściany, na całą wysokość korpusu (przybity do tylnych krawędzi wieńców)
-    z_hdf0 = dno_do_sciany ? z0 + T : z0;
+    // tył HDF — we frezie w bokach, SZCZ od ściany (przybity do tylnych krawędzi wieńców);
+    // w wiszących stoi na wieńcu dolnym, który dochodzi do ściany
+    z_hdf0 = wiszacy ? z0 + T : z0;
     plyta([s - 2*T + 2*FREZ, TB, z1 - z_hdf0], [x0 + T - FREZ, SZCZ, z_hdf0]);
     // półki — stałe, przykręcane przez boki
     for (zp = z_polek) plyta([s - 2*T, D_POL, T], [x0 + T, Y_KORP, zp]);
@@ -164,9 +175,9 @@ module listwa_maskujaca_wneki() {
 
 // === Moduły 4a–4c: trzy osobne szafki wiszące (otwarte) + wspólna listwa nośna ===
 module szafki_wiszace_korpus() {
-    korpus(W4A, PODZ, TOP, polki(PODZ, TOP, 4), dno_do_sciany = true, wyciecie_listwy = true);
-    korpus(W4B, PODZ, TOP, polki(PODZ, TOP, 3), dno_do_sciany = true, wyciecie_listwy = true);
-    korpus(W4C, PODZ, TOP, polki(PODZ, TOP, 3), dno_do_sciany = true, wyciecie_listwy = true);
+    korpus(W4A, PODZ, TOP, polki(PODZ, TOP, 4), wiszacy = true);
+    korpus(W4B, PODZ, TOP, polki(PODZ, TOP, 3), wiszacy = true);
+    korpus(W4C, PODZ, TOP, polki(PODZ, TOP, 3), wiszacy = true);
     // wspólna listwa nośna na ścianie (kotwy chemiczne co 40–50 cm), przechodzi przez wycięcia w bokach
     plyta([W4C[1] - W4A[0], T, H_LISTWY], [xm(W4C[1]), 0, Z_LISTWY]);
     // wewnętrzne listwy montażowe (przed HDF, pod wieńcem górnym) — przez nie i HDF szafka jest

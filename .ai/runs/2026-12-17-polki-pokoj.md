@@ -35,3 +35,7 @@ Faza 2: utworzono `polki_pokoj/polki_pokoj.scad`. Zawiera otoczenie (ściany, su
 ### 2026-12-17 (7)
 
 Rzuty: skill render-mebla zdefiniował kamery w `polki_pokoj/render.txt` i wyrenderował 36 rzutów do `polki_pokoj/render/`. W pierwszym przebiegu pełna płyta sufitu zasłaniała mebel w rzucie z góry z otoczeniem. Sufit narysowano jako ramkę 5 cm przy ścianach, a rzuty wyrenderowano ponownie z tymi samymi kamerami. Dopisano wniosek do `.ai/lessons/`. Do zrobienia: przegląd rzutów przez użytkownika, potem faza 3 (`formatki.md`).
+
+### 2026-12-18
+
+Poprawka od użytkownika: w szafkach wiszących 4a–4c wieńce dolny i górny są teraz wpuszczone między boki i przykręcone do nich, a boki mają pełną wysokość 114. Mocowanie jest na bokach i to one niosą ciężar. W modułach stojących zostaje jak było: boki na wieńcu dolnym. `korpus()` ma parametr `wiszacy` zamiast `dno_do_sciany` i `wyciecie_listwy`. Formatki sprawdzone w echo: 6 boków 114 × 32, wieńce 74,9 i 72,9. Rzuty wyrenderowane ponownie. Reguła 7 w AGENTS.md uzupełniona o szafki wiszące, dodano wniosek. Do zrobienia: przegląd rzutów, faza 3.
