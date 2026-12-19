@@ -35,7 +35,7 @@ Odległości „od narożnika” i „od podłogi” są do najbliższej krawęd
 
 - To ten sam wiatrołap co [`szafa_wiatrolap/`](../szafa_wiatrolap/szafa_wiatrolap.md). Wnęka z szafą jest naprzeciw ściany głównej i ma wspólną ścianę ze ścianą lewą (z drzwiami wejściowymi). **[ustalone]**
 - Podłoga: płytki z **ogrzewaniem podłogowym**. Meble są od spodu otwarte (bez wieńca dolnego i cokołu), więc ciepłe powietrze krąży, a buty schną na ciepłych płytkach. Siedziska stoją 2 cm od ściany (patrz `.ai/lessons/ogrzewanie-podlogowe-nozki-i-szczelina-za-tylem.md`). **[ustalone: podłoga; szczelina to propozycja]**
-- Głębokość wiatrołapu (od ściany głównej do frontu szafy) nie jest znana. **[do ustalenia]**
+- Głębokość wiatrołapu od ściany głównej do frontu szafy naprzeciw: **prawie 200**. Przed siedziskami (40 + 2) zostaje ok. 158 przejścia. **[ustalone 2026-12-19]**
 
 ## 2. Założenia użytkownika
 
@@ -79,8 +79,13 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
 
 - Dwa osobne korpusy 80 × 40 (głębokość z HDF), 2 cm od ściany. Dorośli przy słupku, dzieci bliżej garażu. **[ustalone 2026-12-19]**
 - **Bez wieńca dolnego: boki stoją bezpośrednio na płytkach, siedzisko leży na bokach.** Dolny poziom butów to sama podłoga, a między podłogą a siedziskiem jest jedna półka. Daje to **2 poziomy na buty**. **[ustalone 2026-12-19]**
-  - Dorośli: siedzisko na wys. 45, poziomy po ok. **20,7** w świetle (wyższe niż z wieńcem, na dole zmieszczą się też niższe trzewiki). **[propozycja wysokości]**
-  - Dzieci: siedzisko na wys. 33, poziomy po ok. **14,7**. **[propozycja wysokości]**
+  - Dorośli: płyta siedziska na 42, poziomy po ok. **19,2** w świetle. **[propozycja]**
+  - Dzieci: płyta siedziska na 30, poziomy po ok. **13,2** (buty 5-latka, trampki i sandały; zimowe buty dzieci mogą stać w wyższym dole siedziska dla dorosłych). **[propozycja]**
+- **Poduszki na obu siedziskach.** **[ustalone 2026-12-19]**
+  - Dorośli: ok. 5 cm, siedzenie z poduszką na ok. 47.
+  - Dzieci: ok. 3 cm, siedzenie z poduszką na ok. 33.
+
+  Dzieci mają ok. 5 lat, a krzesło dla tego wzrostu ma ok. 31 (PN-EN 1729, rozmiar 2), więc 33 jest lekko na wyrost. Wysokości płyt są obniżone o grubość poduszek względem pierwszej propozycji (45 / 33 bez poduszek). **[propozycja]**
 - Jak to wygląda: od frontu widać tylko dwa boki 18 mm do samej podłogi, siedzisko na górze i półkę w środku. Nie ma cokołu ani szczeliny pod spodem. Buty na dole stoją na ciepłych płytkach, więc szybko schną.
 - Na co uważać bez wieńca:
   - Dolne krawędzie boków stoją na płytkach, na które spływa woda i błoto z butów. Trzeba je okleić obrzeżem ABS 2 mm i podłożyć stopki (filcowe albo plastikowe), żeby płyta nie ciągnęła wody.
@@ -91,7 +96,7 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
 
 ### Płyta na wieszaki i półka
 
-- Płyta 18 mm na ścianie nad siedziskami: od 22 do 182 (160 szer.), od 45 (siedzisko dorosłych) do 195. Jedna formatka ok. 160 × 150. **[propozycja]**
+- Płyta 18 mm na ścianie nad siedziskami: od 22 do 182 (160 szer.), od 42 (płyta siedziska dorosłych) do 195. Jedna formatka ok. 160 × 153. Nad siedziskiem dorosłych płyta jest też oparciem za poduszką. Nad siedziskiem dzieci zostaje 12 cm ściany (30–42). **[ustalone wstępnie 2026-12-19: „na razie ok”]**
 - Mocowanie płyty:
   - z lewej przykręcona do boku słupka,
   - dołem oparta na siedziskach,
@@ -102,12 +107,10 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
   - rząd dla dorosłych na 170, co ok. 20, od ok. 50 od narożnika (poza zasięgiem drzwiczek narożnych);
   - rząd dla dzieci na 115, nad siedziskiem dla dzieci.
 
-  **[propozycja]**
+  **[ustalone wstępnie 2026-12-19: „na razie ok”]**
 - Półka otwarta na szaliki i czapki: głęb. 30, wierzch na 195, na całą szerokość płyty, **bez rantu i boków**, przykręcona do płyty (wsporniki) i do boku słupka. **[ustalone: bez rantu; wymiary to propozycja]**
 
 ## 4. Otwarte pytania
 
-1. Wysokość siedzisk (45 / 33) i półek na buty: pasuje? Ile lat mają dzieci? Poduszki na siedziskach?
-2. Wysokości płyty (45–195), haczyków (170 / 115) i półki (195): pasują?
-3. Słupek do samej zabudowy (257)? Podział: otwarty dół 0–90, drzwiczki narożne 90–175, otwarta góra 175–257?
-4. Głębokość wiatrołapu: ile zostaje przejścia między siedziskami (40 + 2) a szafą naprzeciw?
+1. Podział słupka: otwarty dół 0–90, drzwiczki narożne 90–175, otwarta góra 175–257? **[użytkownik przemyśli]**
+2. Wysokości siedzisk z poduszkami (47 / 33) i półek na buty (19,2 / 13,2): pasują?

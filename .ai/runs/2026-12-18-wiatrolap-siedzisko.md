@@ -23,3 +23,7 @@ Ponowny pomiar: gniazdko 15,5 od rogu i 24 od podłogi, rozdzielnica na 103, pod
 ### 2026-12-19 (2)
 
 Nowa koncepcja słupka od użytkownika: dół i góra otwarte, zamknięta tylko część 90–175 (rozdzielnica + alarm) drzwiczkami narożnymi (L). Gniazdko w otwartym dole, więc kolizja zniknęła. Drzwiczki L otwierane w prawo (w lewo zasłoniłyby włączniki), dlatego pierwszy haczyk dla dorosłych na ~50. Siedziska: dorośli przy słupku, 80 zostaje, bez wieńca dolnego (boki na płytkach), 2 poziomy na buty (20,7 / 14,7). Półka bez rantu. Słupek też bez nóżek. Do zrobienia: wysokości siedzisk/płyty/haczyków, głębokość wiatrołapu.
+
+### 2026-12-19 (3)
+
+Poduszki na obu siedziskach, dzieci ok. 5 lat. Płyty siedzisk obniżone o grubość poduszek: 42 + 5 = 47 (dorośli), 30 + 3 = 33 (dzieci), poziomy na buty 19,2 / 13,2. Płyta na wieszaki od 42. Głębokość wiatrołapu prawie 200, przejście ok. 158. Płyta, haczyki i półka „na razie ok”. Do zrobienia: podział słupka (użytkownik przemyśli), potem zamknięcie fazy analizy.

@@ -16,7 +16,8 @@ W = 350; H = 275                    # ściana główna
 GAR_X0, GAR_W, GAR_H = 224, 87, 207  # drzwi do garażu (od lewego narożnika), otwierane do garażu
 ZAB_W, ZAB_D, ZAB_H = 22, 18, 18     # zabudowa w lewym górnym narożniku
 WE_X0, WE_W, WE_H = 41, 140, 219     # drzwi wejściowe na ścianie lewej (od narożnika), otwierane na zewnątrz
-L_POKAZ = WE_X0 + WE_W + 25          # ile ściany lewej pokazać (długość nieznana)
+L_POKAZ = WE_X0 + WE_W + 25          # ile ściany lewej pokazać
+GLEB_W = 200                         # od ściany głównej do frontu szafy naprzeciw (ok., „prawie 2 m”)
 # osprzęt na ścianie lewej: (od narożnika, szer., od podłogi, wys., opis)
 GNIAZDKO = (15.5, 8, 24, 8, "gniazdko")
 WLACZNIKI = (23, 8, 103, 3 * 8, "3 włączniki")
@@ -33,10 +34,14 @@ SL_ZAMK = (90, 175)                 # zamknięta część: rozdzielnica 103–12
 SL_POLKI = [50, 216]                # półki w otwartych częściach (poza gniazdkiem 24–32)
 SL_STOJAK = 5                       # listwa przy ścianie głównej w linii prawego boku – na niej zawiasy drzwiczek narożnych
 # siedziska (od lewej): (szerokość, wysokość siedziska, liczba poziomów na buty, opis)
-SIEDZ = [(80, 45, 2, "dorośli"), (80, 33, 2, "dzieci")]   # boki stoją na płytkach, bez wieńca dolnego
+# (szerokość, wierzch płyty siedziska, liczba poziomów na buty, opis); boki stoją na płytkach, bez wieńca dolnego
+SIEDZ = [(80, 42, 2, "dorośli"), (80, 30, 2, "dzieci")]
+POD = [5, 3]                        # grubość poduszek → siedzenie z poduszką 47 / 33 (dzieci ok. 5 lat, na wyrost)
+TKANINA = "#8fa9c4"
 SIEDZ_D = 40                        # głębokość siedziska z HDF
 # płyta na wieszaki i półka
-PL_Z0, PL_Z1 = 45, 195              # płyta 18 mm na ścianie: od siedziska do półki
+PL_Z1 = 195                         # płyta 18 mm na ścianie: od siedziska dorosłych do półki
+PL_Z0 = SIEDZ[0][1]
 POLKA_D = 30                        # głębokość półki na szaliki/czapki (wierzch = PL_Z1)
 HAK_DOR, HAK_DZ = 170, 115          # wysokość rzędów haczyków: dorośli, dzieci
 HAK_ROZST = 20                      # rozstaw haczyków
@@ -174,6 +179,16 @@ drzwi(0, SL_ZAMK[0] + 0.2, SL_W, SL_ZAMK[1] - 0.2, "P")
 text(SL_W / 2, sum(SL_ZAMK) / 2 + 12, "drzwi", 7, "#333"); text(SL_W / 2, sum(SL_ZAMK) / 2 + 5, "narożne", 7, "#333")
 text(SL_W / 2, 30, "otwarte", 7, "#333"); text(SL_W / 2, 235, "otwarte", 7, "#333")
 
+# ---------- MEBEL: płyta na wieszaki i półka ----------
+PL_X0, PL_X1 = SL_W, SL_W + sum(sz for sz, *_ in SIEDZ)
+rect(PL_X0, PL_Z0, PL_X1, PL_Z1 - T, DREWNO, "#333", 1, op=0.6)
+plyta(PL_X0, PL_Z1 - T, PL_X1, PL_Z1)
+text((PL_X0 + PL_X1) / 2, PL_Z1 + 4, f"półka otwarta na szaliki i czapki, głęb. {cm(POLKA_D)}", 10, "#5a4220")
+text((PL_X0 + PL_X1) / 2, 140, "płyta 18 mm na ścianie pod haczyki", 10, "#5a4220")
+d1 = SL_W + SIEDZ[0][0]; k0, k1 = d1, d1 + SIEDZ[1][0]
+for xx in range(HAK_START, int(d1), HAK_ROZST): hak(xx, HAK_DOR)
+for xx in range(int(k0 + 10), int(k1), HAK_ROZST): hak(xx, HAK_DZ)
+
 # ---------- MEBEL: siedziska z miejscem na buty ----------
 x = SL_W
 siedz_x = []
@@ -186,19 +201,11 @@ for szer, wys, n, opis in SIEDZ:
     for i, (z0, z1) in enumerate(p):
         if i < n - 1: plyta(x0 + T, z1, x1 - T, z1 + T)
         text((x0 + x1) / 2, (z0 + z1) / 2 - 3, f"buty {cm(z1 - z0)}", 9)
-    text((x0 + x1) / 2, wys + 4, f"siedzisko – {opis}", 10, "#5a4220")
+    pod = POD[len(siedz_x) - 1]
+    rect(x0 + 1, wys, x1 - 1, wys + pod, TKANINA, "#456", 1, op=0.8)   # poduszka
+    text((x0 + x1) / 2, wys + pod + 4, f"siedzisko – {opis}", 10, "#5a4220")
     x = x1
 SIEDZ_KONIEC = x
-
-# ---------- MEBEL: płyta na wieszaki i półka ----------
-PL_X0, PL_X1 = SL_W, SIEDZ_KONIEC
-rect(PL_X0, PL_Z0, PL_X1, PL_Z1 - T, DREWNO, "#333", 1, op=0.6)
-plyta(PL_X0, PL_Z1 - T, PL_X1, PL_Z1)
-text((PL_X0 + PL_X1) / 2, PL_Z1 + 4, f"półka otwarta na szaliki i czapki, głęb. {cm(POLKA_D)}", 10, "#5a4220")
-text((PL_X0 + PL_X1) / 2, 140, "płyta 18 mm na ścianie pod haczyki", 10, "#5a4220")
-(d0, d1), (k0, k1) = siedz_x
-for xx in range(HAK_START, int(d1), HAK_ROZST): hak(xx, HAK_DOR)
-for xx in range(int(k0 + 10), int(k1), HAK_ROZST): hak(xx, HAK_DZ)
 
 # ---------- WYMIARY (cm) ----------
 wymiar(0, SL_W, 0, cm(SL_W))
@@ -208,8 +215,8 @@ wymiar(GAR_X0, GAR_X0 + GAR_W, 0, cm(GAR_W))
 wymiar(GAR_X0 + GAR_W, W, 0, cm(W - GAR_X0 - GAR_W))
 wymiar(0, W, 0, cm(W), WYM2, dy=38)
 poziomy = [(H, "sufit"), (SL_TOP, "góra słupka / spód zabudowy"), (GAR_H, "drzwi garaż"), (PL_Z1, "półka"),
-           (HAK_DOR, "haczyki dorośli"), (HAK_DZ, "haczyki dzieci"), (SIEDZ[0][1], "siedzisko dorośli"),
-           (SIEDZ[1][1], "siedzisko dzieci")]
+           (HAK_DOR, "haczyki dorośli"), (HAK_DZ, "haczyki dzieci"), (SIEDZ[0][1], f"siedzisko dorośli (z poduszką {cm(SIEDZ[0][1] + POD[0])})"),
+           (SIEDZ[1][1], f"siedzisko dzieci (z poduszką {cm(SIEDZ[1][1] + POD[1])})")]
 for z, l in poziomy: poziom(W + 4, z, f"{cm(z)} {l}")
 
 # ---------- PRZEKRÓJ: siedzisko dla dorosłych + płyta + półka ----------
@@ -226,6 +233,7 @@ PR(y0, 0, y0 + TB, wys, HDF, "#363")                                   # HDF od 
 PR(y0 + TB, 0, y1, wys, "#f3e6cc", "#999", None, 0.6)                  # obrys boku (stoi na płytkach)
 for z in [wys - T] + [b for _, b in poziomy_na_buty(wys, n)[:-1]]:
     PR(y0 + TB, z, y1, z + T, DREWNO)
+PR(y0 + TB + 1, wys, y1 - 1, wys + POD[0], TKANINA, "#456", None, 0.8)   # poduszka
 PR(0, PL_Z0, T, PL_Z1 - T, DREWNO)                                      # płyta na ścianie
 PR(T, PL_Z1 - T, POLKA_D, PL_Z1, DREWNO)                                # półka
 for z in (HAK_DOR,):
@@ -266,7 +274,11 @@ for (x0, x1), (_, _, _, opis) in zip(siedz_x, SIEDZ):
     ptext(X((x0 + x1) / 2), PY(SZCZ + SIEDZ_D / 2) + 4, f"siedzisko {opis}", 10)
 prect(X(PL_X0), PY(0), (PL_X1 - PL_X0) * S, POLKA_D * S, "none", "#5a4220", "6,3")
 ptext(X(PL_X1) + 4, PY(POLKA_D) - 4, "półka nad (przerywana)", 9, "#5a4220", "start")
-ptext(X(W / 2) + 60, PY(GL / 2) + 40, "wiatrołap; naprzeciw: wnęka z szafą (szafa_wiatrolap)", 11, "#999")
+line(X(0), PY(GLEB_W), X(W), PY(GLEB_W), "#888", 1.5, "8,4")
+ptext(X(W / 2), PY(GLEB_W) - 6, f"front szafy naprzeciw (szafa_wiatrolap), ok. {cm(GLEB_W)} od ściany", 10, "#777")
+yk = SZCZ + SIEDZ_D
+line(X(120), PY(yk), X(120), PY(GLEB_W), WYM)
+ptext(X(120) + 6, PY((yk + GLEB_W) / 2), f"przejście ok. {cm(GLEB_W - yk)}", 10, WYM, "start")
 
 w = int(PX(POLKA_D + 20) + 140); h = int(PY(GL) + M)
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
