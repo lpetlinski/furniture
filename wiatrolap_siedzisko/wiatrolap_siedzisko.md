@@ -56,7 +56,12 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
   - 22 wzdłuż ściany lewej: co najmniej ok. 20,3 (rozdzielnica 18,5 + drzwiczki 1,8), najwyżej ok. 22,5, bo włączniki zaczynają się 23 od rogu.
 
   Wysokość od płytek do 257, pod samą zabudowę. **[propozycja]**
-- Bez lewego boku: lewą ścianką jest ściana z rozdzielnicą, alarmem i gniazdkiem. Słupek stoi na płytkach bez wieńca dolnego, tak jak siedziska.
+- **Konstrukcja (pomysł użytkownika, 2026-12-19): plecy z płyty 18 mm zamiast HDF, bez prawego boku.** **[ustalone kierunkowo]**
+  - **Plecy 18 mm na całą wysokość (0–257), przy ścianie głównej, szer. 20,2.** To kręgosłup słupka. Do nich przykręcone są półki i wieńce, a na nich wiszą drzwi L.
+  - **Bok lewy 18 mm tylko w dole (0–90, z otworem na gniazdko) i w górze (175–257).** W środku jest rozdzielnica i alarm. Półki trzymają się pleców i boku lewego, czyli z dwóch stron.
+  - **Bez prawego boku**, więc otwarte półki w dole i w górze są dostępne od frontu i z prawej. W dole z prawej i tak stoi siedzisko (do 42).
+  - Słupek stoi na płytkach bez wieńca dolnego. Ma wieniec górny na 257.
+  - Słupek jest wysoki (257) i płytki (22), więc **musi mieć zabezpieczenie przed przewróceniem.** Wystarczą 1–2 wkręty u góry pleców w miejscu sprawdzonym wykrywaczem, albo skręcenie z siedziskiem dla dorosłych. **[do ustalenia z wykonawcą]**
 - Część zamknięta 90–175 (rozdzielnica 103–123, alarm 138–149). Nad nią i pod nią półka. **[propozycja]**
 - Części otwarte:
   - dół 0–90 z półką na ok. 50,
@@ -66,23 +71,15 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
 - **Gniazdko (15,5–23,5 od rogu, 24–32 od podłogi) jest w otwartym dole, więc kolizja znika.** Warunek: żadna półka nie może wypaść na wysokości 24–32. **[ustalone przez zmianę koncepcji]**
 - Rozdzielnica jest podtynkowa. Jej drzwiczki (18,5) otwierane na prawo, z zawiasem od narożnika, kładą się przy otwarciu wzdłuż ściany głównej, wewnątrz słupka. Dlatego w części zamkniętej nie ma tyłu od strony ściany głównej.
 - **Drzwiczki narożne otwierane w prawo:**
-  - zawiasy są na wąskiej listwie ok. 5 cm przy ścianie głównej, w linii prawego boku. Ta listwa łączy też dolną i górną część słupka.
+  - zawiasy puszkowe nakładane 110° (np. Blum Clip top z cichym domykiem), 3 sztuki. Prowadniki są przykręcone do lica pleców przy ich prawej krawędzi. Skrzydło boczne nakłada się na krawędź pleców, tak jak drzwi na bok zwykłej szafki;
+  - skrzydło frontowe (20,2) jest sklejone ze skrzydłem bocznym (22) pod kątem 90°, np. na wpust i klej albo z narożnikowym profilem aluminiowym. Drzwi ważą ok. 4–5 kg;
+  - płyta na haczyki zaczyna się ok. 1 cm od słupka (luz na obrót drzwi na zawiasach puszkowych).
   - Otwarcie w lewo odpada, bo otwarte drzwiczki zasłoniłyby włączniki (23 od rogu, 103–127), a przy wejściu wieczorem włącza się światło i rozbraja alarm naraz.
   - Otwarte o 90° drzwiczki zajmują pas do ok. 40 od narożnika nad siedziskiem dla dorosłych. **Dlatego pierwszy haczyk dla dorosłych jest dopiero na ok. 50.**
-  - Rodzaj zawiasów do drzwiczek L (zwykłe puszkowe na listwie czy czopowe w półkach) ustalić z wykonawcą.
+  - Do sprawdzenia: czy plecy (18 mm przy ścianie głównej) nie blokują drzwiczek rozdzielnicy. Rozdzielnica zaczyna się w samym narożniku, a jej drzwiczki przy otwieraniu kładą się wzdłuż ściany głównej. Jeśli zawias rozdzielnicy jest bliżej niż ok. 2 cm od narożnika, w plecach trzeba wyciąć wnękę ok. 2 cm na wysokości 103–123. **[do sprawdzenia przez użytkownika]**
 
   **[propozycja]**
-- **Konstrukcja: co się na czym trzyma (2026-12-19).** Środek słupka nie może mieć lewego boku, bo tam są rozdzielnica i alarm. Nie może też mieć tyłu, bo przy ścianie głównej otwierają się drzwiczki rozdzielnicy. Dlatego dół i góra to osobne „skrzynki”: bok lewy (w dole z otworem na gniazdko), bok prawy, wieńce, półka i HDF. Środek je łączy, a do wyboru są dwa warianty (rysunek: artefakt `wiatrolap_siedzisko-slupek-warianty.html`):
-  1. **Bok prawy w całości (0–257), drzwiczki tylko od frontu.**
-     - Bok prawy to kręgosłup słupka. Konstrukcja jest prosta i mocna.
-     - Minus: rozdzielnicę i alarm widać z ukosa przez otwór ok. 20 cm.
-  2. **Drzwiczki narożne L.**
-     - W środku skrzynki łączy tylko listwa ok. 5 cm przy ścianie głównej, w linii boku prawego. Na niej wiszą zawiasy drzwi L.
-     - Sztywność daje skręcenie słupka z siedziskiem (dół) i płytą na haczyki (do 195).
-     - Plus: dostęp do rozdzielnicy i alarmu na wprost z boku.
-     - Minus: bardziej złożone, ciężkie drzwi L na wąskiej listwie.
-
-  **[do decyzji]**
+- Wcześniej rozważane warianty (bok prawy w całości, listwa 5 cm z zawiasami; artefakt `wiatrolap_siedzisko-slupek-warianty.html`) zastąpił pomysł z plecami 18 mm. Plecy na całą wysokość dają sztywność i pełną powierzchnię pod zawiasy bez prawego boku.
 - Alarm za drzwiczkami: przy wejściu trzeba je otworzyć, zanim minie czas na rozbrojenie. **[do potwierdzenia]**
 
 ### Siedziska z miejscem na buty
@@ -122,5 +119,5 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
 
 ## 4. Otwarte pytania
 
-1. Słupek: wariant 1 (bok prawy w całości, drzwiczki od frontu) czy 2 (drzwi narożne L)? Podział: otwarty dół 0–90, zamknięte 90–175, otwarta góra 175–257? **[użytkownik przemyśli]**
+1. Słupek: podział otwarty dół 0–90, drzwi L 90–175, otwarta góra 175–257 – pasuje? Jak daleko od narożnika jest zawias (krawędź drzwiczek) rozdzielnicy?
 2. Wysokości siedzisk z poduszkami (47 / 33) i półek na buty (19,2 / 13,2): pasują?

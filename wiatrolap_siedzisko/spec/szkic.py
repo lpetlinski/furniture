@@ -32,7 +32,7 @@ SL_D = 22                           # zakrywa rozdzielnicę 18,5 + drzwi; max 22
 SL_TOP = H - ZAB_H                  # pod zabudowę
 SL_ZAMK = (90, 175)                 # zamknięta część: rozdzielnica 103–123 i alarm 138–149; dół i góra otwarte
 SL_POLKI = [50, 216]                # półki w otwartych częściach (poza gniazdkiem 24–32)
-SL_STOJAK = 5                       # listwa przy ścianie głównej w linii prawego boku – na niej zawiasy drzwiczek narożnych
+LUZ_DRZWI = 1                       # odstęp płyty na haczyki od słupka (obrót drzwiczek L na zawiasach puszkowych)
 # siedziska (od lewej): (szerokość, wysokość siedziska, liczba poziomów na buty, opis)
 # (szerokość, wierzch płyty siedziska, liczba poziomów na buty, opis); boki stoją na płytkach, bez wieńca dolnego
 SIEDZ = [(80, 42, 2, "dorośli"), (80, 30, 2, "dzieci")]
@@ -45,7 +45,7 @@ PL_Z0 = SIEDZ[0][1]
 POLKA_D = 30                        # głębokość półki na szaliki/czapki (wierzch = PL_Z1)
 HAK_DOR, HAK_DZ = 170, 115          # wysokość rzędów haczyków: dorośli, dzieci
 HAK_ROZST = 20                      # rozstaw haczyków
-# drzwiczki narożne otwierane w prawo zajmują pas do ok. SL_W + (SL_D − SL_STOJAK) od rogu → pierwszy haczyk dalej
+# drzwiczki narożne otwierane w prawo zajmują pas do ok. SL_W + SL_D od rogu → pierwszy haczyk dalej
 HAK_START = 50
 
 S = 2.0                 # px na cm
@@ -171,16 +171,19 @@ poziom(XL, H, f"{cm(H)}", lewo=True)
 # ---------- MEBEL: słupek w narożniku ----------
 # korpus: bok prawy, wieniec dolny i górny; z lewej ściana z rozdzielnicą (bez boku), tył – ściana główna
 # dół i góra otwarte (półki), w środku drzwiczki narożne (front + prawy bok naraz, zawiasy przy ścianie głównej)
-plyta(0, SL_TOP - T, SL_W, SL_TOP)                                                    # wieniec górny; dołem podłoga
-plyta(SL_W - T, 0, SL_W, SL_ZAMK[0]); plyta(SL_W - T, SL_ZAMK[1], SL_W, SL_TOP - T)   # prawy bok bez środka
-plyta(0, SL_ZAMK[0] - T, SL_W - T, SL_ZAMK[0]); plyta(0, SL_ZAMK[1], SL_W - T, SL_ZAMK[1] + T)  # półki nad i pod drzwiczkami
-for z in SL_POLKI: plyta(0, z, SL_W - T, z + T)
+# plecy 18 mm na całą wysokość (kręgosłup, na nich zawiasy drzwi L), bez prawego boku;
+# bok lewy tylko w dole i górze (środek: rozdzielnica i alarm na ścianie); półki przykręcone do pleców i boku lewego
+rect(0, 0, SL_W - T, SL_TOP, DREWNO, "#333", 1, op=0.45)                              # plecy (widać w głębi)
+plyta(0, 0, T, SL_ZAMK[0]); plyta(0, SL_ZAMK[1], T, SL_TOP)                           # bok lewy: dół i góra
+plyta(0, SL_TOP - T, SL_W - T, SL_TOP)                                                # wieniec górny; dołem podłoga
+plyta(T, SL_ZAMK[0] - T, SL_W - T, SL_ZAMK[0]); plyta(T, SL_ZAMK[1], SL_W - T, SL_ZAMK[1] + T)  # półki nad i pod drzwiczkami
+for z in SL_POLKI: plyta(T, z, SL_W - T, z + T)
 drzwi(0, SL_ZAMK[0] + 0.2, SL_W, SL_ZAMK[1] - 0.2, "P")
 text(SL_W / 2, sum(SL_ZAMK) / 2 + 12, "drzwi", 7, "#333"); text(SL_W / 2, sum(SL_ZAMK) / 2 + 5, "narożne", 7, "#333")
 text(SL_W / 2, 30, "otwarte", 7, "#333"); text(SL_W / 2, 235, "otwarte", 7, "#333")
 
 # ---------- MEBEL: płyta na wieszaki i półka ----------
-PL_X0, PL_X1 = SL_W, SL_W + sum(sz for sz, *_ in SIEDZ)
+PL_X0, PL_X1 = SL_W + LUZ_DRZWI, SL_W + sum(sz for sz, *_ in SIEDZ)
 rect(PL_X0, PL_Z0, PL_X1, PL_Z1 - T, DREWNO, "#333", 1, op=0.6)
 plyta(PL_X0, PL_Z1 - T, PL_X1, PL_Z1)
 text((PL_X0 + PL_X1) / 2, PL_Z1 + 4, f"półka otwarta na szaliki i czapki, głęb. {cm(POLKA_D)}", 10, "#5a4220")
@@ -259,15 +262,15 @@ ptext(X(-6), PY(WE_X0 / 2) + 4, f"{cm(WE_X0)}", 10, WYM, "end")
 # meble
 # słupek w przekroju przez część zamkniętą: listwa z zawiasami + drzwiczki narożne (L) i ich otwarcie w prawo
 prect(X(0), PY(0), SL_W * S, SL_D * S, "#f3e6cc", "#999")
-prect(X(SL_W - T), PY(0), T * S, SL_STOJAK * S, DREWNO, "#333")                  # listwa z zawiasami
-prect(X(0), PY(SL_D - T), SL_W * S, T * S, DRZWI, "#5a4220", None, 0.8)           # skrzydło frontowe
-prect(X(SL_W - T), PY(SL_STOJAK), T * S, (SL_D - SL_STOJAK - T) * S, DRZWI, "#5a4220", None, 0.8)  # skrzydło boczne
-px0, py0 = SL_W, SL_STOJAK                                                        # oś obrotu
-r = ((SL_W) ** 2 + (SL_D - SL_STOJAK) ** 2) ** 0.5
-ex, ey = px0 + (SL_D - SL_STOJAK), py0 + SL_W                                     # róg skrzydła po obrocie o 90°
+prect(X(0), PY(0), (SL_W - T) * S, T * S, DREWNO, "#333")                           # plecy 18 mm (zawiasy na ich licu)
+prect(X(SL_W - T), PY(0), T * S, SL_D * S, DRZWI, "#5a4220", None, 0.8)            # skrzydło boczne (nakłada się na krawędź pleców)
+prect(X(0), PY(SL_D - T), (SL_W - T) * S, T * S, DRZWI, "#5a4220", None, 0.8)      # skrzydło frontowe, sklejone w L
+px0, py0 = SL_W, 0                                                                # oś obrotu (zawiasy przy ścianie)
+r = (SL_W ** 2 + SL_D ** 2) ** 0.5
+ex, ey = px0 + SL_D, py0 + SL_W                                                   # róg skrzydła po obrocie o 90°
 out.append(f'<path d="M {X(0):.1f} {PY(SL_D):.1f} A {r*S:.1f} {r*S:.1f} 0 0 0 {X(ex):.1f} {PY(ey):.1f}" fill="none" stroke="#5a4220" stroke-dasharray="4,3"/>')
-line(X(px0), PY(py0), X(ex), PY(py0), "#5a4220", 2, "4,2"); line(X(ex), PY(py0), X(ex), PY(ey), "#5a4220", 2, "4,2")
-ptext(X(ex) + 4, PY(ey) + 10, "drzwi narożne otwarte (90°)", 9, "#5a4220", "start")
+line(X(px0), PY(py0 + T), X(ex), PY(py0 + T), "#5a4220", 2, "4,2"); line(X(ex), PY(py0 + T), X(ex), PY(ey), "#5a4220", 2, "4,2")
+ptext(X(ex) + 4, PY(ey) + 10, "drzwi L otwarte (90°)", 9, "#5a4220", "start")
 ptext(X(SL_W / 2), PY(SL_D / 2) + 4, "rozdz.", 8)
 for (x0, x1), (_, _, _, opis) in zip(siedz_x, SIEDZ):
     prect(X(x0), PY(SZCZ), (x1 - x0) * S, SIEDZ_D * S, DREWNO, "#333")

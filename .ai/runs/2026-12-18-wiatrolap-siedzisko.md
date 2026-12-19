@@ -31,3 +31,7 @@ Poduszki na obu siedziskach, dzieci ok. 5 lat. Płyty siedzisk obniżone o grubo
 ### 2026-12-19 (4)
 
 Użytkownik nie rozumiał konstrukcji słupka z drzwiami L. Słusznie, bo w środku nie zostało nic nośnego poza listwą. Rozrysowano 2 warianty (artefakt `wiatrolap_siedzisko-slupek-warianty.html`): 1) bok prawy w całości + drzwiczki od frontu, 2) drzwi L na listwie 5 cm, słupek skręcony z siedziskiem i płytą. Opisane w spec; dodano lesson o wypisywaniu ścianek nośnych. Do zrobienia: wybór wariantu.
+
+### 2026-12-19 (5)
+
+Pomysł użytkownika: plecy słupka z płyty 18 mm na całą wysokość (kręgosłup, na nich zawiasy drzwi L), bez prawego boku, bardziej otwarty. Bok lewy tylko w dole (otwór na gniazdko) i w górze. Drzwi L na 3 zawiasach puszkowych 110° na licu pleców, skrzydła sklejone pod 90°. Płyta na haczyki 1 cm od słupka. Do sprawdzenia: zawias rozdzielnicy vs plecy (może być potrzebne wycięcie ok. 2 cm na 103–123), zabezpieczenie słupka przed przewróceniem.
