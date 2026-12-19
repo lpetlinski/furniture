@@ -72,7 +72,17 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
   - Rodzaj zawiasów do drzwiczek L (zwykłe puszkowe na listwie czy czopowe w półkach) ustalić z wykonawcą.
 
   **[propozycja]**
-- Konstrukcja do dopracowania w fazie 2. Półki w otwartych częściach od strony ściany lewej nie mają boku. Podparcie dają bok prawy, tył w części dolnej i górnej oraz ewentualnie listewki na ścianie lewej w sprawdzonych miejscach.
+- **Konstrukcja: co się na czym trzyma (2026-12-19).** Środek słupka nie może mieć lewego boku, bo tam są rozdzielnica i alarm. Nie może też mieć tyłu, bo przy ścianie głównej otwierają się drzwiczki rozdzielnicy. Dlatego dół i góra to osobne „skrzynki”: bok lewy (w dole z otworem na gniazdko), bok prawy, wieńce, półka i HDF. Środek je łączy, a do wyboru są dwa warianty (rysunek: artefakt `wiatrolap_siedzisko-slupek-warianty.html`):
+  1. **Bok prawy w całości (0–257), drzwiczki tylko od frontu.**
+     - Bok prawy to kręgosłup słupka. Konstrukcja jest prosta i mocna.
+     - Minus: rozdzielnicę i alarm widać z ukosa przez otwór ok. 20 cm.
+  2. **Drzwiczki narożne L.**
+     - W środku skrzynki łączy tylko listwa ok. 5 cm przy ścianie głównej, w linii boku prawego. Na niej wiszą zawiasy drzwi L.
+     - Sztywność daje skręcenie słupka z siedziskiem (dół) i płytą na haczyki (do 195).
+     - Plus: dostęp do rozdzielnicy i alarmu na wprost z boku.
+     - Minus: bardziej złożone, ciężkie drzwi L na wąskiej listwie.
+
+  **[do decyzji]**
 - Alarm za drzwiczkami: przy wejściu trzeba je otworzyć, zanim minie czas na rozbrojenie. **[do potwierdzenia]**
 
 ### Siedziska z miejscem na buty
@@ -112,5 +122,5 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
 
 ## 4. Otwarte pytania
 
-1. Podział słupka: otwarty dół 0–90, drzwiczki narożne 90–175, otwarta góra 175–257? **[użytkownik przemyśli]**
+1. Słupek: wariant 1 (bok prawy w całości, drzwiczki od frontu) czy 2 (drzwi narożne L)? Podział: otwarty dół 0–90, zamknięte 90–175, otwarta góra 175–257? **[użytkownik przemyśli]**
 2. Wysokości siedzisk z poduszkami (47 / 33) i półek na buty (19,2 / 13,2): pasują?

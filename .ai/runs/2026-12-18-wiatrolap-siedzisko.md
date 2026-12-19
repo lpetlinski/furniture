@@ -27,3 +27,7 @@ Nowa koncepcja słupka od użytkownika: dół i góra otwarte, zamknięta tylko 
 ### 2026-12-19 (3)
 
 Poduszki na obu siedziskach, dzieci ok. 5 lat. Płyty siedzisk obniżone o grubość poduszek: 42 + 5 = 47 (dorośli), 30 + 3 = 33 (dzieci), poziomy na buty 19,2 / 13,2. Płyta na wieszaki od 42. Głębokość wiatrołapu prawie 200, przejście ok. 158. Płyta, haczyki i półka „na razie ok”. Do zrobienia: podział słupka (użytkownik przemyśli), potem zamknięcie fazy analizy.
+
+### 2026-12-19 (4)
+
+Użytkownik nie rozumiał konstrukcji słupka z drzwiami L. Słusznie, bo w środku nie zostało nic nośnego poza listwą. Rozrysowano 2 warianty (artefakt `wiatrolap_siedzisko-slupek-warianty.html`): 1) bok prawy w całości + drzwiczki od frontu, 2) drzwi L na listwie 5 cm, słupek skręcony z siedziskiem i płytą. Opisane w spec; dodano lesson o wypisywaniu ścianek nośnych. Do zrobienia: wybór wariantu.
