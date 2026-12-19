@@ -18,9 +18,9 @@ ZAB_W, ZAB_D, ZAB_H = 22, 18, 18     # zabudowa w lewym górnym narożniku
 WE_X0, WE_W, WE_H = 41, 140, 219     # drzwi wejściowe na ścianie lewej (od narożnika), otwierane na zewnątrz
 L_POKAZ = WE_X0 + WE_W + 25          # ile ściany lewej pokazać (długość nieznana)
 # osprzęt na ścianie lewej: (od narożnika, szer., od podłogi, wys., opis)
-GNIAZDKO = (20, 8, 30, 8, "gniazdko")
+GNIAZDKO = (15.5, 8, 24, 8, "gniazdko")
 WLACZNIKI = (23, 8, 103, 3 * 8, "3 włączniki")
-ROZDZ = (0, 18.5, 101, 20, "rozdzielnica")
+ROZDZ = (0, 18.5, 103, 20, "rozdzielnica")   # podtynkowa, drzwiczki na prawo (zawias od narożnika)
 ALARM = (4, 12, 138, 11, "alarm")
 
 T = 1.8; TB = 0.3                   # płyta 18 mm, HDF 3 mm
@@ -28,7 +28,7 @@ NOZ = 10                            # nóżki (ogrzewanie podłogowe)
 SZCZ = 2                            # szczelina za siedziskami (ogrzewanie podłogowe)
 # słupek w narożniku: x 0..SL_W wzdłuż ściany głównej, y 0..SL_D wzdłuż ściany lewej
 SL_W = ZAB_W                        # w linii zabudowy pod sufitem
-SL_D = 22                           # zakrywa rozdzielnicę 18,5 + drzwi; do sprawdzenia z gniazdkiem (20 od rogu)
+SL_D = 22                           # zakrywa rozdzielnicę 18,5 + drzwi; max 22,5 przez włączniki (23 od rogu)
 SL_TOP = H - ZAB_H                  # pod zabudowę
 SL_DRZWI = [10, 90, 175, SL_TOP]    # podział frontów słupka (dół / rozdzielnica+alarm / góra)
 # siedziska (od lewej): (szerokość, wysokość siedziska, liczba poziomów na buty, opis)
@@ -137,17 +137,18 @@ def osprzet(el):
 els = [osprzet(e) for e in (GNIAZDKO, WLACZNIKI, ROZDZ, ALARM)]
 for z in (103 + 8, 103 + 16):
     line(X(-WLACZNIKI[0] - WLACZNIKI[1]), Y(z), X(-WLACZNIKI[0]), Y(z), OTOCZ_STROKE)
-for (x0, x1, z, h, opis), zl in zip(els, (36, 125, 85, 150)):
+for (x0, x1, z, h, opis), zl in zip(els, (30, 125, 85, 150)):
     py = Y(zl); px = X(-WE_X0 - 4)
     line(X(x0), Y(z + h / 2), px + 2, py - 3, "#888", 0.8)
     ptext(px, py, f"{opis} {cm(x1 - x0)}×{cm(h)}, {cm(-x1)} od rogu, {cm(z)} od podł.", 9, "#444", "end")
 # słupek widziany z boku na tle ściany lewej (półprzezroczysty, żeby było widać, co zakrywa)
 rect(-SL_D, NOZ, 0, SL_TOP, DREWNO, "#5a4220", 1.2, op=0.35)
 text(-SL_D / 2, SL_TOP + 3, "słupek", 9, "#5a4220")
-# kolizja słupka z gniazdkiem: gniazdko zaczyna się 20 od rogu, słupek ma SL_D
-if SL_D > GNIAZDKO[0]:
-    rect(-SL_D, GNIAZDKO[2] - 1, -GNIAZDKO[0], GNIAZDKO[2] + GNIAZDKO[3] + 1, KOLIZJA, KOLIZJA, 1.5, op=0.5)
-    ptext(X(-WE_X0 - 4), Y(22), f"kolizja: słupek {cm(SL_D)} zakrywa {cm(SL_D - GNIAZDKO[0])} gniazdka", 9, KOLIZJA, "end")
+# kolizja słupka z gniazdkiem: front słupka (SL_D od rogu) przecina gniazdko
+g0, g1 = GNIAZDKO[0], GNIAZDKO[0] + GNIAZDKO[1]
+if g0 < SL_D < g1:
+    rect(-SL_D - 0.5, GNIAZDKO[2] - 1, -SL_D + 0.5, GNIAZDKO[2] + GNIAZDKO[3] + 1, KOLIZJA, KOLIZJA, 1.5, op=0.7)
+    ptext(X(-WE_X0 - 4), Y(14), f"kolizja: front słupka ({cm(SL_D)} od rogu) przecina gniazdko ({cm(g0)}–{cm(g1)})", 9, KOLIZJA, "end")
 # siedzisko dla dorosłych w głębi (między obserwatorem a ścianą lewą, 22 od niej): tylko obrys
 rect(-SZCZ - SIEDZ_D, 0, -SZCZ, SIEDZ[0][1], "none", "#5a4220", 1, "3,3")
 text(-SZCZ - SIEDZ_D / 2, SIEDZ[0][1] + 3, "siedzisko (w głębi)", 8, "#5a4220")

@@ -15,3 +15,7 @@ Faza analizy, start: zapisano otoczenie (ściana główna, drzwi do garażu, zab
 ### 2026-12-18 (2)
 
 Odpowiedzi o otoczeniu: drzwi otwierane na zewnątrz, narożnik za drzwiami garażu, płytki z ogrzewaniem podłogowym, wnęka z `szafa_wiatrolap` naprzeciw ściany głównej. Założenia użytkownika: słupek w narożniku (rozdzielnica + alarm), 2 siedziska po 80 z butami, płyta 18 mm na ścianie pod haczyki i półkę (w ścianie rury). Pierwsza propozycja w spec i szkicu: słupek 22 × 22 do 257 (pod zabudową), siedziska 45/33 na nóżkach 10, płyta 160 × 150 z półką 30 na 195. Pułapki: drzwiczki słupka nad 90 muszą mieć zawiasy z prawej (włączniki), dolne z lewej (siedzisko); słupek 22 zachodzi na gniazdko (20 od rogu). Do zrobienia: odpowiedzi na pytania z sekcji 4.
+
+### 2026-12-19
+
+Ponowny pomiar: gniazdko 15,5 od rogu i 24 od podłogi, rozdzielnica na 103, podtynkowa, drzwiczki na prawo. Wszystkie wymiary są do krawędzi. Spec i szkic zaktualizowane. Głębokość słupka może wynosić tylko od 20,3 (rozdzielnica + drzwiczki) do 22,5 (włączniki 23), a gniazdko zajmuje 15,5–23,5, więc front zawsze je przecina. Do decyzji: przeniesienie gniazdka, pogłębiony dół słupka albo wycięcie w drzwiczkach.

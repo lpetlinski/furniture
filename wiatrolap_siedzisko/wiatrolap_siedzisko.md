@@ -24,12 +24,12 @@ Oznaczenia: **[ustalone]** potwierdzone przez użytkownika; **[założenie]** pr
 
 | Element | Od narożnika | Od podłogi | Wymiary (szer. × wys.) |
 |---|---|---|---|
-| Gniazdko | 20 | 30 | 8 × 8 **[założenie]** |
-| 3 włączniki jeden pod drugim | 23 | 103 | 8 × 24 łącznie **[założenie]** |
-| Szafka elektryczna (rozdzielnica) | 0 (w samym narożniku) | 101 | 18,5 × 20 **[ustalone]** |
+| Gniazdko | 15,5 | 24 | 8 × 8 **[założenie: wymiar ramki]** |
+| 3 włączniki jeden pod drugim | 23 | 103 | 8 × 24 łącznie **[założenie: wymiar ramek]** |
+| Szafka elektryczna (rozdzielnica) | 0 (w samym narożniku) | 103 | 18,5 × 20, podtynkowa, drzwiczki otwierane na prawo **[ustalone]** |
 | Panel alarmu | 4 | 138 | 12 × 11 **[ustalone]** |
 
-Założenie do szkicu: odległości „od narożnika” i „od podłogi” liczone do najbliższej krawędzi elementu (bliższej narożnika i dolnej). Rozmiar gniazdka i włączników przyjęty jako typowa ramka 8 × 8.
+Odległości „od narożnika” i „od podłogi” są do najbliższej krawędzi elementu (bliższej narożnika i dolnej). **[ustalone, pomiar 2026-12-19]** Rozmiar gniazdka i włączników przyjęty jako typowa ramka 8 × 8.
 
 ### Reszta wiatrołapu
 
@@ -52,14 +52,16 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
 
 - Rzut: 22 wzdłuż ściany głównej (w linii zabudowy pod sufitem) × 22 wzdłuż ściany lewej (rozdzielnica 18,5 + drzwiczki). Wysokość od nóżek do 257, czyli pod samą zabudowę. Słupek wygląda wtedy jak jej przedłużenie do podłogi. **[propozycja]**
 - Bez lewego boku: lewą ścianką jest ściana z rozdzielnicą i alarmem, tyłem ściana główna. Korpus to bok prawy, wieniec dolny i górny.
-- Fronty od strony wiatrołapu, trzy drzwiczki szer. 22: dolne 10–90 (schowek), środkowe 90–175 (rozdzielnica 101–121 i alarm 138–149), górne 175–257 (schowek). **[propozycja]**
+- Fronty od strony wiatrołapu, trzy drzwiczki szer. 22: dolne 10–90 (schowek), środkowe 90–175 (rozdzielnica 103–123 i alarm 138–149), górne 175–257 (schowek). **[propozycja]**
 - Kierunek otwierania wynika z otoczenia:
   - Środkowe i górne drzwiczki muszą mieć **zawiasy z prawej** (od siedzisk). Otwierane w lewo uderzyłyby we włączniki 23 od rogu, 103–127.
   - Dolne muszą mieć **zawiasy z lewej**. Otwierane w prawo uderzyłyby w siedzisko, które wystaje 20 przed front słupka.
-- **Kolizja z gniazdkiem:** gniazdko zaczyna się 20 od rogu, a słupek ma 22 głębokości, więc zachodzi na 2 cm gniazdka. Do wyboru:
+- Rozdzielnica jest podtynkowa, więc nie zabiera miejsca w głąb słupka. Jej drzwiczki (18,5) otwierane na prawo, czyli z zawiasem od narożnika, kładą się przy otwarciu wzdłuż ściany głównej. Mieszczą się w środku słupka (światło ok. 20,2).
+- Głębokość słupka ma ograniczenia z obu stron. Musi mieć co najmniej ok. 20,3 (rozdzielnica 18,5 + drzwiczki 1,8). Może mieć najwyżej ok. 22,5, bo włączniki zaczynają się 23 od rogu.
+- **Kolizja z gniazdkiem (pomiar 2026-12-19: 15,5 od rogu, 24 od podłogi, czyli do 23,5).** Przy każdej możliwej głębokości słupka front przecina gniazdko. Do wyboru:
   - przenieść gniazdko,
-  - zrobić słupek płytszy w dolnej części,
-  - schować gniazdko w całości w dolnym schowku.
+  - pogłębić dół słupka (do ok. 90) do ok. 25 i schować gniazdko w dolnym schowku; góra zostaje 22 przez włączniki,
+  - drzwiczki z wycięciem na gniazdko.
 
   **[do decyzji]**
 - Alarm za drzwiczkami: przy wejściu trzeba je otworzyć, zanim minie czas na rozbrojenie. **[do potwierdzenia]**
@@ -86,10 +88,9 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
 
 ## 4. Otwarte pytania
 
-1. Gniazdko i włączniki: wymiary są do krawędzi czy do środka puszki? Jak rozwiązać kolizję słupka z gniazdkiem (sekcja 3)?
-2. Rozdzielnica jest natynkowa czy podtynkowa, czyli ile wystaje ze ściany i w którą stronę otwiera się jej klapka?
-3. Słupek do samej zabudowy (257) czy niższy? Czy zostają trzy drzwiczki?
-4. Siedzisko dla dorosłych: 2 niskie poziomy na buty czy 1 wysoki (np. na kozaki)? Wysokość siedzisk: ile lat mają dzieci? Poduszki na siedziskach?
-5. Kolejność siedzisk: dorośli przy słupku, a dzieci przy garażu, czy odwrotnie? Czy siedziska mają mieć 80, czy np. po 90 (wtedy do drzwi garażu zostaje 22)?
-6. Płyta na wieszaki: zakres (od siedziska do 195?), wysokość haczyków, wysokość półki. Czy półka ma mieć boki albo rant, żeby rzeczy nie spadały?
-7. Głębokość wiatrołapu: ile zostaje przejścia między siedziskami (40 + 2) a szafą naprzeciw?
+1. Jak rozwiązać kolizję słupka z gniazdkiem (sekcja 3)?
+2. Słupek do samej zabudowy (257) czy niższy? Czy zostają trzy drzwiczki?
+3. Siedzisko dla dorosłych: 2 niskie poziomy na buty czy 1 wysoki (np. na kozaki)? Wysokość siedzisk: ile lat mają dzieci? Poduszki na siedziskach?
+4. Kolejność siedzisk: dorośli przy słupku, a dzieci przy garażu, czy odwrotnie? Czy siedziska mają mieć 80, czy np. po 90 (wtedy do drzwi garażu zostaje 22)?
+5. Płyta na wieszaki: zakres (od siedziska do 195?), wysokość haczyków, wysokość półki. Czy półka ma mieć boki albo rant, żeby rzeczy nie spadały?
+6. Głębokość wiatrołapu: ile zostaje przejścia między siedziskami (40 + 2) a szafą naprzeciw?
