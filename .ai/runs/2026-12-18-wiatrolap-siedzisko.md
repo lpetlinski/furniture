@@ -43,3 +43,7 @@ Płyta na ścianie od podłogi (0–195) i dosunięta do pleców słupka, czyli 
 ### 2026-12-19 (7)
 
 Zawias rozdzielnicy 2,1 od narożnika, czyli plecy 1,8 nie przeszkadzają, wycięcie zbędne. Słupek do sufitu: korpus do 257 + osobna maskownica 257–275 (front + bok) na zabudowę. W jednym kawałku przekątna 275,4 > 275, nie da się postawić. Podział słupka i wysokości siedzisk ustalone. Siedziska bez HDF, przykręcone do płyty. Otwarte: głębokość siedzisk (40 vs 35–36), dostęp do zabudowy (maskownica zdejmowana?).
+
+### 2026-12-19 (8)
+
+Głębokość siedzisk 35 (przejście ok. 163), maskownica zabudowy na stałe. Usunięto HDF siedzisk ze szkicu, wszystkie punkty spec oznaczone jako ustalone. **Faza analizy zamknięta**, `spec/preview.png` aktualny. Następny krok: model OpenSCAD (`wiatrolap_siedzisko.scad`).

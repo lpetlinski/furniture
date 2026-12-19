@@ -2,7 +2,7 @@
 
 Mebel w wiatrołapie przy ścianie z drzwiami do garażu. Wszystkie wymiary w cm.
 
-Status fazy: **w toku**. Otoczenie jest zebrane, układ mebla to pierwsza propozycja (sekcja 3) z otwartymi pytaniami (sekcja 4). Szkic: [`spec/szkic.html`](./spec/szkic.html), generator `spec/szkic.py` (skill `szkic-mebla`), podgląd [`spec/preview.png`](./spec/preview.png).
+Status fazy: **zamknięta** (2026-12-19). Następny krok to model OpenSCAD. Szkic: [`spec/szkic.html`](./spec/szkic.html), generator `spec/szkic.py` (skill `szkic-mebla`), podgląd [`spec/preview.png`](./spec/preview.png).
 
 Konwencja: na ścianie głównej X liczymy od lewego narożnika, tak jak widzi ją osoba stojąca w wiatrołapie. Na ścianie lewej podajemy odległość od narożnika ze ścianą główną. Z to wysokość od podłogi.
 
@@ -34,8 +34,8 @@ Odległości „od narożnika” i „od podłogi” są do najbliższej krawęd
 ### Reszta wiatrołapu
 
 - To ten sam wiatrołap co [`szafa_wiatrolap/`](../szafa_wiatrolap/szafa_wiatrolap.md). Wnęka z szafą jest naprzeciw ściany głównej i ma wspólną ścianę ze ścianą lewą (z drzwiami wejściowymi). **[ustalone]**
-- Podłoga: płytki z **ogrzewaniem podłogowym**. Meble są od spodu otwarte (bez wieńca dolnego i cokołu), więc ciepłe powietrze krąży, a buty schną na ciepłych płytkach. Siedziska stoją 2 cm od ściany (patrz `.ai/lessons/ogrzewanie-podlogowe-nozki-i-szczelina-za-tylem.md`). **[ustalone: podłoga; szczelina to propozycja]**
-- Głębokość wiatrołapu od ściany głównej do frontu szafy naprzeciw: **prawie 200**. Przed siedziskami (40 + 2) zostaje ok. 158 przejścia. **[ustalone 2026-12-19]**
+- Podłoga: płytki z **ogrzewaniem podłogowym**. Meble są od spodu otwarte (bez wieńca dolnego i cokołu), więc ciepłe powietrze krąży, a buty schną na ciepłych płytkach. Siedziska stoją przed płytą na ścianie (1,8 + 0,2 luzu), a pod nimi i przed nimi podłoga jest odsłonięta (por. `.ai/lessons/ogrzewanie-podlogowe-nozki-i-szczelina-za-tylem.md`). **[ustalone]**
+- Głębokość wiatrołapu od ściany głównej do frontu szafy naprzeciw: **prawie 200**. Przed siedziskami (35 + 2) zostaje ok. 163 przejścia. **[ustalone 2026-12-19]**
 
 ## 2. Założenia użytkownika
 
@@ -44,7 +44,7 @@ Odległości „od narożnika” i „od podłogi” są do najbliższej krawęd
 3. Na ścianie głównej (garażowej) miejsce na wieszaki i otwarta półka na szaliki, czapki itp. **[ustalone]**
 4. Haczyków nie da się przykręcić bezpośrednio do ściany (rury, kable). Na ścianę idzie płyta laminowana 18 mm, a do niej haczyki i półka. **[ustalone]**
 
-## 3. Układ (druga iteracja)
+## 3. Układ (ustalony)
 
 Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | siedzisko dorośli 80 | siedzisko dzieci 80 | 42 wolnego do drzwi garażu**. Kolejność i szerokości siedzisk są ustalone. **[ustalone 2026-12-19]**
 
@@ -58,11 +58,11 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
   **Słupek sięga do samego sufitu i chowa zabudowę.** **[ustalone 2026-12-19]**
   - Korpus idzie od płytek do 257 (pod zabudowę). Wyżej stoi osobna **maskownica 257–275**: front i prawy bok z płyty 18 mm, docięte do sufitu na miejscu. Zakrywa zabudowę (22 × 18 × 18), a od frontu jest w licu z drzwiami słupka.
   - Dlaczego dwie części: słupek w jednym kawałku do ok. 274,5 ma przekątną boku 275,4, więc nie da się go postawić pod sufitem 275 (patrz `.ai/lessons/korpus-pod-sufit-przekatna-przy-stawianiu.md`). Korpus do 257 ma przekątną 257,9, więc staje bez problemu. Plecy i tak nie mogą wejść wyżej, bo przy ścianie głównej na 257–275 jest zabudowa.
-  - Maskownica stoi na wieńcu górnym i jest do niego przykręcona od spodu. Jeśli w zabudowie jest rewizja albo coś, do czego trzeba mieć dostęp, maskownica powinna być zdejmowana (na wkręty od spodu albo magnesy). **[do potwierdzenia]**
-- **Konstrukcja (pomysł użytkownika, 2026-12-19): plecy z płyty 18 mm zamiast HDF, bez prawego boku.** **[ustalone kierunkowo]**
+  - Maskownica stoi na wieńcu górnym, jest do niego przykręcona od spodu i sklejona w narożniku. Montaż na stałe, bo w zabudowie nie ma nic, do czego trzeba mieć dostęp. **[ustalone 2026-12-19]**
+- **Konstrukcja (pomysł użytkownika, 2026-12-19): plecy z płyty 18 mm zamiast HDF, bez prawego boku.** **[ustalone 2026-12-19]**
   - **Plecy 18 mm na całą wysokość (0–257) i na całą szerokość słupka (22), przy ścianie głównej.** To kręgosłup słupka. Do nich przykręcone są półki i wieńce, a na nich wiszą drzwi L.
   - **Bok lewy 18 mm tylko w dole (0–90, z otworem na gniazdko) i w górze (175–257).** W środku jest rozdzielnica i alarm. Półki trzymają się pleców i boku lewego, czyli z dwóch stron.
-  - **Bez prawego boku**, więc otwarte półki w dole i w górze są dostępne od frontu i z prawej. W dole z prawej i tak stoi siedzisko (do 42).
+  - **Bez prawego boku**, więc otwarte półki w dole i w górze są dostępne od frontu i z prawej. W dole z prawej i tak stoi siedzisko (do wysokości 42).
   - Słupek stoi na płytkach bez wieńca dolnego. Ma wieniec górny na 257.
   - Słupek jest wysoki (257) i płytki (22), więc **musi mieć zabezpieczenie przed przewróceniem.** Wystarczą 1–2 wkręty u góry pleców w miejscu sprawdzonym wykrywaczem, albo skręcenie z siedziskiem dla dorosłych. **[do ustalenia z wykonawcą]**
 - Część zamknięta 90–175 (rozdzielnica 103–123, alarm 138–149). Nad nią i pod nią półka. **[ustalone 2026-12-19]**
@@ -90,23 +90,19 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
 
 - Dwa osobne korpusy 80 szer. Dorośli przy słupku, dzieci bliżej garażu. **[ustalone 2026-12-19]**
 - **Bez HDF z tyłu: siedziska przykręcone kątownikami do płyty na ścianie**, która je usztywnia. Stoją tuż przed płytą (0,2 luzu). **[ustalone 2026-12-19]**
-- Głębokość 40 od płyty (licząc od ściany 42). **[do decyzji: użytkownik zastanawia się nad mniejszą]** Za i przeciw:
-  - Buty: najdłuższe buty dorosłych (rozmiar 45–46, kozaki) mają ok. 31–33. Minimum to ok. 35.
-  - Kurtki: na haczykach na 170 wiszą kurtki do ok. 90–100 od podłogi i mają 10–15 cm grubości. Przy siedzeniu część głębokości zajmują plecy oparte o kurtki, więc przy 35 zostaje ok. 20–25 cm siedziska.
-  - Przejście: przy ok. 158 przed siedziskami 5 cm mniej czy więcej nie ma znaczenia.
-  - Wniosek: 40 to bezpieczna głębokość pod wieszakami. 35–36 to minimum, przy którym wszystkie buty jeszcze się mieszczą.
+- **Głębokość 35** od płyty (od ściany 37). Zmieszczą się najdłuższe buty dorosłych (ok. 31–33). **[ustalone 2026-12-19]** Przy kurtkach wiszących za plecami zostaje ok. 20–25 cm siedziska, co wystarcza do zakładania butów. Przejście przed siedziskami ma ok. 163.
 - **Bez wieńca dolnego: boki stoją bezpośrednio na płytkach, siedzisko leży na bokach.** Dolny poziom butów to sama podłoga, a między podłogą a siedziskiem jest jedna półka. Daje to **2 poziomy na buty**. **[ustalone 2026-12-19]**
-  - Dorośli: płyta siedziska na 42, poziomy po ok. **19,2** w świetle. **[propozycja]**
-  - Dzieci: płyta siedziska na 30, poziomy po ok. **13,2** (buty 5-latka, trampki i sandały; zimowe buty dzieci mogą stać w wyższym dole siedziska dla dorosłych). **[propozycja]**
+  - Dorośli: płyta siedziska na 42, poziomy po ok. **19,2** w świetle. **[ustalone 2026-12-19]**
+  - Dzieci: płyta siedziska na 30, poziomy po ok. **13,2** (buty 5-latka, trampki i sandały; zimowe buty dzieci mogą stać w wyższym dole siedziska dla dorosłych). **[ustalone 2026-12-19]**
 - **Poduszki na obu siedziskach.** **[ustalone 2026-12-19]**
   - Dorośli: ok. 5 cm, siedzenie z poduszką na ok. 47.
   - Dzieci: ok. 3 cm, siedzenie z poduszką na ok. 33.
 
-  Dzieci mają ok. 5 lat, a krzesło dla tego wzrostu ma ok. 31 (PN-EN 1729, rozmiar 2), więc 33 jest lekko na wyrost. Wysokości płyt są obniżone o grubość poduszek względem pierwszej propozycji (45 / 33 bez poduszek). **[propozycja]**
+  Dzieci mają ok. 5 lat, a krzesło dla tego wzrostu ma ok. 31 (PN-EN 1729, rozmiar 2), więc 33 jest lekko na wyrost. Wysokości płyt są obniżone o grubość poduszek względem pierwszej propozycji (45 / 33 bez poduszek). **[ustalone 2026-12-19]**
 - Jak to wygląda: od frontu widać tylko dwa boki 18 mm do samej podłogi, siedzisko na górze i półkę w środku. Nie ma cokołu ani szczeliny pod spodem. Buty na dole stoją na ciepłych płytkach, więc szybko schną.
 - Na co uważać bez wieńca:
   - Dolne krawędzie boków stoją na płytkach, na które spływa woda i błoto z butów. Trzeba je okleić obrzeżem ABS 2 mm i podłożyć stopki (filcowe albo plastikowe), żeby płyta nie ciągnęła wody.
-  - Sztywność korpusu zapewniają siedzisko, półka i HDF z tyłu. Ewentualnie można dodać listwę u dołu z tyłu, która też zatrzyma buty przed wpadaniem w szczelinę przy ścianie.
+  - Sztywność korpusu zapewniają siedzisko, półka i kątowniki do płyty na ścianie (HDF nie ma). Szczelina przy płycie to tylko 0,2, więc buty w nią nie wpadną.
   - Płytki mogą być nierówne. Bez nóżek nie ma regulacji, więc ewentualnie trzeba podkleić podkładki pod boki.
 
   **[do potwierdzenia z wykonawcą]**
@@ -129,9 +125,11 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
   - rząd dla dzieci na 115, nad siedziskiem dla dzieci.
 
   **[ustalone wstępnie 2026-12-19: „na razie ok”]**
-- Półka otwarta na szaliki i czapki: głęb. 30, wierzch na 195, na całą szerokość płyty, **bez rantu i boków**, przykręcona do płyty (wsporniki) i do boku słupka. **[ustalone: bez rantu; wymiary to propozycja]**
+- Półka otwarta na szaliki i czapki: głęb. 30, wierzch na 195, na całą szerokość płyty, **bez rantu i boków**, przykręcona do płyty na wspornikach (słupek nie ma prawego boku, więc z lewej nie ma się czego trzymać). **[ustalone 2026-12-19]**
 
 ## 4. Otwarte pytania
 
-1. Głębokość siedzisk: zostaje 40, czy np. 35–36? (sekcja 3, „Siedziska”)
-2. Czy w zabudowie pod sufitem jest coś, do czego trzeba mieć dostęp (rewizja, zawór)? Od tego zależy, czy maskownica ma być zdejmowana.
+Brak. Do ustalenia z wykonawcą w fazie 2/3:
+- typ zawiasów do drzwi L i sposób sklejenia skrzydeł;
+- zabezpieczenie słupka przed przewróceniem;
+- mocowanie płyty na ścianie w miejscach bez rur i kabli.

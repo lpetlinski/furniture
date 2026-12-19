@@ -24,8 +24,8 @@ WLACZNIKI = (23, 8, 103, 3 * 8, "3 włączniki")
 ROZDZ = (0, 18.5, 103, 20, "rozdzielnica")   # podtynkowa, drzwiczki na prawo (zawias od narożnika)
 ALARM = (4, 12, 138, 11, "alarm")
 
-T = 1.8; TB = 0.3                   # płyta 18 mm, HDF 3 mm
-SZCZ = 2                            # szczelina za siedziskami (ogrzewanie podłogowe)
+T = 1.8                             # płyta 18 mm
+SZCZ = 2                            # siedziska od ściany: płyta na ścianie 1,8 + luz 0,2
 # słupek w narożniku: x 0..SL_W wzdłuż ściany głównej, y 0..SL_D wzdłuż ściany lewej
 SL_W = ZAB_W                        # w linii zabudowy pod sufitem
 SL_D = 22                           # zakrywa rozdzielnicę 18,5 + drzwi; max 22,5 przez włączniki (23 od rogu)
@@ -38,7 +38,7 @@ SL_POLKI = [50, 216]                # półki w otwartych częściach (poza gnia
 SIEDZ = [(80, 42, 2, "dorośli"), (80, 30, 2, "dzieci")]
 POD = [5, 3]                        # grubość poduszek → siedzenie z poduszką 47 / 33 (dzieci ok. 5 lat, na wyrost)
 TKANINA = "#8fa9c4"
-SIEDZ_D = 40                        # głębokość siedziska z HDF
+SIEDZ_D = 35                        # głębokość siedziska (bez HDF – przykręcone do płyty na ścianie)
 # płyta na wieszaki i półka
 PL_Z1 = 195                         # płyta 18 mm na ścianie: od siedziska dorosłych do półki
 PL_Z0 = 0                           # płyta od podłogi (za siedziskami), dosunięta do pleców słupka
@@ -51,7 +51,7 @@ HAK_START = 50
 S = 2.0                 # px na cm
 M = 70                  # margines
 XL = -L_POKAZ           # lewy brzeg rysunku (cm)
-DREWNO = "#e8d2a8"; DRZWI = "#c9a86a"; HDF = "#6a4"
+DREWNO = "#e8d2a8"; DRZWI = "#c9a86a"
 OTOCZ_FILL = "#ddd"; OTOCZ_STROKE = "#888"; KRESKA = "4,3"
 WYM = "#c00"; WYM2 = "#06c"; KOLIZJA = "#e00"
 TOP = 40                # px na tytuł
@@ -234,17 +234,16 @@ PR(-4, 0, 0, H, "#bbb", "#999")
 ptext(PX(0), Y(H) - 14, "przekrój: siedzisko dorośli", 11, "#333", "start")
 wys = SIEDZ[0][1]; n = SIEDZ[0][2]
 y0, y1 = SZCZ, SZCZ + SIEDZ_D
-PR(y0, 0, y0 + TB, wys, HDF, "#363")                                   # HDF od strony ściany
-PR(y0 + TB, 0, y1, wys, "#f3e6cc", "#999", None, 0.6)                  # obrys boku (stoi na płytkach)
+PR(y0, 0, y1, wys, "#f3e6cc", "#999", None, 0.6)                  # obrys boku (stoi na płytkach)
 for z in [wys - T] + [b for _, b in poziomy_na_buty(wys, n)[:-1]]:
-    PR(y0 + TB, z, y1, z + T, DREWNO)
-PR(y0 + TB + 1, wys, y1 - 1, wys + POD[0], TKANINA, "#456", None, 0.8)   # poduszka
+    PR(y0, z, y1, z + T, DREWNO)
+PR(y0 + 1, wys, y1 - 1, wys + POD[0], TKANINA, "#456", None, 0.8)   # poduszka
 PR(0, PL_Z0, T, PL_Z1 - T, DREWNO)                                      # płyta na ścianie
 PR(T, PL_Z1 - T, POLKA_D, PL_Z1, DREWNO)                                # półka
 for z in (HAK_DOR,):
     out.append(f'<path d="M {PX(T):.1f} {Y(z):.1f} h 10 v 8" fill="none" stroke="#444" stroke-width="2"/>')
 PR(-0.01, 0, SZCZ, 0.01, "none")
-ptext(PX(y1) + 6, Y(wys) + 4, f"głęb. {cm(SIEDZ_D)} + szczelina {cm(SZCZ)}", 9, "#333", "start")
+ptext(PX(y1) + 6, Y(wys) + 4, f"głęb. {cm(SIEDZ_D)}, od ściany {cm(SZCZ + SIEDZ_D)}", 9, "#333", "start")
 ptext(PX(POLKA_D) + 6, Y(PL_Z1) + 4, f"półka {cm(POLKA_D)}", 9, "#333", "start")
 ptext(PX(T) + 14, Y(HAK_DOR) + 4, "haczyk", 9, "#333", "start")
 
@@ -289,12 +288,12 @@ ptext(X(120) + 6, PY((yk + GLEB_W) / 2), f"przejście ok. {cm(GLEB_W - yk)}", 10
 w = int(PX(POLKA_D + 20) + 140); h = int(PY(GL) + M)
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
        '<rect width="100%" height="100%" fill="#fff"/>'
-       f'<text x="{ML}" y="{M - 20}" font-size="16" font-family="DejaVu Sans, sans-serif" fill="#222">{TYTUL}: propozycja (wymiary w cm)</text>'
+       f'<text x="{ML}" y="{M - 20}" font-size="16" font-family="DejaVu Sans, sans-serif" fill="#222">{TYTUL}: specyfikacja (wymiary w cm)</text>'
        + "".join(out) + '</svg>')
 html = f'''<!doctype html><html lang="pl"><meta charset="utf-8"><title>{TYTUL} – szkic</title>
 <body style="font-family:sans-serif;background:#fff;margin:20px">
 <h2>{TYTUL}: szkic poglądowy</h2>
 <p>Rozwinięcie ściany lewej i głównej od strony wiatrołapu, przekrój siedziska i rzut z góry, wymiary w cm.
 Szare i przerywane linie to otoczenie, nie produkt. Brązowy to płyta 18 mm, półprzezroczyste prostokąty z uchwytem to drzwiczki,
-zielony to HDF, czerwone pole to kolizja do rozstrzygnięcia.</p>{svg}</body></html>'''
+niebieskie to poduszki.</p>{svg}</body></html>'''
 open(sys.argv[1], "w", encoding="utf-8").write(html)
