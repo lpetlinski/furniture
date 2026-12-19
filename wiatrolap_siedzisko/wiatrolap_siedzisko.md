@@ -57,7 +57,7 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
 
   Wysokość od płytek do 257, pod samą zabudowę. **[propozycja]**
 - **Konstrukcja (pomysł użytkownika, 2026-12-19): plecy z płyty 18 mm zamiast HDF, bez prawego boku.** **[ustalone kierunkowo]**
-  - **Plecy 18 mm na całą wysokość (0–257), przy ścianie głównej, szer. 20,2.** To kręgosłup słupka. Do nich przykręcone są półki i wieńce, a na nich wiszą drzwi L.
+  - **Plecy 18 mm na całą wysokość (0–257) i na całą szerokość słupka (22), przy ścianie głównej.** To kręgosłup słupka. Do nich przykręcone są półki i wieńce, a na nich wiszą drzwi L.
   - **Bok lewy 18 mm tylko w dole (0–90, z otworem na gniazdko) i w górze (175–257).** W środku jest rozdzielnica i alarm. Półki trzymają się pleców i boku lewego, czyli z dwóch stron.
   - **Bez prawego boku**, więc otwarte półki w dole i w górze są dostępne od frontu i z prawej. W dole z prawej i tak stoi siedzisko (do 42).
   - Słupek stoi na płytkach bez wieńca dolnego. Ma wieniec górny na 257.
@@ -71,9 +71,10 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
 - **Gniazdko (15,5–23,5 od rogu, 24–32 od podłogi) jest w otwartym dole, więc kolizja znika.** Warunek: żadna półka nie może wypaść na wysokości 24–32. **[ustalone przez zmianę koncepcji]**
 - Rozdzielnica jest podtynkowa. Jej drzwiczki (18,5) otwierane na prawo, z zawiasem od narożnika, kładą się przy otwarciu wzdłuż ściany głównej, wewnątrz słupka. Dlatego w części zamkniętej nie ma tyłu od strony ściany głównej.
 - **Drzwiczki narożne otwierane w prawo:**
-  - zawiasy puszkowe nakładane 110° (np. Blum Clip top z cichym domykiem), 3 sztuki. Prowadniki są przykręcone do lica pleców przy ich prawej krawędzi. Skrzydło boczne nakłada się na krawędź pleców, tak jak drzwi na bok zwykłej szafki;
-  - skrzydło frontowe (20,2) jest sklejone ze skrzydłem bocznym (22) pod kątem 90°, np. na wpust i klej albo z narożnikowym profilem aluminiowym. Drzwi ważą ok. 4–5 kg;
-  - płyta na haczyki zaczyna się ok. 1 cm od słupka (luz na obrót drzwi na zawiasach puszkowych).
+  - **drzwi nie wystają poza plecy** (ustalone 2026-12-19). Skrzydło boczne (20,2) jest wpuszczone przed plecy. Opiera się o ich lico, a jego zewnętrzna powierzchnia jest w jednej linii z prawą krawędzią pleców (22 od narożnika). Z boku plecy i drzwi tworzą jedną płaszczyznę;
+  - zawiasy puszkowe do drzwi wpuszczanych, 110° (np. Blum Clip top, wersja wpuszczana, z cichym domykiem), 3 sztuki. Prowadniki są przykręcone do lica pleców;
+  - skrzydło frontowe (20,2) jest sklejone ze skrzydłem bocznym pod kątem 90°, np. na wpust i klej albo z narożnikowym profilem aluminiowym. Drzwi ważą ok. 4–5 kg;
+  - drzwi obracają się przed licem pleców, więc płyta na ścianie może dochodzić do pleców bez luzu.
   - Otwarcie w lewo odpada, bo otwarte drzwiczki zasłoniłyby włączniki (23 od rogu, 103–127), a przy wejściu wieczorem włącza się światło i rozbraja alarm naraz.
   - Otwarte o 90° drzwiczki zajmują pas do ok. 40 od narożnika nad siedziskiem dla dorosłych. **Dlatego pierwszy haczyk dla dorosłych jest dopiero na ok. 50.**
   - Do sprawdzenia: czy plecy (18 mm przy ścianie głównej) nie blokują drzwiczek rozdzielnicy. Rozdzielnica zaczyna się w samym narożniku, a jej drzwiczki przy otwieraniu kładą się wzdłuż ściany głównej. Jeśli zawias rozdzielnicy jest bliżej niż ok. 2 cm od narożnika, w plecach trzeba wyciąć wnękę ok. 2 cm na wysokości 103–123. **[do sprawdzenia przez użytkownika]**
@@ -103,7 +104,11 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
 
 ### Płyta na wieszaki i półka
 
-- Płyta 18 mm na ścianie nad siedziskami: od 22 do 182 (160 szer.), od 42 (płyta siedziska dorosłych) do 195. Jedna formatka ok. 160 × 153. Nad siedziskiem dorosłych płyta jest też oparciem za poduszką. Nad siedziskiem dzieci zostaje 12 cm ściany (30–42). **[ustalone wstępnie 2026-12-19: „na razie ok”]**
+- **Płyta 18 mm na ścianie od podłogi do 195, od pleców słupka (22) do 182 (160 szer.).** Jedna formatka 160 × 195 (mieści się w arkuszu 2800 × 2100). Plecy słupka i płyta tworzą jedną płaszczyznę na ścianie, od narożnika do końca siedzisk. **[ustalone 2026-12-19]**
+  - Za siedziskami płyta chroni ścianę przed butami i jest oparciem za poduszkami obu siedzisk.
+  - Dolna krawędź stoi na płytkach, na które spływa woda z butów, więc trzeba ją okleić obrzeżem ABS 2 mm albo zostawić ok. 0,5 cm nad podłogą.
+  - Siedziska stoją tuż przed płytą (0,2 luzu). Pod siedziskami i przed nimi nic nie zasłania podłogi, więc ciepło z ogrzewania podłogowego swobodnie wychodzi.
+  - Siedziska można przykręcić do płyty kątownikami. Płyta usztywni wtedy siedziska bez wieńca dolnego, a HDF z tyłu siedzisk przestanie być potrzebny. **[propozycja]**
 - Mocowanie płyty:
   - z lewej przykręcona do boku słupka,
   - dołem oparta na siedziskach,

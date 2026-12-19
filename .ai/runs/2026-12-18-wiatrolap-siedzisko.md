@@ -35,3 +35,7 @@ Użytkownik nie rozumiał konstrukcji słupka z drzwiami L. Słusznie, bo w śro
 ### 2026-12-19 (5)
 
 Pomysł użytkownika: plecy słupka z płyty 18 mm na całą wysokość (kręgosłup, na nich zawiasy drzwi L), bez prawego boku, bardziej otwarty. Bok lewy tylko w dole (otwór na gniazdko) i w górze. Drzwi L na 3 zawiasach puszkowych 110° na licu pleców, skrzydła sklejone pod 90°. Płyta na haczyki 1 cm od słupka. Do sprawdzenia: zawias rozdzielnicy vs plecy (może być potrzebne wycięcie ok. 2 cm na 103–123), zabezpieczenie słupka przed przewróceniem.
+
+### 2026-12-19 (6)
+
+Płyta na ścianie od podłogi (0–195) i dosunięta do pleców słupka, czyli jedna płaszczyzna od narożnika do 182. Drzwi L nie wystają poza plecy: skrzydło boczne wpuszczone przed plecy, w licu ich krawędzi, zawiasy puszkowe wpuszczane na licu pleców. Plecy na całą szerokość 22, bez luzu do płyty. Propozycja: siedziska przykręcone do płyty kątownikami, bez HDF.
