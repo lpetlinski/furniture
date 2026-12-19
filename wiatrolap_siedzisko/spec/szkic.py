@@ -29,7 +29,8 @@ SZCZ = 2                            # szczelina za siedziskami (ogrzewanie podł
 # słupek w narożniku: x 0..SL_W wzdłuż ściany głównej, y 0..SL_D wzdłuż ściany lewej
 SL_W = ZAB_W                        # w linii zabudowy pod sufitem
 SL_D = 22                           # zakrywa rozdzielnicę 18,5 + drzwi; max 22,5 przez włączniki (23 od rogu)
-SL_TOP = H - ZAB_H                  # pod zabudowę
+SL_TOP = H - ZAB_H                  # korpus słupka pod zabudowę (przekątna 257,9 – da się postawić)
+# nad korpusem maskownica (front + prawy bok, 18 mm) zakrywa zabudowę aż do sufitu; jeden kawałek do 275 miałby przekątną 275,4 > 275
 SL_ZAMK = (90, 175)                 # zamknięta część: rozdzielnica 103–123 i alarm 138–149; dół i góra otwarte
 SL_POLKI = [50, 216]                # półki w otwartych częściach (poza gniazdkiem 24–32)
 # siedziska (od lewej): (szerokość, wysokość siedziska, liczba poziomów na buty, opis)
@@ -124,7 +125,7 @@ text(W / 2, H + 8, f"ŚCIANA GŁÓWNA {cm(W)} × {cm(H)}", 12, "#333")
 otwor(GAR_X0, 0, GAR_X0 + GAR_W, GAR_H, "drzwi do garażu", zt=150)
 text(GAR_X0 + GAR_W / 2, 125, "otwierane do garażu", 9, "#777")
 otoczenie(0, H - ZAB_H, ZAB_W, H)
-text(ZAB_W + 2, H - ZAB_H / 2 - 3, f"zabudowa {cm(ZAB_W)} × {cm(ZAB_H)}, głęb. {cm(ZAB_D)}", 9, "#555", "start")
+text(ZAB_W + 2, H - ZAB_H / 2 - 3, f"zabudowa {cm(ZAB_W)} × {cm(ZAB_H)}, głęb. {cm(ZAB_D)} – schowana w maskownicy", 9, "#555", "start")
 
 # ---------- NAROŻNIK ----------
 line(X(0), Y(H) - 26, X(0), Y(0) + 10, "#333", 2.5)
@@ -147,7 +148,7 @@ for (x0, x1, z, h, opis), zl in zip(els, (30, 125, 85, 150)):
     line(X(x0), Y(z + h / 2), px + 2, py - 3, "#888", 0.8)
     ptext(px, py, f"{opis} {cm(x1 - x0)}×{cm(h)}, {cm(-x1)} od rogu, {cm(z)} od podł.", 9, "#444", "end")
 # słupek widziany z boku na tle ściany lewej (półprzezroczysty, żeby było widać, co zakrywa)
-rect(-SL_D, 0, 0, SL_TOP, DREWNO, "#5a4220", 1.2, op=0.35)
+rect(-SL_D, 0, 0, H, DREWNO, "#5a4220", 1.2, op=0.35)
 text(-SL_D / 2, SL_TOP + 3, "słupek", 9, "#5a4220")
 # kolizja z gniazdkiem tylko wtedy, gdy w jego pasie jest zamknięty front albo półka
 g0, g1 = GNIAZDKO[0], GNIAZDKO[0] + GNIAZDKO[1]
@@ -175,6 +176,8 @@ poziom(XL, H, f"{cm(H)}", lewo=True)
 rect(0, 0, SL_W, SL_TOP, DREWNO, "#333", 1, op=0.45)                                  # plecy na całą szerokość (widać w głębi)
 plyta(0, 0, T, SL_ZAMK[0]); plyta(0, SL_ZAMK[1], T, SL_TOP)                           # bok lewy: dół i góra
 plyta(0, SL_TOP - T, SL_W - T, SL_TOP)                                                # wieniec górny; dołem podłoga
+rect(0, SL_TOP, SL_W, H, DREWNO, "#333", 1.2, op=0.85)                                # maskownica zabudowy do sufitu
+text(SL_W / 2, SL_TOP + 8, "maskow.", 7, "#333")
 plyta(T, SL_ZAMK[0] - T, SL_W - T, SL_ZAMK[0]); plyta(T, SL_ZAMK[1], SL_W - T, SL_ZAMK[1] + T)  # półki nad i pod drzwiczkami
 for z in SL_POLKI: plyta(T, z, SL_W - T, z + T)
 drzwi(0, SL_ZAMK[0] + 0.2, SL_W, SL_ZAMK[1] - 0.2, "P")
@@ -216,7 +219,7 @@ wymiar(SIEDZ_KONIEC, GAR_X0, 0, cm(GAR_X0 - SIEDZ_KONIEC))
 wymiar(GAR_X0, GAR_X0 + GAR_W, 0, cm(GAR_W))
 wymiar(GAR_X0 + GAR_W, W, 0, cm(W - GAR_X0 - GAR_W))
 wymiar(0, W, 0, cm(W), WYM2, dy=38)
-poziomy = [(H, "sufit"), (SL_TOP, "góra słupka / spód zabudowy"), (GAR_H, "drzwi garaż"), (PL_Z1, "półka"),
+poziomy = [(H, "sufit"), (SL_TOP, "korpus słupka; wyżej maskownica"), (GAR_H, "drzwi garaż"), (PL_Z1, "półka"),
            (HAK_DOR, "haczyki dorośli"), (HAK_DZ, "haczyki dzieci"), (SIEDZ[0][1], f"siedzisko dorośli (z poduszką {cm(SIEDZ[0][1] + POD[0])})"),
            (SIEDZ[1][1], f"siedzisko dzieci (z poduszką {cm(SIEDZ[1][1] + POD[1])})")]
 for z, l in poziomy: poziom(W + 4, z, f"{cm(z)} {l}")

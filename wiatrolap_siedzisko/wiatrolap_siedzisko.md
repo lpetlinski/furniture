@@ -55,21 +55,24 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
   - 22 wzdłuż ściany głównej, w linii zabudowy pod sufitem;
   - 22 wzdłuż ściany lewej: co najmniej ok. 20,3 (rozdzielnica 18,5 + drzwiczki 1,8), najwyżej ok. 22,5, bo włączniki zaczynają się 23 od rogu.
 
-  Wysokość od płytek do 257, pod samą zabudowę. **[propozycja]**
+  **Słupek sięga do samego sufitu i chowa zabudowę.** **[ustalone 2026-12-19]**
+  - Korpus idzie od płytek do 257 (pod zabudowę). Wyżej stoi osobna **maskownica 257–275**: front i prawy bok z płyty 18 mm, docięte do sufitu na miejscu. Zakrywa zabudowę (22 × 18 × 18), a od frontu jest w licu z drzwiami słupka.
+  - Dlaczego dwie części: słupek w jednym kawałku do ok. 274,5 ma przekątną boku 275,4, więc nie da się go postawić pod sufitem 275 (patrz `.ai/lessons/korpus-pod-sufit-przekatna-przy-stawianiu.md`). Korpus do 257 ma przekątną 257,9, więc staje bez problemu. Plecy i tak nie mogą wejść wyżej, bo przy ścianie głównej na 257–275 jest zabudowa.
+  - Maskownica stoi na wieńcu górnym i jest do niego przykręcona od spodu. Jeśli w zabudowie jest rewizja albo coś, do czego trzeba mieć dostęp, maskownica powinna być zdejmowana (na wkręty od spodu albo magnesy). **[do potwierdzenia]**
 - **Konstrukcja (pomysł użytkownika, 2026-12-19): plecy z płyty 18 mm zamiast HDF, bez prawego boku.** **[ustalone kierunkowo]**
   - **Plecy 18 mm na całą wysokość (0–257) i na całą szerokość słupka (22), przy ścianie głównej.** To kręgosłup słupka. Do nich przykręcone są półki i wieńce, a na nich wiszą drzwi L.
   - **Bok lewy 18 mm tylko w dole (0–90, z otworem na gniazdko) i w górze (175–257).** W środku jest rozdzielnica i alarm. Półki trzymają się pleców i boku lewego, czyli z dwóch stron.
   - **Bez prawego boku**, więc otwarte półki w dole i w górze są dostępne od frontu i z prawej. W dole z prawej i tak stoi siedzisko (do 42).
   - Słupek stoi na płytkach bez wieńca dolnego. Ma wieniec górny na 257.
   - Słupek jest wysoki (257) i płytki (22), więc **musi mieć zabezpieczenie przed przewróceniem.** Wystarczą 1–2 wkręty u góry pleców w miejscu sprawdzonym wykrywaczem, albo skręcenie z siedziskiem dla dorosłych. **[do ustalenia z wykonawcą]**
-- Część zamknięta 90–175 (rozdzielnica 103–123, alarm 138–149). Nad nią i pod nią półka. **[propozycja]**
+- Część zamknięta 90–175 (rozdzielnica 103–123, alarm 138–149). Nad nią i pod nią półka. **[ustalone 2026-12-19]**
 - Części otwarte:
   - dół 0–90 z półką na ok. 50,
   - góra 175–257 z półką na ok. 216.
 
-  **[propozycja]**
+  **[ustalone 2026-12-19]**
 - **Gniazdko (15,5–23,5 od rogu, 24–32 od podłogi) jest w otwartym dole, więc kolizja znika.** Warunek: żadna półka nie może wypaść na wysokości 24–32. **[ustalone przez zmianę koncepcji]**
-- Rozdzielnica jest podtynkowa. Jej drzwiczki (18,5) otwierane na prawo, z zawiasem od narożnika, kładą się przy otwarciu wzdłuż ściany głównej, wewnątrz słupka. Dlatego w części zamkniętej nie ma tyłu od strony ściany głównej.
+- Rozdzielnica jest podtynkowa. Jej drzwiczki (18,5) otwierane na prawo, z zawiasem ok. 2,1 od narożnika, kładą się przy otwarciu wzdłuż ściany głównej, tuż przed plecami słupka.
 - **Drzwiczki narożne otwierane w prawo:**
   - **drzwi nie wystają poza plecy** (ustalone 2026-12-19). Skrzydło boczne (20,2) jest wpuszczone przed plecy. Opiera się o ich lico, a jego zewnętrzna powierzchnia jest w jednej linii z prawą krawędzią pleców (22 od narożnika). Z boku plecy i drzwi tworzą jedną płaszczyznę;
   - zawiasy puszkowe do drzwi wpuszczanych, 110° (np. Blum Clip top, wersja wpuszczana, z cichym domykiem), 3 sztuki. Prowadniki są przykręcone do lica pleców;
@@ -77,15 +80,21 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
   - drzwi obracają się przed licem pleców, więc płyta na ścianie może dochodzić do pleców bez luzu.
   - Otwarcie w lewo odpada, bo otwarte drzwiczki zasłoniłyby włączniki (23 od rogu, 103–127), a przy wejściu wieczorem włącza się światło i rozbraja alarm naraz.
   - Otwarte o 90° drzwiczki zajmują pas do ok. 40 od narożnika nad siedziskiem dla dorosłych. **Dlatego pierwszy haczyk dla dorosłych jest dopiero na ok. 50.**
-  - Do sprawdzenia: czy plecy (18 mm przy ścianie głównej) nie blokują drzwiczek rozdzielnicy. Rozdzielnica zaczyna się w samym narożniku, a jej drzwiczki przy otwieraniu kładą się wzdłuż ściany głównej. Jeśli zawias rozdzielnicy jest bliżej niż ok. 2 cm od narożnika, w plecach trzeba wyciąć wnękę ok. 2 cm na wysokości 103–123. **[do sprawdzenia przez użytkownika]**
+  - Drzwiczki rozdzielnicy kontra plecy: zawias rozdzielnicy jest ok. 2,1 od narożnika, a plecy mają 1,8. Drzwiczki otworzą się do ok. 90° z luzem ok. 3 mm, **bez wycinania pleców**. Szerzej niż 90° się nie otworzą, bo oprą się o plecy, ale do przełączania bezpieczników to wystarczy. **[ustalone 2026-12-19, pomiar 2,1]**
 
-  **[propozycja]**
+  **[ustalone 2026-12-19; typ zawiasów i klejenie drzwi L do potwierdzenia z wykonawcą]**
 - Wcześniej rozważane warianty (bok prawy w całości, listwa 5 cm z zawiasami; artefakt `wiatrolap_siedzisko-slupek-warianty.html`) zastąpił pomysł z plecami 18 mm. Plecy na całą wysokość dają sztywność i pełną powierzchnię pod zawiasy bez prawego boku.
 - Alarm za drzwiczkami: przy wejściu trzeba je otworzyć, zanim minie czas na rozbrojenie. **[do potwierdzenia]**
 
 ### Siedziska z miejscem na buty
 
-- Dwa osobne korpusy 80 × 40 (głębokość z HDF), 2 cm od ściany. Dorośli przy słupku, dzieci bliżej garażu. **[ustalone 2026-12-19]**
+- Dwa osobne korpusy 80 szer. Dorośli przy słupku, dzieci bliżej garażu. **[ustalone 2026-12-19]**
+- **Bez HDF z tyłu: siedziska przykręcone kątownikami do płyty na ścianie**, która je usztywnia. Stoją tuż przed płytą (0,2 luzu). **[ustalone 2026-12-19]**
+- Głębokość 40 od płyty (licząc od ściany 42). **[do decyzji: użytkownik zastanawia się nad mniejszą]** Za i przeciw:
+  - Buty: najdłuższe buty dorosłych (rozmiar 45–46, kozaki) mają ok. 31–33. Minimum to ok. 35.
+  - Kurtki: na haczykach na 170 wiszą kurtki do ok. 90–100 od podłogi i mają 10–15 cm grubości. Przy siedzeniu część głębokości zajmują plecy oparte o kurtki, więc przy 35 zostaje ok. 20–25 cm siedziska.
+  - Przejście: przy ok. 158 przed siedziskami 5 cm mniej czy więcej nie ma znaczenia.
+  - Wniosek: 40 to bezpieczna głębokość pod wieszakami. 35–36 to minimum, przy którym wszystkie buty jeszcze się mieszczą.
 - **Bez wieńca dolnego: boki stoją bezpośrednio na płytkach, siedzisko leży na bokach.** Dolny poziom butów to sama podłoga, a między podłogą a siedziskiem jest jedna półka. Daje to **2 poziomy na buty**. **[ustalone 2026-12-19]**
   - Dorośli: płyta siedziska na 42, poziomy po ok. **19,2** w świetle. **[propozycja]**
   - Dzieci: płyta siedziska na 30, poziomy po ok. **13,2** (buty 5-latka, trampki i sandały; zimowe buty dzieci mogą stać w wyższym dole siedziska dla dorosłych). **[propozycja]**
@@ -108,7 +117,7 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
   - Za siedziskami płyta chroni ścianę przed butami i jest oparciem za poduszkami obu siedzisk.
   - Dolna krawędź stoi na płytkach, na które spływa woda z butów, więc trzeba ją okleić obrzeżem ABS 2 mm albo zostawić ok. 0,5 cm nad podłogą.
   - Siedziska stoją tuż przed płytą (0,2 luzu). Pod siedziskami i przed nimi nic nie zasłania podłogi, więc ciepło z ogrzewania podłogowego swobodnie wychodzi.
-  - Siedziska można przykręcić do płyty kątownikami. Płyta usztywni wtedy siedziska bez wieńca dolnego, a HDF z tyłu siedzisk przestanie być potrzebny. **[propozycja]**
+  - Siedziska przykręcone do płyty kątownikami, bez HDF z tyłu. **[ustalone 2026-12-19]**
 - Mocowanie płyty:
   - z lewej przykręcona do boku słupka,
   - dołem oparta na siedziskach,
@@ -124,5 +133,5 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
 
 ## 4. Otwarte pytania
 
-1. Słupek: podział otwarty dół 0–90, drzwi L 90–175, otwarta góra 175–257 – pasuje? Jak daleko od narożnika jest zawias (krawędź drzwiczek) rozdzielnicy?
-2. Wysokości siedzisk z poduszkami (47 / 33) i półek na buty (19,2 / 13,2): pasują?
+1. Głębokość siedzisk: zostaje 40, czy np. 35–36? (sekcja 3, „Siedziska”)
+2. Czy w zabudowie pod sufitem jest coś, do czego trzeba mieć dostęp (rewizja, zawór)? Od tego zależy, czy maskownica ma być zdejmowana.

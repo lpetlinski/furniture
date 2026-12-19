@@ -39,3 +39,7 @@ Pomysł użytkownika: plecy słupka z płyty 18 mm na całą wysokość (kręgos
 ### 2026-12-19 (6)
 
 Płyta na ścianie od podłogi (0–195) i dosunięta do pleców słupka, czyli jedna płaszczyzna od narożnika do 182. Drzwi L nie wystają poza plecy: skrzydło boczne wpuszczone przed plecy, w licu ich krawędzi, zawiasy puszkowe wpuszczane na licu pleców. Plecy na całą szerokość 22, bez luzu do płyty. Propozycja: siedziska przykręcone do płyty kątownikami, bez HDF.
+
+### 2026-12-19 (7)
+
+Zawias rozdzielnicy 2,1 od narożnika, czyli plecy 1,8 nie przeszkadzają, wycięcie zbędne. Słupek do sufitu: korpus do 257 + osobna maskownica 257–275 (front + bok) na zabudowę. W jednym kawałku przekątna 275,4 > 275, nie da się postawić. Podział słupka i wysokości siedzisk ustalone. Siedziska bez HDF, przykręcone do płyty. Otwarte: głębokość siedzisk (40 vs 35–36), dostęp do zabudowy (maskownica zdejmowana?).
