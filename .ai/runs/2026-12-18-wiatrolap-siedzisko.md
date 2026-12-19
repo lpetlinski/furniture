@@ -19,3 +19,7 @@ Odpowiedzi o otoczeniu: drzwi otwierane na zewnątrz, narożnik za drzwiami gara
 ### 2026-12-19
 
 Ponowny pomiar: gniazdko 15,5 od rogu i 24 od podłogi, rozdzielnica na 103, podtynkowa, drzwiczki na prawo. Wszystkie wymiary są do krawędzi. Spec i szkic zaktualizowane. Głębokość słupka może wynosić tylko od 20,3 (rozdzielnica + drzwiczki) do 22,5 (włączniki 23), a gniazdko zajmuje 15,5–23,5, więc front zawsze je przecina. Do decyzji: przeniesienie gniazdka, pogłębiony dół słupka albo wycięcie w drzwiczkach.
+
+### 2026-12-19 (2)
+
+Nowa koncepcja słupka od użytkownika: dół i góra otwarte, zamknięta tylko część 90–175 (rozdzielnica + alarm) drzwiczkami narożnymi (L). Gniazdko w otwartym dole, więc kolizja zniknęła. Drzwiczki L otwierane w prawo (w lewo zasłoniłyby włączniki), dlatego pierwszy haczyk dla dorosłych na ~50. Siedziska: dorośli przy słupku, 80 zostaje, bez wieńca dolnego (boki na płytkach), 2 poziomy na buty (20,7 / 14,7). Półka bez rantu. Słupek też bez nóżek. Do zrobienia: wysokości siedzisk/płyty/haczyków, głębokość wiatrołapu.

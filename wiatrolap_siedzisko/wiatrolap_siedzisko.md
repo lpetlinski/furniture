@@ -34,7 +34,7 @@ Odległości „od narożnika” i „od podłogi” są do najbliższej krawęd
 ### Reszta wiatrołapu
 
 - To ten sam wiatrołap co [`szafa_wiatrolap/`](../szafa_wiatrolap/szafa_wiatrolap.md). Wnęka z szafą jest naprzeciw ściany głównej i ma wspólną ścianę ze ścianą lewą (z drzwiami wejściowymi). **[ustalone]**
-- Podłoga: płytki z **ogrzewaniem podłogowym**, więc meble stoją na nóżkach ok. 10 cm, 2 cm od ściany (cyrkulacja ciepłego powietrza; patrz `.ai/lessons/ogrzewanie-podlogowe-nozki-i-szczelina-za-tylem.md`). **[ustalone: podłoga; nóżki i szczelina to propozycja]**
+- Podłoga: płytki z **ogrzewaniem podłogowym**. Meble są od spodu otwarte (bez wieńca dolnego i cokołu), więc ciepłe powietrze krąży, a buty schną na ciepłych płytkach. Siedziska stoją 2 cm od ściany (patrz `.ai/lessons/ogrzewanie-podlogowe-nozki-i-szczelina-za-tylem.md`). **[ustalone: podłoga; szczelina to propozycja]**
 - Głębokość wiatrołapu (od ściany głównej do frontu szafy) nie jest znana. **[do ustalenia]**
 
 ## 2. Założenia użytkownika
@@ -44,35 +44,50 @@ Odległości „od narożnika” i „od podłogi” są do najbliższej krawęd
 3. Na ścianie głównej (garażowej) miejsce na wieszaki i otwarta półka na szaliki, czapki itp. **[ustalone]**
 4. Haczyków nie da się przykręcić bezpośrednio do ściany (rury, kable). Na ścianę idzie płyta laminowana 18 mm, a do niej haczyki i półka. **[ustalone]**
 
-## 3. Propozycja układu (pierwsza iteracja)
+## 3. Układ (druga iteracja)
 
-Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | siedzisko dorośli 80 | siedzisko dzieci 80 | 42 wolnego do drzwi garażu**. **[propozycja]**
+Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | siedzisko dorośli 80 | siedzisko dzieci 80 | 42 wolnego do drzwi garażu**. Kolejność i szerokości siedzisk są ustalone. **[ustalone 2026-12-19]**
 
 ### Słupek w narożniku
 
-- Rzut: 22 wzdłuż ściany głównej (w linii zabudowy pod sufitem) × 22 wzdłuż ściany lewej (rozdzielnica 18,5 + drzwiczki). Wysokość od nóżek do 257, czyli pod samą zabudowę. Słupek wygląda wtedy jak jej przedłużenie do podłogi. **[propozycja]**
-- Bez lewego boku: lewą ścianką jest ściana z rozdzielnicą i alarmem, tyłem ściana główna. Korpus to bok prawy, wieniec dolny i górny.
-- Fronty od strony wiatrołapu, trzy drzwiczki szer. 22: dolne 10–90 (schowek), środkowe 90–175 (rozdzielnica 103–123 i alarm 138–149), górne 175–257 (schowek). **[propozycja]**
-- Kierunek otwierania wynika z otoczenia:
-  - Środkowe i górne drzwiczki muszą mieć **zawiasy z prawej** (od siedzisk). Otwierane w lewo uderzyłyby we włączniki 23 od rogu, 103–127.
-  - Dolne muszą mieć **zawiasy z lewej**. Otwierane w prawo uderzyłyby w siedzisko, które wystaje 20 przed front słupka.
-- Rozdzielnica jest podtynkowa, więc nie zabiera miejsca w głąb słupka. Jej drzwiczki (18,5) otwierane na prawo, czyli z zawiasem od narożnika, kładą się przy otwarciu wzdłuż ściany głównej. Mieszczą się w środku słupka (światło ok. 20,2).
-- Głębokość słupka ma ograniczenia z obu stron. Musi mieć co najmniej ok. 20,3 (rozdzielnica 18,5 + drzwiczki 1,8). Może mieć najwyżej ok. 22,5, bo włączniki zaczynają się 23 od rogu.
-- **Kolizja z gniazdkiem (pomiar 2026-12-19: 15,5 od rogu, 24 od podłogi, czyli do 23,5).** Przy każdej możliwej głębokości słupka front przecina gniazdko. Do wyboru:
-  - przenieść gniazdko,
-  - pogłębić dół słupka (do ok. 90) do ok. 25 i schować gniazdko w dolnym schowku; góra zostaje 22 przez włączniki,
-  - drzwiczki z wycięciem na gniazdko.
+- **Dół i góra otwarte (półki), zamknięta tylko część z rozdzielnicą i alarmem, drzwiczkami narożnymi.** Drzwiczki mają kształt litery L: front i prawy bok otwierają się jednocześnie. **[ustalone 2026-12-19]**
+- Rzut 22 × 22:
+  - 22 wzdłuż ściany głównej, w linii zabudowy pod sufitem;
+  - 22 wzdłuż ściany lewej: co najmniej ok. 20,3 (rozdzielnica 18,5 + drzwiczki 1,8), najwyżej ok. 22,5, bo włączniki zaczynają się 23 od rogu.
 
-  **[do decyzji]**
+  Wysokość od płytek do 257, pod samą zabudowę. **[propozycja]**
+- Bez lewego boku: lewą ścianką jest ściana z rozdzielnicą, alarmem i gniazdkiem. Słupek stoi na płytkach bez wieńca dolnego, tak jak siedziska.
+- Część zamknięta 90–175 (rozdzielnica 103–123, alarm 138–149). Nad nią i pod nią półka. **[propozycja]**
+- Części otwarte:
+  - dół 0–90 z półką na ok. 50,
+  - góra 175–257 z półką na ok. 216.
+
+  **[propozycja]**
+- **Gniazdko (15,5–23,5 od rogu, 24–32 od podłogi) jest w otwartym dole, więc kolizja znika.** Warunek: żadna półka nie może wypaść na wysokości 24–32. **[ustalone przez zmianę koncepcji]**
+- Rozdzielnica jest podtynkowa. Jej drzwiczki (18,5) otwierane na prawo, z zawiasem od narożnika, kładą się przy otwarciu wzdłuż ściany głównej, wewnątrz słupka. Dlatego w części zamkniętej nie ma tyłu od strony ściany głównej.
+- **Drzwiczki narożne otwierane w prawo:**
+  - zawiasy są na wąskiej listwie ok. 5 cm przy ścianie głównej, w linii prawego boku. Ta listwa łączy też dolną i górną część słupka.
+  - Otwarcie w lewo odpada, bo otwarte drzwiczki zasłoniłyby włączniki (23 od rogu, 103–127), a przy wejściu wieczorem włącza się światło i rozbraja alarm naraz.
+  - Otwarte o 90° drzwiczki zajmują pas do ok. 40 od narożnika nad siedziskiem dla dorosłych. **Dlatego pierwszy haczyk dla dorosłych jest dopiero na ok. 50.**
+  - Rodzaj zawiasów do drzwiczek L (zwykłe puszkowe na listwie czy czopowe w półkach) ustalić z wykonawcą.
+
+  **[propozycja]**
+- Konstrukcja do dopracowania w fazie 2. Półki w otwartych częściach od strony ściany lewej nie mają boku. Podparcie dają bok prawy, tył w części dolnej i górnej oraz ewentualnie listewki na ścianie lewej w sprawdzonych miejscach.
 - Alarm za drzwiczkami: przy wejściu trzeba je otworzyć, zanim minie czas na rozbrojenie. **[do potwierdzenia]**
 
 ### Siedziska z miejscem na buty
 
-- Dwa osobne korpusy 80 × 40 (głębokość z HDF) na nóżkach 10, 2 cm od ściany. **[propozycja]**
-- Dorośli: siedzisko na wys. 45, pod nim **2 poziomy na buty po ok. 14,8** w świetle (półbuty, adidasy). **[propozycja]**
-- Dzieci: siedzisko na wys. 33, pod nim **1 poziom po ok. 19,4**. **[propozycja]**
-- Wieniec dolny to pierwszy poziom na buty, 10 cm nad płytkami. Ogrzewanie podłogowe pomaga suszyć buty.
-- Kolejność: dorośli przy słupku, dzieci bliżej garażu. **[do decyzji]**
+- Dwa osobne korpusy 80 × 40 (głębokość z HDF), 2 cm od ściany. Dorośli przy słupku, dzieci bliżej garażu. **[ustalone 2026-12-19]**
+- **Bez wieńca dolnego: boki stoją bezpośrednio na płytkach, siedzisko leży na bokach.** Dolny poziom butów to sama podłoga, a między podłogą a siedziskiem jest jedna półka. Daje to **2 poziomy na buty**. **[ustalone 2026-12-19]**
+  - Dorośli: siedzisko na wys. 45, poziomy po ok. **20,7** w świetle (wyższe niż z wieńcem, na dole zmieszczą się też niższe trzewiki). **[propozycja wysokości]**
+  - Dzieci: siedzisko na wys. 33, poziomy po ok. **14,7**. **[propozycja wysokości]**
+- Jak to wygląda: od frontu widać tylko dwa boki 18 mm do samej podłogi, siedzisko na górze i półkę w środku. Nie ma cokołu ani szczeliny pod spodem. Buty na dole stoją na ciepłych płytkach, więc szybko schną.
+- Na co uważać bez wieńca:
+  - Dolne krawędzie boków stoją na płytkach, na które spływa woda i błoto z butów. Trzeba je okleić obrzeżem ABS 2 mm i podłożyć stopki (filcowe albo plastikowe), żeby płyta nie ciągnęła wody.
+  - Sztywność korpusu zapewniają siedzisko, półka i HDF z tyłu. Ewentualnie można dodać listwę u dołu z tyłu, która też zatrzyma buty przed wpadaniem w szczelinę przy ścianie.
+  - Płytki mogą być nierówne. Bez nóżek nie ma regulacji, więc ewentualnie trzeba podkleić podkładki pod boki.
+
+  **[do potwierdzenia z wykonawcą]**
 
 ### Płyta na wieszaki i półka
 
@@ -83,14 +98,16 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
   - do ściany tylko kilka kołków w miejscach sprawdzonych wykrywaczem albo według zdjęć instalacji.
 
   Ciężar wiszących kurtek przejmuje wtedy głównie słupek i siedziska. **[propozycja, do potwierdzenia z wykonawcą]**
-- Haczyki: rząd dla dorosłych na 170 (co ok. 20, na całej szerokości) i rząd dla dzieci na 115 (nad siedziskiem dla dzieci). **[propozycja]**
-- Półka otwarta na szaliki i czapki: głęb. 30, wierzch na 195, na całą szerokość płyty, przykręcona do płyty (wsporniki) i do boku słupka. **[propozycja]**
+- Haczyki:
+  - rząd dla dorosłych na 170, co ok. 20, od ok. 50 od narożnika (poza zasięgiem drzwiczek narożnych);
+  - rząd dla dzieci na 115, nad siedziskiem dla dzieci.
+
+  **[propozycja]**
+- Półka otwarta na szaliki i czapki: głęb. 30, wierzch na 195, na całą szerokość płyty, **bez rantu i boków**, przykręcona do płyty (wsporniki) i do boku słupka. **[ustalone: bez rantu; wymiary to propozycja]**
 
 ## 4. Otwarte pytania
 
-1. Jak rozwiązać kolizję słupka z gniazdkiem (sekcja 3)?
-2. Słupek do samej zabudowy (257) czy niższy? Czy zostają trzy drzwiczki?
-3. Siedzisko dla dorosłych: 2 niskie poziomy na buty czy 1 wysoki (np. na kozaki)? Wysokość siedzisk: ile lat mają dzieci? Poduszki na siedziskach?
-4. Kolejność siedzisk: dorośli przy słupku, a dzieci przy garażu, czy odwrotnie? Czy siedziska mają mieć 80, czy np. po 90 (wtedy do drzwi garażu zostaje 22)?
-5. Płyta na wieszaki: zakres (od siedziska do 195?), wysokość haczyków, wysokość półki. Czy półka ma mieć boki albo rant, żeby rzeczy nie spadały?
-6. Głębokość wiatrołapu: ile zostaje przejścia między siedziskami (40 + 2) a szafą naprzeciw?
+1. Wysokość siedzisk (45 / 33) i półek na buty: pasuje? Ile lat mają dzieci? Poduszki na siedziskach?
+2. Wysokości płyty (45–195), haczyków (170 / 115) i półki (195): pasują?
+3. Słupek do samej zabudowy (257)? Podział: otwarty dół 0–90, drzwiczki narożne 90–175, otwarta góra 175–257?
+4. Głębokość wiatrołapu: ile zostaje przejścia między siedziskami (40 + 2) a szafą naprzeciw?

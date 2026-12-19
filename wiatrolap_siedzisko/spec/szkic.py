@@ -24,21 +24,24 @@ ROZDZ = (0, 18.5, 103, 20, "rozdzielnica")   # podtynkowa, drzwiczki na prawo (z
 ALARM = (4, 12, 138, 11, "alarm")
 
 T = 1.8; TB = 0.3                   # płyta 18 mm, HDF 3 mm
-NOZ = 10                            # nóżki (ogrzewanie podłogowe)
 SZCZ = 2                            # szczelina za siedziskami (ogrzewanie podłogowe)
 # słupek w narożniku: x 0..SL_W wzdłuż ściany głównej, y 0..SL_D wzdłuż ściany lewej
 SL_W = ZAB_W                        # w linii zabudowy pod sufitem
 SL_D = 22                           # zakrywa rozdzielnicę 18,5 + drzwi; max 22,5 przez włączniki (23 od rogu)
 SL_TOP = H - ZAB_H                  # pod zabudowę
-SL_DRZWI = [10, 90, 175, SL_TOP]    # podział frontów słupka (dół / rozdzielnica+alarm / góra)
+SL_ZAMK = (90, 175)                 # zamknięta część: rozdzielnica 103–123 i alarm 138–149; dół i góra otwarte
+SL_POLKI = [50, 216]                # półki w otwartych częściach (poza gniazdkiem 24–32)
+SL_STOJAK = 5                       # listwa przy ścianie głównej w linii prawego boku – na niej zawiasy drzwiczek narożnych
 # siedziska (od lewej): (szerokość, wysokość siedziska, liczba poziomów na buty, opis)
-SIEDZ = [(80, 45, 2, "dorośli"), (80, 33, 1, "dzieci")]
+SIEDZ = [(80, 45, 2, "dorośli"), (80, 33, 2, "dzieci")]   # boki stoją na płytkach, bez wieńca dolnego
 SIEDZ_D = 40                        # głębokość siedziska z HDF
 # płyta na wieszaki i półka
 PL_Z0, PL_Z1 = 45, 195              # płyta 18 mm na ścianie: od siedziska do półki
 POLKA_D = 30                        # głębokość półki na szaliki/czapki (wierzch = PL_Z1)
 HAK_DOR, HAK_DZ = 170, 115          # wysokość rzędów haczyków: dorośli, dzieci
 HAK_ROZST = 20                      # rozstaw haczyków
+# drzwiczki narożne otwierane w prawo zajmują pas do ok. SL_W + (SL_D − SL_STOJAK) od rogu → pierwszy haczyk dalej
+HAK_START = 50
 
 S = 2.0                 # px na cm
 M = 70                  # margines
@@ -85,12 +88,10 @@ def drzwi(x0, z0, x1, z1, zawias):
     hx = x1 - 3 if zawias == "L" else x0 + 3
     zc = (z0 + z1) / 2
     line(X(hx), Y(zc + 5), X(hx), Y(zc - 5), "#222", 3)
-def nozki(x0, x1):
-    for x in (x0 + 3, x1 - 5): rect(x, 0, x + 2, NOZ, "#777", "#333")
-def przedzialy(z_dol, z_gora, n):
-    """n równych przedziałów w świetle między wieńcem dolnym (spód na z_dol) a górnym (wierzch na z_gora)."""
-    swiatlo = (z_gora - z_dol - 2 * T - (n - 1) * T) / n
-    wynik, z = [], z_dol + T
+def poziomy_na_buty(wys, n):
+    """n równych poziomów pod siedziskiem bez wieńca dolnego: najniższy to podłoga, między nimi n−1 półek."""
+    swiatlo = (wys - T - (n - 1) * T) / n
+    wynik, z = [], 0
     for _ in range(n):
         wynik.append((z, z + swiatlo)); z += swiatlo + T
     return wynik
@@ -142,13 +143,17 @@ for (x0, x1, z, h, opis), zl in zip(els, (30, 125, 85, 150)):
     line(X(x0), Y(z + h / 2), px + 2, py - 3, "#888", 0.8)
     ptext(px, py, f"{opis} {cm(x1 - x0)}×{cm(h)}, {cm(-x1)} od rogu, {cm(z)} od podł.", 9, "#444", "end")
 # słupek widziany z boku na tle ściany lewej (półprzezroczysty, żeby było widać, co zakrywa)
-rect(-SL_D, NOZ, 0, SL_TOP, DREWNO, "#5a4220", 1.2, op=0.35)
+rect(-SL_D, 0, 0, SL_TOP, DREWNO, "#5a4220", 1.2, op=0.35)
 text(-SL_D / 2, SL_TOP + 3, "słupek", 9, "#5a4220")
-# kolizja słupka z gniazdkiem: front słupka (SL_D od rogu) przecina gniazdko
+# kolizja z gniazdkiem tylko wtedy, gdy w jego pasie jest zamknięty front albo półka
 g0, g1 = GNIAZDKO[0], GNIAZDKO[0] + GNIAZDKO[1]
-if g0 < SL_D < g1:
-    rect(-SL_D - 0.5, GNIAZDKO[2] - 1, -SL_D + 0.5, GNIAZDKO[2] + GNIAZDKO[3] + 1, KOLIZJA, KOLIZJA, 1.5, op=0.7)
-    ptext(X(-WE_X0 - 4), Y(14), f"kolizja: front słupka ({cm(SL_D)} od rogu) przecina gniazdko ({cm(g0)}–{cm(g1)})", 9, KOLIZJA, "end")
+gz0, gz1 = GNIAZDKO[2], GNIAZDKO[2] + GNIAZDKO[3]
+kol = (g0 < SL_D < g1 and SL_ZAMK[0] < gz1 and gz0 < SL_ZAMK[1]) or any(gz0 - T < z < gz1 for z in SL_POLKI)
+if kol:
+    rect(-SL_D - 0.5, gz0 - 1, -SL_D + 0.5, gz1 + 1, KOLIZJA, KOLIZJA, 1.5, op=0.7)
+    ptext(X(-WE_X0 - 4), Y(14), "kolizja z gniazdkiem", 9, KOLIZJA, "end")
+else:
+    ptext(X(-WE_X0 - 4), Y(14), "gniazdko w otwartym dole słupka – dostępne", 9, "#363", "end")
 # siedzisko dla dorosłych w głębi (między obserwatorem a ścianą lewą, 22 od niej): tylko obrys
 rect(-SZCZ - SIEDZ_D, 0, -SZCZ, SIEDZ[0][1], "none", "#5a4220", 1, "3,3")
 text(-SZCZ - SIEDZ_D / 2, SIEDZ[0][1] + 3, "siedzisko (w głębi)", 8, "#5a4220")
@@ -160,13 +165,14 @@ poziom(XL, H, f"{cm(H)}", lewo=True)
 
 # ---------- MEBEL: słupek w narożniku ----------
 # korpus: bok prawy, wieniec dolny i górny; z lewej ściana z rozdzielnicą (bez boku), tył – ściana główna
-nozki(0, SL_W)
-plyta(0, NOZ, SL_W, NOZ + T); plyta(0, SL_TOP - T, SL_W, SL_TOP)
-plyta(SL_W - T, NOZ + T, SL_W, SL_TOP - T)
-for (z0, z1), zaw in zip(zip(SL_DRZWI, SL_DRZWI[1:]), ("L", "P", "P")):
-    drzwi(0, z0 + 0.2, SL_W, z1 - 0.2, zaw)
-for (z0, z1), opis in zip(zip(SL_DRZWI, SL_DRZWI[1:]), ("schowek", "rozdz.+alarm", "schowek")):
-    text(SL_W / 2, (z0 + z1) / 2 + 9, opis, 7, "#333")
+# dół i góra otwarte (półki), w środku drzwiczki narożne (front + prawy bok naraz, zawiasy przy ścianie głównej)
+plyta(0, SL_TOP - T, SL_W, SL_TOP)                                                    # wieniec górny; dołem podłoga
+plyta(SL_W - T, 0, SL_W, SL_ZAMK[0]); plyta(SL_W - T, SL_ZAMK[1], SL_W, SL_TOP - T)   # prawy bok bez środka
+plyta(0, SL_ZAMK[0] - T, SL_W - T, SL_ZAMK[0]); plyta(0, SL_ZAMK[1], SL_W - T, SL_ZAMK[1] + T)  # półki nad i pod drzwiczkami
+for z in SL_POLKI: plyta(0, z, SL_W - T, z + T)
+drzwi(0, SL_ZAMK[0] + 0.2, SL_W, SL_ZAMK[1] - 0.2, "P")
+text(SL_W / 2, sum(SL_ZAMK) / 2 + 12, "drzwi", 7, "#333"); text(SL_W / 2, sum(SL_ZAMK) / 2 + 5, "narożne", 7, "#333")
+text(SL_W / 2, 30, "otwarte", 7, "#333"); text(SL_W / 2, 235, "otwarte", 7, "#333")
 
 # ---------- MEBEL: siedziska z miejscem na buty ----------
 x = SL_W
@@ -174,11 +180,9 @@ siedz_x = []
 for szer, wys, n, opis in SIEDZ:
     x0, x1 = x, x + szer
     siedz_x.append((x0, x1))
-    nozki(x0, x1)
-    plyta(x0, NOZ, x1, NOZ + T)                       # wieniec dolny (pierwszy poziom na buty)
-    plyta(x0, wys - T, x1, wys)                       # siedzisko
-    plyta(x0, NOZ + T, x0 + T, wys - T); plyta(x1 - T, NOZ + T, x1, wys - T)
-    p = przedzialy(NOZ, wys, n)
+    plyta(x0, wys - T, x1, wys)                       # siedzisko leży na bokach
+    plyta(x0, 0, x0 + T, wys - T); plyta(x1 - T, 0, x1, wys - T)   # boki stoją na płytkach
+    p = poziomy_na_buty(wys, n)
     for i, (z0, z1) in enumerate(p):
         if i < n - 1: plyta(x0 + T, z1, x1 - T, z1 + T)
         text((x0 + x1) / 2, (z0 + z1) / 2 - 3, f"buty {cm(z1 - z0)}", 9)
@@ -193,8 +197,8 @@ plyta(PL_X0, PL_Z1 - T, PL_X1, PL_Z1)
 text((PL_X0 + PL_X1) / 2, PL_Z1 + 4, f"półka otwarta na szaliki i czapki, głęb. {cm(POLKA_D)}", 10, "#5a4220")
 text((PL_X0 + PL_X1) / 2, 140, "płyta 18 mm na ścianie pod haczyki", 10, "#5a4220")
 (d0, d1), (k0, k1) = siedz_x
-for xx in range(int(d0 + 10), int(d1), HAK_ROZST): hak(xx, HAK_DOR)
-for xx in range(int(k0 + 10), int(k1), HAK_ROZST): hak(xx, HAK_DOR); hak(xx, HAK_DZ)
+for xx in range(HAK_START, int(d1), HAK_ROZST): hak(xx, HAK_DOR)
+for xx in range(int(k0 + 10), int(k1), HAK_ROZST): hak(xx, HAK_DZ)
 
 # ---------- WYMIARY (cm) ----------
 wymiar(0, SL_W, 0, cm(SL_W))
@@ -205,7 +209,7 @@ wymiar(GAR_X0 + GAR_W, W, 0, cm(W - GAR_X0 - GAR_W))
 wymiar(0, W, 0, cm(W), WYM2, dy=38)
 poziomy = [(H, "sufit"), (SL_TOP, "góra słupka / spód zabudowy"), (GAR_H, "drzwi garaż"), (PL_Z1, "półka"),
            (HAK_DOR, "haczyki dorośli"), (HAK_DZ, "haczyki dzieci"), (SIEDZ[0][1], "siedzisko dorośli"),
-           (SIEDZ[1][1], "siedzisko dzieci"), (NOZ, "nóżki")]
+           (SIEDZ[1][1], "siedzisko dzieci")]
 for z, l in poziomy: poziom(W + 4, z, f"{cm(z)} {l}")
 
 # ---------- PRZEKRÓJ: siedzisko dla dorosłych + płyta + półka ----------
@@ -218,11 +222,10 @@ PR(-4, 0, 0, H, "#bbb", "#999")
 ptext(PX(0), Y(H) - 14, "przekrój: siedzisko dorośli", 11, "#333", "start")
 wys = SIEDZ[0][1]; n = SIEDZ[0][2]
 y0, y1 = SZCZ, SZCZ + SIEDZ_D
-PR(y0, NOZ, y0 + TB, wys, HDF, "#363")                                 # HDF od strony ściany
-PR(y0 + TB, NOZ, y1, wys, "#f3e6cc", "#999", None, 0.6)                # obrys boku
-for z in [NOZ, wys - T] + [b for _, b in przedzialy(NOZ, wys, n)[:-1]]:
+PR(y0, 0, y0 + TB, wys, HDF, "#363")                                   # HDF od strony ściany
+PR(y0 + TB, 0, y1, wys, "#f3e6cc", "#999", None, 0.6)                  # obrys boku (stoi na płytkach)
+for z in [wys - T] + [b for _, b in poziomy_na_buty(wys, n)[:-1]]:
     PR(y0 + TB, z, y1, z + T, DREWNO)
-for y in (y0 + 3, y1 - 5): PR(y, 0, y + 1.5, NOZ, "#777")
 PR(0, PL_Z0, T, PL_Z1 - T, DREWNO)                                      # płyta na ścianie
 PR(T, PL_Z1 - T, POLKA_D, PL_Z1, DREWNO)                                # półka
 for z in (HAK_DOR,):
@@ -246,9 +249,18 @@ prect(X(-4), PY(WE_X0), 4 * S, WE_W * S, "#fff", "#666", "8,4")
 ptext(X(-6), PY(WE_X0 + WE_W / 2), "wejście", 9, "#555", "end")
 ptext(X(-6), PY(WE_X0 / 2) + 4, f"{cm(WE_X0)}", 10, WYM, "end")
 # meble
-prect(X(0), PY(0), SL_W * S, SL_D * S, DREWNO, "#333")
-ptext(X(SL_W / 2), PY(SL_D / 2) + 4, "słupek", 9)
-prect(X(0), PY(SL_D), SL_W * S, T * S, DRZWI, "#5a4220", None, 0.55)
+# słupek w przekroju przez część zamkniętą: listwa z zawiasami + drzwiczki narożne (L) i ich otwarcie w prawo
+prect(X(0), PY(0), SL_W * S, SL_D * S, "#f3e6cc", "#999")
+prect(X(SL_W - T), PY(0), T * S, SL_STOJAK * S, DREWNO, "#333")                  # listwa z zawiasami
+prect(X(0), PY(SL_D - T), SL_W * S, T * S, DRZWI, "#5a4220", None, 0.8)           # skrzydło frontowe
+prect(X(SL_W - T), PY(SL_STOJAK), T * S, (SL_D - SL_STOJAK - T) * S, DRZWI, "#5a4220", None, 0.8)  # skrzydło boczne
+px0, py0 = SL_W, SL_STOJAK                                                        # oś obrotu
+r = ((SL_W) ** 2 + (SL_D - SL_STOJAK) ** 2) ** 0.5
+ex, ey = px0 + (SL_D - SL_STOJAK), py0 + SL_W                                     # róg skrzydła po obrocie o 90°
+out.append(f'<path d="M {X(0):.1f} {PY(SL_D):.1f} A {r*S:.1f} {r*S:.1f} 0 0 0 {X(ex):.1f} {PY(ey):.1f}" fill="none" stroke="#5a4220" stroke-dasharray="4,3"/>')
+line(X(px0), PY(py0), X(ex), PY(py0), "#5a4220", 2, "4,2"); line(X(ex), PY(py0), X(ex), PY(ey), "#5a4220", 2, "4,2")
+ptext(X(ex) + 4, PY(ey) + 10, "drzwi narożne otwarte (90°)", 9, "#5a4220", "start")
+ptext(X(SL_W / 2), PY(SL_D / 2) + 4, "rozdz.", 8)
 for (x0, x1), (_, _, _, opis) in zip(siedz_x, SIEDZ):
     prect(X(x0), PY(SZCZ), (x1 - x0) * S, SIEDZ_D * S, DREWNO, "#333")
     ptext(X((x0 + x1) / 2), PY(SZCZ + SIEDZ_D / 2) + 4, f"siedzisko {opis}", 10)
