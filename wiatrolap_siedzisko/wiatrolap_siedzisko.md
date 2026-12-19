@@ -121,8 +121,8 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
 
   Ciężar wiszących kurtek przejmuje wtedy głównie słupek i siedziska. **[propozycja, do potwierdzenia z wykonawcą]**
 - Haczyki:
-  - rząd dla dorosłych na 170, co ok. 20, od ok. 50 od narożnika (poza zasięgiem drzwiczek narożnych);
-  - rząd dla dzieci na 115, nad siedziskiem dla dzieci.
+  - rząd dla dorosłych na 170, co ok. 20, od ok. 50 od narożnika (poza zasięgiem drzwiczek narożnych) do końca płyty – 7 haczyków;
+  - rząd dla dzieci na 115, nad siedziskiem dla dzieci – 4 haczyki.
 
   **[ustalone wstępnie 2026-12-19: „na razie ok”]**
 - Półka otwarta na szaliki i czapki: głęb. 30, wierzch na 195, na całą szerokość płyty, **bez rantu i boków**, przykręcona do płyty na wspornikach (słupek nie ma prawego boku, więc z lewej nie ma się czego trzymać). **[ustalone 2026-12-19]**

@@ -191,7 +191,7 @@ plyta(PL_X0, PL_Z1 - T, PL_X1, PL_Z1)
 text((PL_X0 + PL_X1) / 2, PL_Z1 + 4, f"półka otwarta na szaliki i czapki, głęb. {cm(POLKA_D)}", 10, "#5a4220")
 text((PL_X0 + PL_X1) / 2, 140, "płyta 18 mm na ścianie pod haczyki", 10, "#5a4220")
 d1 = SL_W + SIEDZ[0][0]; k0, k1 = d1, d1 + SIEDZ[1][0]
-for xx in range(HAK_START, int(d1), HAK_ROZST): hak(xx, HAK_DOR)
+for xx in range(HAK_START, int(PL_X1) - 4, HAK_ROZST): hak(xx, HAK_DOR)        # dorośli: na całej szerokości płyty
 for xx in range(int(k0 + 10), int(k1), HAK_ROZST): hak(xx, HAK_DZ)
 
 # ---------- MEBEL: siedziska z miejscem na buty ----------

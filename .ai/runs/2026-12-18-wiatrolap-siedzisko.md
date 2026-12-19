@@ -47,3 +47,7 @@ Zawias rozdzielnicy 2,1 od narożnika, czyli plecy 1,8 nie przeszkadzają, wyci�
 ### 2026-12-19 (8)
 
 Głębokość siedzisk 35 (przejście ok. 163), maskownica zabudowy na stałe. Usunięto HDF siedzisk ze szkicu, wszystkie punkty spec oznaczone jako ustalone. **Faza analizy zamknięta**, `spec/preview.png` aktualny. Następny krok: model OpenSCAD (`wiatrolap_siedzisko.scad`).
+
+### 2026-12-19 (9)
+
+Faza 2 i 3: model `wiatrolap_siedzisko.scad` (X = W − x_spec, sprawdzone renderem: słupek w lewym narożniku), `render.txt` + 36 rzutów (skill render-mebla), `formatki.md` (21 formatek 18 mm, bez HDF; wymiary z echo `plyta()`). Pułapka: przezroczysta ściana szafy naprzeciw (y=200) zasłaniała mebel w rzucie z przodu, więc zastąpiono ją pasem na podłodze. Haczyki dla dorosłych wyrównane na całą płytę (szkic + spec). Do zrobienia: przegląd rzutów i formatek przez użytkownika.
