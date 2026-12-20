@@ -25,7 +25,7 @@ H = 275;              // wysokość pomieszczenia
 GLEB = 200;           // od ściany głównej do frontu szafy naprzeciw (ok.)
 GAR = [224, 311];     // drzwi do garażu (x_spec), wys. 207
 GAR_H = 207;
-ZAB = [22, 18, 18];   // zabudowa w lewym górnym narożniku: szer. (x_spec 0..22), głęb. (Y), wys. (od sufitu)
+ZAB = [21.5, 16, 19]; // zabudowa w lewym górnym narożniku: szer. (x_spec od 0), głęb. (Y), wys. (od sufitu) – pomiar 2026-12-20
 WE = [41, 181];       // drzwi wejściowe na ścianie lewej (Y od narożnika), wys. 219
 WE_H = 219;
 // osprzęt na ścianie lewej: [y0, y1, z0, z1]
@@ -38,9 +38,9 @@ ALARM = [4, 16, 138, 149];
 T = 1.8;              // płyta 18 mm (korpus, fronty, płyta na ścianie)
 SZ_FR = 0.2;          // szczelina drzwi (na obwodzie)
 
-SL_W = 22;            // słupek: wzdłuż ściany głównej (x_spec 0..22), w linii zabudowy
+SL_W = 24;            // słupek: wzdłuż ściany głównej (x_spec 0..24); maskownica w środku 22,2 ≥ zabudowa 21,5 + luz
 SL_D = 22;            // słupek: wzdłuż ściany lewej (Y 0..22); min 20,3 (rozdzielnica + drzwi), max 22,5 (włączniki)
-SL_TOP = H - ZAB[2];  // korpus słupka do 257 (przekątna 257,9 – da się postawić)
+SL_TOP = H - ZAB[2];  // korpus słupka do 256, pod zabudowę (przekątna ok. 257 – da się postawić)
 SL_ZAMK = [90, 175];  // część zamknięta drzwiami L (rozdzielnica 103–123, alarm 138–149)
 SL_POLKI = [50, 216]; // półki w otwartym dole i górze (poza gniazdkiem 24–32)
 MASK_TOP = H;         // maskownica docinana do sufitu na miejscu
@@ -76,6 +76,9 @@ module plyta_s(xs0, xs1, y0, dy, z0, dz) {
 assert(SL_D <= WLACZNIKI[0] - 0.5, "słupek zachodzi na włączniki");
 assert(SL_D - T >= ROZDZ[1], "rozdzielnica nie mieści się za drzwiami słupka");
 assert(SIEDZ[1][1] <= GAR[0], "siedziska wchodzą w drzwi do garażu");
+assert(SL_W - T >= ZAB[0] + 0.5, "bok maskownicy wchodzi w zabudowę");
+assert(SL_D - T >= ZAB[1] + 0.5, "front maskownicy wchodzi w zabudowę");
+assert(sqrt(pow(max(SL_W, SL_D), 2) + pow(SL_TOP, 2)) < H - 1, "korpusu słupka nie da się postawić pod sufitem");
 
 // === Scena ===
 if (POKAZ_OTOCZENIE) otoczenie();
@@ -133,7 +136,7 @@ module slupek_korpus() {
     for (z = SL_POLKI) plyta_s(T, SL_W, T, SL_D - T, z, T);
 }
 
-// maskownica zabudowy 257–275: bok prawy na całą głębokość (plecy kończą się pod zabudową) i front między nim a ścianą
+// maskownica zabudowy 256–275: bok prawy na całą głębokość (plecy kończą się pod zabudową) i front między nim a ścianą
 module maskownica() {
     plyta_s(SL_W - T, SL_W, 0, SL_D, SL_TOP, MASK_TOP - SL_TOP);
     plyta_s(0, SL_W - T, SL_D - T, T, SL_TOP, MASK_TOP - SL_TOP);

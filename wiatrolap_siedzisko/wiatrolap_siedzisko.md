@@ -14,7 +14,7 @@ Oznaczenia: **[ustalone]** potwierdzone przez użytkownika; **[założenie]** pr
 
 - Szerokość 350, wysokość (do sufitu) 275. Po obu stronach narożniki. **[ustalone]**
 - Drzwi do garażu: od 224 do 311 od lewego narożnika, szer. 87, wys. 207, **otwierane do garażu**. Na prawo od nich zostaje 39 ściany do narożnika. **[ustalone]**
-- Zabudowa w lewym górnym narożniku: szer. 22, głęb. 18, wys. 18, czyli od 257 do sufitu. **[ustalone]**
+- Zabudowa w lewym górnym narożniku: szer. 21,5, głęb. 16, wys. 19, czyli od 256 do sufitu. **[ustalone, pomiar 2026-12-20]**
 - **W ścianie idzie dużo rur i kabli, nie można w niej swobodnie wiercić.** **[ustalone]**
 
 ### Ściana lewa (prostopadła do głównej, narożnik 90°)
@@ -46,40 +46,40 @@ Odległości „od narożnika” i „od podłogi” są do najbliższej krawęd
 
 ## 3. Układ (ustalony)
 
-Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | siedzisko dorośli 80 | siedzisko dzieci 80 | 42 wolnego do drzwi garażu**. Kolejność i szerokości siedzisk są ustalone. **[ustalone 2026-12-19]**
+Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 24 | siedzisko dorośli 80 | siedzisko dzieci 80 | 40 wolnego do drzwi garażu**. Kolejność i szerokości siedzisk są ustalone. **[ustalone 2026-12-19]**
 
 ### Słupek w narożniku
 
 - **Dół i góra otwarte (półki), zamknięta tylko część z rozdzielnicą i alarmem, drzwiczkami narożnymi.** Drzwiczki mają kształt litery L: front i prawy bok otwierają się jednocześnie. **[ustalone 2026-12-19]**
-- Rzut 22 × 22:
-  - 22 wzdłuż ściany głównej, w linii zabudowy pod sufitem;
+- Rzut 24 × 22:
+  - 24 wzdłuż ściany głównej: maskownica musi zmieścić w środku zabudowę 21,5, więc 21,5 + 0,7 luzu + bok 1,8 = 24 (zmiana 2026-12-20, wcześniej 22 – bok maskownicy wchodził w zabudowę);
   - 22 wzdłuż ściany lewej: co najmniej ok. 20,3 (rozdzielnica 18,5 + drzwiczki 1,8), najwyżej ok. 22,5, bo włączniki zaczynają się 23 od rogu.
 
   **Słupek sięga do samego sufitu i chowa zabudowę.** **[ustalone 2026-12-19]**
-  - Korpus idzie od płytek do 257 (pod zabudowę). Wyżej stoi osobna **maskownica 257–275**: front i prawy bok z płyty 18 mm, docięte do sufitu na miejscu. Zakrywa zabudowę (22 × 18 × 18), a od frontu jest w licu z drzwiami słupka.
-  - Dlaczego dwie części: słupek w jednym kawałku do ok. 274,5 ma przekątną boku 275,4, więc nie da się go postawić pod sufitem 275 (patrz `.ai/lessons/korpus-pod-sufit-przekatna-przy-stawianiu.md`). Korpus do 257 ma przekątną 257,9, więc staje bez problemu. Plecy i tak nie mogą wejść wyżej, bo przy ścianie głównej na 257–275 jest zabudowa.
+  - Korpus idzie od płytek do 256 (pod zabudowę). Wyżej stoi osobna **maskownica 256–275**: front i prawy bok z płyty 18 mm, docięte do sufitu na miejscu. Zakrywa zabudowę (21,5 × 16 × 19, luz 0,7 z boku i 4,2 od frontu), a od frontu jest w licu z drzwiami słupka.
+  - Dlaczego dwie części: słupek w jednym kawałku do ok. 274,5 ma przekątną boku 275,4, więc nie da się go postawić pod sufitem 275 (patrz `.ai/lessons/korpus-pod-sufit-przekatna-przy-stawianiu.md`). Korpus do 256 ma przekątną ok. 257, więc staje bez problemu. Plecy i tak nie mogą wejść wyżej, bo przy ścianie głównej na 256–275 jest zabudowa.
   - Maskownica stoi na wieńcu górnym, jest do niego przykręcona od spodu i sklejona w narożniku. Montaż na stałe, bo w zabudowie nie ma nic, do czego trzeba mieć dostęp. **[ustalone 2026-12-19]**
 - **Konstrukcja (pomysł użytkownika, 2026-12-19): plecy z płyty 18 mm zamiast HDF, bez prawego boku.** **[ustalone 2026-12-19]**
-  - **Plecy 18 mm na całą wysokość (0–257) i na całą szerokość słupka (22), przy ścianie głównej.** To kręgosłup słupka. Do nich przykręcone są półki i wieńce, a na nich wiszą drzwi L.
-  - **Bok lewy 18 mm tylko w dole (0–90, z otworem na gniazdko) i w górze (175–257).** W środku jest rozdzielnica i alarm. Półki trzymają się pleców i boku lewego, czyli z dwóch stron.
+  - **Plecy 18 mm na całą wysokość (0–256) i na całą szerokość słupka (24), przy ścianie głównej.** To kręgosłup słupka. Do nich przykręcone są półki i wieńce, a na nich wiszą drzwi L.
+  - **Bok lewy 18 mm tylko w dole (0–90, z otworem na gniazdko) i w górze (175–256).** W środku jest rozdzielnica i alarm. Półki trzymają się pleców i boku lewego, czyli z dwóch stron.
   - **Bez prawego boku**, więc otwarte półki w dole i w górze są dostępne od frontu i z prawej. W dole z prawej i tak stoi siedzisko (do wysokości 42).
-  - Słupek stoi na płytkach bez wieńca dolnego. Ma wieniec górny na 257.
-  - Słupek jest wysoki (257) i płytki (22), więc **musi mieć zabezpieczenie przed przewróceniem.** Wystarczą 1–2 wkręty u góry pleców w miejscu sprawdzonym wykrywaczem, albo skręcenie z siedziskiem dla dorosłych. **[do ustalenia z wykonawcą]**
+  - Słupek stoi na płytkach bez wieńca dolnego. Ma wieniec górny na 256.
+  - Słupek jest wysoki (256) i płytki (22), więc **musi mieć zabezpieczenie przed przewróceniem.** Wystarczą 1–2 wkręty u góry pleców w miejscu sprawdzonym wykrywaczem, albo skręcenie z siedziskiem dla dorosłych. **[do ustalenia z wykonawcą]**
 - Część zamknięta 90–175 (rozdzielnica 103–123, alarm 138–149). Nad nią i pod nią półka. **[ustalone 2026-12-19]**
 - Części otwarte:
   - dół 0–90 z półką na ok. 50,
-  - góra 175–257 z półką na ok. 216.
+  - góra 175–256 z półką na ok. 216.
 
   **[ustalone 2026-12-19]**
 - **Gniazdko (15,5–23,5 od rogu, 24–32 od podłogi) jest w otwartym dole, więc kolizja znika.** Warunek: żadna półka nie może wypaść na wysokości 24–32. **[ustalone przez zmianę koncepcji]**
 - Rozdzielnica jest podtynkowa. Jej drzwiczki (18,5) otwierane na prawo, z zawiasem ok. 2,1 od narożnika, kładą się przy otwarciu wzdłuż ściany głównej, tuż przed plecami słupka.
 - **Drzwiczki narożne otwierane w prawo:**
-  - **drzwi nie wystają poza plecy** (ustalone 2026-12-19). Skrzydło boczne (20,2) jest wpuszczone przed plecy. Opiera się o ich lico, a jego zewnętrzna powierzchnia jest w jednej linii z prawą krawędzią pleców (22 od narożnika). Z boku plecy i drzwi tworzą jedną płaszczyznę;
+  - **drzwi nie wystają poza plecy** (ustalone 2026-12-19). Skrzydło boczne (20,2) jest wpuszczone przed plecy. Opiera się o ich lico, a jego zewnętrzna powierzchnia jest w jednej linii z prawą krawędzią pleców (24 od narożnika). Z boku plecy i drzwi tworzą jedną płaszczyznę;
   - zawiasy puszkowe do drzwi wpuszczanych, 110° (np. Blum Clip top, wersja wpuszczana, z cichym domykiem), 3 sztuki. Prowadniki są przykręcone do lica pleców;
-  - skrzydło frontowe (20,2) jest sklejone ze skrzydłem bocznym pod kątem 90°, np. na wpust i klej albo z narożnikowym profilem aluminiowym. Drzwi ważą ok. 4–5 kg;
+  - skrzydło frontowe (ok. 21,7) jest sklejone ze skrzydłem bocznym pod kątem 90°, np. na wpust i klej albo z narożnikowym profilem aluminiowym. Drzwi ważą ok. 4–5 kg;
   - drzwi obracają się przed licem pleców, więc płyta na ścianie może dochodzić do pleców bez luzu.
   - Otwarcie w lewo odpada, bo otwarte drzwiczki zasłoniłyby włączniki (23 od rogu, 103–127), a przy wejściu wieczorem włącza się światło i rozbraja alarm naraz.
-  - Otwarte o 90° drzwiczki zajmują pas do ok. 40 od narożnika nad siedziskiem dla dorosłych. **Dlatego pierwszy haczyk dla dorosłych jest dopiero na ok. 50.**
+  - Otwarte o 90° drzwiczki zajmują pas do ok. 44 od narożnika nad siedziskiem dla dorosłych. **Dlatego pierwszy haczyk dla dorosłych jest dopiero na ok. 50.**
   - Drzwiczki rozdzielnicy kontra plecy: zawias rozdzielnicy jest ok. 2,1 od narożnika, a plecy mają 1,8. Drzwiczki otworzą się do ok. 90° z luzem ok. 3 mm, **bez wycinania pleców**. Szerzej niż 90° się nie otworzą, bo oprą się o plecy, ale do przełączania bezpieczników to wystarczy. **[ustalone 2026-12-19, pomiar 2,1]**
 
   **[ustalone 2026-12-19; typ zawiasów i klejenie drzwi L do potwierdzenia z wykonawcą]**
@@ -109,7 +109,7 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 22 | s
 
 ### Płyta na wieszaki i półka
 
-- **Płyta 18 mm na ścianie od podłogi do 195, od pleców słupka (22) do 182 (160 szer.).** Jedna formatka 160 × 195 (mieści się w arkuszu 2800 × 2100). Plecy słupka i płyta tworzą jedną płaszczyznę na ścianie, od narożnika do końca siedzisk. **[ustalone 2026-12-19]**
+- **Płyta 18 mm na ścianie od podłogi do 195, od pleców słupka (24) do 184 (160 szer.).** Jedna formatka 160 × 195 (mieści się w arkuszu 2800 × 2100). Plecy słupka i płyta tworzą jedną płaszczyznę na ścianie, od narożnika do końca siedzisk. **[ustalone 2026-12-19]**
   - Za siedziskami płyta chroni ścianę przed butami i jest oparciem za poduszkami obu siedzisk.
   - Dolna krawędź stoi na płytkach, na które spływa woda z butów, więc trzeba ją okleić obrzeżem ABS 2 mm albo zostawić ok. 0,5 cm nad podłogą.
   - Siedziska stoją tuż przed płytą (0,2 luzu). Pod siedziskami i przed nimi nic nie zasłania podłogi, więc ciepło z ogrzewania podłogowego swobodnie wychodzi.

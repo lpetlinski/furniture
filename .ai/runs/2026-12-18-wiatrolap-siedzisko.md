@@ -51,3 +51,7 @@ Głębokość siedzisk 35 (przejście ok. 163), maskownica zabudowy na stałe. U
 ### 2026-12-19 (9)
 
 Faza 2 i 3: model `wiatrolap_siedzisko.scad` (X = W − x_spec, sprawdzone renderem: słupek w lewym narożniku), `render.txt` + 36 rzutów (skill render-mebla), `formatki.md` (21 formatek 18 mm, bez HDF; wymiary z echo `plyta()`). Pułapka: przezroczysta ściana szafy naprzeciw (y=200) zasłaniała mebel w rzucie z przodu, więc zastąpiono ją pasem na podłodze. Haczyki dla dorosłych wyrównane na całą płytę (szkic + spec). Do zrobienia: przegląd rzutów i formatek przez użytkownika.
+
+### 2026-12-20
+
+Nowy pomiar zabudowy: 21,5 × 16 × 19 (od 256). Korpus słupka obniżony do 256, maskownica 256–275. Wykryto błąd obecny od początku: bok maskownicy (20,2–22) wchodził w zabudowę. Słupek poszerzony do 24 (w środku 22,2), siedziska i płyta przesunięte o 2 (do drzwi garażu zostaje 40). Dodano asserty kolizji maskownicy i stawiania korpusu, lesson o świetle wewnętrznym. Spec, szkic, preview, rendery i formatki zaktualizowane.

@@ -14,7 +14,7 @@ import sys
 TYTUL = "Wiatrołap – siedzisko"
 W = 350; H = 275                    # ściana główna
 GAR_X0, GAR_W, GAR_H = 224, 87, 207  # drzwi do garażu (od lewego narożnika), otwierane do garażu
-ZAB_W, ZAB_D, ZAB_H = 22, 18, 18     # zabudowa w lewym górnym narożniku
+ZAB_W, ZAB_D, ZAB_H = 21.5, 16, 19   # zabudowa w lewym górnym narożniku (pomiar 2026-12-20)
 WE_X0, WE_W, WE_H = 41, 140, 219     # drzwi wejściowe na ścianie lewej (od narożnika), otwierane na zewnątrz
 L_POKAZ = WE_X0 + WE_W + 25          # ile ściany lewej pokazać
 GLEB_W = 200                         # od ściany głównej do frontu szafy naprzeciw (ok., „prawie 2 m”)
@@ -27,9 +27,9 @@ ALARM = (4, 12, 138, 11, "alarm")
 T = 1.8                             # płyta 18 mm
 SZCZ = 2                            # siedziska od ściany: płyta na ścianie 1,8 + luz 0,2
 # słupek w narożniku: x 0..SL_W wzdłuż ściany głównej, y 0..SL_D wzdłuż ściany lewej
-SL_W = ZAB_W                        # w linii zabudowy pod sufitem
+SL_W = 24                           # maskownica w środku 24 − 1,8 = 22,2 ≥ zabudowa 21,5 + luz
 SL_D = 22                           # zakrywa rozdzielnicę 18,5 + drzwi; max 22,5 przez włączniki (23 od rogu)
-SL_TOP = H - ZAB_H                  # korpus słupka pod zabudowę (przekątna 257,9 – da się postawić)
+SL_TOP = H - ZAB_H                  # korpus słupka pod zabudowę, 256 (przekątna ok. 257 – da się postawić)
 # nad korpusem maskownica (front + prawy bok, 18 mm) zakrywa zabudowę aż do sufitu; jeden kawałek do 275 miałby przekątną 275,4 > 275
 SL_ZAMK = (90, 175)                 # zamknięta część: rozdzielnica 103–123 i alarm 138–149; dół i góra otwarte
 SL_POLKI = [50, 216]                # półki w otwartych częściach (poza gniazdkiem 24–32)
