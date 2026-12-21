@@ -10,30 +10,34 @@ Argument: katalog mebla (np. `szafa_wiatrolap`). Jeśli go nie podano, ustal z k
 Całą pracę robi skrypt `formatki_mebla.py` obok tego pliku (sam Python 3, bez zależności). Zawsze uruchamiaj go na nowo, nie przepisuj starej listy ręcznie. Uruchamiaj z korzenia repozytorium:
 
 ```
-python3 .claude/skills/formatki-mebla/formatki_mebla.py <katalog_mebla> [--plik X.scad] [--przod +Y] [--pokrycie 0.5]
+python3 .claude/skills/formatki-mebla/formatki_mebla.py <katalog_mebla> [--plik X.scad] [--wyjscie KATALOG]
 ```
 
 ## Co robi skrypt
 
-1. Uruchamia `openscad -o x.csg` trzy razy: bez otoczenia z frontami, bez otoczenia bez frontów (`-D POKAZ_FRONTY=false`) i raz z otoczeniem. Eksport CSG nie renderuje geometrii, więc trwa sekundy.
-2. Z logu bierze linie `ECHO: "FORMATKA", dł, szer, grub, v, okleina, material, nazwa` z `plyta()`. Położenie każdej płyty w układzie świata odczytuje z drzewa CSG, więc działa też dla płyt w `translate`/`rotate`/`mirror`.
-3. Liczy okleinę. Gdy `plyta()` ma jawny parametr `okleina`, bierze go bez zmian. W przeciwnym razie okleja każdą krawędź poza:
-   - krawędziami przylegającymi (≥ 50% długości) do innej płyty mebla albo do ściany, podłogi czy sufitu z otoczenia. Fronty i korpus liczą się osobno: drzwi przylegające do korpusu nie zdejmują okleiny z jego przednich krawędzi, bo się otwierają. Szuflady (skrzynki) liczą się jako fronty, bo leżą w bloku `POKAZ_FRONTY`;
-   - krawędziami od tyłu mebla, czyli po stronie przeciwnej do `--przod`;
-   - wszystkimi krawędziami płyt cieńszych niż 8 mm (HDF).
-4. Grupuje formatki po (materiał, grubość, długość, szerokość, okleina dł., okleina szer.) i liczy sztuki. Zapisuje:
+1. Uruchamia openscad raz, z `-D POKAZ_OTOCZENIE=false` (eksport CSG bez renderowania geometrii, trwa sekundy).
+2. Zbiera z logu linie `ECHO: "FORMATKA", dł, szer, grub, okleina dł., okleina szer., material, nazwa` wypisywane przez `plyta()`.
+3. Grupuje formatki po (materiał, grubość, długość, szerokość, okleina dł., okleina szer.) i liczy sztuki. Zapisuje:
    - `<katalog>/formatki.csv`: separator `;`, przecinek dziesiętny, UTF-8 z BOM (otwiera się w Excelu), gotowy do wysłania do hurtowni;
    - `<katalog>/formatki.md`: sekcję między znacznikami `<!-- formatki-mebla:start ... -->` / `<!-- formatki-mebla:end -->` z tabelami per materiał i podsumowaniem (m² płyty, mb okleiny). Ręczna treść poza znacznikami zostaje. Gdy plik istnieje bez znaczników, sekcja jest dopisywana na końcu. Wtedy powiedz użytkownikowi, że stara, ręczna tabela została i może ją usunąć. Sam jej nie usuwaj.
+4. Ostrzega (`UWAGA:`) o formatkach większych niż arkusz (2800 × 2100 mm płyta, 2850 × 2070 mm HDF) i o braku przełącznika `POKAZ_OTOCZENIE`.
 
 Wymiary w `.scad` są w cm, na liście w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość.
 
-## Parametry plyta() (libs/plyta.scad)
+## Okleina jest zawsze zdefiniowana w pliku .scad
+
+Skrypt niczego nie wylicza z geometrii. Okleinę rozstrzyga `plyta()` w `libs/plyta.scad`:
 
 ```
 plyta(v, t, okleina, material, nazwa)
 ```
 
-- `okleina`: `undef` = automatycznie (jak wyżej). Albo lista ścian formatki w jej **lokalnym** układzie, czyli tym samym co `v`, przed `translate`/`rotate` rodzica: `"+X" "-X" "+Y" "-Y" "+Z" "-Z"`. Do tego `"brak"`/`[]` albo `"wszystkie"`. Ściany prostopadłe do grubości (lica) są pomijane.
+- `okleina`:
+  - pominięta: wszystkie 4 krawędzie, a płyta cieńsza niż 8 mm (HDF) — bez okleiny;
+  - lista ścian formatki w jej **lokalnym** układzie, czyli tym samym co `v`, przed `translate`/`rotate` rodzica: `"+X" "-X" "+Y" "-Y" "+Z" "-Z"`, np. `okleina = ["+Y"]` dla boku korpusu oklejonego tylko z przodu;
+  - `"wszystkie"` albo `"brak"` (lub `[]`).
+
+  Ściany prostopadłe do grubości (lica) są pomijane, a nieznana nazwa ściany zatrzymuje openscad błędem.
 - `material`: np. `"MDF lakierowany"`. Formatki z różnych materiałów idą do osobnych tabel. Domyślnie `"płyta <grubość> mm"`, więc korpus i fronty z płyty 18 mm bez `material` trafią do jednej tabeli.
 - `nazwa`: opis elementu do kolumny „Elementy” (np. `"bok korpusu"`).
 
@@ -41,6 +45,5 @@ plyta(v, t, okleina, material, nazwa)
 
 ## Po uruchomieniu
 
-- Przejrzyj wynik i wypisane `UWAGA:`. Sprawdź zwłaszcza przednie krawędzie korpusu (powinny być oklejone), półki (tylko przód) i fronty (dookoła). Gdy jakaś krawędź jest wyliczona źle (np. widoczna krawędź przy płycie, która jej nie zasłania), dodaj w `.scad` jawne `okleina = [...]` dla tej płyty i uruchom ponownie.
-- Brak przełącznika `POKAZ_FRONTY` w pliku oznacza, że fronty nie są odróżniane od korpusu i zdejmą okleinę z jego przednich krawędzi. Dodaj przełącznik tak jak w skillu `render-mebla`.
+- Przejrzyj wynik i wypisane `UWAGA:`. Jeśli wszystkie formatki mają okleinę 2/2, plik mebla nie ma jeszcze ustawionych `okleina=`. Powiedz o tym użytkownikowi. Nie dopisuj ich sam bez ustalenia z nim, które krawędzie są widoczne.
 - Na koniec podaj użytkownikowi ścieżki do `formatki.csv` i `formatki.md` oraz krótkie podsumowanie (liczba formatek, materiały).
