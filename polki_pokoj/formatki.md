@@ -14,16 +14,16 @@ Wymiary w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość. Okleina: licz
 | 2 | 2315 | 100 | 1 | 0 | 0 | listwa nośna |
 | 3 | 1482 | 400 | 2 | 1 | 0 | bok ×2 |
 | 4 | 1140 | 323 | 6 | 1 | 1 | bok szafki wiszącej ×6 |
-| 5 | 1137 | 517 | 1 | 2 | 2 | drzwiczki |
+| 5 | 1138 | 514 | 1 | 2 | 2 | drzwiczki |
 | 6 | 1122 | 400 | 2 | 1 | 0 | bok ×2 |
 | 7 | 785 | 395 | 1 | 1 | 1 | wieniec górny |
 | 8 | 785 | 377 | 1 | 1 | 1 | wieniec dolny |
-| 9 | 782 | 212,5 | 3 | 2 | 2 | front szuflady ×3 |
-| 10 | 762 | 517 | 1 | 2 | 2 | drzwiczki |
+| 9 | 783 | 211,5 | 3 | 2 | 2 | front szuflady ×3 |
+| 10 | 761 | 514 | 1 | 2 | 2 | drzwiczki |
 | 11 | 749 | 323 | 1 | 1 | 0 | wieniec dolny szafki wiszącej |
 | 12 | 749 | 300 | 4 | 1 | 0 | wieniec górny szafki wiszącej, półka ×3 |
 | 13 | 749 | 100 | 1 | 1 | 0 | listwa montażowa |
-| 14 | 732 | 517 | 1 | 2 | 2 | drzwiczki |
+| 14 | 733 | 514 | 1 | 2 | 2 | drzwiczki |
 | 15 | 729 | 323 | 2 | 1 | 0 | wieniec dolny szafki wiszącej ×2 |
 | 16 | 729 | 300 | 6 | 1 | 0 | wieniec górny szafki wiszącej ×2, półka ×4 |
 | 17 | 729 | 100 | 2 | 1 | 0 | listwa montażowa ×2 |
@@ -43,7 +43,7 @@ Wymiary w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość. Okleina: licz
 
 | Lp | Długość | Szerokość | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 24 | 749 | 23 | 1 | 0 | 0 | listwa maskująca |
+| 24 | 749 | 20 | 1 | 0 | 0 | listwa maskująca |
 
 ### płyta 3 mm
 
@@ -60,9 +60,9 @@ Wymiary w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość. Okleina: licz
 
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
-| płyta 18 mm | 47 | 12,39 | 51,2 |
+| płyta 18 mm | 47 | 12,38 | 51,2 |
 | płyta 16 mm | 12 | 0,94 | 6,2 |
-| płyta 12 mm | 1 | 0,02 | 0,0 |
+| płyta 12 mm | 1 | 0,01 | 0,0 |
 | płyta 3 mm | 9 | 5,12 | 0,0 |
 
 <!-- formatki-mebla:end -->

@@ -10,7 +10,7 @@ Wymiary w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość. Okleina: licz
 
 | Lp | Długość | Szerokość | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 1 | 1798 | 446 | 1 | 0 | 0 | front regału |
+| 1 | 1796 | 446 | 1 | 0 | 0 | front regału |
 | 2 | 1321 | 530 | 2 | 0 | 0 | drzwi szafy ×2 |
 | 3 | 1114 | 370 | 1 | 0 | 0 | front skrzyni |
 | 4 | 656 | 370 | 1 | 0 | 0 | front skrzyni |
@@ -29,7 +29,7 @@ Wymiary w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość. Okleina: licz
 | 12 | 1070 | 80 | 1 | 0 | 0 | cokół |
 | 13 | 1032 | 447 | 1 | 1 | 0 | wieniec górny regału |
 | 14 | 1029 | 660 | 1 | 0 | 0 | wieniec dolny skrzyni |
-| 15 | 1029 | 450 | 1 | 1 | 0 | płyta stała pod regałem |
+| 15 | 1029 | 447 | 1 | 1 | 0 | płyta stała pod regałem |
 | 16 | 1029 | 334 | 3 | 1 | 0 | bok skrzyni ×3 |
 | 17 | 1029 | 334 | 1 | 0 | 0 | bok skrzyni |
 | 18 | 996 | 447 | 3 | 1 | 0 | półka regału ×3 |

@@ -66,22 +66,23 @@ for i,(z0,z1) in enumerate(k1):
         text(27.75,z0+5,f"drukarka {z1-z0:.1f}",9)
     else: text(27.75,(z0+z1)/2-3,f"segr. {z1-z0:.1f}",9)
 zd=k1[1][1]+T/2  # styk drzwiczek na osi półki
-door(L0,NOZ+0.2,55,zd-0.15,"L"); door(L0,zd+0.15,55,PODZ-0.2,"L")
+SZ=0.4   # szczelina frontów 4 mm (standard): od blendy pełna, między frontami po 2 mm z każdej strony, dół/góra równo z korpusem
+door(L0+SZ,NOZ,55-SZ/2,zd-SZ/2,"L"); door(L0+SZ,zd+SZ/2,55-SZ/2,PODZ-SZ/2,"L")
 # ---------- moduł 2: kolumna górna (segregatory, drzwiczki) ----------
 for a,b in [(L0,L0+T),(55-T,55)]: rect(a,PODZ,b,TOP,P)
 rect(L0+T,PODZ,55-T,PODZ+T,P); rect(L0+T,TOP-T,55-T,TOP,P)
 k2=shelves(L0+T,55-T,PODZ,TOP,3)
 for z0,z1 in k2: text(27.75,(z0+z1)/2-3,f"segr. {z1-z0:.1f}",9)
-door(L0,PODZ+0.2,55,TOP-0.2,"L")
+door(L0+SZ,PODZ+SZ/2,55-SZ/2,TOP,"L")
 rect(0,NOZ,BLENDA,TOP,"#b08850","#5a4220",1.2)   # blenda 3 cm przy lewej ścianie (w płaszczyźnie drzwiczek)
 # ---------- moduł 3: szafka pod wnęką (nóżki, 3 szuflady) ----------
 legs(55,WNEKA_P)
 for a,b in [(55,55+T),(WNEKA_P-T,WNEKA_P)]: rect(a,NOZ,b,76.5,P)
 rect(55+T,NOZ,WNEKA_P-T,NOZ+T,P); rect(55,76.5-T,WNEKA_P,76.5,P)
-mid=(55+WNEKA_P)/2; hf=(76.5-T-NOZ)/3   # 3 równe fronty szuflad pod blatem
+mid=(55+WNEKA_P)/2; hf=(76.5-T-NOZ-3*SZ)/3   # 3 równe fronty szuflad pod blatem: dół równo z korpusem, 4 mm między nimi i pod blatem
 for i in range(3):
-    z0=NOZ+i*hf; z1=z0+hf
-    rect(55.15,z0+0.15,WNEKA_P-0.15,z1-0.15,"#c9a86a","#5a4220",1.2,op=0.55)
+    z0=NOZ+i*(hf+SZ); z1=z0+hf
+    rect(55+SZ/2,z0,WNEKA_P,z1,"#c9a86a","#5a4220",1.2,op=0.55)
     out.append(f'<line x1="{X(mid-8):.1f}" y1="{Y(z1-4):.1f}" x2="{X(mid+8):.1f}" y2="{Y(z1-4):.1f}" stroke="#222" stroke-width="3"/>')
     text(94.25,(z0+z1)/2-4,f"szuflada (front {hf:.1f})",9)
 # ---------- moduły 4a/4b/4c: trzy osobne szafki wiszące 160–274 ----------

@@ -197,8 +197,10 @@ module wieko(zx, topZ) {
 // pełni też rolę wieńca dolnego dla regału — regał stoi na niej, nie na nóżkach
 module skrzynia2_plyta_stala() {
     topZ = H_SKRZYNIA;
+    // zaczyna się za HDF tyłu regału (X = TB), który schodzi z zakładką ZAK na jej górną krawędź przy ścianie
+    // (regał ma korpus od X = TB, a jego HDF leży na X 0..TB) — bez tego HDF wchodziłby w płytę stałą
     // okleina: tylko koniec od strony wieka 2 (+X); przód zasłonięty frontami, reszta przy ścianach
-    plyta([SZ_PLYTA2, D_KORP, T], [X_SKRZ2, TB, topZ - T], okleina = ["+X"], nazwa = "płyta stała pod regałem");
+    plyta([SZ_PLYTA2 - TB, D_KORP, T], [X_SKRZ2 + TB, TB, topZ - T], okleina = ["+X"], nazwa = "płyta stała pod regałem");
 }
 
 // === Regał (stoi na skrzyni 2, dostęp z boku — otwarta strona zwrócona w stronę skrzyń) ===
@@ -240,10 +242,11 @@ module regal_korpus() {
 
 // front regału: przykręcony od pokoju do gotowego korpusu (do ścianki bocznej od strony pokoju).
 // X: 4mm od ściany prawej, przy otwartym boku równo z korpusem (wolna krawędź).
-// Z: 4mm nad frontem skrzyni 2, góra równo z korpusem (pod skosem jest jeszcze ok. 1cm luzu).
+// Z: 4mm nad frontem skrzyni 2 (pełna szczelina po stronie regału, bo front skrzyni kończy się równo z korpusem —
+// nad resztą jego długości jest cofnięte wieko), góra równo z korpusem (pod skosem jest jeszcze ok. 1cm luzu).
 module regal_front() {
     zx = front_zakres(X_REGAL, X_REGAL + SZ_REGAL, "sciana", "wolna");
-    zz = front_zakres(H_SKRZYNIA, H_REGAL, "front", "wolna");
+    zz = front_zakres(H_SKRZYNIA, H_REGAL, "front skrzyni", "wolna");
     front_frezowany([zx[1], T, zz[1]], [zx[0], Y_FRONT, zz[0]], okleina = "brak", material = MAT_FRONT, nazwa = "front regału");
 }
 

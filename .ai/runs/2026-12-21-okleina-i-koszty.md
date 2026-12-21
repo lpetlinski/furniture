@@ -9,3 +9,8 @@
 - Decyzje/pułapki: fronty frezowane wnęki pod schodami przyjęte jako MDF lakierowany (frez wymaga MDF, dopisane w spec jako założenie); w siedzisku `plyta_s` „+X” = lewa krawędź. Weryfikacja subagentem: runda 1 znalazła brak okleiny końca wieńca górnego kolumny przed płytszą szafką 4a (poprawione, lesson), runda 2 bez błędów.
 - Ceny: brak dostępu do sieci w sesji (WebSearch/WebFetch zablokowane), więc stawki to szacunek z typowych cen, do potwierdzenia w cenniku forplyt i u dostawcy Blum.
 - Do zrobienia (poza zadaniem): blat modułu 3 w `polki_pokoj` leży na Y 0,5–40 zamiast do lica frontów; HDF regału koliduje z płytą stałą we wnęce; skrzynki szuflad do przeliczenia pod Blum Tandem.
+
+## 2026-12-21 (2)
+- Poprawki znalezione przy weryfikacji: `polki_pokoj` — blat modułu 3 od HDF do lica frontów (Y 2,3–41,8, zgodnie ze spec), listwa maskująca 2 cm w kanale (nie nachodzi na HDF), fronty na `front_zakres()` (4 mm) zamiast 3 mm; spec, szkic.py/szkic.html/preview.png zaktualizowane.
+- `wneka_pod_schodami` — płyta stała pod regałem od X = 0,3 (HDF regału nie wchodzi w nią), front regału 4 mm nad frontem skrzyni 2 (wcześniej 2 mm); spec zaktualizowana.
+- Formatki i koszty obu mebli wygenerowane ponownie. Zostaje: skrzynki szuflad do przeliczenia pod Blum Tandem (wymaga katalogu).

@@ -1,5 +1,5 @@
 ﻿Lp;Materiał;Grubość [mm];Długość [mm];Szerokość [mm];Ilość [szt.];Okleina na długości (0-2);Okleina na szerokości (0-2);Elementy
-1;MDF lakierowany 18 mm;18;1798;446;1;0;0;front regału
+1;MDF lakierowany 18 mm;18;1796;446;1;0;0;front regału
 2;MDF lakierowany 18 mm;18;1321;530;2;0;0;drzwi szafy ×2
 3;MDF lakierowany 18 mm;18;1114;370;1;0;0;front skrzyni
 4;MDF lakierowany 18 mm;18;656;370;1;0;0;front skrzyni
@@ -13,7 +13,7 @@
 12;płyta 18 mm;18;1070;80;1;0;0;cokół
 13;płyta 18 mm;18;1032;447;1;1;0;wieniec górny regału
 14;płyta 18 mm;18;1029;660;1;0;0;wieniec dolny skrzyni
-15;płyta 18 mm;18;1029;450;1;1;0;płyta stała pod regałem
+15;płyta 18 mm;18;1029;447;1;1;0;płyta stała pod regałem
 16;płyta 18 mm;18;1029;334;3;1;0;bok skrzyni ×3
 17;płyta 18 mm;18;1029;334;1;0;0;bok skrzyni
 18;płyta 18 mm;18;996;447;3;1;0;półka regału ×3
