@@ -55,3 +55,7 @@ Faza 2 i 3: model `wiatrolap_siedzisko.scad` (X = W − x_spec, sprawdzone rende
 ### 2026-12-20
 
 Nowy pomiar zabudowy: 21,5 × 16 × 19 (od 256). Korpus słupka obniżony do 256, maskownica 256–275. Wykryto błąd obecny od początku: bok maskownicy (20,2–22) wchodził w zabudowę. Słupek poszerzony do 24 (w środku 22,2), siedziska i płyta przesunięte o 2 (do drzwi garażu zostaje 40). Dodano asserty kolizji maskownicy i stawiania korpusu, lesson o świetle wewnętrznym. Spec, szkic, preview, rendery i formatki zaktualizowane.
+
+### 2026-12-21
+
+Płyta na ścianie i półka na szaliki obniżone o 5 cm (wierzch 195 → 190), półka zwężona z 30 do 20 cm. Zmienione parametry `PL_TOP`/`POLKA_D` w `.scad` i `PL_Z1`/`POLKA_D` w `spec/szkic.py`, spec, szkic, preview, 36 rzutów i formatki (płyta 1900 × 1600, półka 1600 × 182; sprawdzone z echo `plyta()`). Haczyki (170) bez zmian, pod półką zostaje 20 cm.

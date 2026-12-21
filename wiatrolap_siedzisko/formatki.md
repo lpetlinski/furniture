@@ -36,8 +36,8 @@ Wszystko z płyty laminowanej 18 mm, bez HDF: słupek ma plecy 18 mm, a siedzisk
 
 | Element | Wymiar | Szt. | Uwagi |
 |---|---|---|---|
-| Płyta na ścianie | 1950 × 1600 | 1 | od podłogi do 195, dosunięta do pleców słupka; mocowanie do ściany tylko w miejscach bez rur i kabli |
-| Półka na szaliki i czapki | 1600 × 282 | 1 | wierzch na 195, bez rantu, na wspornikach do płyty (od ściany 300) |
+| Płyta na ścianie | 1900 × 1600 | 1 | od podłogi do 190, dosunięta do pleców słupka; mocowanie do ściany tylko w miejscach bez rur i kabli |
+| Półka na szaliki i czapki | 1600 × 182 | 1 | wierzch na 190, bez rantu, na wspornikach do płyty (od ściany 200) |
 
 ## Okucia i dodatki (orientacyjnie)
 

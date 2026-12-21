@@ -109,7 +109,7 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 24 | s
 
 ### Płyta na wieszaki i półka
 
-- **Płyta 18 mm na ścianie od podłogi do 195, od pleców słupka (24) do 184 (160 szer.).** Jedna formatka 160 × 195 (mieści się w arkuszu 2800 × 2100). Plecy słupka i płyta tworzą jedną płaszczyznę na ścianie, od narożnika do końca siedzisk. **[ustalone 2026-12-19]**
+- **Płyta 18 mm na ścianie od podłogi do 190, od pleców słupka (24) do 184 (160 szer.).** Jedna formatka 160 × 190 (mieści się w arkuszu 2800 × 2100). Plecy słupka i płyta tworzą jedną płaszczyznę na ścianie, od narożnika do końca siedzisk. **[ustalone 2026-12-19, obniżona o 5 cm 2026-12-21]**
   - Za siedziskami płyta chroni ścianę przed butami i jest oparciem za poduszkami obu siedzisk.
   - Dolna krawędź stoi na płytkach, na które spływa woda z butów, więc trzeba ją okleić obrzeżem ABS 2 mm albo zostawić ok. 0,5 cm nad podłogą.
   - Siedziska stoją tuż przed płytą (0,2 luzu). Pod siedziskami i przed nimi nic nie zasłania podłogi, więc ciepło z ogrzewania podłogowego swobodnie wychodzi.
@@ -125,7 +125,7 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 24 | s
   - rząd dla dzieci na 115, nad siedziskiem dla dzieci – 4 haczyki.
 
   **[ustalone wstępnie 2026-12-19: „na razie ok”]**
-- Półka otwarta na szaliki i czapki: głęb. 30, wierzch na 195, na całą szerokość płyty, **bez rantu i boków**, przykręcona do płyty na wspornikach (słupek nie ma prawego boku, więc z lewej nie ma się czego trzymać). **[ustalone 2026-12-19]**
+- Półka otwarta na szaliki i czapki: głęb. 20, wierzch na 190, na całą szerokość płyty, **bez rantu i boków**, przykręcona do płyty na wspornikach (słupek nie ma prawego boku, więc z lewej nie ma się czego trzymać). **[ustalone 2026-12-19; obniżona o 5 cm i zwężona z 30 do 20 2026-12-21]**
 
 ## 4. Otwarte pytania
 
