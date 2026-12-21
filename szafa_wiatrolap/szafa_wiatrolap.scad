@@ -34,7 +34,6 @@ Z_PODZIAL = 205;                // podział korpusu: moduł dolny 0–205, nadst
 Z_GORA = H - BLENDA;            // góra nadstawki (nad nią blenda górna)
 Z_SZUFLADY = 50;                // górna krawędź pasa szuflad (2 szuflady)
 Z_SZUFLADA_SRODEK = H_COKOL + (Z_SZUFLADY - H_COKOL) / 2;   // podział frontów szuflad (2 × 21)
-SZCZ = 0.3;                     // szczelina między frontami
 
 Z_DRAZEK = 165;                 // oś drążka (wspólna część wieszakowa: sekcje lewa + środkowa)
 Z_POLKA_DRAZEK = 180;           // półka nad drążkiem (górna płaszczyzna); 205 = wieniec modułu dolnego
@@ -197,18 +196,27 @@ module drazek() {
 }
 
 // === Fronty (nakładane, 3 kolumny × 3 pasy, frez-ramka 3–5 mm) ===
+// Szczeliny wg standardu (libs/plyta.scad, front_zakres): 4 mm między frontami (po 2 mm z każdej strony)
+// i pełne 4 mm od blend (boczne przy ścianach, górna pod sufitem); dół frontu szuflady dolnej
+// równo z korpusem (pod nim cofnięty cokół — "wolna").
+
+// sąsiad kolumny s od strony niskiego X i wysokiego X (kolumna 0 = lewa, przy wysokim X)
+function sasiedzi_kol(s) = [s == 2 ? "blenda" : "front", s == 0 ? "blenda" : "front"];
 
 module fronty(s) {
-    x = x_kol(s) + SZCZ / 2;
-    szer = SZ_KOL - SZCZ;
-    // pasy: [dół, góra, odsunięcie frezu]
-    pasy = [[H_COKOL, Z_SZUFLADA_SRODEK, 4.5],     // szuflada dolna
-            [Z_SZUFLADA_SRODEK, Z_SZUFLADY, 4.5],  // szuflada górna
-            [Z_SZUFLADY, Z_PODZIAL, 7],            // drzwi środkowe
-            [Z_PODZIAL, Z_GORA, 7]];               // drzwi górne
+    sx = sasiedzi_kol(s);
+    zx = front_zakres(x_kol(s), x_kol(s) + SZ_KOL, sx[0], sx[1]);
+    x = zx[0];
+    szer = zx[1];
+    // pasy: [dół, góra, odsunięcie frezu, sąsiad pod, sąsiad nad]
+    pasy = [[H_COKOL, Z_SZUFLADA_SRODEK, 4.5, "wolna", "front"],     // szuflada dolna
+            [Z_SZUFLADA_SRODEK, Z_SZUFLADY, 4.5, "front", "front"],  // szuflada górna
+            [Z_SZUFLADY, Z_PODZIAL, 7, "front", "front"],            // drzwi środkowe
+            [Z_PODZIAL, Z_GORA, 7, "front", "blenda"]];              // drzwi górne
     for (p = pasy) {
-        z0 = p[0] + SZCZ / 2;
-        h = p[1] - p[0] - SZCZ;
+        zz = front_zakres(p[0], p[1], p[3], p[4]);
+        z0 = zz[0];
+        h = zz[1];
         if (s == 1 && p[0] == Z_SZUFLADY) {
             // środkowe drzwi z lustrem: kieszeń na lustro w obrębie ramki frezu
             difference() {

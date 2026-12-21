@@ -2,7 +2,7 @@
 
 Zabudowa wnęki w wiatrołapie: szafa na kurtki i ubrania wierzchnie, buty, czapki i rękawiczki. Wszystkie wymiary w cm.
 
-Schemat poglądowy z wymiarami: [`spec/preview.png`](./spec/preview.png) (generator: `spec/preview.js`).
+Schemat poglądowy z wymiarami: [`spec/preview.png`](./spec/preview.png) (generator: `spec/szkic.py` → `spec/szkic.html`, skill `szkic-mebla`).
 
 Oznaczenia: **[ustalone]** — potwierdzone przez użytkownika; **[propozycja]** — padło w rozmowie, niepotwierdzone; **[do decyzji]** — otwarte, do rozstrzygnięcia z wykonawcą/użytkownikiem.
 
@@ -49,7 +49,7 @@ Półki 180 i 240 mają rozpiętość ok. 103,7 bez podparcia w środku — na l
 | Środkowy | 50–205 (ok. 155) | 3 drzwi | wspólna część wieszakowa (drążek, półka 180), półki prawej sekcji |
 | Górny | 205–272 (ok. 67) + blenda 3 | 3 drzwi | półki 205 i 240 |
 
-- Szerokość frontu ok. 53,7 minus szczeliny (ok. 0,3). **[ustalone]**
+- Szerokość kolumny frontów ok. 53,7. **Szczeliny wg standardu (2026-12-21): 4 mm między frontami i 4 mm od blend** (bocznych i górnej); dolna krawędź szuflad dolnych równo z korpusem (pod nią cofnięty cokół). Front kolumny skrajnej ok. 53,07, środkowej ok. 53,27; drzwi górne ok. 66,4, drzwi środkowe ok. 154,6, fronty szuflad ok. 20,8 (dolne) i 20,6 (górne). **[ustalone]**
 - Lustro: na środkowych drzwiach środkowego pasa, od ok. 62 do 190 (ok. 128 wys.), szer. ok. 33, wyśrodkowane, wpuszczone w ramkę frezu, z folią bezpieczną z tyłu. **[ustalone]**
 
 ## 5. Wykończenie

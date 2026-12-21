@@ -43,3 +43,11 @@ Ustalenia: drzwi górne otwierane do boku (zwykłe zawiasy, bez podnośników), 
 ## 2026-12-18 (4)
 
 Uchwyty szuflad takie same jak w drzwiach (rozstaw 128 mm), poziomo na środku frontu, w polu wewnątrz ramki frezu — moduł `uchwyty_szuflad()`. Spec, formatki (12 uchwytów), preview i rendery zaktualizowane. Otwarte: tylko model uchwytów i dokładne położenie uchwytów drzwi (z wykonawcą).
+
+## 2026-12-21
+
+Schemat przeniesiony na nowe zasady szkicu: `spec/preview.js` (node + resvg) zastąpiony `spec/szkic.py` (Python stdlib, skill `szkic-mebla`), wygenerowane `spec/szkic.html` i `spec/preview.png` (rsvg-convert). Widoki: z przodu z frontami (x = 0 przy lewej ścianie, jak widzi obserwator), wnętrze bez frontów ze światłami liczonymi z poziomów półek, przekrój części wieszakowej, rzut z góry z łukami drzwi. Wymiary jak w modelu `.scad` (w tym szczelina frontów 3 mm — nowy standard 4 mm nie był migrowany). Model bez zmian.
+
+## 2026-12-21 (2)
+
+Szczeliny frontów wg standardu: w `.scad` zamiast stałej `SZCZ = 0.3` jest `front_zakres()` z `libs/plyta.scad` — 4 mm między frontami, pełne 4 mm od blend bocznych i górnej, dół szuflad dolnych "wolna" (równo z korpusem nad cofniętym cokołem). Fronty kolumn skrajnych są przez to o 2 mm węższe niż środkowej. Szkic (`front_zakres` w Pythonie), preview, spec, formatki (skill — sekcja generowana dopisana, ręczna tabela frontów uzgodniona) i 36 rzutów odświeżone. Do zrobienia: plik `.scad` nie ma jeszcze parametrów `okleina`/`material` w `plyta()` (lista generowana ma wszędzie 2/2 i fronty w tabeli płyty 18 mm).
