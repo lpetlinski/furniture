@@ -1,29 +1,29 @@
 ﻿Lp;Materiał;Grubość [mm];Długość [mm];Szerokość [mm];Ilość [szt.];Okleina na długości (0-2);Okleina na szerokości (0-2);Elementy
-1;płyta 18 mm;18;2750;30;2;2;2;
-2;płyta 18 mm;18;1934;579;4;2;2;
-3;płyta 18 mm;18;1610;80;2;2;2;
-4;płyta 18 mm;18;1610;30;1;2;2;
-5;płyta 18 mm;18;1546;532,5;1;2;2;
-6;płyta 18 mm;18;1546;530,5;2;2;2;
-7;płyta 18 mm;18;1073,5;579;4;2;2;
-8;płyta 18 mm;18;1037,5;579;3;2;2;
-9;płyta 18 mm;18;664;532,5;1;2;2;
-10;płyta 18 mm;18;664;530,5;2;2;2;
-11;płyta 18 mm;18;634;579;4;2;2;
-12;płyta 18 mm;18;579;536,5;4;2;2;
-13;płyta 18 mm;18;579;500,5;7;2;2;
-14;płyta 18 mm;18;579;384;1;2;2;
-15;płyta 18 mm;18;532,5;208;1;2;2;
-16;płyta 18 mm;18;532,5;206;1;2;2;
-17;płyta 18 mm;18;530,5;208;2;2;2;
-18;płyta 18 mm;18;530,5;206;2;2;2;
-19;płyta 18 mm;18;503;80;5;2;2;
-20;płyta 16 mm;16;500;150;12;2;2;
-21;płyta 16 mm;16;451,5;150;8;2;2;
-22;płyta 16 mm;16;442,5;150;4;2;2;
-23;płyta 3 mm;3;1961;1064,5;1;0;0;
-24;płyta 3 mm;3;1961;527,5;1;0;0;
-25;płyta 3 mm;3;1064,5;661;1;0;0;
-26;płyta 3 mm;3;661;527,5;1;0;0;
-27;płyta 3 mm;3;500;483,5;4;0;0;
-28;płyta 3 mm;3;500;474,5;2;0;0;
+1;MDF lakierowany 18 mm;18;2750;30;2;0;0;blenda boczna ×2
+2;MDF lakierowany 18 mm;18;1610;30;1;0;0;blenda górna
+3;MDF lakierowany 18 mm;18;1546;532,5;1;0;0;drzwi z lustrem
+4;MDF lakierowany 18 mm;18;1546;530,5;2;0;0;drzwi ×2
+5;MDF lakierowany 18 mm;18;664;532,5;1;0;0;drzwi górne
+6;MDF lakierowany 18 mm;18;664;530,5;2;0;0;drzwi górne ×2
+7;MDF lakierowany 18 mm;18;532,5;208;1;0;0;front szuflady
+8;MDF lakierowany 18 mm;18;532,5;206;1;0;0;front szuflady
+9;MDF lakierowany 18 mm;18;530,5;208;2;0;0;front szuflady ×2
+10;MDF lakierowany 18 mm;18;530,5;206;2;0;0;front szuflady ×2
+11;płyta 18 mm;18;1934;579;4;1;0;bok ×4
+12;płyta 18 mm;18;1610;80;2;1;0;cokół – listwa frontowa, cokół – listwa tylna
+13;płyta 18 mm;18;1073,5;579;4;1;0;wieniec dolny ×2, wieniec górny ×2
+14;płyta 18 mm;18;1037,5;579;3;1;0;półka ×3
+15;płyta 18 mm;18;634;579;4;1;0;bok ×4
+16;płyta 18 mm;18;579;536,5;4;0;1;wieniec dolny ×2, wieniec górny ×2
+17;płyta 18 mm;18;579;500,5;7;0;1;półka ×7
+18;płyta 18 mm;18;579;384;1;0;1;przegroda szuflad
+19;płyta 18 mm;18;503;80;5;1;0;cokół – poprzeczka ×5
+20;płyta 16 mm;16;500;150;12;1;0;bok skrzynki ×12
+21;płyta 16 mm;16;451,5;150;8;1;0;tył skrzynki ×4, przód skrzynki ×4
+22;płyta 16 mm;16;442,5;150;4;1;0;tył skrzynki ×2, przód skrzynki ×2
+23;płyta 3 mm;3;1961;1064,5;1;0;0;tył HDF
+24;płyta 3 mm;3;1961;527,5;1;0;0;tył HDF
+25;płyta 3 mm;3;1064,5;661;1;0;0;tył HDF
+26;płyta 3 mm;3;661;527,5;1;0;0;tył HDF
+27;płyta 3 mm;3;500;483,5;4;0;0;dno skrzynki HDF ×4
+28;płyta 3 mm;3;500;474,5;2;0;0;dno skrzynki HDF ×2

@@ -19,6 +19,11 @@ T  = 1.8;           // płyta korpusu 18 mm
 TB = 0.3;           // HDF tyłu 3 mm
 TF = 1.8;           // fronty: MDF lakierowany 18 mm
 TS = 1.6;           // boki i przody/tyły skrzynek szuflad: płyta 16 mm
+MAT_FRONT = "MDF lakierowany 18 mm";   // fronty i blendy: krawędzie lakierowane, bez okleiny
+
+// Okleina (AGENTS.md, "Standardy okleiny"): w korpusie przednie krawędzie boków, wieńców, półek i przegrody
+// (widoczne po otwarciu frontów); bez okleiny krawędzie przy ścianach, przy HDF i przy innych płytach.
+// Wiatrołap = strefa mokra: dolne krawędzie płyt stojących na płytkach (cokół) oklejone.
 ZAK = 0.75 * T;     // zakładka HDF na boki/wieńce (do przybicia, bez wystawania poza obrys)
 
 GL_SZAFY = 60;                  // głębokość szafy z frontem
@@ -110,16 +115,16 @@ module cokol() {
     y_przod = Y_FRONT - wsuniecie - T;
     // listwa frontowa ze szczelinami wentylacyjnymi
     difference() {
-        plyta([szer, T, H_COKOL], [BLENDA, y_przod, 0]);
+        plyta([szer, T, H_COKOL], [BLENDA, y_przod, 0], okleina = ["-Z"], nazwa = "cokół – listwa frontowa");
         n = 12;
         for (i = [0 : n - 1])
             translate([BLENDA + (i + 0.5) * szer / n - 3.5, y_przod - 0.1, 2.75]) cube([7, T + 0.2, 2.5]);
     }
     // listwa tylna
-    plyta([szer, T, H_COKOL], [BLENDA, TB, 0]);
+    plyta([szer, T, H_COKOL], [BLENDA, TB, 0], okleina = ["-Z"], nazwa = "cokół – listwa tylna");
     // poprzeczki pod bokami korpusów dolnych i pod przegrodą środkową korpusu wieszakowego
     for (x = [BLENDA, X_WIESZ - T, X_WIESZ, X_SRODEK - T/2, W - BLENDA - T])
-        plyta([T, y_przod - TB - T, H_COKOL], [x, TB + T, 0]);
+        plyta([T, y_przod - TB - T, H_COKOL], [x, TB + T, 0], okleina = ["-Z"], nazwa = "cokół – poprzeczka");
 }
 
 // === Korpusy ===
@@ -129,11 +134,12 @@ module cokol() {
 // Checklista: wieniec dolny, wieniec górny, bok lewy, bok prawy, tył HDF (przód = fronty).
 module skrzynka_korpusu(x0, szer, z0, z1) {
     wys_boku = z1 - z0 - 2*T;
-    plyta([szer, D_KORP, T], [x0, TB, z0]);                         // wieniec dolny
-    plyta([szer, D_KORP, T], [x0, TB, z1 - T]);                     // wieniec górny
-    plyta([T, D_KORP, wys_boku], [x0, TB, z0 + T]);                 // bok
-    plyta([T, D_KORP, wys_boku], [x0 + szer - T, TB, z0 + T]);      // bok
-    plyta([szer - 2*T + 2*ZAK, TB, wys_boku + 2*ZAK], [x0 + T - ZAK, 0, z0 + T - ZAK]);   // tył HDF
+    // końce wieńców i boki stoją przy blendach/ścianach albo przy sąsiednim korpusie, więc tylko przód oklejony
+    plyta([szer, D_KORP, T], [x0, TB, z0], okleina = ["+Y"], nazwa = "wieniec dolny");                 // wieniec dolny
+    plyta([szer, D_KORP, T], [x0, TB, z1 - T], okleina = ["+Y"], nazwa = "wieniec górny");             // wieniec górny
+    plyta([T, D_KORP, wys_boku], [x0, TB, z0 + T], okleina = ["+Y"], nazwa = "bok");                   // bok
+    plyta([T, D_KORP, wys_boku], [x0 + szer - T, TB, z0 + T], okleina = ["+Y"], nazwa = "bok");        // bok
+    plyta([szer - 2*T + 2*ZAK, TB, wys_boku + 2*ZAK], [x0 + T - ZAK, 0, z0 + T - ZAK], nazwa = "tył HDF");   // tył HDF
 }
 
 // moduł dolny 8–205 (górny wieniec = "półka 205"), stoi na cokole:
@@ -154,9 +160,10 @@ module nadstawki() {
 // blendy 3 cm (MDF lakierowany jak fronty, w płaszczyźnie frontów): boczne od podłogi do sufitu,
 // górna między nimi — maskują nierówności ścian i pozwalają drzwiom przy ścianach otworzyć się szerzej
 module blendy() {
-    plyta([BLENDA, TF, H], [0, Y_FRONT, 0]);
-    plyta([BLENDA, TF, H], [W - BLENDA, Y_FRONT, 0]);
-    plyta([W - 2*BLENDA, TF, BLENDA], [BLENDA, Y_FRONT, H - BLENDA]);
+    plyta([BLENDA, TF, H], [0, Y_FRONT, 0], okleina = "brak", material = MAT_FRONT, nazwa = "blenda boczna");
+    plyta([BLENDA, TF, H], [W - BLENDA, Y_FRONT, 0], okleina = "brak", material = MAT_FRONT, nazwa = "blenda boczna");
+    plyta([W - 2*BLENDA, TF, BLENDA], [BLENDA, Y_FRONT, H - BLENDA], okleina = "brak", material = MAT_FRONT,
+          nazwa = "blenda górna");
 }
 
 // Wnętrze korpusu wieszakowego: półka 50 nad szufladami i półka 180 nad drążkiem na całą szerokość
@@ -165,20 +172,21 @@ module blendy() {
 module wnetrze_wieszakowe() {
     x = X_WIESZ + T;
     szer = SZ_WIESZ - 2*T;
-    plyta([szer, D_KORP, T], [x, TB, Z_SZUFLADY - T]);                                  // półka 50
-    plyta([szer, D_KORP, T], [x, TB, Z_POLKA_DRAZEK - T]);                              // półka 180
-    plyta([T, D_KORP, Z_SZUFLADY - T - (H_COKOL + T)], [X_SRODEK - T/2, TB, H_COKOL + T]);   // przegroda szuflad
+    plyta([szer, D_KORP, T], [x, TB, Z_SZUFLADY - T], okleina = ["+Y"], nazwa = "półka");                // półka 50
+    plyta([szer, D_KORP, T], [x, TB, Z_POLKA_DRAZEK - T], okleina = ["+Y"], nazwa = "półka");            // półka 180
+    plyta([T, D_KORP, Z_SZUFLADY - T - (H_COKOL + T)], [X_SRODEK - T/2, TB, H_COKOL + T], okleina = ["+Y"],
+          nazwa = "przegroda szuflad");   // przegroda szuflad
 }
 
 // sekcja prawa: półka stała nad szufladami (50) i półki nad nią
 module polki_prawe() {
     for (z = concat([Z_SZUFLADY], POLKI_PRAWA))
-        plyta([SZ_SWIATLO, D_KORP, T], [x_kol(2) + T, TB, z - T]);
+        plyta([SZ_SWIATLO, D_KORP, T], [x_kol(2) + T, TB, z - T], okleina = ["+Y"], nazwa = "półka");
 }
 
 module polki_nadstawek() {
-    plyta([SZ_WIESZ - 2*T, D_KORP, T], [X_WIESZ + T, TB, Z_POLKA_GORNA - T]);
-    plyta([SZ_SWIATLO, D_KORP, T], [x_kol(2) + T, TB, Z_POLKA_GORNA - T]);
+    plyta([SZ_WIESZ - 2*T, D_KORP, T], [X_WIESZ + T, TB, Z_POLKA_GORNA - T], okleina = ["+Y"], nazwa = "półka");
+    plyta([SZ_SWIATLO, D_KORP, T], [x_kol(2) + T, TB, Z_POLKA_GORNA - T], okleina = ["+Y"], nazwa = "półka");
 }
 
 // drążek na ubrania (okucie, nie formatka) — stalowy owalny 30 × 15, na całą szerokość korpusu
@@ -206,19 +214,23 @@ module fronty(s) {
             [Z_SZUFLADA_SRODEK, Z_SZUFLADY, 4.5, "front", "front"],  // szuflada górna
             [Z_SZUFLADY, Z_PODZIAL, 7, "front", "front"],            // drzwi środkowe
             [Z_PODZIAL, Z_GORA, 7, "front", "blenda"]];              // drzwi górne
-    for (p = pasy) {
+    nazwy = ["front szuflady", "front szuflady", "drzwi", "drzwi górne"];
+    for (i = [0 : len(pasy) - 1]) {
+        p = pasy[i];
         zz = front_zakres(p[0], p[1], p[3], p[4]);
         z0 = zz[0];
         h = zz[1];
         if (s == 1 && p[0] == Z_SZUFLADY) {
             // środkowe drzwi z lustrem: kieszeń na lustro w obrębie ramki frezu
             difference() {
-                front_frezowany([szer, TF, h], [x, Y_FRONT, z0], ramka = p[2], podwojny = false);
+                front_frezowany([szer, TF, h], [x, Y_FRONT, z0], ramka = p[2], podwojny = false,
+                                okleina = "brak", material = MAT_FRONT, nazwa = "drzwi z lustrem");
                 translate([x_kol(s) + (SZ_KOL - LUSTRO[0]) / 2, Y_FRONT + TF - GL_LUSTRA, Z_LUSTRO])
                     cube([LUSTRO[0], GL_LUSTRA + 0.1, LUSTRO[1]]);
             }
         } else {
-            front_frezowany([szer, TF, h], [x, Y_FRONT, z0], ramka = p[2], podwojny = false);
+            front_frezowany([szer, TF, h], [x, Y_FRONT, z0], ramka = p[2], podwojny = false,
+                            okleina = "brak", material = MAT_FRONT, nazwa = nazwy[i]);
         }
     }
 }
@@ -232,6 +244,7 @@ module lustro() {
 
 // === Skrzynki szuflad (2 na sekcję, między bokiem a bokiem/przegrodą, prowadnice pełnego wysuwu 1,3 cm z każdej strony) ===
 // Checklista skrzynki: dno HDF, bok lewy, bok prawy, przód, tył (front zewnętrzny jest w fronty()).
+// Okleina: tylko górne krawędzie boków, przodu i tyłu (widoczne po wysunięciu).
 
 module szuflady_skrzynki(s) {
     prowadnica = 1.3;
@@ -245,11 +258,11 @@ module szuflady_skrzynki(s) {
 }
 
 module skrzynka_szuflady(x, y, z, szer, gl, wys) {
-    plyta([szer, gl, TB], [x, y, z]);                                       // dno HDF
-    plyta([TS, gl, wys], [x, y, z + TB]);                                   // bok
-    plyta([TS, gl, wys], [x + szer - TS, y, z + TB]);                       // bok
-    plyta([szer - 2*TS, TS, wys], [x + TS, y, z + TB]);                     // tył
-    plyta([szer - 2*TS, TS, wys], [x + TS, y + gl - TS, z + TB]);           // przód
+    plyta([szer, gl, TB], [x, y, z], nazwa = "dno skrzynki HDF");                                         // dno HDF
+    plyta([TS, gl, wys], [x, y, z + TB], okleina = ["+Z"], nazwa = "bok skrzynki");                       // bok
+    plyta([TS, gl, wys], [x + szer - TS, y, z + TB], okleina = ["+Z"], nazwa = "bok skrzynki");           // bok
+    plyta([szer - 2*TS, TS, wys], [x + TS, y, z + TB], okleina = ["+Z"], nazwa = "tył skrzynki");         // tył
+    plyta([szer - 2*TS, TS, wys], [x + TS, y + gl - TS, z + TB], okleina = ["+Z"], nazwa = "przód skrzynki");   // przód
 }
 
 // === Uchwyty drzwi (okucia, nie formatki) ===
