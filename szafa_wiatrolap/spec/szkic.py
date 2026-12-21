@@ -27,7 +27,12 @@ COKOL_COFN = 4
 Z_SZUFLADY = 50                  # pas szuflad 8–50 (2 fronty po 21)
 Z_PODZIAL = 205                  # moduł dolny 8–205, nadstawka 205–272
 Z_GORA = H - BLENDA              # góra korpusu (nad nią blenda górna)
-SZCZ = 0.3                       # szczelina między frontami (jak w modelu)
+SZCZ = 0.4                       # szczelina frontów (standard, szczelina_frontu() w libs/plyta.scad)
+def front_zakres(a, b, sasiad_a, sasiad_b):
+    """Jak front_zakres() w libs/plyta.scad: pole [a, b] -> (początek, koniec) frontu.
+    "front" = połowa szczeliny, "wolna" = 0, cokolwiek innego (ściana, blenda...) = pełna szczelina."""
+    od = lambda s: SZCZ / 2 if s == "front" else (0 if s == "wolna" else SZCZ)
+    return a + od(sasiad_a), b - od(sasiad_b)
 RAMKA_SZUFL, RAMKA_DRZWI = 4.5, 7   # frez-ramka od krawędzi
 Z_DRAZEK = 165                   # drążek części wieszakowej (sekcje lewa + środkowa)
 POLKI_WIESZ = [Z_SZUFLADY, 180]  # wierzchy półek w module dolnym części wieszakowej
@@ -117,12 +122,18 @@ ptext(v1.X(W / 2), TOP + 20, "WIDOK Z PRZODU (od strony wiatrołapu)", 13, "#333
 wneka(v1)
 cokol(v1)
 blendy(v1)
-pasy = [(H_COKOL, Z_SZUFLADA_SRODEK, RAMKA_SZUFL), (Z_SZUFLADA_SRODEK, Z_SZUFLADY, RAMKA_SZUFL),
-        (Z_SZUFLADY, Z_PODZIAL, RAMKA_DRZWI), (Z_PODZIAL, Z_GORA, RAMKA_DRZWI)]
+# pasy frontów: (dół, góra, ramka frezu, sąsiad pod, sąsiad nad); pod szufladą dolną cofnięty cokół = "wolna"
+pasy = [(H_COKOL, Z_SZUFLADA_SRODEK, RAMKA_SZUFL, "wolna", "front"),
+        (Z_SZUFLADA_SRODEK, Z_SZUFLADY, RAMKA_SZUFL, "front", "front"),
+        (Z_SZUFLADY, Z_PODZIAL, RAMKA_DRZWI, "front", "front"),
+        (Z_PODZIAL, Z_GORA, RAMKA_DRZWI, "front", "blenda")]
+def kolumna(k):
+    """Zakres frontów kolumny k (0 = lewa) w x: skrajne mają pełną szczelinę od blendy."""
+    return front_zakres(X_KOL[k], X_KOL[k + 1], "blenda" if k == 0 else "front", "blenda" if k == 2 else "front")
 for k, strona in enumerate(ZAWIASY.values()):
-    x0, x1 = X_KOL[k] + SZCZ / 2, X_KOL[k + 1] - SZCZ / 2
-    for z0, z1, r in pasy:
-        z0 += SZCZ / 2; z1 -= SZCZ / 2
+    x0, x1 = kolumna(k)
+    for za, zb, r, sa, sb in pasy:
+        z0, z1 = front_zakres(za, zb, sa, sb)
         v1.rect(x0, z0, x1, z1, DRZWI, "#5a4220", 1.2, op=0.55)
         v1.rect(x0 + r, z0 + r, x1 - r, z1 - r, "none", "#8a6d3b", 1)          # frez-ramka
         if r == RAMKA_SZUFL:                                                     # uchwyt szuflady: poziomo na środku
@@ -138,7 +149,7 @@ v1.rect(lx0, Z_LUSTRO, lx0 + LUSTRO[0], Z_LUSTRO + LUSTRO[1], "#cfe3ee", "#5a8aa
 v1.text(lx0 + LUSTRO[0] / 2, Z_LUSTRO + LUSTRO[1] / 2 + 4, "lustro", 10, "#2d5c78")
 v1.text(lx0 + LUSTRO[0] / 2, Z_LUSTRO + LUSTRO[1] / 2 - 4, f"{cm(LUSTRO[0])} × {cm(LUSTRO[1])}", 9, "#2d5c78")
 # wymiary
-for k in range(3): v1.wymiar(X_KOL[k], X_KOL[k + 1], 0, f"front {cm(KOL)}", dy=20)
+for k in range(3): v1.wymiar(*kolumna(k), 0, f"front {cm(kolumna(k)[1] - kolumna(k)[0])}", dy=20)
 v1.wymiar(0, BLENDA, 0, cm(BLENDA), dy=20); v1.wymiar(W - BLENDA, W, 0, cm(BLENDA), dy=20)
 v1.wymiar(0, W, 0, f"wnęka {cm(W)}", WYM2, dy=42)
 for z, l in [(H, "sufit"), (Z_GORA, "korpus"), (Z_LUSTRO + LUSTRO[1], "lustro"),
@@ -215,8 +226,9 @@ v3.rect(y_f - COKOL_COFN - T, 0, y_f - COKOL_COFN, H_COKOL, "#cfcac2")          
 v3.rect(TB, 0, TB + T, H_COKOL, "#cfcac2")                                       # listwa tylna cokołu
 for z0, z1 in [(H_COKOL + T + 1, H_COKOL + T + 16), (Z_SZUFLADA_SRODEK + 1.5, Z_SZUFLADA_SRODEK + 16.5)]:
     v3.rect(y_f - 50, z0, y_f, z1, "#e8dcc8", "#8a7a66")                         # skrzynki, prowadnice 500
-for z0, z1, _ in pasy:
-    v3.rect(y_f, z0 + SZCZ / 2, GL_SZAFY, z1 - SZCZ / 2, DRZWI, "#5a4220", 1, op=0.8)
+for za, zb, _, sa, sb in pasy:
+    z0, z1 = front_zakres(za, zb, sa, sb)
+    v3.rect(y_f, z0, GL_SZAFY, z1, DRZWI, "#5a4220", 1, op=0.8)
 v3.plyta(y_f, Z_GORA, GL_SZAFY, H, MDF)                                          # blenda górna
 out.append(f'<ellipse cx="{v3.X(TB + D_KORP / 2):.1f}" cy="{v3.Y(Z_DRAZEK):.1f}" rx="{1.5 * S:.1f}" ry="{0.75 * S:.1f}" fill="#888" stroke="#333"/>')
 v3.rect(TB + 6, Z_DRAZEK - 110, y_f - 6, Z_DRAZEK, "#dfe9f2", "#6b8fb0", 1, "6,4", 0.5)
@@ -248,7 +260,8 @@ ptext(PX(X_KOL[1]), PY(y_f * 0.25), "przegroda tylko przy szufladach", 9, "#666"
 ptext(PX(sum(X_WIESZ) / 2), PY(y_f * 0.65), "część wieszakowa (sekcja lewa + środkowa)", 9, "#444")
 ptext(PX(sum(X_PRAWA) / 2), PY(y_f / 2) + 4, "półki", 9, "#444")
 for k in range(3):
-    prect(PX(X_KOL[k] + SZCZ / 2), PY(y_f), (KOL - SZCZ) * S, TF * S, DRZWI, "#5a4220", 1, None, 0.8)
+    fx0, fx1 = kolumna(k)
+    prect(PX(fx0), PY(y_f), (fx1 - fx0) * S, TF * S, DRZWI, "#5a4220", 1, None, 0.8)
 prect(PX(0), PY(y_f), BLENDA * S, TF * S, MDF, "#333"); prect(PX(W - BLENDA), PY(y_f), BLENDA * S, TF * S, MDF, "#333")
 for k, strona in enumerate(ZAWIASY.values()):        # łuki otwarcia drzwi (90°)
     hx = X_KOL[k] if strona == "L" else X_KOL[k + 1]
@@ -282,7 +295,7 @@ for i, (kol, opis) in enumerate(leg):
 ly2 = ly + len(leg) * 22 + 16
 for i, t in enumerate(["Wentylacja: szczeliny tylko w cokole. Bez oświetlenia LED.",
                        f"Korpus w dwóch modułach: dolny {cm(H_COKOL)}–{cm(Z_PODZIAL)} i nadstawka {cm(Z_PODZIAL)}–{cm(Z_GORA)} (montaż, wnoszenie).",
-                       f"Szczelina między frontami {cm(SZCZ * 10)} mm (jak w modelu)."]):
+                       f"Szczeliny {cm(SZCZ * 10)} mm między frontami i od blend; dół szuflad dolnych równo z korpusem (cofnięty cokół)."]):
     ptext(lx, ly2 + i * 18, t, 11, "#222", "start")
 
 w = int(v3.X(D) + 190); h = int(max(PY(D + 30), ly2 + 60) + M)
