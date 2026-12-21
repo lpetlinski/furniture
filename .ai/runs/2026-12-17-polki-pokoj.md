@@ -83,3 +83,6 @@ Na prośbę użytkownika scalono `main` do gałęzi zadania przed wypchnięciem:
 - Uwagi użytkownika do modelu: blat szafki pod wnęką od ściany do lica frontów szuflad (78,5 × 41,8, przykrywa fronty), bez listwy maskującej 2,3 cm (za wąska na przeloty). Przeloty na kable i wentylację użytkownik wytnie w blacie sam. HDF modułu 3 kończy się pod blatem.
 - Szafki wiszące bez listwy nośnej, listew montażowych i wycięć w bokach, bo będą wisieć na metalowej szynie i zawieszkach. W `korpus()` parametr `blat` zastąpił `gl_gory`.
 - Zaktualizowano spec, `spec/szkic.py` + `szkic.html` + `preview.png` i rendery 01–36; openscad bez WARN/ERROR. Do zrobienia: faza 3 (`formatki.md`).
+
+### 2026-12-21 (2)
+Na prośbę użytkownika scalono `origin/main` do gałęzi zadania przed wypchnięciem (wnęka pod schodami: fronty nakładane, standard szczelin 4 mm); bez konfliktów. Do zrobienia: faza 3 (`formatki.md`).

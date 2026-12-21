@@ -39,6 +39,28 @@ function okleina_sciany(o) =
     is_string(o) ? [o] : o;
 function okleina_os(s) = s[1] == "X" ? 0 : s[1] == "Y" ? 1 : s[1] == "Z" ? 2 : -1;
 
+// === Szczeliny frontów (standard, patrz AGENTS.md, "Standardy frontów") ===
+//
+// Między sąsiednimi frontami jest 4 mm przerwy, i tyle samo między frontem a każdym innym obiektem:
+// ścianą, sufitem, sąsiednim korpusem, stałą listwą itp. Funkcje zamiast stałej, bo zmienne z pliku
+// dołączonego przez `use` nie są widoczne w pliku mebla.
+function szczelina_frontu() = 0.4;
+
+// O ile krawędź frontu cofa się od granicy swojego pola, zależnie od tego, co jest za tą granicą:
+//   "front" = sąsiedni front: każdy z dwóch cofa się o połowę, razem 4 mm;
+//   "wolna" = nic, krawędź korpusu z wolną przestrzenią za nią (np. góra skrzyni, dół nad cofniętym
+//             cokołem): front kończy się równo z korpusem;
+//   cokolwiek innego ("sciana", "sufit", "korpus", ...) = pełna szczelina 4 mm.
+function front_odsuniecie(sasiad) =
+    sasiad == "front" ? szczelina_frontu() / 2 :
+    sasiad == "wolna" ? 0 :
+    szczelina_frontu();
+
+// Zakres frontu w jednej osi: pole [a, b] (np. granice modułu), sąsiedzi za granicą a i za granicą b.
+// Zwraca [początek, długość] frontu.
+function front_zakres(a, b, sasiad_a, sasiad_b) =
+    [a + front_odsuniecie(sasiad_a), b - a - front_odsuniecie(sasiad_a) - front_odsuniecie(sasiad_b)];
+
 // Front z podwójnym frezem w kształcie ramki (dekoracyjna bruzda ok. `ramka` cm od krawędzi,
 // dwie równoległe linie frezu w odstępie `odstep_frezow`). Parametry v/t jak w plyta():
 // v = [szer, T, wys], t = narożnik formatki. Widoczna (frezowana) strona to ta po stronie

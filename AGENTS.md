@@ -74,6 +74,12 @@ Poniższe standardy obowiązują nowe pliki i aktualizacje istniejących. Nie mi
 2. Maksymalny wymiar pojedynczej formatki ogranicza rozmiar arkusza płyty w hurtowni forplyt.pl: dla płyty laminowanej/wiórowej (8–32mm) arkusz ma **2800 × 2100 mm** — żadna formatka (ani w pionie, ani w poziomie) nie może przekroczyć tego wymiaru.
 3. Tył mebla, o ile nie ustalono inaczej, wykonany jest z płyty HDF 3mm; maksymalny arkusz HDF w forplyt.pl to **2850 × 2070 mm** — tego wymiaru nie może przekroczyć pojedyncza formatka tyłu.
 
+### Standardy frontów
+
+1. **Front przykręcany do gotowego korpusu.** Korpus jest kompletną skrzynką (wieńce, boki, ścianka przednia skrzyni, tył), a front (drzwi, front skrzyni, zaślepka regału od strony pokoju) jest osobną formatką przykręconą do jego lica od strony pokoju. Front nie zastępuje ścianki korpusu. Wieńce, boki i półki kończą się na licu korpusu i nie wchodzą pod front ani na niego. W głębokości mieszczą się więc: tył + korpus + front (np. `D_KORP = D - TB - T`, fronty w `Y = [D - T, D]`).
+2. **Wieka chowają się za frontem.** Front skrzyni otwieranej od góry sięga do górnej płaszczyzny wieka, a wieko jest cofnięte za front (ze szczeliną), więc od przodu go nie widać.
+3. **Szczelina 4 mm.** Między sąsiednimi frontami jest 4 mm przerwy. Tyle samo jest między frontem a każdym innym obiektem: ścianą, sufitem, sąsiednim korpusem, stałą listwą (np. zawiasową), wiekiem. Wyjątkiem jest krawędź frontu przy krawędzi korpusu, za którą nie ma nic (np. góra frontu skrzyni pod poduszką, dół nad cofniętym cokołem, otwarty bok regału): tam front kończy się równo z korpusem. Szczelin nie wpisuje się liczbami w pliku mebla. Używa się funkcji z `libs/plyta.scad`: `szczelina_frontu()` (0,4 cm) oraz `front_zakres(a, b, sasiad_a, sasiad_b)`, która dla pola `[a, b]` zwraca `[początek, długość]` frontu. Sąsiad `"front"` daje połowę szczeliny (drugi front cofa się o drugą połowę), `"wolna"` daje 0, a cokolwiek innego (`"sciana"`, `"sufit"`, `"korpus"`…) pełną szczelinę. Wzór: `wneka_pod_schodami/wneka_pod_schodami.scad`.
+
 ### Standardy pliku OpenSCAD
 
 1. Każda większa część projektu to osobny moduł (`module`) — nie rysuj dużych fragmentów bezpośrednio w głównym zakresie pliku.
