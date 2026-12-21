@@ -71,7 +71,7 @@ Wymiary w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość. Okleina: licz
 
 ## Koszt orientacyjny (2026-12-21)
 
-Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z listy formatek powyżej (`formatki.csv`). Ceny to średnie z typowych cen detalicznych brutto (forplyt.pl i podobne hurtownie płyt, sklepy z okuciami Blum). **Nie sprawdzono ich w sieci w dniu wyceny, więc przed zamówieniem trzeba je potwierdzić w aktualnym cenniku.** Założenia:
+Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z listy formatek powyżej (`formatki.csv`). Ceny to średnie z typowych cen detalicznych brutto (forplyt.pl i podobne hurtownie płyt, sklepy z okuciami Blum). **Nie sprawdzono ich w sieci w dniu wyceny, więc przed zamówieniem trzeba je potwierdzić w aktualnym cenniku.** Wylicza je `libs/koszty/koszty_mebla.py`. Założenia:
 
 - płyta laminowana 18 mm 55 zł/m², 16 mm 50 zł/m², 12 mm 45 zł/m², HDF 3 mm 18 zł/m², plus 20% na rozkrój i niepełne arkusze;
 - cięcie 2,5 zł/mb, a długość cięcia to suma długości i szerokości każdej formatki;
@@ -83,12 +83,12 @@ Blum Tandem to prowadnice podszufladowe. Skrzynki szuflad w modelu są liczone p
 
 | Pozycja | Ilość | Cena jedn. | Koszt [zł] |
 |---|---:|---:|---:|
-| płyta 18 mm (+20% na rozkrój) | 12,39 m² | 55 zł/m² | 817 |
+| płyta 18 mm (+20% na rozkrój) | 12,38 m² | 55 zł/m² | 817 |
 | płyta 16 mm (+20% na rozkrój) | 0,94 m² | 50 zł/m² | 56 |
-| płyta 12 mm (+20% na rozkrój) | 0,02 m² | 45 zł/m² | 1 |
+| płyta 12 mm (+20% na rozkrój) | 0,01 m² | 45 zł/m² | 1 |
 | płyta 3 mm (+20% na rozkrój) | 5,12 m² | 18 zł/m² | 111 |
 | Cięcie (szacunek: długość + szerokość każdej formatki) | 78,8 mb | 2,5 zł/mb | 197 |
-| Oklejanie ABS z obrzeżem | 57,5 mb | 5,0 zł/mb | 287 |
+| Oklejanie ABS z obrzeżem | 57,4 mb | 5,0 zł/mb | 287 |
 | Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (drzwiczki 2+2+3) | 7 szt. | 32 zł | 224 |
 | Blum Tandem plus Blumotion, pełny wysuw 350 mm, komplet ze sprzęgłami | 3 szt. | 180 zł | 540 |
 | Uchwyty meblowe 128 mm (3 drzwiczki + 3 szuflady) | 6 szt. | 25 zł | 150 |
@@ -98,10 +98,10 @@ Blum Tandem to prowadnice podszufladowe. Skrzynki szuflad w modelu są liczone p
 
 | Podsumowanie | Koszt [zł] |
 |---|---:|
-| Płyty i fronty | 985 |
+| Płyty i fronty | 984 |
 | Cięcie | 197 |
 | Okleina | 287 |
 | Okucia | 1106 |
-| **Razem (orientacyjnie)** | **2580** |
+| **Razem (orientacyjnie)** | **2570** |
 
 <!-- koszt-orientacyjny:end -->
