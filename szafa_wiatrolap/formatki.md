@@ -14,9 +14,7 @@ Konstrukcja: korpus wieszakowy (sekcje lewa + środkowa, bez przegrody powyżej 
 | Wieniec korpusu prawego (dolny/górny) | 579 × 536,5 | 4 | moduł dolny ×2, nadstawka ×2 |
 | Półka części wieszakowej | 1037,5 × 579 | 3 | 50 (nad szufladami), 180 (nad drążkiem), 240 (nadstawka) — bez podparcia w środku, na lekkie rzeczy |
 | Przegroda środkowa — strefa szuflad | 579 × 384 | 1 | między wieńcem dolnym a półką 50; do niej mocowane prowadnice |
-| Półka sekcji prawej | 579 × 500,5 | 6 | 50, 105, 130, 155, 180, 240 |
-| Listwa dystansowa (sekcja prawa) | 579 × 532 | 1 | po stronie zawiasów, przy szufladach wewnętrznych 50–105 |
-| Front szuflady wewnętrznej | 478,5 × 262 | 2 | płyta korpusowa, cofnięty ok. 2 cm za lico korpusu |
+| Półka sekcji prawej | 579 × 500,5 | 7 | 50, 80, 105, 130, 155, 180, 240 |
 | Cokół — listwa frontowa | 1610 × 80 | 1 | ze szczelinami wentylacyjnymi 70 × 25 (12 szt.), cofnięta 4 cm za lico korpusu |
 | Cokół — listwa tylna | 1610 × 80 | 1 | |
 | Cokół — poprzeczka | 503 × 80 | 5 | pod bokami korpusów dolnych i pod przegrodą środkową |
@@ -45,7 +43,7 @@ Szczeliny wg standardu (`front_zakres()` w `libs/plyta.scad`): 4 mm między fron
 
 Zawiasy: lewe drzwi z lewej, środkowe i prawe z prawej (oba pasy). Drzwi lewe i środkowe stykają się bez ścianki za nimi (wspólna część wieszakowa).
 
-## Skrzynki szuflad (8 szt.)
+## Skrzynki szuflad (6 szt.)
 
 | Element | Wymiar | Szt. | Materiał |
 |---|---|---|---|
@@ -54,11 +52,8 @@ Zawiasy: lewe drzwi z lewej, środkowe i prawe z prawej (oba pasy). Drzwi lewe i
 | Przód/tył skrzynki — szuflady dolne, sekcja prawa | 442,5 × 150 | 4 | płyta 16 mm |
 | Dno — szuflady dolne, sekcje lewa i środkowa | 500 × 483,5 | 4 | HDF 3 mm |
 | Dno — szuflady dolne, sekcja prawa | 500 × 474,5 | 2 | HDF 3 mm |
-| Bok skrzynki — szuflady wewnętrzne | 450 × 150 | 4 | płyta 16 mm |
-| Przód/tył skrzynki — szuflady wewnętrzne | 424,5 × 150 | 4 | płyta 16 mm |
-| Dno — szuflady wewnętrzne | 456,5 × 450 | 2 | HDF 3 mm |
 
-Szerokości skrzynek zakładają prowadnice pełnego wysuwu (dolne 500 mm, wewnętrzne 450 mm), 13 mm z każdej strony — dopasować do konkretnych prowadnic wykonawcy.
+Szerokości skrzynek zakładają prowadnice pełnego wysuwu (500 mm), 13 mm z każdej strony — dopasować do konkretnych prowadnic wykonawcy.
 
 ## Pozostałe elementy (nie formatki)
 
@@ -90,44 +85,39 @@ Wymiary w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość. Okleina: licz
 | 10 | 664 | 530,5 | 2 | 2 | 2 |  |
 | 11 | 634 | 579 | 4 | 2 | 2 |  |
 | 12 | 579 | 536,5 | 4 | 2 | 2 |  |
-| 13 | 579 | 532 | 1 | 2 | 2 |  |
-| 14 | 579 | 500,5 | 6 | 2 | 2 |  |
-| 15 | 579 | 384 | 1 | 2 | 2 |  |
-| 16 | 532,5 | 208 | 1 | 2 | 2 |  |
-| 17 | 532,5 | 206 | 1 | 2 | 2 |  |
-| 18 | 530,5 | 208 | 2 | 2 | 2 |  |
-| 19 | 530,5 | 206 | 2 | 2 | 2 |  |
-| 20 | 503 | 80 | 5 | 2 | 2 |  |
-| 21 | 478,5 | 262 | 2 | 2 | 2 |  |
+| 13 | 579 | 500,5 | 7 | 2 | 2 |  |
+| 14 | 579 | 384 | 1 | 2 | 2 |  |
+| 15 | 532,5 | 208 | 1 | 2 | 2 |  |
+| 16 | 532,5 | 206 | 1 | 2 | 2 |  |
+| 17 | 530,5 | 208 | 2 | 2 | 2 |  |
+| 18 | 530,5 | 206 | 2 | 2 | 2 |  |
+| 19 | 503 | 80 | 5 | 2 | 2 |  |
 
 ### płyta 16 mm
 
 | Lp | Długość | Szerokość | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 22 | 500 | 150 | 12 | 2 | 2 |  |
-| 23 | 451,5 | 150 | 8 | 2 | 2 |  |
-| 24 | 450 | 150 | 4 | 2 | 2 |  |
-| 25 | 442,5 | 150 | 4 | 2 | 2 |  |
-| 26 | 424,5 | 150 | 4 | 2 | 2 |  |
+| 20 | 500 | 150 | 12 | 2 | 2 |  |
+| 21 | 451,5 | 150 | 8 | 2 | 2 |  |
+| 22 | 442,5 | 150 | 4 | 2 | 2 |  |
 
 ### płyta 3 mm
 
 | Lp | Długość | Szerokość | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 27 | 1961 | 1064,5 | 1 | 0 | 0 |  |
-| 28 | 1961 | 527,5 | 1 | 0 | 0 |  |
-| 29 | 1064,5 | 661 | 1 | 0 | 0 |  |
-| 30 | 661 | 527,5 | 1 | 0 | 0 |  |
-| 31 | 500 | 483,5 | 4 | 0 | 0 |  |
-| 32 | 500 | 474,5 | 2 | 0 | 0 |  |
-| 33 | 456,5 | 450 | 2 | 0 | 0 |  |
+| 23 | 1961 | 1064,5 | 1 | 0 | 0 |  |
+| 24 | 1961 | 527,5 | 1 | 0 | 0 |  |
+| 25 | 1064,5 | 661 | 1 | 0 | 0 |  |
+| 26 | 661 | 527,5 | 1 | 0 | 0 |  |
+| 27 | 500 | 483,5 | 4 | 0 | 0 |  |
+| 28 | 500 | 474,5 | 2 | 0 | 0 |  |
 
 ### Podsumowanie
 
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
-| płyta 18 mm | 51 | 18,85 | 137,2 |
-| płyta 16 mm | 32 | 2,23 | 39,4 |
-| płyta 3 mm | 12 | 6,03 | 0,0 |
+| płyta 18 mm | 49 | 18,58 | 134,2 |
+| płyta 16 mm | 24 | 1,71 | 30,0 |
+| płyta 3 mm | 10 | 5,62 | 0,0 |
 
 <!-- formatki-mebla:end -->

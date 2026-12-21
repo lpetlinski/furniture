@@ -37,9 +37,7 @@ Z_SZUFLADA_SRODEK = H_COKOL + (Z_SZUFLADY - H_COKOL) / 2;   // podział frontów
 
 Z_DRAZEK = 165;                 // oś drążka (wspólna część wieszakowa: sekcje lewa + środkowa)
 Z_POLKA_DRAZEK = 180;           // półka nad drążkiem (górna płaszczyzna); 205 = wieniec modułu dolnego
-POLKI_PRAWA = [105, 130, 155, 180];      // półki prawej sekcji nad szufladami wewnętrznymi
-Z_SZUFL_WEW = [Z_SZUFLADY, 105];          // strefa 2 szuflad wewnętrznych prawej sekcji (za drzwiami), 50–105
-COFN_SZUFL_WEW = 2;                       // front szuflady wewnętrznej cofnięty za lico korpusu (zawiasy, drzwi)
+POLKI_PRAWA = [80, 105, 130, 155, 180];  // półki prawej sekcji nad półką stałą 50 (bez szuflad wewnętrznych)
 Z_POLKA_GORNA = 240;            // półka w nadstawce (wszystkie sekcje)
 
 LUSTRO = [33, 128];             // szer × wys lustra na środkowych drzwiach
@@ -78,7 +76,6 @@ if (POKAZ_FRONTY) {
         color("SandyBrown") szuflady_skrzynki(s);
         color("Linen")      fronty(s);
     }
-    color("SandyBrown") szuflady_wewnetrzne();
     color("DarkGoldenrod") uchwyty_drzwi();
     color("DarkGoldenrod") uchwyty_szuflad();
     lustro();
@@ -173,14 +170,10 @@ module wnetrze_wieszakowe() {
     plyta([T, D_KORP, Z_SZUFLADY - T - (H_COKOL + T)], [X_SRODEK - T/2, TB, H_COKOL + T]);   // przegroda szuflad
 }
 
-// sekcja prawa: półka stała nad szufladami (50), listwa dystansowa przy szufladach wewnętrznych
-// i półki nad nimi
+// sekcja prawa: półka stała nad szufladami (50) i półki nad nią
 module polki_prawe() {
     for (z = concat([Z_SZUFLADY], POLKI_PRAWA))
         plyta([SZ_SWIATLO, D_KORP, T], [x_kol(2) + T, TB, z - T]);
-    // listwa dystansowa po stronie zawiasów (drzwi prawe — zawiasy z prawej, przy niskim X): szuflady
-    // wewnętrzne mijają puszki zawiasów i krawędź drzwi otwartych ok. 90° (blenda + ściana obok)
-    plyta([T, D_KORP, Z_SZUFL_WEW[1] - T - Z_SZUFL_WEW[0]], [x_kol(2) + T, TB, Z_SZUFL_WEW[0]]);
 }
 
 module polki_nadstawek() {
@@ -257,23 +250,6 @@ module skrzynka_szuflady(x, y, z, szer, gl, wys) {
     plyta([TS, gl, wys], [x + szer - TS, y, z + TB]);                       // bok
     plyta([szer - 2*TS, TS, wys], [x + TS, y, z + TB]);                     // tył
     plyta([szer - 2*TS, TS, wys], [x + TS, y + gl - TS, z + TB]);           // przód
-}
-
-// === Szuflady wewnętrzne sekcji prawej (2 szt., 50–105, za drzwiami) ===
-// Front wewnętrzny z płyty korpusowej 18 mm, cofnięty o COFN_SZUFL_WEW za lico korpusu;
-// skrzynka jak w szufladach dolnych, prowadnice 450 mm. Światło: od listwy dystansowej do boku.
-module szuflady_wewnetrzne() {
-    prowadnica = 1.3;
-    x0 = x_kol(2) + 2*T;
-    sw = SZ_KOL - 3*T;
-    wys_slotu = (Z_SZUFL_WEW[1] - T - Z_SZUFL_WEW[0]) / 2;
-    y_front = Y_FRONT - COFN_SZUFL_WEW - T;
-    gl = 45;
-    for (i = [0 : 1]) {
-        z = Z_SZUFL_WEW[0] + i * wys_slotu;
-        plyta([sw - 0.4, T, wys_slotu - 0.4], [x0 + 0.2, y_front, z + 0.2]);         // front wewnętrzny
-        skrzynka_szuflady(x0 + prowadnica, y_front - gl, z + 1, sw - 2*prowadnica, gl, 15);
-    }
 }
 
 // === Uchwyty drzwi (okucia, nie formatki) ===
