@@ -30,7 +30,7 @@ GL = 40;            // głębokość boków modułów stojących 1, 2, 3 (do śc
 GL_W = 30 + SZCZ + TB; // głębokość boków szafek wiszących: półki 30 + kanał + HDF = 32,3
 Y_KORP = SZCZ + TB; // od tej głębokości zaczynają się wieńce i półki (przed HDF)
 function d_pol(gl) = gl - Y_KORP; // głębokość wieńców i półek przy bokach o głębokości gl
-SZCZ_FR = 0.3;      // szczelina między frontami / na obwodzie (po 0,15 z każdej strony)
+SZ = szczelina_frontu();   // 4 mm między frontami i od innych obiektów (standard, libs/plyta.scad)
 
 NOZ = 10;           // wysokość nóżek (otwarte, bez cokołu)
 PODZ = 160;         // podział modułów dolnych i górnych
@@ -122,7 +122,7 @@ module otoczenie() {
 //   boki kolumny tworzą ciągłą linię na wysokości podziału, nośność się nie zmienia, bo ciężar
 //   modułu 2 i tak schodzi przez boki modułu 1 na jego wieniec dolny)
 // gl      — głębokość boków (od ściany)
-// gl_gory — głębokość wieńca górnego od frontu (domyślnie d_pol(gl) — kończy się na HDF)
+// gl_gory — głębokość wieńca górnego od HDF (domyślnie d_pol(gl) — do lica korpusu; więcej = wysunięty nad fronty)
 //
 // Konstrukcja zależy od tego, gdzie idzie ciężar (AGENTS.md pkt 7):
 //  - stojący: wieńce na całą szerokość; boki stoją NA wieńcu dolnym, wieniec górny leży na bokach —
@@ -160,7 +160,7 @@ module korpus(r, z0, z1, z_polek, gl = GL, wiszacy = false, dol_miedzy = false, 
         plyta([sw(dm), dp, T], [xw(dm), Y_KORP, z0], okleina = concat(["+Y"], dm ? [] : okl_x),
               nazwa = "wieniec dolny"); // za nim szczelina wlotowa 2,3 cm
     // wieniec górny
-    plyta([sw(gm), glg, T], [xw(gm), gl - glg, z1 - T], okleina = concat(["+Y"], gm ? [] : okl_x),
+    plyta([sw(gm), glg, T], [xw(gm), Y_KORP, z1 - T], okleina = concat(["+Y"], gm ? [] : okl_x),
           nazwa = wiszacy ? "wieniec górny szafki wiszącej" : "wieniec górny");
     // boki — do ściany (Y=0..gl), zasłaniają kanał za HDF; w wiszących wycięcie na listwę nośną
     for (xb = [x0, x0 + s - T]) {
@@ -209,11 +209,11 @@ module szafka_pod_wneka_korpus() {
 }
 
 // Wyjmowana listwa maskująca szczelinę za blatem wnęki (z otworami wentylacyjnymi/przepustem kablowym).
-// Płyta 12 mm, leży w szczelinie między bokami modułu 3, równo z blatem. Element stały (nie front).
+// Płyta 12 mm, leży w kanale między ścianą a HDF (SZCZ), między bokami modułu 3, równo z blatem. Element stały (nie front).
 module listwa_maskujaca_wneki() {
     t12 = 1.2;
     x0 = x0m(SZ3);
-    plyta([szer(SZ3) - 2*T, Y_KORP, t12], [x0 + T, 0, BLAT - t12], okleina = "brak", nazwa = "listwa maskująca");   // krawędzie niewidoczne
+    plyta([szer(SZ3) - 2*T, SZCZ, t12], [x0 + T, 0, BLAT - t12], okleina = "brak", nazwa = "listwa maskująca");   // krawędzie niewidoczne
 }
 
 // === Moduły 4a–4c: trzy osobne szafki wiszące (otwarte) + wspólna listwa nośna ===
@@ -239,26 +239,36 @@ module nozki() {
 
 // === Fronty (drzwiczki i front szuflady nakładane 18 mm, lico na Y = gl..gl+T danego modułu) ===
 
-// drzwiczki na zakres x_spec [a,b] i wysokość [z0,z1], ze szczeliną SZCZ_FR/2 na obwodzie
-module drzwiczki(a, b, z0, z1, gl = GL, nazwa = "drzwiczki") {
-    s = SZCZ_FR / 2;
-    plyta([b - a - 2*s, T, z1 - z0 - 2*s], [xm(b) + s, gl, z0 + s], okleina = "wszystkie", nazwa = nazwa);
+// drzwiczki na pole x_spec [a,b] i wysokość [z0,z1]; szczeliny wg standardu (front_zakres z libs/plyta.scad):
+// sx = [sąsiad z lewej, sąsiad z prawej], sz = [sąsiad pod, sąsiad nad] ("front", "wolna", "blenda", "korpus"...)
+module drzwiczki(a, b, z0, z1, sx, sz, gl = GL, nazwa = "drzwiczki") {
+    zx = front_zakres(a, b, sx[0], sx[1]);     // w x_spec (od lewej)
+    zz = front_zakres(z0, z1, sz[0], sz[1]);
+    plyta([zx[1], T, zz[1]], [xm(zx[0] + zx[1]), gl, zz[0]], okleina = "wszystkie", nazwa = nazwa);
 }
 
 module kolumna_fronty() {
     // moduł 1: dwoje drzwiczek, styk na osi drugiej półki (ok. 83,5); drukarka za górnymi; zawiasy po lewej (od ściany)
+    // Z lewej blenda (pełna szczelina). Z prawej dolne drzwiczki sąsiadują z frontami szuflad modułu 3 (po 2 mm);
+    // wyżej nie ma frontu, ale wszystkie drzwiczki kolumny mają tę samą szerokość, żeby krawędzie były w jednej linii.
+    // Dół nad nóżkami i góra (1 cm pod sufitem) równo z korpusem.
+    sx = ["blenda", "front"];
     z_styk = POLKI_KOL1[1] + T/2;
-    drzwiczki(KOL[0], KOL[1], NOZ, z_styk);
-    drzwiczki(KOL[0], KOL[1], z_styk, PODZ);
+    drzwiczki(KOL[0], KOL[1], NOZ, z_styk, sx, ["wolna", "front"]);
+    drzwiczki(KOL[0], KOL[1], z_styk, PODZ, sx, ["front", "front"]);
     // moduł 2: jedne drzwiczki na całą wysokość
-    drzwiczki(KOL[0], KOL[1], PODZ, TOP);
+    drzwiczki(KOL[0], KOL[1], PODZ, TOP, sx, ["front", "wolna"]);
 }
 
 module szafka_pod_wneka_fronty() {
-    // 3 szuflady o równych frontach na całą szerokość, pod blatem (blat wysunięty do lica frontów)
+    // 3 szuflady o równych frontach na całą szerokość, pod blatem (blat wysunięty do lica frontów).
+    // Szczeliny: z lewej drzwiczki kolumny ("front"), z prawej nic (równo z korpusem); dół równo z korpusem,
+    // między frontami 4 mm, pod blatem 4 mm — fronty równej wysokości hf.
     h = (BLAT - T - NOZ) / 3;
+    hf = (BLAT - T - NOZ - 3 * SZ) / 3;
     for (i = [0 : 2]) {
-        drzwiczki(SZ3[0], SZ3[1], NOZ + i * h, NOZ + (i + 1) * h, nazwa = "front szuflady");
+        z0 = NOZ + i * (hf + SZ);
+        drzwiczki(SZ3[0], SZ3[1], z0, z0 + hf, ["front", "wolna"], ["wolna", "wolna"], nazwa = "front szuflady");
         szuflada_skrzynka(NOZ + i * h + (i == 0 ? T : 0) + 1.5, 15);   // dolna — nad wieńcem dolnym
     }
 }
