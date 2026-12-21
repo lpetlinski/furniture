@@ -40,9 +40,9 @@ POD = [5, 3]                        # grubość poduszek → siedzenie z poduszk
 TKANINA = "#8fa9c4"
 SIEDZ_D = 35                        # głębokość siedziska (bez HDF – przykręcone do płyty na ścianie)
 # płyta na wieszaki i półka
-PL_Z1 = 195                         # płyta 18 mm na ścianie: od siedziska dorosłych do półki
+PL_Z1 = 190                         # płyta 18 mm na ścianie: od siedziska dorosłych do półki
 PL_Z0 = 0                           # płyta od podłogi (za siedziskami), dosunięta do pleców słupka
-POLKA_D = 30                        # głębokość półki na szaliki/czapki (wierzch = PL_Z1)
+POLKA_D = 20                        # głębokość półki na szaliki/czapki (wierzch = PL_Z1)
 HAK_DOR, HAK_DZ = 170, 115          # wysokość rzędów haczyków: dorośli, dzieci
 HAK_ROZST = 20                      # rozstaw haczyków
 # drzwiczki narożne otwierane w prawo zajmują pas do ok. SL_W + SL_D od rogu → pierwszy haczyk dalej

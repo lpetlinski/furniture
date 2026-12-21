@@ -16,7 +16,7 @@ use <../libs/plyta.scad>
 //    w dole (z wycięciem na gniazdko) i w górze; w środku drzwi narożne L wpuszczone przed plecy; nad korpusem
 //    maskownica zabudowy do sufitu (front + bok);
 //  - dwa siedziska bez wieńca dolnego (boki stoją na płytkach), bez HDF – przykręcone kątownikami do płyty na ścianie;
-//  - płyta 18 mm na ścianie od podłogi do 195, dosunięta do pleców słupka; na niej haczyki i półka 30.
+//  - płyta 18 mm na ścianie od podłogi do 190, dosunięta do pleców słupka; na niej haczyki i półka 20.
 // Tył HDF: ODSTĘPSTWO od standardu (uzgodnione w spec): słupek ma plecy 18 mm, siedziska nie mają tyłu.
 
 // === Wymiary otoczenia ===
@@ -54,8 +54,8 @@ SIEDZ = [[SL_W, SL_W + 80, 42, 5],      // dorośli – z poduszką 47
 N_POZ = 2;            // poziomy na buty: podłoga + jedna półka
 
 PL = [SL_W, SL_W + 160]; // płyta na ścianie (x_spec)
-PL_TOP = 195;            // wierzch płyty = wierzch półki
-POLKA_D = 30;            // półka na szaliki i czapki (bez rantu)
+PL_TOP = 190;            // wierzch płyty = wierzch półki
+POLKA_D = 20;            // półka na szaliki i czapki (bez rantu)
 HAK_DOR = 170; HAK_DZ = 115; HAK_ROZST = 20;
 HAK_START = 50;          // pierwszy haczyk dorosłych poza zasięgiem otwartych drzwi L (do ok. 42 od narożnika)
 
@@ -165,7 +165,7 @@ module poduszki() {
     for (s = SIEDZ) translate([xm(s[1]) + 1, SIEDZ_Y + 1, s[2]]) cube([s[1] - s[0] - 2, SIEDZ_D - 2, s[3]]);
 }
 
-// === Płyta na ścianie (od podłogi do 195) i półka na szaliki/czapki ===
+// === Płyta na ścianie (od podłogi do 190) i półka na szaliki/czapki ===
 module plyta_na_scianie() {
     plyta_s(PL[0], PL[1], 0, T, 0, PL_TOP);
     plyta_s(PL[0], PL[1], T, POLKA_D - T, PL_TOP - T, T);
