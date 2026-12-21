@@ -41,7 +41,8 @@ B_W = 312
 SW_W, SW_D = 147, 55             # szafa z wieszakami: szerokość, głębokość z tyłem i drzwiami
 SW_COKOL, SW_COKOL_COFN = 10, 5
 SW_H = KOLANO - 1                # 164: 1 cm do ścianki kolankowej
-SW_POLKA_SW = 30                 # światło 4 przegródek na dole
+SW_POLKA_SW = 25                 # światło rzędu 4 szuflad na dole
+SZUF_LUZ, SZUF_H, SZUF_DL, SZUF_PODN = 1.3, 18, 50, 1.5   # skrzynka szuflady: luz na prowadnicę, wys. boków, długość, podniesienie
 SW_DRAZEK_Z = 155
 SW_NAD_H = 40                    # nadstawka: światło
 SW_NAD_X0 = 52.5                 # półka nadstawki od x = 52,5 (skos)
@@ -74,6 +75,14 @@ def front_zakres(a, b, sa, sb):
     o = lambda s: SZCZ / 2 if s == "front" else 0 if s == "wolna" else SZCZ
     return a + o(sa), b - o(sb)
 SW_DRZWI = [front_zakres(0, SW_W / 2, "sciana", "front"), front_zakres(SW_W / 2, SW_W, "front", "korpus")]
+SW_ZGR = SW_ZP + T / 2                               # granica frontów szuflad i drzwi (oś półki)
+SW_DRZWI_Z = front_zakres(SW_ZGR, SW_H, "front", "wolna")
+SW_SZUF_XS = [i * SW_W / 4 for i in range(5)]        # 4 równe pola frontów szuflad
+SW_SZUF = [front_zakres(SW_SZUF_XS[i], SW_SZUF_XS[i + 1], "sciana" if i == 0 else "front", "korpus" if i == 3 else "front") for i in range(4)]
+SW_SZUF_Z = front_zakres(SW_COKOL, SW_ZGR, "wolna", "front")
+SZUF_SZ = SW_PRZEGR_SW - 2 * SZUF_LUZ                # szerokość skrzynki
+SZUF_Z0 = SW_COKOL + T + SZUF_PODN                   # spód skrzynki (dno HDF)
+SZUF_Z1 = SZUF_Z0 + TB + SZUF_H
 
 SZ_X1 = SZ_X0 + SZ_W
 SZ_DZ = SZ_PRZ + T
@@ -308,7 +317,9 @@ for xk in (T, SW_PRZEG + T):
     text(FB, xc, 120, f"drążek ø2,5, oś {cm(SW_DRAZEK_Z)}", 8, "#555")
 for xp in SW_PRZEGR: plyta(FB, xp, SW_COKOL + T, xp + T, SW_ZP)
 for x0 in (T, SW_PRZEGR[0] + T, SW_PRZEG + T, SW_PRZEGR[1] + T):
-    text(FB, x0 + SW_PRZEGR_SW / 2, SW_COKOL + T + SW_POLKA_SW / 2 + 3, f"{cm(SW_PRZEGR_SW)} × {cm(SW_POLKA_SW)}", 8, dy=3)
+    rect(FB, x0 + SZUF_LUZ, SZUF_Z0, x0 + SZUF_LUZ + SZUF_SZ, SZUF_Z1, "none", "#8a6a3a", 1, "3,2")   # skrzynka
+    text(FB, x0 + SW_PRZEGR_SW / 2, SZUF_Z1 - 5, f"szuflada", 8, dy=3)
+    text(FB, x0 + SW_PRZEGR_SW / 2, SZUF_Z1 - 11, f"{cm(SW_PRZEGR_SW)} × {cm(SW_POLKA_SW)}", 8, dy=3)
 text(FB, SW_W / 2, SW_COKOL / 2, f"cokół cofnięty {cm(SW_COKOL_COFN)}", 8, "#555", dy=3)
 # nadstawka
 plyta(FB, SW_W - T, SW_H, SW_W, SW_NAD_Z + T)
@@ -318,9 +329,12 @@ text(FB, (SW_PRZEG + T + SW_W - T) / 2, (SW_H + SW_NAD_Z) / 2, f"{cm(SW_NAD_H)} 
 text(FB, (SW_NAD_X0 + SW_PRZEG) / 2 + 4, SW_H + 6, f"{cm(SW_NAD_H)}", 9)
 text(FB, (SW_PRZEG + T + SW_W - T) / 2, SW_H + 8, "nadstawka (otwarta)", 8, "#555")
 # drzwi
-for (a, b), zaw in zip(SW_DRZWI, "LP"): drzwi(FB, a, SW_COKOL, b, SW_H, zaw)
+for (a, b), zaw in zip(SW_DRZWI, "LP"): drzwi(FB, a, SW_DRZWI_Z[0], b, SW_DRZWI_Z[1], zaw)
+for a, b in SW_SZUF:
+    rect(FB, a, SW_SZUF_Z[0], b, SW_SZUF_Z[1], "#7fb0e0", "#245", 1.4, op=0.18)
+    line(FB, (a + b) / 2 - 6, SW_SZUF_Z[1] - 4, (a + b) / 2 + 6, SW_SZUF_Z[1] - 4, "#222", 3)
 text(FB, SW_W / 2, 75, f"4. szafa z wieszakami, gł. {cm(SW_D)}", 10, bold=True)
-text(FB, SW_W / 2, 68, "korpus + tył HDF + 2 drzwi (półprzezroczyste na szkicu)", 8, "#555")
+text(FB, SW_W / 2, 68, "korpus + tył HDF, 2 drzwi nad 4 szufladami (fronty półprzezroczyste)", 8, "#555")
 # 5. szafa z półkami
 plyta(FB, SZ_X0, 0, SZ_X0 + T, SZ_DOL_TOP); plyta(FB, SZ_X1 - T, 0, SZ_X1, SZ_DOL_TOP)
 for z in SZ_Z: plyta(FB, SZ_X0 + T, z, SZ_X1 - T, z + T)
@@ -341,13 +355,16 @@ text(FB, (SZ_X0 + SZ_X1) / 2, SZ_TOP - 7, "5. szafa z półkami, gł. 42 (bez ty
 lancuch_h(FB, [0, SW_W, SZ_X1], 0, 22, opisy={0: f"szafa z wieszakami {cm(SW_W)}", 1: f"szafa z półkami {cm(SZ_W)}"})
 lancuch_h(FB, [0, T, SW_PRZEGR[0], SW_PRZEGR[0] + T, SW_PRZEG, SW_PRZEG + T, SW_PRZEGR[1], SW_PRZEGR[1] + T, SW_W - T, SW_W], 0, 44, WYM2, 14)
 lancuch_h(FB, [SZ_X0, SZ_X0 + T, SZ_PRZEG, SZ_PRZEG + T, SZ_X1 - T, SZ_X1], 0, 44, WYM2)
-lancuch_h(FB, [0, T, SW_PRZEG, SW_PRZEG + T, SW_W - T, SW_W], SW_ZP + T, 14, WYM2, 14)
+lancuch_h(FB, [0, T, SW_PRZEG, SW_PRZEG + T, SW_W - T, SW_W], SW_ZP + T, -16, WYM2, 14)
 wym_h(FB, 0, B_W, 0, f"ściana B {cm(B_W)}", 66, "#000")
 # drzwi: szerokości i szczeliny (nad szafą, pod nadstawką)
 d = SW_DRZWI
 lancuch_h(FB, [0, d[0][0], d[0][1], d[1][0], d[1][1], SW_W], 0, 90, "#245", 14,
           opisy={1: f"drzwi {cm(d[0][1] - d[0][0])}", 3: f"drzwi {cm(d[1][1] - d[1][0])}"})
-text(FB, SW_W / 2, 0, f"szczeliny drzwi {cm(SZCZ * 10)} mm: przy ścianie, między drzwiami, przy szafie z półkami", 8, "#245", dy=104)
+lancuch_h(FB, [0] + [x for ab in SW_SZUF for x in ab] + [SW_W], 0, 116, "#245", 14,
+          opisy={i: f"{cm(SW_SZUF[i // 2][1] - SW_SZUF[i // 2][0])}" for i in (1, 3, 5, 7)})
+text(FB, SW_W / 2, 0, "fronty szuflad (4 równe pola)", 8, "#245", dy=128)
+text(FB, SW_W / 2, 0, f"szczeliny frontów {cm(SZCZ * 10)} mm: przy ścianie, między frontami, przy szafie z półkami", 8, "#245", dy=140)
 wym_h(FB, SW_NAD_X0, SW_W - T, SW_NAD_Z + T, f"półka nadstawki {cm(SW_W - T - SW_NAD_X0)}", -10, WYM2)
 wym_h(FB, 0, SW_NAD_X0, SW_NAD_Z + T, cm(SW_NAD_X0), -10, "#666")
 wym_h(FB, 0, SKOS, H_POK, f"zasięg skosu {cm(SKOS)}", -26, "#666")
@@ -355,7 +372,8 @@ wym_h(FB, SKOS, B_W, H_POK, f"płaski sufit {cm(B_W - SKOS)}", -26, "#666")
 # wymiary pionowe: szafa z wieszakami (z lewej), szafa z półkami (z prawej)
 lancuch_v(FB, 0, [0, SW_COKOL, SW_COKOL + T, SW_ZP, SW_ZP + T, SW_DRAZEK_Z, SW_WG, SW_H, SW_NAD_Z, SW_NAD_Z + T], -30,
           opisy={5: cm(SW_WG - SW_DRAZEK_Z)})
-wym_v(FB, 0, SW_COKOL, SW_H, f"drzwi {cm(SW_H - SW_COKOL)}", -55, "#245")
+wym_v(FB, 0, SW_DRZWI_Z[0], SW_DRZWI_Z[1], f"drzwi {cm(SW_DRZWI_Z[1] - SW_DRZWI_Z[0])}", -55, "#245")
+wym_v(FB, 0, SW_SZUF_Z[0], SW_SZUF_Z[1], cm(SW_SZUF_Z[1] - SW_SZUF_Z[0]), -55, "#245")
 wym_v(FB, 0, 0, KOLANO, f"ścianka kolankowa {cm(KOLANO)}", -80, "#000")
 wym_v(FB, 0, 0, H_POK, f"wysokość pomieszczenia {cm(H_POK)}", -105, "#000")
 lancuch_v(FB, B_W, [0] + sum([[z, z + T] for z in SZ_Z], []) + sum([[z, z + T] for z in SZ_ZG], []) + [SZ_TOP, H_POK], 30)
@@ -384,7 +402,10 @@ plyta(PBs, yk0, 0, yk0 + T, SW_COKOL); plyta(PBs, yk1 - SW_COKOL_COFN - T, 0, yk
 for z in (SW_COKOL, SW_ZP, SW_WG): plyta(PBs, yk0, z, yk1, z + T)
 rect(PBs, yk0, SW_COKOL + T, yk1, SW_WG, "#f3e6cc", "#999", op=0.5)                  # obrys boku/przegrody
 out.append(f'<circle cx="{PBs.X(yk0 + SW_D_KORP / 2):.1f}" cy="{PBs.Y(SW_DRAZEK_Z):.1f}" r="{1.25 * S * 1.4:.1f}" fill="#999" stroke="#444"/>')
-rect(PBs, yk1, SW_COKOL, SW_D, SW_H, "#7fb0e0", "#245", 1.2, op=0.6)              # drzwi
+rect(PBs, yk1, SW_DRZWI_Z[0], SW_D, SW_DRZWI_Z[1], "#7fb0e0", "#245", 1.2, op=0.6)    # drzwi
+rect(PBs, yk1, SW_SZUF_Z[0], SW_D, SW_SZUF_Z[1], "#7fb0e0", "#245", 1.2, op=0.6)      # front szuflady
+plyta(PBs, yk1 - SZUF_DL, SZUF_Z0, yk1, SZUF_Z0 + TB); rect(PBs, yk1 - SZUF_DL, SZUF_Z0 + TB, yk1, SZUF_Z1, "#ead9b8", "#8a6a3a")
+plyta(PBs, yk1 - SZUF_DL, SZUF_Z0 + TB, yk1 - SZUF_DL + T, SZUF_Z1); plyta(PBs, yk1 - T, SZUF_Z0 + TB, yk1, SZUF_Z1)
 plyta(PBs, yk0, SW_H, yk1, SW_H + T + SW_NAD_H)                                     # bok nadstawki (widok)
 rect(PBs, yk0, SW_H, yk1, SW_NAD_Z, "#f3e6cc", "#999", op=0.9)
 plyta(PBs, yk0, SW_NAD_Z, yk1, SW_NAD_Z + T)
@@ -394,10 +415,11 @@ text(PBs, yk1, 0, f"korpus {cm(SW_D_KORP)}, drzwi {cm(T)}", 8, "#222", "middle",
 lancuch_v(PBs, SW_D, [0, SW_COKOL, SW_COKOL + T, SW_ZP, SW_ZP + T, SW_DRAZEK_Z, SW_WG, SW_H, SW_NAD_Z, SW_NAD_Z + T], 22,
           opisy={5: cm(SW_WG - SW_DRAZEK_Z)})
 text(PBs, yk0 + SW_D_KORP / 2, SW_DRAZEK_Z, f"drążek w osi ({cm(TB + SW_D_KORP / 2)} od ściany)", 8, "#444", dy=-8)
-text(PBs, (yk0 + yk1) / 2, SW_COKOL + T + 12, "przegródki", 8, "#555")
+text(PBs, yk1 - SZUF_DL / 2, SZUF_Z0 + 8, f"skrzynka {cm(SZUF_DL)} × {cm(SZUF_H)}", 8, "#555")
+lancuch_h(PBs, [yk1 - SZUF_DL, yk1], SZUF_Z1, -6, "#8a6a3a")
 
 # rzut z góry B
-PBp = Widok(OXA, OYB + (H_POK + 15) * S + 165, 0, plan=True)
+PBp = Widok(OXA, OYB + (H_POK + 15) * S + 215, 0, plan=True)
 tytul_widoku(PBp, -10, -16, "Ściana B: rzut z góry (pokój na dole)")
 otoczenie(PBp, -6, -6, 0, SW_D + 15); otoczenie(PBp, B_W, -6, B_W + 6, SW_D + 15)
 otoczenie(PBp, 0, -6, B_W, 0)
@@ -405,7 +427,7 @@ rect(PBp, 0, 0, SW_W, TB, "#6a4", "#363")
 plyta(PBp, 0, TB, SW_W, TB + SW_D_KORP, 0.8)
 ukryta(PBp, SW_PRZEG, TB, SW_PRZEG + T, TB + SW_D_KORP)
 line(PBp, T, TB + SW_D_KORP / 2, SW_W - T, TB + SW_D_KORP / 2, "#555", 2, "6,3")
-for a, b in SW_DRZWI: rect(PBp, a, TB + SW_D_KORP, b, SW_D, "#7fb0e0", "#245", 1.2, op=0.6)
+for a, b in SW_SZUF: rect(PBp, a, TB + SW_D_KORP, b, SW_D, "#7fb0e0", "#245", 1.2, op=0.6)
 text(PBp, SW_W / 2, SW_D / 2 - 6, f"szafa z wieszakami {cm(SW_W)} × {cm(SW_D)}", 9)
 plyta(PBp, SZ_X0, 0, SZ_X1, SZ_GL, 0.8)
 ukryta(PBp, SZ_PRZEG, 0, SZ_PRZEG + T, SZ_GL)

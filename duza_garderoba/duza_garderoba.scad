@@ -5,7 +5,7 @@ use <../libs/plyta.scad>
 //  B (szafy) przesunięta o 400 w X: szafa z wieszakami pod skosem i szafa z półkami.
 // Front (strona pokoju) w -Y, więc obserwator w pokoju ma +X po prawej; krawędź od strony pokoju to "-Y".
 POKAZ_OTOCZENIE = true;   // false = sam mebel, bez ścian/sufitu (renderowanie: -D POKAZ_OTOCZENIE=false)
-POKAZ_FRONTY = true;      // false = bez drzwi szafy z wieszakami (renderowanie: -D POKAZ_FRONTY=false)
+POKAZ_FRONTY = true;      // false = bez drzwi i frontów szuflad szafy z wieszakami (renderowanie: -D POKAZ_FRONTY=false)
 
 T = 1.8;                  // płyta 18 mm
 TB = 0.3;                 // HDF 3 mm
@@ -38,7 +38,11 @@ SW_COKOL = 10;
 SW_COKOL_COFN = 5;        // cokół cofnięty od lica korpusu
 SW_H = KOLANO - 1;        // 164: 1 cm luzu do ścianki kolankowej
 SW_PRZEG_X = (SW_W - T) / 2;               // przegroda w osi
-SW_POLKA_SW = 30;         // światło przegródek na dole (4 przegródki w jednym rzędzie)
+SW_POLKA_SW = 25;         // światło rzędu 4 szuflad na dole (każda z własnym frontem)
+SZUF_LUZ = 1.3;           // luz na prowadnicę z każdej strony skrzynki szuflady
+SZUF_H = 18;              // wysokość boków skrzynki szuflady
+SZUF_DL = 50;             // długość skrzynki (prowadnice 500 mm)
+SZUF_PODN = 1.5;          // skrzynka podniesiona nad półkę/wieniec (prowadnica)
 SW_DRAZEK_Z = 155;        // oś drążków
 SW_NAD_H = 40;            // nadstawka (otwarta) na szafie: światło
 SW_NAD_X0 = 52.5;         // początek półki nadstawki (od ścianki kolankowej), luz pod skosem sprawdza assert
@@ -57,6 +61,7 @@ translate([400,0,0]) {
     color("white") szafka_prawa();
     color("LightSkyBlue") szafa_wieszaki_korpus();
     color("LightSkyBlue") szafa_wieszaki_nadstawka();
+    color("Wheat") szafa_wieszaki_szuflady();
     if (POKAZ_FRONTY) color("SkyBlue") szafa_wieszaki_fronty();
 }
 
@@ -192,10 +197,38 @@ module szafa_wieszaki_nadstawka() {
     plyta([SW_W - T - SW_NAD_X0, SW_D_KORP, T], [SW_NAD_X0, yk, SW_H + SW_NAD_H], okleina = ["-Y", "-X"], nazwa = "półka nadstawki");
 }
 
-// Drzwi: dwa skrzydła przykręcone do lica korpusu, od wieńca dolnego do góry wieńca górnego.
+// Skrzynki 4 szuflad w dolnym rzędzie (na prowadnicach, za frontami; widoczne także bez frontów).
+module szafa_wieszaki_szuflady() {
+    sw_kom = SW_PRZEG_X - T;
+    sw_p = (sw_kom - T) / 2;                       // światło przegródki = miejsce na szufladę
+    sz = sw_p - 2 * SZUF_LUZ;                      // szerokość skrzynki
+    z0 = SW_COKOL + T + SZUF_PODN;
+    for (xk = [T, SW_PRZEG_X + T]) for (xp = [xk, xk + sw_p + T]) {
+        x0 = xp + SZUF_LUZ;
+        plyta([sz, SZUF_DL, TB], [x0, SW_YK, z0], nazwa = "dno szuflady HDF");
+        for (x = [x0, x0 + sz - T])
+            plyta([T, SZUF_DL, SZUF_H], [x, SW_YK, z0 + TB], okleina = ["+Z"], nazwa = "bok szuflady");
+        for (y = [SW_YK, SW_YK + SZUF_DL - T])
+            plyta([sz - 2*T, T, SZUF_H], [x0 + T, y, z0 + TB], okleina = ["+Z"], nazwa = "przód/tył skrzynki szuflady");
+    }
+}
+
+// Fronty: rząd 4 frontów szuflad (każda przegródka swój front) i nad nim 2 skrzydła drzwi szafy.
+// Granica szuflady/drzwi leży w osi półki; szerokość dzielona na 4 równe pola (styki frontów wypadają na płytach przegródek).
 module szafa_wieszaki_fronty() {
-    zz = front_zakres(SW_COKOL, SW_H, "wolna", "wolna");
-    for (pole = [[0, SW_W / 2, "sciana", "front"], [SW_W / 2, SW_W, "front", "korpus"]]) {
+    sw_kom = SW_PRZEG_X - T;
+    sw_p = (sw_kom - T) / 2;
+    z_gr = SW_COKOL + T + SW_POLKA_SW + T / 2;     // oś półki nad szufladami
+    xs = [for (i = [0 : 4]) i * SW_W / 4];
+    for (i = [1, 3]) assert(abs(xs[i] - ((i == 3 ? SW_PRZEG_X + T : T) + sw_p + T / 2)) < T / 2 - szczelina_frontu() / 2,
+                            "styk frontów szuflad poza płytą przegródki");
+    zs = front_zakres(SW_COKOL, z_gr, "wolna", "front");
+    for (i = [0 : 3]) {
+        xx = front_zakres(xs[i], xs[i + 1], i == 0 ? "sciana" : "front", i == 3 ? "korpus" : "front");
+        plyta([xx[1], T, zs[1]], [xx[0], SW_Y0, zs[0]], okleina = "wszystkie", nazwa = "front szuflady");
+    }
+    zz = front_zakres(z_gr, SW_H, "front", "wolna");
+    for (pole = [[0, xs[2], "sciana", "front"], [xs[2], SW_W, "front", "korpus"]]) {
         xx = front_zakres(pole[0], pole[1], pole[2], pole[3]);
         plyta([xx[1], T, zz[1]], [xx[0], SW_Y0, zz[0]], okleina = "wszystkie", nazwa = "drzwi szafy z wieszakami");
     }
