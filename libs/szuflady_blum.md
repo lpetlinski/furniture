@@ -1,4 +1,4 @@
-# Szuflady: Blum TANDEMBOX (domyślnie) i MOVENTO
+# Szuflady: Blum TANDEMBOX (domyślnie) i MERIVOBOX
 
 Standard szuflad w repozytorium: przewodnik wyboru systemu, formatki i użycie `libs/szuflada.scad`. Reguła skrócona jest w `AGENTS.md` ("Standardy szuflad").
 
@@ -6,7 +6,9 @@ Standard szuflad w repozytorium: przewodnik wyboru systemu, formatki i użycie `
 
 ## Kiedy który system
 
-**Domyślnie: TANDEMBOX antaro.** Stalowe boki dwuścienne i stalowy tył, prowadnice z pełnym wysuwem i BLUMOTION (cichy domyk). Ze stolarki zostaje tylko **dno** (płyta 16 mm), a przy szufladzie z frontem także sam front. Jest tani, szybki w montażu i ma mało formatek.
+**Domyślnie: TANDEMBOX antaro.** Stalowe boki dwuścienne i stalowy tył, prowadnice z pełnym wysuwem i BLUMOTION (cichy domyk). Ze stolarki zostaje tylko **dno** (płyta 16 mm), a przy szufladzie z frontem także sam front. Jest tani, sprawdzony, ma najwięcej wysokości i mało formatek.
+
+**MERIVOBOX** to nowsza platforma szuflad Blum: smuklejszy, prosty bok, wyższa nośność (do 70 kg) i jedna prowadnica dla wszystkich wysokości. Też ma stalowe boki i tył, a ze stolarki zostaje tylko dno.
 
 | Sytuacja | System | Wysokość / uwagi |
 |---|---|---|
@@ -15,15 +17,13 @@ Standard szuflad w repozytorium: przewodnik wyboru systemu, formatki i użycie `
 | średnia szuflada: ubrania, zabawki, front ok. 20 cm | TANDEMBOX | **K** albo **C** |
 | wysoka szuflada: garnki, pościel, szuflada wewnętrzna z wysokim przodem | TANDEMBOX | **D** (relingi albo BOXSIDE), nośność 65 kg |
 | szuflada wewnętrzna za drzwiami | TANDEMBOX, `wewnetrzna=true` | stalowy front wewnętrzny; cofnięcie za drzwi (zawiasy) parametrem `cofniecie` |
-| ciężki ładunek > 65 kg (do 77 kg) | **MOVENTO** | 60/77 kg |
-| głębokość szuflady > 65 cm (NL do 77 cm) | **MOVENTO** | np. szuflady pod schodami, głębokie zabudowy |
-| wysokość boku inna niż N/M/K/C/D, bok wyższy niż D bez relingów (pełna drewniana ścianka) | **MOVENTO** | bok w dowolnej wysokości (min. ok. 7 cm) |
-| skrzynka z litego drewna / płyty "na pokaz", nietypowy kształt skrzynki (wycięcia na syfon, skosy) | **MOVENTO** | skrzynka cała z płyty, można ją dowolnie wycinać |
-| bardzo płytka głębokość < 30 cm | TANDEMBOX NL 27 albo MOVENTO NL 25 | sprawdź `szuflada_nl()` |
+| ładunek powyżej 65 kg (do 70 kg): ciężkie garnki, narzędzia, zapasy | **MERIVOBOX** | nośność 70 kg |
+| użytkownik chce smukłego, nowoczesnego boku albo pełnej ścianki boku w wysokiej szufladzie zamiast relingów | **MERIVOBOX** | **E** zamiast TANDEMBOX D |
+| głębokość szuflady > 65 cm, ładunek > 70 kg, nietypowa skrzynka | żaden z dwóch | zapytaj użytkownika (np. MOVENTO z drewnianą skrzynką, LEGRABOX) |
 
-MOVENTO wybieraj **tylko** wtedy, gdy TANDEMBOX czegoś nie da: nośności, długości, wysokości albo wyglądu skrzynki. Wtedy powiedz użytkownikowi, dlaczego. MOVENTO ma więcej formatek (cała skrzynka) i więcej pracy przy montażu: wiercenie pod sprzęgła frontu, dokładne wymiary skrzynki.
+MERIVOBOX wybieraj **tylko** wtedy, gdy TANDEMBOX czegoś nie da (nośność albo wygląd boku), i powiedz użytkownikowi, dlaczego. W jednym meblu nie mieszaj systemów bez potrzeby: wygląd boków i fronty wewnętrzne mają być spójne.
 
-LEGRABOX (smuklejszy, droższy system box) i starsze TANDEM nie są standardem. Proponuj je tylko wtedy, gdy użytkownik o nie zapyta.
+LEGRABOX, MOVENTO i starsze TANDEM nie są standardem. Proponuj je tylko wtedy, gdy użytkownik o nie zapyta albo żaden z dwóch systemów się nie nadaje.
 
 ### Napęd (parametr `ruch`)
 
@@ -46,25 +46,21 @@ Oznaczenia Blum: **LW**: szerokość korpusu w świetle (między bokami), **NL**
 | Formatki | **dno 16 mm: (LW − 75) × (NL − 24) mm**, bez okleiny (krawędzie schowane w bokach i za frontem) |
 | Okucia z Blum | boki z prowadnicami, tył stalowy w szerokości LW, front wewnętrzny stalowy (szuflada wewnętrzna), relingi/BOXCAP/BOXSIDE (C, D), mocowania frontu |
 
-### MOVENTO
+### MERIVOBOX (liczby najmniej pewne, sprawdź w pierwszej kolejności)
 
 | | |
 |---|---|
-| NL (cm) | 25–77 (25, 27, 30, 35 … 75, 77) |
-| Nośność | 40 / 60 / 77 kg |
+| Wysokości (cm) | M 9,1 · K 12,8 · E 17,8 |
+| NL (cm) | 27, 30, 35, 40, 45, 50, 55, 60, 65 |
+| Nośność | 40 kg (standard), 70 kg |
 | Min. głębokość korpusu w świetle | NL + 3 mm |
-| Boki skrzynki | płyta 16 mm, długość **NL − 10 mm** |
-| Szerokość skrzynki | zewnętrzna **LW − 10 mm**, wewnętrzna (między bokami) **LW − 42 mm** |
-| Dno | 16 mm, cofnięte **13 mm** od spodu boków (pod nim chowają się prowadnice) |
-| Formatki (16 mm) | 2 × bok (NL − 10) × h, okleina: góra + przód + tył · przód skrzynki (LW − 42) × h, okleina: góra (przy szufladzie wewnętrznej: dookoła) · tył (LW − 42) × (h − 13 − 16), stoi na dnie, okleina: góra · dno (LW − 42) × (NL − 10 − 16), bez okleiny |
-| Okucia z Blum | para prowadnic, sprzęgła frontu (zaczepy) |
-
-Konstrukcja skrzynki MOVENTO w bibliotece: przód skrzynki i dno między bokami, tył stoi na dnie. Dzięki temu tył nie potrzebuje wycięcia na prowadnicę. Jeśli stolarz robi skrzynkę inaczej (np. dno we wpust), zmień `_movento()` w `libs/szuflada.scad`, a nie plik mebla.
+| Formatki | **dno 16 mm: (LW − 35) × (NL − 10) mm**, bez okleiny |
+| Okucia z Blum | boki z prowadnicami, tył stalowy, front wewnętrzny stalowy (szuflada wewnętrzna), BOXCAP (E), mocowania frontu |
 
 ### Planowanie w pionie
 
 - Skrzynka zajmuje od płyty pod nią (z = 0) do `szuflada_wys(system, h)`. Nad nią musi zostać luz: `szuflada_min_miejsce()` (wysokość + 1 cm, `[WERYFIKUJ]`).
-- Gdy szuflady leżą jedna nad drugą w jednym korpusie (bez półek), miejscem dla szuflady jest odstęp między kolejnymi prowadnicami, czyli zwykle podziałka frontów. `tb_max_wys(miejsce)` zwraca najwyższą wysokość TANDEMBOX, która się zmieści.
+- Gdy szuflady leżą jedna nad drugą w jednym korpusie (bez półek), miejscem dla szuflady jest odstęp między kolejnymi prowadnicami, czyli zwykle podziałka frontów. `szuflada_max_wys(system, miejsce)` (dla TANDEMBOX skrót `tb_max_wys(miejsce)`) zwraca najwyższą wysokość, która się zmieści.
 - Front zewnętrzny jest zwykłym frontem mebla ("Standardy frontów" w `AGENTS.md`: szczeliny 4 mm, `front_zakres()`), przykręcanym do skrzynki przed licem korpusu. Front zwykle zaczyna się niżej niż skrzynka (zakrywa wieniec/półkę i prowadnicę) i sięga wyżej niż jej bok.
 
 ## Użycie w `.scad`
@@ -87,5 +83,5 @@ if (POKAZ_FRONTY) szuflady();             // szuflady to elementy ruchome: rysuj
 
 - Układ lokalny: x = 0..LW (światło), y = 0 to lico korpusu (skrzynka idzie w −Y, wysuw w +Y), z = 0 to góra płyty pod szufladą. Dla modułu otwieranego w inną stronę obróć wywołanie (`rotate`).
 - Nie owijaj `szuflada()` w `color()`, bo okucia stracą kolor stali. Kolor płyt ustawia się parametrem `kolor`.
-- Płyty skrzynki idą przez `plyta()`, więc skill `formatki-mebla` sam je zbierze. Okucia trafiają do logu jako `ECHO: "OKUCIE", system, opis, ilość`. Na ich podstawie składa się zamówienie u dystrybutora Blum.
+- Dno idzie przez `plyta()`, więc skill `formatki-mebla` sam je zbierze. Okucia trafiają do logu jako `ECHO: "OKUCIE", system, opis, ilość`. Na ich podstawie składa się zamówienie u dystrybutora Blum.
 - `gl` (opcjonalne) włącza `assert`, który pilnuje minimalnej głębokości korpusu (z uwzględnieniem `cofniecie`).
