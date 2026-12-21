@@ -55,6 +55,11 @@ Zawiasy: lewe drzwi z lewej, środkowe i prawe z prawej (oba pasy). Drzwi lewe i
 
 Szerokości skrzynek zakładają prowadnice pełnego wysuwu (500 mm), 13 mm z każdej strony — dopasować do konkretnych prowadnic wykonawcy.
 
+## Uwagi do okleiny
+
+- Okleina płyty laminowanej jest ustalona w `szafa_wiatrolap.scad`. Lista dla hurtowni jest niżej, a ręczne tabele wyżej mają charakter poglądowy.
+- Fronty i blendy z MDF lakierowanego nie mają okleiny. Blendy boczne stoją na płytkach (strefa mokra), więc lakiernia ma polakierować także ich dolną krawędź.
+
 ## Pozostałe elementy (nie formatki)
 
 - Lustro 4 mm, 330 × 1280, z folią bezpieczną, wpuszczone w kieszeń środkowych drzwi (62–190 cm od podłogi).
@@ -69,55 +74,99 @@ Szerokości skrzynek zakładają prowadnice pełnego wysuwu (500 mm), 13 mm z ka
 
 Wymiary w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość. Okleina: liczba oklejonych krawędzi na długości / na szerokości (0–2), zgodnie z parametrem `okleina` w `plyta()` (domyślnie 4 krawędzie, HDF bez okleiny). Ta sama lista jest w `formatki.csv`.
 
+### MDF lakierowany 18 mm
+
+| Lp | Długość | Szerokość | Szt. | Okleina dł. | Okleina szer. | Elementy |
+|---:|---:|---:|---:|:---:|:---:|---|
+| 1 | 2750 | 30 | 2 | 0 | 0 | blenda boczna ×2 |
+| 2 | 1610 | 30 | 1 | 0 | 0 | blenda górna |
+| 3 | 1546 | 532,5 | 1 | 0 | 0 | drzwi z lustrem |
+| 4 | 1546 | 530,5 | 2 | 0 | 0 | drzwi ×2 |
+| 5 | 664 | 532,5 | 1 | 0 | 0 | drzwi górne |
+| 6 | 664 | 530,5 | 2 | 0 | 0 | drzwi górne ×2 |
+| 7 | 532,5 | 208 | 1 | 0 | 0 | front szuflady |
+| 8 | 532,5 | 206 | 1 | 0 | 0 | front szuflady |
+| 9 | 530,5 | 208 | 2 | 0 | 0 | front szuflady ×2 |
+| 10 | 530,5 | 206 | 2 | 0 | 0 | front szuflady ×2 |
+
 ### płyta 18 mm
 
 | Lp | Długość | Szerokość | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 1 | 2750 | 30 | 2 | 2 | 2 |  |
-| 2 | 1934 | 579 | 4 | 2 | 2 |  |
-| 3 | 1610 | 80 | 2 | 2 | 2 |  |
-| 4 | 1610 | 30 | 1 | 2 | 2 |  |
-| 5 | 1546 | 532,5 | 1 | 2 | 2 |  |
-| 6 | 1546 | 530,5 | 2 | 2 | 2 |  |
-| 7 | 1073,5 | 579 | 4 | 2 | 2 |  |
-| 8 | 1037,5 | 579 | 3 | 2 | 2 |  |
-| 9 | 664 | 532,5 | 1 | 2 | 2 |  |
-| 10 | 664 | 530,5 | 2 | 2 | 2 |  |
-| 11 | 634 | 579 | 4 | 2 | 2 |  |
-| 12 | 579 | 536,5 | 4 | 2 | 2 |  |
-| 13 | 579 | 500,5 | 7 | 2 | 2 |  |
-| 14 | 579 | 384 | 1 | 2 | 2 |  |
-| 15 | 532,5 | 208 | 1 | 2 | 2 |  |
-| 16 | 532,5 | 206 | 1 | 2 | 2 |  |
-| 17 | 530,5 | 208 | 2 | 2 | 2 |  |
-| 18 | 530,5 | 206 | 2 | 2 | 2 |  |
-| 19 | 503 | 80 | 5 | 2 | 2 |  |
+| 11 | 1934 | 579 | 4 | 1 | 0 | bok ×4 |
+| 12 | 1610 | 80 | 2 | 1 | 0 | cokół – listwa frontowa, cokół – listwa tylna |
+| 13 | 1073,5 | 579 | 4 | 1 | 0 | wieniec dolny ×2, wieniec górny ×2 |
+| 14 | 1037,5 | 579 | 3 | 1 | 0 | półka ×3 |
+| 15 | 634 | 579 | 4 | 1 | 0 | bok ×4 |
+| 16 | 579 | 536,5 | 4 | 0 | 1 | wieniec dolny ×2, wieniec górny ×2 |
+| 17 | 579 | 500,5 | 7 | 0 | 1 | półka ×7 |
+| 18 | 579 | 384 | 1 | 0 | 1 | przegroda szuflad |
+| 19 | 503 | 80 | 5 | 1 | 0 | cokół – poprzeczka ×5 |
 
 ### płyta 16 mm
 
 | Lp | Długość | Szerokość | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 20 | 500 | 150 | 12 | 2 | 2 |  |
-| 21 | 451,5 | 150 | 8 | 2 | 2 |  |
-| 22 | 442,5 | 150 | 4 | 2 | 2 |  |
+| 20 | 500 | 150 | 12 | 1 | 0 | bok skrzynki ×12 |
+| 21 | 451,5 | 150 | 8 | 1 | 0 | tył skrzynki ×4, przód skrzynki ×4 |
+| 22 | 442,5 | 150 | 4 | 1 | 0 | tył skrzynki ×2, przód skrzynki ×2 |
 
 ### płyta 3 mm
 
 | Lp | Długość | Szerokość | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 23 | 1961 | 1064,5 | 1 | 0 | 0 |  |
-| 24 | 1961 | 527,5 | 1 | 0 | 0 |  |
-| 25 | 1064,5 | 661 | 1 | 0 | 0 |  |
-| 26 | 661 | 527,5 | 1 | 0 | 0 |  |
-| 27 | 500 | 483,5 | 4 | 0 | 0 |  |
-| 28 | 500 | 474,5 | 2 | 0 | 0 |  |
+| 23 | 1961 | 1064,5 | 1 | 0 | 0 | tył HDF |
+| 24 | 1961 | 527,5 | 1 | 0 | 0 | tył HDF |
+| 25 | 1064,5 | 661 | 1 | 0 | 0 | tył HDF |
+| 26 | 661 | 527,5 | 1 | 0 | 0 | tył HDF |
+| 27 | 500 | 483,5 | 4 | 0 | 0 | dno skrzynki HDF ×4 |
+| 28 | 500 | 474,5 | 2 | 0 | 0 | dno skrzynki HDF ×2 |
 
 ### Podsumowanie
 
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
-| płyta 18 mm | 49 | 18,58 | 134,2 |
-| płyta 16 mm | 24 | 1,71 | 30,0 |
+| MDF lakierowany 18 mm | 15 | 4,39 | 0,0 |
+| płyta 18 mm | 34 | 14,19 | 29,4 |
+| płyta 16 mm | 24 | 1,71 | 11,4 |
 | płyta 3 mm | 10 | 5,62 | 0,0 |
 
 <!-- formatki-mebla:end -->
+
+<!-- koszt-orientacyjny:start -->
+
+## Koszt orientacyjny (2026-12-21)
+
+Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z listy formatek powyżej (`formatki.csv`). Ceny to średnie z typowych cen detalicznych brutto (forplyt.pl i podobne hurtownie płyt, sklepy z okuciami Blum). **Nie sprawdzono ich w sieci w dniu wyceny, więc przed zamówieniem trzeba je potwierdzić w aktualnym cenniku.** Założenia:
+
+- płyta laminowana 18 mm 55 zł/m², 16 mm 50 zł/m², 12 mm 45 zł/m², HDF 3 mm 18 zł/m², plus 20% na rozkrój i niepełne arkusze;
+- cięcie 2,5 zł/mb, a długość cięcia to suma długości i szerokości każdej formatki;
+- oklejanie ABS 5 zł/mb (obrzeże z usługą, średnio dla 0,8–2 mm);
+- fronty z MDF lakierowanego 450 zł/m² w lakierni (z cięciem i frezem; forplyt ich nie lakieruje);
+- okucia Blum w średnich cenach sklepowych, pozostałe okucia orientacyjnie.
+
+Blum Tandem to prowadnice podszufladowe. Skrzynki szuflad w modelu są liczone pod prowadnice boczne (1,3 cm luzu na stronę), więc przed zamówieniem trzeba je przeliczyć według katalogu Blum (szerokość, wysokość i wpuszczone dno).
+
+| Pozycja | Ilość | Cena jedn. | Koszt [zł] |
+|---|---:|---:|---:|
+| MDF lakierowany 18 mm – fronty z lakierni (frez, lakier, cięcie) | 4,39 m² | 450 zł/m² | 1978 |
+| płyta 18 mm (+20% na rozkrój) | 14,19 m² | 55 zł/m² | 936 |
+| płyta 16 mm (+20% na rozkrój) | 1,71 m² | 50 zł/m² | 102 |
+| płyta 3 mm (+20% na rozkrój) | 5,62 m² | 18 zł/m² | 121 |
+| Cięcie (szacunek: długość + szerokość każdej formatki) | 74,9 mb | 2,5 zł/mb | 187 |
+| Oklejanie ABS z obrzeżem | 40,8 mb | 5,0 zł/mb | 204 |
+| Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (3 drzwi × 3 + 3 drzwi górne × 2) | 15 szt. | 32 zł | 480 |
+| Blum Tandem plus Blumotion, pełny wysuw 500 mm, komplet ze sprzęgłami | 6 szt. | 200 zł | 1200 |
+| Uchwyty meblowe 128 mm (6 drzwi + 6 szuflad) | 12 szt. | 25 zł | 300 |
+| Drążek owalny ok. 104 cm z 2 wspornikami | 1 szt. | 40 zł | 40 |
+| Złącza, wkręty, kołki, gwoździki do HDF (komplet) | 1 szt. | 80 zł | 80 |
+
+| Podsumowanie | Koszt [zł] |
+|---|---:|
+| Płyty i fronty | 3138 |
+| Cięcie | 187 |
+| Okleina | 204 |
+| Okucia | 2100 |
+| **Razem (orientacyjnie)** | **5630** |
+
+<!-- koszt-orientacyjny:end -->

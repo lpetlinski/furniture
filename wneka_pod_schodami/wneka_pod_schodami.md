@@ -49,6 +49,7 @@ Szerokości w poziomie: 107 (szafa) + ~133 (skrzynie) + ~45 (regał) = 285 (cał
 - Wieka skrzyń są cofnięte za fronty: front skrzyni sięga do górnej płaszczyzny wieka (45 cm), więc wieka nie widać od przodu.
 - Szczeliny 4 mm: między drzwiami szafy, między drzwiami a frontem skrzyni 1, między frontami skrzyń, między frontem skrzyni 2 a frontem regału, między wiekami. Tyle samo jest od ściany lewej i prawej, od sufitu nad szafą, a dla wiek od listwy zawiasowej, frontu skrzyni, płyty stałej pod regałem i boku szafy. Krawędzie bez sąsiada (dół frontów nad cofniętym cokołem, góra frontów skrzyń, góra i otwarty bok frontu regału) kończą się równo z korpusem.
 - Fronty frezowane: front szafy, front skrzyni i front regału (od strony pokoju) mają podwójny frez w kształcie ramki, odsunięty ok. 10 cm od krawędzi — czysto dekoracyjny detal, nie zmienia wymiarów formatek.
+- Materiał frontów frezowanych: MDF lakierowany 18 mm, bez okleiny (krawędzie lakierowane). Laminowanej płyty wiórowej nie da się frezować. Kolor lakieru jest do ustalenia. Wieka skrzyń są z płyty laminowanej 18 mm (pod poduszką), oklejone na obwodzie. **[założenie 2026-12-21, przy liście formatek]**
 - Wspólna płaszczyzna frontów: drzwi szafy, fronty skrzyń i front regału leżą w tej samej płaszczyźnie (od 103,2 do 105 cm w głąb). Wszystkie są nakładane na lico korpusu, więc cała zabudowa ma jedną, płaską linię frontu, bez przeskoków między elementami.
 
 ## 5. Decyzje potwierdzone

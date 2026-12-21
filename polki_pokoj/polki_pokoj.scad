@@ -133,7 +133,13 @@ module otoczenie() {
 //
 // Checklista skrzynki (AGENTS.md pkt 10): wieniec dolny ✓, 2 boki ✓, wieniec górny ✓, tył HDF ✓,
 // przód = drzwiczki w modułach 1, 2, 3 (osobne moduły frontów) albo otwarty (szafki wiszące 4a–4c).
-module korpus(r, z0, z1, z_polek, gl = GL, wiszacy = false, dol_miedzy = false, gora_miedzy = false, gl_gory = undef) {
+// okl_x   — okleina końców wieńców na całą szerokość ("+X"/"-X"), gdy tworzą widoczny bok mebla
+//
+// Okleina (AGENTS.md, "Standardy okleiny"): przednie krawędzie boków, wieńców i półek (widoczne po otwarciu
+// drzwiczek albo w otwartych szafkach); dolne krawędzie boków szafek wiszących (widać je od dołu); bez okleiny
+// krawędzie przy ścianie, przy HDF i przy innych płytach.
+module korpus(r, z0, z1, z_polek, gl = GL, wiszacy = false, dol_miedzy = false, gora_miedzy = false, gl_gory = undef,
+              okl_x = []) {
     dp = d_pol(gl);
     glg = gl_gory == undef ? dp : gl_gory;
     x0 = x0m(r);
@@ -149,27 +155,29 @@ module korpus(r, z0, z1, z_polek, gl = GL, wiszacy = false, dol_miedzy = false, 
 
     // wieniec dolny
     if (wiszacy)
-        plyta([sw(dm), gl, T], [xw(dm), 0, z0]);        // do ściany
+        plyta([sw(dm), gl, T], [xw(dm), 0, z0], okleina = ["+Y"], nazwa = "wieniec dolny szafki wiszącej");   // do ściany
     else
-        plyta([sw(dm), dp, T], [xw(dm), Y_KORP, z0]); // za nim szczelina wlotowa 2,3 cm
+        plyta([sw(dm), dp, T], [xw(dm), Y_KORP, z0], okleina = concat(["+Y"], dm ? [] : okl_x),
+              nazwa = "wieniec dolny"); // za nim szczelina wlotowa 2,3 cm
     // wieniec górny
-    plyta([sw(gm), glg, T], [xw(gm), gl - glg, z1 - T]);
+    plyta([sw(gm), glg, T], [xw(gm), gl - glg, z1 - T], okleina = concat(["+Y"], gm ? [] : okl_x),
+          nazwa = wiszacy ? "wieniec górny szafki wiszącej" : "wieniec górny");
     // boki — do ściany (Y=0..gl), zasłaniają kanał za HDF; w wiszących wycięcie na listwę nośną
     for (xb = [x0, x0 + s - T]) {
         if (wiszacy)
             difference() {
-                plyta([T, gl, h_bok], [xb, 0, z_bok]);
+                plyta([T, gl, h_bok], [xb, 0, z_bok], okleina = ["+Y", "-Z"], nazwa = "bok szafki wiszącej");
                 translate([xb - 0.1, -0.1, Z_LISTWY]) cube([T + 0.2, SZCZ + 0.1, H_LISTWY + 0.1]);
             }
         else
-            plyta([T, gl, h_bok], [xb, 0, z_bok]);
+            plyta([T, gl, h_bok], [xb, 0, z_bok], okleina = ["+Y"], nazwa = "bok");
     }
     // tył HDF — we frezie w bokach, SZCZ od ściany (przybity do tylnych krawędzi wieńców);
     // w wiszących stoi na wieńcu dolnym, który dochodzi do ściany
     z_hdf0 = wiszacy ? z0 + T : z0;
-    plyta([s - 2*T + 2*FREZ, TB, z1 - z_hdf0], [x0 + T - FREZ, SZCZ, z_hdf0]);
+    plyta([s - 2*T + 2*FREZ, TB, z1 - z_hdf0], [x0 + T - FREZ, SZCZ, z_hdf0], nazwa = "tył HDF");
     // półki — stałe, przykręcane przez boki
-    for (zp = z_polek) plyta([s - 2*T, dp, T], [x0 + T, Y_KORP, zp]);
+    for (zp = z_polek) plyta([s - 2*T, dp, T], [x0 + T, Y_KORP, zp], okleina = ["+Y"], nazwa = "półka");
 }
 
 // === Moduł 1: kolumna dolna (3 przedziały na segregatory + przedział na drukarkę, drzwiczki) ===
@@ -179,20 +187,24 @@ module kolumna_dolna_korpus() {
 
 // === Moduł 2: kolumna górna (stoi na module 1; segregatory, 3 przedziały, drzwiczki) ===
 module kolumna_gorna_korpus() {
-    korpus(KOL, PODZ, TOP, polki(PODZ, TOP, 3), dol_miedzy = true);    // wieniec dolny między bokami (styk z modułem 1)
+    // wieniec dolny między bokami (styk z modułem 1); prawy koniec wieńca górnego (-X) widoczny przed bokiem
+    // płytszej szafki 4a (32,3 vs 40)
+    korpus(KOL, PODZ, TOP, polki(PODZ, TOP, 3), dol_miedzy = true, okl_x = ["-X"]);
 }
 
 // === Blenda przy lewej ścianie: płyta 18 mm w płaszczyźnie drzwiczek kolumny, na całą wysokość kolumny ===
 // Zasłania 3 cm szczeliny między ścianą a kolumną; dzięki niej drzwiczki (zawiasy od strony ściany) otwierają się
 // ponad 90°, nie zahaczając o ścianę. Mocowana do boku kolumny przez listewki dystansowe (nie rysowane).
 module blenda() {
-    plyta([BLENDA, T, TOP - NOZ], [xm(BLENDA), GL, NOZ]);
+    // okleina: bez krawędzi przy ścianie (+X)
+    plyta([BLENDA, T, TOP - NOZ], [xm(BLENDA), GL, NOZ], okleina = ["-X", "+Z", "-Z"], nazwa = "blenda");
 }
 
 // === Moduł 3: szafka pod wnęką (3 szuflady); wieniec górny = blat wnęki ===
 module szafka_pod_wneka_korpus() {
     // półka w linii z pierwszą półką kolumny
-    korpus(SZ3, NOZ, BLAT, [], gl_gory = d_pol(GL) + T);  // bez półek (same szuflady); blat wysunięty do lica frontów
+    // prawy koniec wieńców (x_spec 133,5, czyli -X) to widoczny bok szafki przy biurku; lewy styka się z kolumną
+    korpus(SZ3, NOZ, BLAT, [], gl_gory = d_pol(GL) + T, okl_x = ["-X"]);  // bez półek (same szuflady); blat wysunięty do lica frontów
     listwa_maskujaca_wneki();
 }
 
@@ -201,7 +213,7 @@ module szafka_pod_wneka_korpus() {
 module listwa_maskujaca_wneki() {
     t12 = 1.2;
     x0 = x0m(SZ3);
-    plyta([szer(SZ3) - 2*T, Y_KORP, t12], [x0 + T, 0, BLAT - t12]);
+    plyta([szer(SZ3) - 2*T, Y_KORP, t12], [x0 + T, 0, BLAT - t12], okleina = "brak", nazwa = "listwa maskująca");   // krawędzie niewidoczne
 }
 
 // === Moduły 4a–4c: trzy osobne szafki wiszące (otwarte) + wspólna listwa nośna ===
@@ -210,11 +222,12 @@ module szafki_wiszace_korpus() {
     korpus(W4B, PODZ, TOP, polki(PODZ, TOP, 3), gl = GL_W, wiszacy = true);
     korpus(W4C, PODZ, TOP, polki(PODZ, TOP, 3), gl = GL_W, wiszacy = true);
     // wspólna listwa nośna na ścianie (kotwy chemiczne co 40–50 cm), przechodzi przez wycięcia w bokach
-    plyta([W4C[1] - W4A[0], T, H_LISTWY], [xm(W4C[1]), 0, Z_LISTWY]);
+    plyta([W4C[1] - W4A[0], T, H_LISTWY], [xm(W4C[1]), 0, Z_LISTWY], okleina = "brak", nazwa = "listwa nośna");   // w kanale za HDF
     // wewnętrzne listwy montażowe (przed HDF, pod wieńcem górnym) — przez nie i HDF szafka jest
     // przykręcana do listwy nośnej
     for (r = [W4A, W4B, W4C])
-        plyta([szer(r) - 2*T, T, H_LISTWY], [x0m(r) + T, Y_KORP, Z_LISTWY]);
+        plyta([szer(r) - 2*T, T, H_LISTWY], [x0m(r) + T, Y_KORP, Z_LISTWY], okleina = ["-Z"],
+              nazwa = "listwa montażowa");   // widać dolną krawędź w otwartej szafce
 }
 
 // === Nóżki regulowane 10 cm pod modułami 1 i 3 (nie formatki) ===
@@ -227,9 +240,9 @@ module nozki() {
 // === Fronty (drzwiczki i front szuflady nakładane 18 mm, lico na Y = gl..gl+T danego modułu) ===
 
 // drzwiczki na zakres x_spec [a,b] i wysokość [z0,z1], ze szczeliną SZCZ_FR/2 na obwodzie
-module drzwiczki(a, b, z0, z1, gl = GL) {
+module drzwiczki(a, b, z0, z1, gl = GL, nazwa = "drzwiczki") {
     s = SZCZ_FR / 2;
-    plyta([b - a - 2*s, T, z1 - z0 - 2*s], [xm(b) + s, gl, z0 + s]);
+    plyta([b - a - 2*s, T, z1 - z0 - 2*s], [xm(b) + s, gl, z0 + s], okleina = "wszystkie", nazwa = nazwa);
 }
 
 module kolumna_fronty() {
@@ -245,13 +258,14 @@ module szafka_pod_wneka_fronty() {
     // 3 szuflady o równych frontach na całą szerokość, pod blatem (blat wysunięty do lica frontów)
     h = (BLAT - T - NOZ) / 3;
     for (i = [0 : 2]) {
-        drzwiczki(SZ3[0], SZ3[1], NOZ + i * h, NOZ + (i + 1) * h);
+        drzwiczki(SZ3[0], SZ3[1], NOZ + i * h, NOZ + (i + 1) * h, nazwa = "front szuflady");
         szuflada_skrzynka(NOZ + i * h + (i == 0 ? T : 0) + 1.5, 15);   // dolna — nad wieńcem dolnym
     }
 }
 
 // Skrzynka szuflady (rusza się z frontem, więc należy do frontów): płyta 16 mm, dno HDF 3 mm,
 // prowadnice kulkowe pełnego wysuwu 35 cm (luz 1,3 cm na stronę). z0 — spód skrzynki, wys — wysokość boków.
+// Okleina: tylko górne krawędzie (widoczne po wysunięciu).
 module szuflada_skrzynka(z0, wys) {
     t16 = 1.6;
     luz_prow = 1.3;
@@ -259,9 +273,9 @@ module szuflada_skrzynka(z0, wys) {
     sz = szer(SZ3) - 2*T - 2*luz_prow;     // szerokość zewnętrzna skrzynki
     x0 = x0m(SZ3) + T + luz_prow;
     y0 = GL - gl;                           // tył skrzynki; przód przy licu korpusu (GL)
-    plyta([t16, gl, wys], [x0, y0, z0]);                    // bok
-    plyta([t16, gl, wys], [x0 + sz - t16, y0, z0]);         // bok
-    plyta([sz - 2*t16, t16, wys], [x0 + t16, y0, z0]);      // tył
-    plyta([sz - 2*t16, t16, wys], [x0 + t16, GL - t16, z0]); // przód wewnętrzny (do niego mocowany front)
-    plyta([sz, gl, TB], [x0, y0, z0 - TB]);                 // dno HDF
+    plyta([t16, gl, wys], [x0, y0, z0], okleina = ["+Z"], nazwa = "bok skrzynki");                    // bok
+    plyta([t16, gl, wys], [x0 + sz - t16, y0, z0], okleina = ["+Z"], nazwa = "bok skrzynki");         // bok
+    plyta([sz - 2*t16, t16, wys], [x0 + t16, y0, z0], okleina = ["+Z"], nazwa = "tył skrzynki");      // tył
+    plyta([sz - 2*t16, t16, wys], [x0 + t16, GL - t16, z0], okleina = ["+Z"], nazwa = "przód skrzynki"); // przód wewnętrzny (do niego mocowany front)
+    plyta([sz, gl, TB], [x0, y0, z0 - TB], nazwa = "dno skrzynki HDF");                 // dno HDF
 }

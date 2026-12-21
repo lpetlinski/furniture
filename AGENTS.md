@@ -80,6 +80,24 @@ Poniższe standardy obowiązują nowe pliki i aktualizacje istniejących. Nie mi
 2. **Wieka chowają się za frontem.** Front skrzyni otwieranej od góry sięga do górnej płaszczyzny wieka, a wieko jest cofnięte za front (ze szczeliną), więc od przodu go nie widać.
 3. **Szczelina 4 mm.** Między sąsiednimi frontami jest 4 mm przerwy. Tyle samo jest między frontem a każdym innym obiektem: ścianą, sufitem, sąsiednim korpusem, stałą listwą (np. zawiasową), wiekiem. Wyjątkiem jest krawędź frontu przy krawędzi korpusu, za którą nie ma nic (np. góra frontu skrzyni pod poduszką, dół nad cofniętym cokołem, otwarty bok regału): tam front kończy się równo z korpusem. Szczelin nie wpisuje się liczbami w pliku mebla. Używa się funkcji z `libs/plyta.scad`: `szczelina_frontu()` (0,4 cm) oraz `front_zakres(a, b, sasiad_a, sasiad_b)`, która dla pola `[a, b]` zwraca `[początek, długość]` frontu. Sąsiad `"front"` daje połowę szczeliny (drugi front cofa się o drugą połowę), `"wolna"` daje 0, a cokolwiek innego (`"sciana"`, `"sufit"`, `"korpus"`…) pełną szczelinę. Wzór: `wneka_pod_schodami/wneka_pod_schodami.scad`.
 
+### Standardy okleiny
+
+Okleinę każdej płyty ustawia się jawnie parametrem `okleina` w `plyta()` (patrz reguła 4 w "Standardach pliku OpenSCAD"). Krawędź okleja się według tych zasad:
+
+1. **Krawędź widoczna jest oklejona.** Chodzi o krawędź widoczną z pomieszczenia przy zamkniętych frontach albo po otwarciu drzwi, szuflady lub wieka: przednie krawędzie boków, wieńców, półek i przegród, wolne końce półek i siedzisk, krawędzie otwartego boku regału, dolne krawędzie szafek wiszących.
+2. **Krawędź niewidoczna nie jest oklejona.** Dotyczy to krawędzi:
+   - przy ścianie, suficie, podłodze (poza strefą mokrą, patrz pkt 4) i tyle (HDF albo kanał za nim);
+   - dochodzącej do innej płyty (połączenie, styk z sąsiednim korpusem);
+   - zasłoniętej na stałe przez front przykręcony do korpusu albo przez inną płytę;
+   - docinanej na miejscu do ściany lub sufitu;
+   - za blendą.
+3. **Fronty** (drzwi, fronty szuflad, wieka, blendy):
+   - z płyty laminowanej są oklejone na całym obwodzie, z wyjątkiem krawędzi przy ścianie i krawędzi sklejenia (np. skrzydła drzwi narożnych);
+   - z MDF lakierowanego są bez okleiny (krawędzie są lakierowane) i mają `material = "MDF lakierowany 18 mm"`. Front frezowany jest zawsze z MDF, bo laminowanej płyty wiórowej nie da się frezować.
+4. **Strefa mokra** (wiatrołap, łazienka): dolne krawędzie płyt stojących na podłodze (boki, cokół, płyty na ścianie) są oklejone, chociaż ich nie widać. Obrzeże ABS 2 mm chroni płytę przed wodą z butów.
+5. **HDF i dna szuflad** są bez okleiny. W skrzynkach szuflad oklejone są tylko górne krawędzie boków, przodu i tyłu.
+6. Okleinę wpisuje się w lokalnym układzie `v`. Gdy plik mebla przelicza osie (np. `X = W - x_spec`), opisz w komentarzu, która ściana (`"+X"`/`"-X"`) to lewa, a która prawa.
+
 ### Standardy pliku OpenSCAD
 
 1. Każda większa część projektu to osobny moduł (`module`) — nie rysuj dużych fragmentów bezpośrednio w głównym zakresie pliku.
