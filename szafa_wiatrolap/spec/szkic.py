@@ -36,8 +36,7 @@ def front_zakres(a, b, sasiad_a, sasiad_b):
 RAMKA_SZUFL, RAMKA_DRZWI = 4.5, 7   # frez-ramka od krawędzi
 Z_DRAZEK = 165                   # drążek części wieszakowej (sekcje lewa + środkowa)
 POLKI_WIESZ = [Z_SZUFLADY, 180]  # wierzchy półek w module dolnym części wieszakowej
-POLKI_PRAWA = [Z_SZUFLADY, 105, 130, 155, 180]   # wierzchy półek w module dolnym sekcji prawej
-Z_SZUFL_WEW = (Z_SZUFLADY, 105)  # 2 szuflady wewnętrzne sekcji prawej (za drzwiami)
+POLKI_PRAWA = [Z_SZUFLADY, 80, 105, 130, 155, 180]   # wierzchy półek w module dolnym sekcji prawej (bez szuflad wewn.)
 POLKA_NADST = 240                # półka w obu nadstawkach
 LUSTRO = (33, 128); Z_LUSTRO = 62   # lustro na środkowych drzwiach
 UCHWYT = 16                      # uchwyt (rozstaw 128 mm)
@@ -178,7 +177,7 @@ def korpus(v, xa, xb, z_dol, z_gora, polki, opisy=None):
     return sw
 # moduł dolny
 korpus(v2, *X_WIESZ, H_COKOL, Z_PODZIAL, POLKI_WIESZ, ["", "wieszaki (drążek 165)", "półka"])
-korpus(v2, *X_PRAWA, H_COKOL, Z_PODZIAL, POLKI_PRAWA, ["", "", "", "", "", ""])
+korpus(v2, *X_PRAWA, H_COKOL, Z_PODZIAL, POLKI_PRAWA)
 # nadstawki
 korpus(v2, *X_WIESZ, Z_PODZIAL, Z_GORA, [POLKA_NADST])
 korpus(v2, *X_PRAWA, Z_PODZIAL, Z_GORA, [POLKA_NADST])
@@ -192,21 +191,11 @@ for xa, xb in [(X_WIESZ[0] + T, xs - T / 2), (xs + T / 2, X_WIESZ[1] - T), (X_PR
 # drążek
 v2.rect(X_WIESZ[0] + T, Z_DRAZEK - 0.75, X_WIESZ[1] - T, Z_DRAZEK + 0.75, "#888", "#444")
 v2.text(sum(X_WIESZ) / 2, Z_DRAZEK + 3, f"drążek owalny 30×15, {cm(X_WIESZ[1] - X_WIESZ[0] - 2 * T)}, bez wspornika", 8, "#444")
-# sekcja prawa: listwa dystansowa po stronie zawiasów (prawa) i 2 szuflady wewnętrzne
-xl1 = X_PRAWA[1] - T
-v2.plyta(xl1 - T, Z_SZUFL_WEW[0], xl1, Z_SZUFL_WEW[1] - T)
-hs = (Z_SZUFL_WEW[1] - T - Z_SZUFL_WEW[0]) / 2
-for i in range(2):
-    z = Z_SZUFL_WEW[0] + i * hs
-    v2.rect(X_PRAWA[0] + T + 0.2, z + 0.2, xl1 - T - 0.2, z + hs - 0.2, "#e8dcc8", "#8a7a66")
-    v2.text((X_PRAWA[0] + xl1 - T) / 2, z + hs / 2 + 2, "szuflada wewn.", 8, "#555")
-v2.text(X_PRAWA[1] + 6, (Z_SZUFL_WEW[0] + Z_SZUFL_WEW[1]) / 2, "← listwa", 8, "#555", "start")
-v2.text(X_PRAWA[1] + 6, (Z_SZUFL_WEW[0] + Z_SZUFL_WEW[1]) / 2 - 5, "dystansowa", 8, "#555", "start")
 # wymiary
 v2.wymiar(*X_WIESZ, 0, f"korpus wieszakowy {cm(X_WIESZ[1] - X_WIESZ[0])} (św. {cm(X_WIESZ[1] - X_WIESZ[0] - 2 * T)})", dy=20)
 v2.wymiar(*X_PRAWA, 0, f"prawy {cm(KOL)}", dy=20)
 v2.wymiar(BLENDA, W - BLENDA, 0, f"korpusy {cm(KW)}", WYM2, dy=42)
-for z in sorted({H_COKOL, Z_SZUFLADY, 105, 130, 155, Z_DRAZEK, 180, Z_PODZIAL, POLKA_NADST, Z_GORA}):
+for z in sorted({H_COKOL, Z_SZUFLADY, 80, 105, 130, 155, Z_DRAZEK, 180, Z_PODZIAL, POLKA_NADST, Z_GORA}):
     v2.poziom(W + 36, z, cm(z) + (" drążek" if z == Z_DRAZEK else ""))
 
 # ---------- WIDOK 3: PRZEKRÓJ BOCZNY CZĘŚCI WIESZAKOWEJ ----------

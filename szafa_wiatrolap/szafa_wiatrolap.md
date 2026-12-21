@@ -38,8 +38,8 @@ Półki 180 i 240 mają rozpiętość ok. 103,7 bez podparcia w środku — na l
 ## 3. Wnętrze: prawa sekcja
 
 - Dół: 2 szuflady do 50 cm (żeby szczeliny frontów pasowały do lewych sekcji), w środku organizery na czapki i rękawiczki. **[ustalone]**
-- **Za drzwiami, 50–105: 2 szuflady wewnętrzne** (zamiast półki 80), każda ok. 26,5 wys. **[ustalone z wykonawcą 2026-12-18]** Fronty wewnętrzne z płyty korpusowej, cofnięte ok. 2 za lico korpusu; po stronie zawiasów (prawa ściana — drzwi prawe mają zawiasy z prawej) listwa dystansowa 18 mm. **[ustalone 2026-12-18]** Po co: dolny zawias drzwi 155 wypada ok. 60 cm, czyli w strefie szuflad, a jego płytka i ramię wystają do wnętrza; drzwi przy ścianie (blenda 3 + ściana) otwierają się tylko ok. 90–100°, więc ich krawędź częściowo zasłania otwór. Listwa odsuwa szuflady od boku i oba problemy znikają niezależnie od rozstawu zawiasów. Prowadnice pełnego wysuwu 450 mm.
-- Półki nad szufladami wewnętrznymi: 105, 130, 155, 180, 205 (wieniec) i 240 w nadstawce. **[ustalone]** Półki na kołkach (regulowane) ułatwią późniejszą korektę.
+- **Za drzwiami: same półki, bez szuflad wewnętrznych** (zmiana 2026-12-21 — szuflady wewnętrzne 50–105 i listwa dystansowa usunięte, wraca półka 80). **[ustalone]**
+- Półki: 50 (stała, nad szufladami), 80, 105, 130, 155, 180, 205 (wieniec) i 240 w nadstawce. **[ustalone]** Półki na kołkach (regulowane) ułatwią późniejszą korektę.
 
 ## 4. Fronty: 3 kolumny × 3 pasy
 
@@ -75,7 +75,7 @@ Półki 180 i 240 mają rozpiętość ok. 103,7 bez podparcia w środku — na l
 
 ## 8. Status fazy
 
-Faza analizy: **zamknięta** (2026-12-17) — użytkownik zatwierdził przejście do modelu. 2026-12-18 naniesione ustalenia z wykonawcą: blendy 3 cm, bez przegród w części wieszakowej (także w nadstawce), 2 szuflady wewnętrzne w prawej sekcji.
+Faza analizy: **zamknięta** (2026-12-17) — użytkownik zatwierdził przejście do modelu. 2026-12-18 naniesione ustalenia z wykonawcą: blendy 3 cm, bez przegród w części wieszakowej (także w nadstawce), 2 szuflady wewnętrzne w prawej sekcji (2026-12-21 zamienione z powrotem na półki).
 
 Faza 2 (model): `szafa_wiatrolap.scad`, lista formatek: `formatki.md`, rzuty: `render/` (definicje w `render.txt`). Założenia przyjęte w modelu tam, gdzie spec zostawia otwarte pytania: blendy 3 cm (boczne od podłogi do sufitu), korpus wieszakowy (sekcje lewa + środkowa) i korpus prawej sekcji w obu modułach, uchwyty drzwi pionowe ok. 16 cm przy krawędzi otwierania, uchwyty szuflad poziomo na środku frontu, cokół cofnięty 4 cm za lico korpusu, skrzynki szuflad na prowadnicach 500 mm.
 

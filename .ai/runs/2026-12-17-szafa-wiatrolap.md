@@ -51,3 +51,7 @@ Schemat przeniesiony na nowe zasady szkicu: `spec/preview.js` (node + resvg) zas
 ## 2026-12-21 (2)
 
 Szczeliny frontów wg standardu: w `.scad` zamiast stałej `SZCZ = 0.3` jest `front_zakres()` z `libs/plyta.scad` — 4 mm między frontami, pełne 4 mm od blend bocznych i górnej, dół szuflad dolnych "wolna" (równo z korpusem nad cofniętym cokołem). Fronty kolumn skrajnych są przez to o 2 mm węższe niż środkowej. Szkic (`front_zakres` w Pythonie), preview, spec, formatki (skill — sekcja generowana dopisana, ręczna tabela frontów uzgodniona) i 36 rzutów odświeżone. Do zrobienia: plik `.scad` nie ma jeszcze parametrów `okleina`/`material` w `plyta()` (lista generowana ma wszędzie 2/2 i fronty w tabeli płyty 18 mm).
+
+## 2026-12-21 (3)
+
+Na prośbę użytkownika w prawej sekcji usunięte 2 szuflady wewnętrzne (50–105) razem z listwą dystansową; zamiast nich wraca półka 80 (półki 50, 80, 105, 130, 155, 180, 240). Model, szkic + preview, spec, formatki (ręczna tabela i sekcja generowana) i 36 rzutów odświeżone. Otwarte jak wcześniej: okleina/materiał w `plyta()`.
