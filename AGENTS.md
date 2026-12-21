@@ -10,7 +10,7 @@ Projektowanie każdego mebla przechodzi przez trzy fazy:
 
 1. **Analiza.** Punktem wejścia są wymiary ściany/pomieszczenia, miejsce, w którym mebel ma się znaleźć, oraz typ mebla. Ta faza to wiele iteracji i dyskusji nad ostatecznym wyglądem — nie przechodź do rysowania w OpenSCAD, zanim wygląd i wymiary nie są ustalone. Rezultatem fazy jest specyfikacja z wymiarami, zapisana w katalogu mebla jako `<nazwa_mebla>.md` (patrz niżej), razem ze schematem poglądowym gotowego mebla z wymiarami: `spec/preview.png` (patrz "Struktura katalogu mebla" niżej). Schemat nie jest rysowany ręcznie, tylko generowany skryptem `spec/szkic.py` (patrz "Szkic poglądowy" niżej).
 2. **Model OpenSCAD.** Na podstawie specyfikacji z fazy 1 powstaje plik `.scad` w katalogu mebla. Musi zawierać zarówno ograniczenia otoczenia (ściany, sufit, inne elementy nie będące częścią mebla — zaznaczone wizualnie tak, by było jasne, że to nie produkt), jak i sam projektowany mebel.
-3. **Rzuty i formatki.** Z pliku `.scad` generowane są rzuty (renderowane widoki, np. przez `openscad`) do dalszej dyskusji nad poprawkami oraz lista formatek (wymiary płyt potrzebnych do zbudowania mebla).
+3. **Rzuty i formatki.** Z pliku `.scad` generowane są rzuty (renderowane widoki, np. przez `openscad`) do dalszej dyskusji nad poprawkami oraz lista formatek (wymiary płyt potrzebnych do zbudowania mebla). Listę formatek generuje skill `formatki-mebla` (`.claude/skills/formatki-mebla/`) z formatek wypisywanych przez `plyta()`: grupuje te same wymiary z ilością i okleiną i zapisuje `formatki.csv` dla hurtowni oraz sekcję w `formatki.md`. Nie przepisuj wymiarów formatek ręcznie.
 
 Jeśli w trakcie fazy 2 lub 3 okazuje się, że ustalony wygląd trzeba zmienić, wróć do specyfikacji z fazy 1 i ją zaktualizuj — nie rozjeżdżaj modelu ze specyfikacją. Razem ze specyfikacją zaktualizuj `spec/szkic.py` i wygeneruj ponownie szkic oraz `spec/preview.png`.
 
@@ -42,7 +42,8 @@ Każdy mebel albo grupa mebli (np. wyposażenie jednego pomieszczenia) ma własn
 │   ├── szkic.html        # szkic wygenerowany przez szkic.py (commitowany, nie edytowany ręcznie)
 │   └── preview.png       # schemat poglądowy gotowego mebla z wymiarami: szkic.py → SVG → PNG (rsvg-convert)
 ├── <nazwa_mebla>.scad    # model OpenSCAD: ograniczenia otoczenia (ściany, sufit...) + sam mebel
-├── formatki.md           # lista formatek
+├── formatki.md           # lista formatek (sekcja generowana skillem formatki-mebla + ewentualne ręczne uwagi)
+├── formatki.csv          # ta sama lista dla hurtowni (generowana, nie edytować ręcznie)
 ├── render.txt            # definicje rzutów (kamery) dla skilla render-mebla
 ├── render/               # rzuty/rendery wygenerowane z modelu
 │   └── <nazwa_mebla>-01.png, -02.png, ...  # ponumerowane, jeśli jest więcej niż jeden rzut
@@ -65,7 +66,7 @@ Poniższe standardy obowiązują nowe pliki i aktualizacje istniejących. Nie mi
 2. Specyfikacja (plik z fazy analizy) to plik `.md` o tej samej nazwie co katalog: `<nazwa_mebla>/<nazwa_mebla>.md`.
 3. Schemat poglądowy gotowego mebla z wymiarami (powstaje razem ze specyfikacją w fazie analizy) to plik `<nazwa_mebla>/spec/preview.png`. Generuje go skrypt `<nazwa_mebla>/spec/szkic.py` (patrz "Szkic poglądowy" wyżej), który zapisuje szkic w `<nazwa_mebla>/spec/szkic.html`; ten plik też jest w repo.
 4. Rzuty trzymają się w podkatalogu `render/` katalogu mebla i nazywają się tak jak katalog; jeśli jest ich więcej niż jeden, numerujemy je, np. `render/<nazwa_mebla>-01.png`, `render/<nazwa_mebla>-02.png`. Przy jednym rzucie numer można pominąć.
-5. Lista formatek to zawsze plik `formatki.md` w katalogu mebla.
+5. Lista formatek to zawsze plik `formatki.md` w katalogu mebla, a jej wersja dla hurtowni to `formatki.csv`. Obie generuje skill `formatki-mebla`.
 
 ### Standardy formatek
 
@@ -73,12 +74,18 @@ Poniższe standardy obowiązują nowe pliki i aktualizacje istniejących. Nie mi
 2. Maksymalny wymiar pojedynczej formatki ogranicza rozmiar arkusza płyty w hurtowni forplyt.pl: dla płyty laminowanej/wiórowej (8–32mm) arkusz ma **2800 × 2100 mm** — żadna formatka (ani w pionie, ani w poziomie) nie może przekroczyć tego wymiaru.
 3. Tył mebla, o ile nie ustalono inaczej, wykonany jest z płyty HDF 3mm; maksymalny arkusz HDF w forplyt.pl to **2850 × 2070 mm** — tego wymiaru nie może przekroczyć pojedyncza formatka tyłu.
 
+### Standardy frontów
+
+1. **Front przykręcany do gotowego korpusu.** Korpus jest kompletną skrzynką (wieńce, boki, ścianka przednia skrzyni, tył), a front (drzwi, front skrzyni, zaślepka regału od strony pokoju) jest osobną formatką przykręconą do jego lica od strony pokoju. Front nie zastępuje ścianki korpusu. Wieńce, boki i półki kończą się na licu korpusu i nie wchodzą pod front ani na niego. W głębokości mieszczą się więc: tył + korpus + front (np. `D_KORP = D - TB - T`, fronty w `Y = [D - T, D]`).
+2. **Wieka chowają się za frontem.** Front skrzyni otwieranej od góry sięga do górnej płaszczyzny wieka, a wieko jest cofnięte za front (ze szczeliną), więc od przodu go nie widać.
+3. **Szczelina 4 mm.** Między sąsiednimi frontami jest 4 mm przerwy. Tyle samo jest między frontem a każdym innym obiektem: ścianą, sufitem, sąsiednim korpusem, stałą listwą (np. zawiasową), wiekiem. Wyjątkiem jest krawędź frontu przy krawędzi korpusu, za którą nie ma nic (np. góra frontu skrzyni pod poduszką, dół nad cofniętym cokołem, otwarty bok regału): tam front kończy się równo z korpusem. Szczelin nie wpisuje się liczbami w pliku mebla. Używa się funkcji z `libs/plyta.scad`: `szczelina_frontu()` (0,4 cm) oraz `front_zakres(a, b, sasiad_a, sasiad_b)`, która dla pola `[a, b]` zwraca `[początek, długość]` frontu. Sąsiad `"front"` daje połowę szczeliny (drugi front cofa się o drugą połowę), `"wolna"` daje 0, a cokolwiek innego (`"sciana"`, `"sufit"`, `"korpus"`…) pełną szczelinę. Wzór: `wneka_pod_schodami/wneka_pod_schodami.scad`.
+
 ### Standardy pliku OpenSCAD
 
 1. Każda większa część projektu to osobny moduł (`module`) — nie rysuj dużych fragmentów bezpośrednio w głównym zakresie pliku.
 2. Zdefiniuj najpierw moduł rysujący ściany i inne ograniczenia otoczenia (nie będące meblem) i zaznacz go wizualnie (np. inny kolor/przezroczystość), tak by było jasne, że to nie produkt.
 3. Mebel rysuj po module ścian, z zachowaniem ograniczeń formatek (grubości i maksymalne wymiary — patrz "Standardy formatek" wyżej). Korpus i fronty muszą być w oddzielnych modułach.
-4. Wszystkie płyty rysuj przy pomocy modułu z `libs/plyta.scad` (`use <../libs/plyta.scad>`) — nie twórz równoległych sposobów rysowania płyt wewnątrz pliku mebla.
+4. Wszystkie płyty rysuj przy pomocy modułu z `libs/plyta.scad` (`use <../libs/plyta.scad>`) — nie twórz równoległych sposobów rysowania płyt wewnątrz pliku mebla. Tylko płyty narysowane przez `plyta()` trafiają na listę formatek. Okleinę krawędzi definiuje się zawsze w pliku `.scad` mebla parametrem `okleina` w `plyta()` (ściany w lokalnym układzie `v`, np. `okleina = ["+Y"]` dla boku oklejonego tylko z przodu; też `"wszystkie"`/`"brak"`). Bez tego parametru płyta ma okleinę na wszystkich 4 krawędziach (HDF < 8 mm — bez okleiny). Skill `formatki-mebla` niczego nie wylicza z geometrii, tylko zbiera to, co wypisuje `plyta()`. Fronty z innego materiału niż korpus oznacz `material = "..."`, żeby trafiły do osobnej tabeli (opis parametrów w `libs/plyta.scad`).
 5. Dobrym przykładem stylu kodu (podział na moduły, konsekwentne korzystanie z `plyta()`) jest `duza_garderoba/duza_garderoba.scad` — warto do niego zaglądnąć przed napisaniem nowego pliku `.scad`.
 6. **Oś X i strony "lewo/prawo".** Gdy specyfikacja opisuje układ mebla "od lewej do prawej" (tak jak widzi go obserwator stojący w pokoju i patrzący na mebel/wnękę), licz X rosnąco w tym samym kierunku na renderze — ale uwaga: dla kamery `--camera=eyeX,eyeY,eyeZ,centerX,centerY,centerZ` z takim obserwatorem (oko po stronie pokoju, `forward=-Y`, `up=+Z`) prawo na ekranie odpowiada kierunkowi **-X** (`right = cross(forward, up) = (-1,0,0)`), nie +X. Innymi słowy: element, który ma być po lewej stronie obserwatora, musi mieć WYŻSZY X; element po prawej — NIŻSZY X. Przed rysowaniem korpusów zweryfikuj to renderem (patrz `.ai/lessons/openscad-x-lewo-prawo-kamera.md`), zamiast zakładać, że "pierwszy element w specyfikacji = X=0".
 7. **Wieńce dolne/górne i zakładka HDF.** Dla mebli stojących na podłodze: wieniec dolny (płyta 18mm na całą szerokość i głębokość danego korpusu) leży na cokole, a ścianki boczne stoją NA nim (nie bezpośrednio na nóżkach/wkrętach) — ciężar przenosi się przez płytę. **Szafki wiszące mają odwrotną konstrukcję:** boki idą na całą wysokość korpusu, a wieniec dolny i górny są wpuszczone MIĘDZY boki i przykręcone do nich. Mocowania (zawieszki, listwa nośna) montuje się do boków i to na nich wisi ciężar, więc wieńce i półki muszą się opierać na bokach, a nie odwrotnie (patrz `.ai/lessons/szafka-wiszaca-wience-miedzy-bokami.md`). Jeśli korpus stoi w rogu przy rzeczywistej ścianie, wieniec górny też jest na całą szerokość i dochodzi do tej ściany (bez odstępu). Płyta HDF tyłu ma zachodzić na otaczające wieńce i ścianki boczne na 3/4 grubości T (czyli na szerokość/wysokość światła + 1.5×T), żeby dało się ją przybić do pełnego materiału — ale nie może wystawać poza zewnętrzny obrys korpusu (zakładka ≤ T z każdej strony). Strona bez własnej ścianki (np. otwarty bok regału z dostępem z boku) nie dostaje zakładki po tej stronie.
