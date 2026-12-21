@@ -7,39 +7,39 @@
 plik = duza_garderoba.scad
 przod = -Y
 rozmiar = 1600,1200
-01 | rzut z przodu, z otoczeniem, z frontami | o | tak | tak | 356.00,-1458.40,139.50 | 356.00,38.50,139.50
-02 | rzut z tyłu, z otoczeniem, z frontami | o | tak | tak | 356.00,1535.40,139.50 | 356.00,38.50,139.50
-03 | rzut z lewej, z otoczeniem, z frontami | o | tak | tak | -428.70,38.50,139.50 | 356.00,38.50,139.50
-04 | rzut z prawej, z otoczeniem, z frontami | o | tak | tak | 1140.70,38.50,139.50 | 356.00,38.50,139.50
-05 | rzut z góry, z otoczeniem, z frontami | o | tak | tak | 356.00,37.00,1636.40 | 356.00,38.50,139.50
-06 | rzut z dołu, z otoczeniem, z frontami | o | tak | tak | 356.00,37.00,-1357.40 | 356.00,38.50,139.50
-07 | rzut z przodu, bez otoczenia, z frontami | o | nie | tak | 356.00,-1458.40,139.50 | 356.00,38.50,139.50
-08 | rzut z tyłu, bez otoczenia, z frontami | o | nie | tak | 356.00,1535.40,139.50 | 356.00,38.50,139.50
-09 | rzut z lewej, bez otoczenia, z frontami | o | nie | tak | -428.70,38.50,139.50 | 356.00,38.50,139.50
-10 | rzut z prawej, bez otoczenia, z frontami | o | nie | tak | 1140.70,38.50,139.50 | 356.00,38.50,139.50
-11 | rzut z góry, bez otoczenia, z frontami | o | nie | tak | 356.00,37.00,1636.40 | 356.00,38.50,139.50
-12 | rzut z dołu, bez otoczenia, z frontami | o | nie | tak | 356.00,37.00,-1357.40 | 356.00,38.50,139.50
-13 | perspektywa z przodu na wprost, z otoczeniem, z frontami | p | tak | tak | 356.00,-1464.80,139.50 | 356.00,38.50,139.50
-14 | perspektywa 45° od lewej, z otoczeniem, z frontami | p | tak | tak | -484.99,-717.09,139.50 | 313.30,81.20,139.50
-15 | perspektywa 45° od prawej, z otoczeniem, z frontami | p | tak | tak | 1180.31,-702.63,139.50 | 397.59,80.09,139.50
-16 | perspektywa z przodu na wprost, bez otoczenia, z frontami | p | nie | tak | 356.00,-1464.80,139.50 | 356.00,38.50,139.50
-17 | perspektywa 45° od lewej, bez otoczenia, z frontami | p | nie | tak | -484.99,-717.09,139.50 | 313.30,81.20,139.50
-18 | perspektywa 45° od prawej, bez otoczenia, z frontami | p | nie | tak | 1180.31,-702.63,139.50 | 397.59,80.09,139.50
-19 | rzut z przodu, z otoczeniem, bez frontów | o | tak | nie | 356.00,-1458.40,139.50 | 356.00,38.50,139.50
-20 | rzut z tyłu, z otoczeniem, bez frontów | o | tak | nie | 356.00,1535.40,139.50 | 356.00,38.50,139.50
-21 | rzut z lewej, z otoczeniem, bez frontów | o | tak | nie | -428.70,38.50,139.50 | 356.00,38.50,139.50
-22 | rzut z prawej, z otoczeniem, bez frontów | o | tak | nie | 1140.70,38.50,139.50 | 356.00,38.50,139.50
-23 | rzut z góry, z otoczeniem, bez frontów | o | tak | nie | 356.00,37.00,1636.40 | 356.00,38.50,139.50
-24 | rzut z dołu, z otoczeniem, bez frontów | o | tak | nie | 356.00,37.00,-1357.40 | 356.00,38.50,139.50
-25 | rzut z przodu, bez otoczenia, bez frontów | o | nie | nie | 356.00,-1458.40,139.50 | 356.00,38.50,139.50
-26 | rzut z tyłu, bez otoczenia, bez frontów | o | nie | nie | 356.00,1535.40,139.50 | 356.00,38.50,139.50
-27 | rzut z lewej, bez otoczenia, bez frontów | o | nie | nie | -428.70,38.50,139.50 | 356.00,38.50,139.50
-28 | rzut z prawej, bez otoczenia, bez frontów | o | nie | nie | 1140.70,38.50,139.50 | 356.00,38.50,139.50
-29 | rzut z góry, bez otoczenia, bez frontów | o | nie | nie | 356.00,37.00,1636.40 | 356.00,38.50,139.50
-30 | rzut z dołu, bez otoczenia, bez frontów | o | nie | nie | 356.00,37.00,-1357.40 | 356.00,38.50,139.50
-31 | perspektywa z przodu na wprost, z otoczeniem, bez frontów | p | tak | nie | 356.00,-1464.80,139.50 | 356.00,38.50,139.50
-32 | perspektywa 45° od lewej, z otoczeniem, bez frontów | p | tak | nie | -484.99,-717.09,139.50 | 313.30,81.20,139.50
-33 | perspektywa 45° od prawej, z otoczeniem, bez frontów | p | tak | nie | 1180.31,-702.63,139.50 | 397.59,80.09,139.50
-34 | perspektywa z przodu na wprost, bez otoczenia, bez frontów | p | nie | nie | 356.00,-1464.80,139.50 | 356.00,38.50,139.50
-35 | perspektywa 45° od lewej, bez otoczenia, bez frontów | p | nie | nie | -484.99,-717.09,139.50 | 313.30,81.20,139.50
-36 | perspektywa 45° od prawej, bez otoczenia, bez frontów | p | nie | nie | 1180.31,-702.63,139.50 | 397.59,80.09,139.50
+01 | rzut z przodu, z otoczeniem, z frontami | o | tak | tak | 356.00,-1454.43,139.50 | 356.00,41.50,139.50
+02 | rzut z tyłu, z otoczeniem, z frontami | o | tak | tak | 356.00,1537.43,139.50 | 356.00,41.50,139.50
+03 | rzut z lewej, z otoczeniem, z frontami | o | tak | tak | -428.19,41.50,139.50 | 356.00,41.50,139.50
+04 | rzut z prawej, z otoczeniem, z frontami | o | tak | tak | 1140.19,41.50,139.50 | 356.00,41.50,139.50
+05 | rzut z góry, z otoczeniem, z frontami | o | tak | tak | 356.00,40.00,1635.43 | 356.00,41.50,139.50
+06 | rzut z dołu, z otoczeniem, z frontami | o | tak | tak | 356.00,40.00,-1356.43 | 356.00,41.50,139.50
+07 | rzut z przodu, bez otoczenia, z frontami | o | nie | tak | 356.00,-1454.43,139.50 | 356.00,41.50,139.50
+08 | rzut z tyłu, bez otoczenia, z frontami | o | nie | tak | 356.00,1537.43,139.50 | 356.00,41.50,139.50
+09 | rzut z lewej, bez otoczenia, z frontami | o | nie | tak | -428.19,41.50,139.50 | 356.00,41.50,139.50
+10 | rzut z prawej, bez otoczenia, z frontami | o | nie | tak | 1140.19,41.50,139.50 | 356.00,41.50,139.50
+11 | rzut z góry, bez otoczenia, z frontami | o | nie | tak | 356.00,40.00,1635.43 | 356.00,41.50,139.50
+12 | rzut z dołu, bez otoczenia, z frontami | o | nie | tak | 356.00,40.00,-1356.43 | 356.00,41.50,139.50
+13 | perspektywa z przodu na wprost, z otoczeniem, z frontami | p | tak | tak | 356.00,-1467.21,139.50 | 356.00,41.50,139.50
+14 | perspektywa 45° od lewej, z otoczeniem, z frontami | p | tak | tak | -486.98,-720.10,139.50 | 315.31,82.19,139.50
+15 | perspektywa 45° od prawej, z otoczeniem, z frontami | p | tak | tak | 1180.51,-702.91,139.50 | 396.05,81.55,139.50
+16 | perspektywa z przodu na wprost, bez otoczenia, z frontami | p | nie | tak | 356.00,-1467.21,139.50 | 356.00,41.50,139.50
+17 | perspektywa 45° od lewej, bez otoczenia, z frontami | p | nie | tak | -486.98,-720.10,139.50 | 315.31,82.19,139.50
+18 | perspektywa 45° od prawej, bez otoczenia, z frontami | p | nie | tak | 1180.51,-702.91,139.50 | 396.05,81.55,139.50
+19 | rzut z przodu, z otoczeniem, bez frontów | o | tak | nie | 356.00,-1454.43,139.50 | 356.00,41.50,139.50
+20 | rzut z tyłu, z otoczeniem, bez frontów | o | tak | nie | 356.00,1537.43,139.50 | 356.00,41.50,139.50
+21 | rzut z lewej, z otoczeniem, bez frontów | o | tak | nie | -428.19,41.50,139.50 | 356.00,41.50,139.50
+22 | rzut z prawej, z otoczeniem, bez frontów | o | tak | nie | 1140.19,41.50,139.50 | 356.00,41.50,139.50
+23 | rzut z góry, z otoczeniem, bez frontów | o | tak | nie | 356.00,40.00,1635.43 | 356.00,41.50,139.50
+24 | rzut z dołu, z otoczeniem, bez frontów | o | tak | nie | 356.00,40.00,-1356.43 | 356.00,41.50,139.50
+25 | rzut z przodu, bez otoczenia, bez frontów | o | nie | nie | 356.00,-1454.43,139.50 | 356.00,41.50,139.50
+26 | rzut z tyłu, bez otoczenia, bez frontów | o | nie | nie | 356.00,1537.43,139.50 | 356.00,41.50,139.50
+27 | rzut z lewej, bez otoczenia, bez frontów | o | nie | nie | -428.19,41.50,139.50 | 356.00,41.50,139.50
+28 | rzut z prawej, bez otoczenia, bez frontów | o | nie | nie | 1140.19,41.50,139.50 | 356.00,41.50,139.50
+29 | rzut z góry, bez otoczenia, bez frontów | o | nie | nie | 356.00,40.00,1635.43 | 356.00,41.50,139.50
+30 | rzut z dołu, bez otoczenia, bez frontów | o | nie | nie | 356.00,40.00,-1356.43 | 356.00,41.50,139.50
+31 | perspektywa z przodu na wprost, z otoczeniem, bez frontów | p | tak | nie | 356.00,-1467.21,139.50 | 356.00,41.50,139.50
+32 | perspektywa 45° od lewej, z otoczeniem, bez frontów | p | tak | nie | -486.98,-720.10,139.50 | 315.31,82.19,139.50
+33 | perspektywa 45° od prawej, z otoczeniem, bez frontów | p | tak | nie | 1180.51,-702.91,139.50 | 396.05,81.55,139.50
+34 | perspektywa z przodu na wprost, bez otoczenia, bez frontów | p | nie | nie | 356.00,-1467.21,139.50 | 356.00,41.50,139.50
+35 | perspektywa 45° od lewej, bez otoczenia, bez frontów | p | nie | nie | -486.98,-720.10,139.50 | 315.31,82.19,139.50
+36 | perspektywa 45° od prawej, bez otoczenia, bez frontów | p | nie | nie | 1180.51,-702.91,139.50 | 396.05,81.55,139.50

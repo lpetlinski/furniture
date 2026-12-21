@@ -1,68 +1,79 @@
 # Duża garderoba – specyfikacja
 
-Specyfikację spisano wstecznie (2026-12-21) z istniejącego modelu `duza_garderoba.scad`. Opisuje to, co jest w modelu, i nie wprowadza nowych ustaleń. Wymiary są w cm. X liczymy od lewej ściany, tak jak widzi ją osoba stojąca w pokoju i patrząca na daną ścianę. Y (głębokość) to odległość od ściany tylnej, a Z to wysokość od podłogi.
+Specyfikację spisano 2026-12-21 z istniejącego modelu `duza_garderoba.scad`. Tego samego dnia zmieniono ją według uwag użytkownika (sekcja 2). Wymiary są w cm. X liczymy od lewej ściany, tak jak widzi ją osoba stojąca w pokoju i patrząca na daną ścianę. Y (głębokość) to odległość od ściany tylnej, a Z to wysokość od podłogi.
 
-Schemat poglądowy z wymiarami: [`spec/preview.png`](./spec/preview.png). Generuje go `spec/szkic.py` (skill `szkic-mebla`), który zapisuje też `spec/szkic.html`. Na szkicu są obie ściany: widok z przodu, rzut z góry, łańcuchy wymiarów, wymiary w świetle i luzy pod skosem. Ściana B ma dodatkowo przekrój boczny. Rendery są w `render/` (skill `render-mebla`, kamery w `render.txt`).
+Schemat poglądowy z wymiarami: [`spec/preview.png`](./spec/preview.png). Generuje go `spec/szkic.py` (skill `szkic-mebla`), który zapisuje też `spec/szkic.html`. Na szkicu są obie ściany: widok z przodu, przekrój boczny i rzut z góry, łańcuchy wymiarów, wymiary w świetle, szerokości i szczeliny drzwi oraz luzy pod skosem. Rendery są w `render/` (skill `render-mebla`, kamery w `render.txt`): 01–18 z drzwiami, 19–36 bez drzwi.
 
-W modelu ściana B jest przesunięta o 400 w X, żeby obie ściany było widać obok siebie. W `.scad` front (strona pokoju) jest w kierunku −Y, więc +X jest po prawej obserwatora i X-y z modelu odpowiadają X-om ze szkicu.
+W modelu ściana B jest przesunięta o 400 w X, żeby obie ściany było widać obok siebie. W `.scad` front (strona pokoju) jest w kierunku −Y, więc +X jest po prawej obserwatora, a krawędź od strony pokoju w `okleina` to `"-Y"`.
 
 ## 1. Dane wejściowe (otoczenie)
 
 - Poddasze: płaski sufit na **285**, ścianka kolankowa **165**, skos o zasięgu **147** w poziomie (z 165 do 285, ok. 39°).
 - **Ściana A (z kominem), szerokość 310.** Lewa ściana pełna. Komin **58 × 49** (wystaje 49 ze ściany) stoi 89,5–147,5 od lewej. Ścianka kolankowa jest po prawej (x = 310), a skos zaczyna się na x = 163.
-- **Ściana B (z biurkiem), szerokość 312.** Ścianka kolankowa jest po lewej (x = 0), skos kończy się na x = 147. Od 147 do 312 jest pełna wysokość 285, a prawa ściana jest pełna.
+- **Ściana B, szerokość 312.** Ścianka kolankowa jest po lewej (x = 0), skos kończy się na x = 147. Od 147 do 312 jest pełna wysokość 285, a prawa ściana jest pełna.
 - Model nie określa, jak ściany A i B leżą względem siebie. Układ skosów (A ma skos z prawej, B z lewej) wskazuje, że są to ściany naprzeciw siebie, prostopadłe do ścianki kolankowej. **Do potwierdzenia.**
 
-## 2. Ściana A (z kominem)
+## 2. Przebieg ustaleń
+
+1. Specyfikację spisano wstecznie z modelu. Pierwotnie przy kominie stał moduł z drążkiem (bez drzwi, z drabinką z listew zamiast boku przy kominie), a na ścianie B, pod skosem, stało biurko z półkami.
+2. **Zmiany z 2026-12-21 (uwagi użytkownika do szkicu):**
+   - **Szafa z wieszakami i biurko zamienione miejscami.** Biurko z półkami jest teraz na ścianie A, między kominem a ścianką kolankową, i ma szerokość 162,5. Szafa z wieszakami jest na ścianie B, między ścianką kolankową a szafą z półkami, i ma szerokość 147. Oba moduły są odbite lustrzanie, bo skos jest teraz po drugiej stronie: wysoki regał nad biurkiem stoi przy kominie, a wysoka część szafy przy szafie z półkami.
+   - **Szafa ma oba boki pełne** (płyty 18 mm na całą głębokość), bez listew i poprzeczki dawnej drabinki.
+   - **Szafa ma drzwi:** dwa skrzydła przykręcone do lica korpusu, ze szczelinami 4 mm (`front_zakres()`).
+   - **Na dole szafy jest jeden rząd 4 przegródek:** półka w każdej komorze i przegródka w połowie komory.
+   - Przy okazji szafa dostała pełny korpus zgodny ze standardem repo: cokół, wieniec dolny i górny, tył HDF. Ma też 1 cm luzu do ścianki kolankowej, więc znika dawny problem z luzem 0.
+
+## 3. Ściana A (z kominem)
 
 | Moduł | X | Z | Głęb. | Opis |
 |---|---|---|---|---|
 | 1. Regał otwarty | 0–89,5 | 0–250 | 49 (do lica komina) | 6 półek 87,7 × 49 ze spodami na 40, 80, 120, 160, 200 i 240. Półki leżą na lewej ścianie i na dwóch listwach 1,8 × 10 × 250 przy kominie (przód i tył). Nie ma boku ani tyłu. |
 | Komin (otoczenie) | 89,5–147,5 | 0–285 | 49 | — |
-| 2. Moduł z drążkiem | 147,5–310 | 0–165 | 49 | Płyta górna 162,5 × 49 (163,2–165). Bok 1,8 przy ściance kolankowej. Przegroda na x = 228,75. Przy kominie zamiast boku jest drabinka: dwie listwy 1,8 × 10 (przód i tył) z poprzeczką 150–160. Drążek ø4 na całą szerokość, oś na 155, w połowie głębokości (24,5 od ściany). |
-| 2a. Nadstawka | 147,5–257,5 | 165–206,8 | 49 | Półka 110 × 49 na 205–206,8, przegroda 40 na x = 228,75 i listwy drabinki 165–205. |
+| 2. Biurko | 147,5–310 | 64–75,8 | 55 | Blat 162,5 × 55 (74–75,8) leży na obrzeżach wysokich na 10: przy kominie 1,8 × 49 (do lica komina), przy ściance kolankowej 1,8 × 55 i tylnym 158,9 × 1,8. Nie ma nóg, więc blat trzeba przykręcić do komina i ścianki kolankowej. Blat wystaje 6 przed lico komina. |
+| 3. Półki nad biurkiem | 147,5–310 | 134–205,8 | 30 | Przy kominie regał szeroki na 91,8 (x = 147,5–239,3), z bokami 71,8 i trzema płytami 88,2 w świetle na 134, 169 i 204. Pod skosem, przy regale, przegroda na x = 239,3 (134–170,8). Niska półka dolna 68,9 leży na 134 i sięga do ścianki kolankowej. Górna 58,9 leży na 169 i kończy się 10 przed ścianką kolankową. |
 
 ### Wymiary w świetle (ściana A)
 
 - Regał: od podłogi do 1. półki 40, między półkami 38,2, nad ostatnią półką do sufitu 43,2.
-- Moduł z drążkiem: komory szerokie na 79,45 (lewa) i 77,65 (prawa), bo przegroda stoi na 162,5 / 2, a nie w osi. Wysokość pod płytą górną to 163,2. Od osi drążka do płyty górnej jest 8,2.
-- Nadstawka: 40 wysokości, komory 79,45 oraz 26,95 do końca półki (dalej jest już skos).
+- Biurko: blat na 75,8, między obrzeżami 158,9, od blatu do pierwszej półki 58,2.
+- Półki nad biurkiem: 33,2 między płytami, a regał przy kominie ma 88,2 szerokości.
 
-## 3. Ściana B (z biurkiem)
+## 4. Ściana B (szafy)
 
 | Moduł | X | Z | Głęb. | Opis |
 |---|---|---|---|---|
-| 3. Biurko | 0–147 | 64–75,8 | 55 | Blat 147 × 55 (74–75,8) leży na obrzeżach wysokich na 10: lewym 1,8 × 55, tylnym 143,4 × 1,8 i prawym 1,8 × 42 (przy szafie). Nie ma nóg, więc blat trzeba przykręcić do ścian i boku szafy. |
-| 4. Półki nad biurkiem | 0–147 | 134–205,8 | 30 | Z prawej regał szeroki na 91,8 (x = 55,2–147), z bokami 71,8 i trzema płytami 88,2 w świetle na 134, 169 i 204. Z lewej, pod skosem, przegroda na x = 53,4 (134–170,8). Dolna półka 53,4 leży na 134, a górna 43,4 (od x = 10) na 169. |
-| 5. Szafa z półkami | 147–312 | 0–279 | 42 | Otwarta, bez tyłu i bez frontów. Część dolna ma boki 179 i dno na cokole 10, w środku przegrodę cokołową. Są 4 przedziały po 40 i płyta górna 177,2–179. Część górna ma boki 100 (179–279) postawione na bokach dolnych i 2 półki (219, 260,8). Przedziały mają po 40, a u góry zostaje otwarte 16,4. Przegroda na x = 229,5 we wszystkich przedziałach. |
+| 4. Szafa z wieszakami | 0–147 | 0–164 | 49 (tył 0,3 + korpus 46,9 + drzwi 1,8) | Cokół 10 z płyt 18 na kant (przód cofnięty 5 od lica korpusu, tył i dwa boczki). Wieniec dolny 147 × 46,9 na 10–11,8, wieniec górny na 162,2–164. Boki i przegroda w osi (x = 72,6) stoją między wieńcami i mają po 150,4. Dwie komory po 70,8 w świetle mają drążki ø2,5 z osią na 155 (7,2 pod wieńcem górnym), w połowie głębokości. Na dole jest jeden rząd **4 przegródek 34,5 × 30** (półki 70,8 na 41,8–43,6 i przegródki w połowie komór). Nad przegródkami do wieńca górnego jest 118,6 na wieszaki. Tył HDF z zakładką 0,75·T na boki i wieńce. |
+| 4. Drzwi | 0,4–73,3 i 73,7–146,6 | 10–164 | 1,8 | Dwa skrzydła 72,9 × 154 przykręcone do lica korpusu. Szczelina 4 mm jest przy ściance kolankowej, między skrzydłami i przy szafie z półkami. Góra i dół kończą się równo z korpusem (nad drzwiami jest nadstawka cofnięta za lico drzwi, pod nimi cofnięty cokół). Zawiasy po zewnętrznych stronach. |
+| 4a. Nadstawka (otwarta) | 52,5–147 | 164–205,8 | 46,9 | Stoi na wieńcu górnym. Bok 41,8 przy szafie z półkami, przegroda 40 w osi szafy, półka 92,7 na 204–205,8, od x = 52,5 (dalej jest już skos). |
+| 5. Szafa z półkami | 147–312 | 0–279 | 42 | Bez zmian. Otwarta, bez tyłu i bez frontów. Część dolna ma boki 179 i dno na cokole 10, w środku przegrodę cokołową. Są 4 przedziały po 40 i płyta górna 177,2–179. Część górna ma boki 100 (179–279) postawione na bokach dolnych i 2 półki (219, 260,8). Przedziały mają po 40, a u góry zostaje otwarte 16,4. Przegroda na x = 229,5 we wszystkich przedziałach. |
 
 ### Wymiary w świetle (ściana B)
 
-- Biurko: blat na 75,8, od blatu do pierwszej półki 58,2, między obrzeżami 143,4.
-- Półki nad biurkiem: 33,2 między płytami, a w regale z prawej 88,2 szerokości.
-- Szafa: komory szerokie na 80,7 (lewa) i 78,9 (prawa), przegroda nie stoi w osi. W pionie: cokół 10, 6 przedziałów po 40, otwarte 16,4, do sufitu 6.
+- Szafa z wieszakami: komory 70,8 × 150,4. W pionie: cokół 10, wieniec 1,8, przegródki 30, półka 1,8, wieszaki 118,6, wieniec 1,8. Nadstawka ma 40 wysokości.
+- Szafa z półkami: komory 80,7 (lewa) i 78,9 (prawa). W pionie: cokół 10, 6 przedziałów po 40, otwarte 16,4, do sufitu 6.
 
-### Linie poziome (ściana B, wierzch płyt szafy)
+### Linie poziome (ściana B, wierzch płyt szafy z półkami)
 
 11,8 · 53,6 · 95,4 · 137,2 · 179 · 220,8 · 262,6 · góra boków 279.
 
-## 4. Luzy pod skosem
+## 5. Luzy pod skosem
 
-Skrypt szkicu liczy luzy na najdalszej od wysokiego końca skosu krawędzi elementu (patrz `.ai/lessons/skos-sufitu-sprawdzic-na-calym-rzucie-elementu.md`):
+Skrypt szkicu liczy luzy na najdalszej od wysokiego końca skosu krawędzi elementu (patrz `.ai/lessons/skos-sufitu-sprawdzic-na-calym-rzucie-elementu.md`). Luzy szafy z wieszakami sprawdzają też `assert()` w `.scad`.
 
 | Element | Luz |
 |---|---|
-| A: płyta górna modułu z drążkiem przy ściance kolankowej | **0** (płyta kończy się na 165, równo ze ścianką kolankową) |
-| A: koniec półki nadstawki (x = 257,5) | 1,1 |
-| B: lewa górna półka nad biurkiem (x = 10) | 2,4 |
-| B: prawy regał nad biurkiem (x = 55,2) | 4,3 |
-| B: szafa do sufitu | 6 |
+| A: regał nad biurkiem przy kominie (x = 239,3) | 16,9 |
+| A: koniec górnej niskiej półki (x = 300) | 2,4 |
+| A: niska półka dolna przy ściance kolankowej | 29,2 |
+| B: szafa z wieszakami przy ściance kolankowej (x = 0) | 1 |
+| B: koniec półki nadstawki (x = 52,5) | 2,1 |
+| B: szafa z półkami do sufitu | 6 |
 
-## 5. Uwagi do modelu (do decyzji, nie zmienione)
+## 6. Uwagi do modelu (do decyzji)
 
-1. **Luz 0 przy ściance kolankowej (A).** Płyta górna modułu z drążkiem kończy się na 165, dokładnie na wysokości ścianki kolankowej. Przy nierównym tynku może się nie zmieścić. Reguła repo wymaga ok. 1 cm zapasu.
-2. **Brak tyłów i boków.** Żaden moduł nie ma tyłu z HDF. Regał (1) i półki nad biurkiem (4) opierają się na ścianach, a szafa (5) jest otwarta z tyłu. To odbiega od standardu repo (tył HDF 3 mm), więc trzeba ustalić, czy tak ma zostać i jak meble będą usztywnione oraz zakotwione do ściany.
-3. **Przegrody nie stoją w osi** (`165/2` i `162,5/2` to lewa krawędź płyty, nie oś), więc komory różnią się o 1,8.
-4. **Boki szafy (5)** są dzielone (179 + 100), a część górna nie ma własnego wieńca dolnego, tylko stoi na płycie górnej części dolnej. Szafa nie ma wieńca górnego.
-5. **Drążek (A)** przechodzi przez przegrodę modułu. W praktyce będą to dwa drążki po 79,45 / 77,65, montowane w uchwytach.
-6. Model nie jest jeszcze zgodny ze standardami pliku `.scad` z `AGENTS.md`: nie ma modułów korpus/front ani okleiny w `plyta()`. Dodano tylko przełącznik `POKAZ_OTOCZENIE` (i pustą zmienną `POKAZ_FRONTY`), których potrzebuje skill `render-mebla`, oraz szary, półprzezroczysty kolor otoczenia. Mebel nie ma frontów, więc rendery 19–36 (seria „bez frontów”) wyglądają tak samo jak 01–18.
+1. **Głębokość szafy z wieszakami to 49** (z drzwiami), tyle co dawny moduł z drążkiem. Wystaje więc 7 przed szafę z półkami (42). Na wieszaki z marynarkami zwykle zaleca się ok. 55–60; przy 49 w świetle zostaje 46,9 i wieszak trzeba będzie lekko skosić. **Do potwierdzenia.**
+2. **Wysokość przegródek (30)** przyjęto tak, żeby nad nimi zostało 118,6 na wieszaki (koszule, marynarki; płaszcze się nie zmieszczą). **Do potwierdzenia.**
+3. Nadstawka szafy jest otwarta (bez drzwi), bo jej przód ścina skos. Gdyby miała mieć drzwi, trzeba by je ściąć pod skos.
+4. Regał (1), biurko (2), półki nad biurkiem (3) i szafa z półkami (5) nie mają tyłów HDF i opierają się na ścianach. To odbiega od standardu repo, więc trzeba ustalić, czy tak ma zostać i jak meble będą zakotwione do ściany.
+5. W szafie z półkami (5) przegroda nie stoi w osi (`165/2` to lewa krawędź płyty), więc komory różnią się o 1,8. Boki tej szafy są dzielone (179 + 100), a nie ma wieńca górnego.
+6. Nowe moduły (biurko, półki nad biurkiem, szafa z wieszakami) mają okleinę zdefiniowaną w `plyta()`. Stare moduły (regał, szafa z półkami) mają domyślną okleinę na 4 krawędziach.

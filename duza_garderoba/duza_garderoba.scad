@@ -1,23 +1,63 @@
 use <../libs/plyta.scad>
 
-// Dwie ściany garderoby: A (z kominem) w X = 0..310, B (z biurkiem) przesunięta o 400 w X.
-// Front (strona pokoju) w -Y, więc obserwator w pokoju ma +X po prawej. Specyfikacja: duza_garderoba.md.
+// Dwie ściany garderoby (specyfikacja: duza_garderoba.md):
+//  A (z kominem) w X = 0..310: regał przy kominie, biurko z półkami między kominem a ścianką kolankową,
+//  B (szafy) przesunięta o 400 w X: szafa z wieszakami pod skosem i szafa z półkami.
+// Front (strona pokoju) w -Y, więc obserwator w pokoju ma +X po prawej; krawędź od strony pokoju to "-Y".
 POKAZ_OTOCZENIE = true;   // false = sam mebel, bez ścian/sufitu (renderowanie: -D POKAZ_OTOCZENIE=false)
-POKAZ_FRONTY = true;      // mebel nie ma frontów; zmienna tylko dla skilla render-mebla
+POKAZ_FRONTY = true;      // false = bez drzwi szafy z wieszakami (renderowanie: -D POKAZ_FRONTY=false)
+
+T = 1.8;                  // płyta 18 mm
+TB = 0.3;                 // HDF 3 mm
+ZAK = 0.75 * T;           // zakładka HDF na boki/wieńce
+KOLANO = 165;             // ścianka kolankowa
+H_POK = 285;              // płaski sufit
+SKOS = 147;               // poziomy zasięg skosu
+function sufit_od_kolana(d) = KOLANO + d * (H_POK - KOLANO) / SKOS;   // d = odległość od ścianki kolankowej
+
+// --- ściana A: biurko między kominem (x = 147,5) a ścianką kolankową (x = 310), ściana tylna na y = 72
+BA_X0 = 89.5 + 58;        // 147,5
+BA_X1 = 310;
+BA_GL = 55;               // głębokość blatu
+BA_Z = 74;                // spód blatu
+OBRZ = 10;                // obrzeże pod blatem
+KOMIN_GL = 49;
+PA_Z0 = BA_Z + 60;        // 134 – spód najniższej półki nad biurkiem
+PA_GL = 30;
+PA_DZ = 35;
+PA_REGAL_SW = 88.2;       // regał nad biurkiem przy kominie: 88,2 w świetle (szer. 91,8)
+PA_GORNA_DO_KOLANA = 10;  // górna niska półka kończy się 10 od ścianki kolankowej
+
+// --- ściana B: szafa z wieszakami między ścianką kolankową (x = 0) a szafą z półkami (x = 147), ściana tylna na y = 60
+SW_W = 147;
+SW_D = 49;                // głębokość z tyłem i drzwiami
+SW_D_KORP = SW_D - TB - T;
+SW_Y0 = 60 - SW_D;        // lico drzwi (strona pokoju)
+SW_YK = SW_Y0 + T;        // lico korpusu
+SW_COKOL = 10;
+SW_COKOL_COFN = 5;        // cokół cofnięty od lica korpusu
+SW_H = KOLANO - 1;        // 164: 1 cm luzu do ścianki kolankowej
+SW_PRZEG_X = (SW_W - T) / 2;               // przegroda w osi
+SW_POLKA_SW = 30;         // światło przegródek na dole (4 przegródki w jednym rzędzie)
+SW_DRAZEK_Z = 155;        // oś drążków
+SW_NAD_H = 40;            // nadstawka (otwarta) na szafie: światło
+SW_NAD_X0 = 52.5;         // początek półki nadstawki (od ścianki kolankowej), luz pod skosem sprawdza assert
+SW_NAD_TOP = SW_H + SW_NAD_H + T;
+assert(sufit_od_kolana(SW_NAD_X0) - SW_NAD_TOP >= 1, "półka nadstawki za blisko skosu");
+assert(sufit_od_kolana(0) - SW_H >= 1, "szafa za blisko ścianki kolankowej");
 
 if (POKAZ_OTOCZENIE) color("gray", 0.35) sciany();
 
-color("white") {
-    komin_lewa();
-    komin_prawa();
-}
+color("white") komin_lewa();
+color("white") biurko_A();
+color("white") polki_nad_biurkiem_A();
 
 translate([400,0,0]) {
     if (POKAZ_OTOCZENIE) color("gray", 0.35) sciany2();
-    color("white") {
-        szafka_prawa();
-        biurko();
-    }
+    color("white") szafka_prawa();
+    color("LightSkyBlue") szafa_wieszaki_korpus();
+    color("LightSkyBlue") szafa_wieszaki_nadstawka();
+    if (POKAZ_FRONTY) color("SkyBlue") szafa_wieszaki_fronty();
 }
 
 module komin_lewa() {
@@ -34,46 +74,6 @@ module komin_lewa() {
     }
     translate([89.5-1.8,72-10,0]) {
         plyta([1.8, 10, wysokosc_wspornika]);
-    }
-}
-
-module komin_prawa() {
-    translate([89.5+58,72-49,0]){
-        translate([0,49/2,155]) {
-            rotate([0,90,0]) {
-                cylinder(h=162.5, r=2);
-            }
-        }
-        translate([0,0,165-1.8]) {
-            plyta([162.5, 49, 1.8]);
-        }
-        translate([162.5-1.8,0,0]) {
-            plyta([1.8, 49, 165-1.8]);
-        }
-        translate([162.5/2,0,0]) {
-            plyta([1.8, 49, 165-1.8]);
-        }
-        translate([0,0,0]) {
-            plyta([1.8, 10, 165-1.8]);
-        }
-        translate([0,49-10,0]) {
-            plyta([1.8, 10, 165-1.8]);
-        }
-        translate([0,10,165-15]) {
-            plyta([1.8, 49-20, 10]);
-        }
-        translate([0,0,165+40]) {
-            plyta([110, 49, 1.8]);
-        }
-        translate([162.5/2,0,165]) {
-            plyta([1.8, 49, 40]);
-        }
-        translate([0,0,165]) {
-            plyta([1.8, 10, 40]);
-        }
-        translate([0,49-10,165]) {
-            plyta([1.8, 10, 40]);
-        }
     }
 }
 
@@ -126,42 +126,78 @@ module szafka_prawa() {
     }
 }
 
-module biurko() {
-    translate([0,5,74]) {
-        plyta([147, 55, 1.8]);
-        plyta([1.8,55,10], [0,0,-10]);
-        plyta([147-1.8*2,1.8,10], [1.8,55-1.8,-10]);
-        plyta([1.8,42,10], [147-1.8,55-42,-10]);
-        
-        translate([0,55-30,60]) {
-            //prawa szafka
-            translate([57,0,0]) {
-                plyta([90-1.8, 30, 1.8]);
-            }
-            translate([57,0,35]) {
-                plyta([90-1.8, 30, 1.8]);
-            }
-            translate([57,0,70]) {
-                plyta([90-1.8, 30, 1.8]);
-            }
-            translate([147-1.8,0,0]) {
-                plyta([1.8, 30, 70+1.8]);
-            }
-            translate([57-1.8,0,0]) {
-                plyta([1.8, 30, 70+1.8]);
-            }
-            
-            //lewa szafka
-            translate([57-1.8-1.8,0,0]) {
-                plyta([1.8, 30, 35+1.8]);
-            }
-            translate([0,0,0]) {
-                plyta([57-2*1.8, 30, 1.8]);
-            }
-            translate([10,0,35]) {
-                plyta([47-2*1.8, 30, 1.8]);
-            }
-        }
+// === Ściana A: biurko między kominem a ścianką kolankową ===
+module biurko_A() {
+    y0 = 72 - BA_GL;
+    w = BA_X1 - BA_X0;
+    plyta([w, BA_GL, T], [BA_X0, y0, BA_Z], okleina = "wszystkie", nazwa = "blat biurka");
+    // obrzeża pod blatem: przy kominie (do lica komina), przy ściance kolankowej, tylne
+    plyta([T, KOMIN_GL, OBRZ], [BA_X0, 72 - KOMIN_GL, BA_Z - OBRZ], okleina = ["-Y"], nazwa = "obrzeże biurka przy kominie");
+    plyta([T, BA_GL, OBRZ], [BA_X1 - T, y0, BA_Z - OBRZ], okleina = ["-Y"], nazwa = "obrzeże biurka przy ściance");
+    plyta([w - 2*T, T, OBRZ], [BA_X0 + T, 72 - T, BA_Z - OBRZ], okleina = "brak", nazwa = "obrzeże biurka tylne");
+}
+
+// Półki nad biurkiem: regał przy kominie (wysoki), niższe półki pod skosem przy ściance kolankowej.
+module polki_nad_biurkiem_A() {
+    y0 = 72 - PA_GL;
+    xr1 = BA_X0 + PA_REGAL_SW + 2*T;     // prawa krawędź regału (239,3)
+    h_reg = 2 * PA_DZ + T;               // 71,8
+    plyta([T, PA_GL, h_reg], [BA_X0, y0, PA_Z0], okleina = ["-Y"], nazwa = "bok regału nad biurkiem");
+    plyta([T, PA_GL, h_reg], [xr1 - T, y0, PA_Z0], okleina = ["-Y"], nazwa = "bok regału nad biurkiem");
+    for (i = [0 : 2])
+        plyta([PA_REGAL_SW, PA_GL, T], [BA_X0 + T, y0, PA_Z0 + i * PA_DZ], okleina = ["-Y"], nazwa = "półka regału nad biurkiem");
+    // przegroda niskich półek i same półki
+    plyta([T, PA_GL, PA_DZ + T], [xr1, y0, PA_Z0], okleina = ["-Y"], nazwa = "przegroda półek nad biurkiem");
+    plyta([BA_X1 - xr1 - T, PA_GL, T], [xr1 + T, y0, PA_Z0], okleina = ["-Y"], nazwa = "niska półka dolna");
+    x_g1 = BA_X1 - PA_GORNA_DO_KOLANA;
+    assert(sufit_od_kolana(PA_GORNA_DO_KOLANA) - (PA_Z0 + PA_DZ + T) >= 1, "górna niska półka za blisko skosu");
+    plyta([x_g1 - xr1 - T, PA_GL, T], [xr1 + T, y0, PA_Z0 + PA_DZ], okleina = ["-Y"], nazwa = "niska półka górna");
+}
+
+// === Ściana B: szafa z wieszakami pod skosem (korpus na cokole, tył HDF, drzwi) ===
+module szafa_wieszaki_korpus() {
+    yk = SW_YK;                          // lico korpusu
+    z_dno = SW_COKOL;
+    z_wg = SW_H - T;                     // spód wieńca górnego
+    h_bok = z_wg - (z_dno + T);
+    // cokół: front cofnięty, tył, dwa boczki
+    plyta([SW_W, T, SW_COKOL], [0, yk + SW_COKOL_COFN, 0], okleina = ["-Y"], nazwa = "cokół przód");
+    plyta([SW_W, T, SW_COKOL], [0, yk + SW_D_KORP - T, 0], okleina = "brak", nazwa = "cokół tył");
+    for (x = [0, SW_W - T])
+        plyta([T, SW_D_KORP - SW_COKOL_COFN - 2*T, SW_COKOL], [x, yk + SW_COKOL_COFN + T, 0], okleina = "brak", nazwa = "cokół boczek");
+    // wieńce na całą szerokość, boki między nimi (stoją na wieńcu dolnym)
+    plyta([SW_W, SW_D_KORP, T], [0, yk, z_dno], okleina = ["-Y", "-X", "+X"], nazwa = "wieniec dolny");
+    plyta([SW_W, SW_D_KORP, T], [0, yk, z_wg], okleina = ["-Y", "-X", "+X"], nazwa = "wieniec górny");
+    for (x = [0, SW_W - T])
+        plyta([T, SW_D_KORP, h_bok], [x, yk, z_dno + T], okleina = ["-Y"], nazwa = "bok szafy z wieszakami");
+    plyta([T, SW_D_KORP, h_bok], [SW_PRZEG_X, yk, z_dno + T], okleina = ["-Y"], nazwa = "przegroda");
+    // rząd 4 przegródek na dole: półka w każdej komorze + przegródka w połowie komory
+    sw_kom = SW_PRZEG_X - T;             // światło komory
+    z_p = z_dno + T + SW_POLKA_SW;
+    for (xk = [T, SW_PRZEG_X + T]) {
+        plyta([sw_kom, SW_D_KORP, T], [xk, yk, z_p], okleina = ["-Y"], nazwa = "półka dolna");
+        plyta([T, SW_D_KORP, SW_POLKA_SW], [xk + (sw_kom - T) / 2, yk, z_dno + T], okleina = ["-Y"], nazwa = "przegródka dolna");
+        // drążek (nie formatka)
+        translate([xk, yk + SW_D_KORP / 2, SW_DRAZEK_Z]) rotate([0, 90, 0]) cylinder(h = sw_kom, r = 1.25, $fn = 24);
+    }
+    // tył HDF z zakładką na boki i wieńce
+    plyta([SW_W - 2*T + 2*ZAK, TB, SW_H - SW_COKOL - 2*T + 2*ZAK], [T - ZAK, 60 - TB, z_dno + T - ZAK], nazwa = "tył HDF");
+}
+
+// Nadstawka (otwarta) na wieńcu górnym: bok przy szafie z półkami, przegroda w osi, półka do skosu.
+module szafa_wieszaki_nadstawka() {
+    yk = SW_YK;
+    plyta([T, SW_D_KORP, SW_NAD_H + T], [SW_W - T, yk, SW_H], okleina = ["-Y", "+Z"], nazwa = "bok nadstawki");
+    plyta([T, SW_D_KORP, SW_NAD_H], [SW_PRZEG_X, yk, SW_H], okleina = ["-Y"], nazwa = "przegroda nadstawki");
+    plyta([SW_W - T - SW_NAD_X0, SW_D_KORP, T], [SW_NAD_X0, yk, SW_H + SW_NAD_H], okleina = ["-Y", "-X"], nazwa = "półka nadstawki");
+}
+
+// Drzwi: dwa skrzydła przykręcone do lica korpusu, od wieńca dolnego do góry wieńca górnego.
+module szafa_wieszaki_fronty() {
+    zz = front_zakres(SW_COKOL, SW_H, "wolna", "wolna");
+    for (pole = [[0, SW_W / 2, "sciana", "front"], [SW_W / 2, SW_W, "front", "korpus"]]) {
+        xx = front_zakres(pole[0], pole[1], pole[2], pole[3]);
+        plyta([xx[1], T, zz[1]], [xx[0], SW_Y0, zz[0]], okleina = "wszystkie", nazwa = "drzwi szafy z wieszakami");
     }
 }
 

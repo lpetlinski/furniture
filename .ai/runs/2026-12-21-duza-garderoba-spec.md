@@ -9,3 +9,9 @@
 - Szkic: dwie ściany, widok z przodu, rzut z góry, przekrój boczny ściany B, łańcuchy wymiarów, wymiary w świetle i luzy pod skosem liczone w skrypcie.
 - .scad: dodano tylko `POKAZ_OTOCZENIE`/`POKAZ_FRONTY` i szary kolor otoczenia dla skilla render-mebla (front w -Y → `--przod=-Y`). Rendery 01–36.
 - Do decyzji użytkownika (spec, sekcja 5): luz 0 płyty górnej przy ściance kolankowej, brak tyłów HDF, przegrody nie w osi, wzajemne położenie ścian A i B.
+
+## 2026-12-21 (zamiana modułów)
+- Według rysunku użytkownika szafa z wieszakami i biurko z półkami zamienione miejscami (biurko na A przy kominie 162,5, szafa na B pod skosem 147); oba odbite lustrzanie względem skosu.
+- Szafa: pełne boki zamiast drabinki, korpus na cokole + tył HDF, 2 drzwi przez `front_zakres()`, rząd 4 przegródek 34,5 × 30 na dole, wysokość 164 (1 cm do kolana, assert w .scad).
+- Szkic przebudowany (przekroje boczne obu ścian, wymiary i szczeliny drzwi), rendery przeliczone (`--wymus-definicje`).
+- Do potwierdzenia: głębokość szafy 49, wysokość przegródek 30, otwarta nadstawka.

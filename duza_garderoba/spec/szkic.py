@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-# Szkic poglądowy dużej garderoby (skill szkic-mebla), odtworzony z modelu duza_garderoba.scad.
-# Dwie ściany: A (z kominem) i B (z biurkiem). Każda ma widok z przodu od strony pokoju, rzut z góry
-# i komplet wymiarów; ściana B ma też przekrój boczny (blat, półki nad biurkiem, szafa w tle).
+# Szkic poglądowy dużej garderoby (skill szkic-mebla), zgodny z duza_garderoba.scad.
+# Dwie ściany: A (z kominem: regał, biurko z półkami) i B (szafa z wieszakami pod skosem, szafa z półkami).
+# Każda ściana ma widok z przodu od strony pokoju, przekrój boczny, rzut z góry i komplet wymiarów.
 # Użycie: python3 spec/szkic.py <wyjście.html>     (HTML z osadzonym SVG; wymiary w cm)
 # preview.png: python3 .claude/skills/szkic-mebla/szkic_mebla.py duza_garderoba --preview
 #
 # X rośnie w prawo tak, jak widzi obserwator w pokoju (x=0 to lewa ściana). W duza_garderoba.scad
 # front jest w -Y, więc tam też +X jest po prawej obserwatora i X-y się zgadzają.
-# Wymiary w świetle i luzy pod skosem liczy skrypt z parametrów; nie wpisuj ich ręcznie.
+# Wymiary w świetle, szczeliny drzwi i luzy pod skosem liczy skrypt z parametrów; nie wpisuj ich ręcznie.
 import sys
 
 # ======================= PARAMETRY (z duza_garderoba.md / .scad) =======================
 TYTUL = "Duża garderoba"
 T = 1.8                          # płyta 18 mm
+TB = 0.3                         # HDF 3 mm
+SZCZ = 0.4                       # szczelina frontów 4 mm
 H_POK = 285                      # wysokość pomieszczenia (płaski sufit)
 KOLANO = 165                     # ścianka kolankowa
 SKOS = 147                       # poziomy zasięg skosu (od 165 do 285)
@@ -24,66 +26,71 @@ REG_GL = 49
 REG_POLKI = [40, 80, 120, 160, 200, 240]   # spody półek
 WSP_GL = 10                      # wsporniki (listwy) przy kominie: przód i tył
 KOM_X0, KOM_W, KOM_GL = 89.5, 58, 49
-MOD_X0 = KOM_X0 + KOM_W          # 147,5 – moduł z drążkiem
-MOD_W, MOD_GL = 162.5, 49
-MOD_H = 165                      # wierzch płyty górnej modułu
-DRAZEK_Z, DRAZEK_R = 155, 2      # oś drążka
-POPRZ_Z0, POPRZ_H = 150, 10      # poprzeczka drabinki przy kominie
-NAD_H = 40                       # nadstawka nad modułem
-NAD_W = 110                      # półka nadstawki (od komina)
-
-# --- ściana B (z biurkiem), skos przy lewej ---
-B_W = 312
-BIU_W, BIU_GL = 147, 55          # blat
+BIU_X0 = KOM_X0 + KOM_W          # 147,5 – biurko od komina do ścianki kolankowej
+BIU_X1 = A_W
+BIU_GL = 55                      # blat
 BIU_Z = 74                       # spód blatu
-OBRZ = 10                        # obrzeże (oskrzynienie) pod blatem
-OBRZ_P_GL = 42                   # prawe obrzeże (przy szafie)
+OBRZ = 10                        # obrzeże pod blatem
 POL_Z0 = BIU_Z + 60              # 134 – spód najniższej półki nad biurkiem
-POL_GL, POL_DZ = 30, 35          # głębokość półek, rozstaw osi płyt
-POL_PX0 = 57                     # lewa krawędź wnętrza prawego regału nad biurkiem
-POL_LX0_GORA = 10                # górna lewa półka zaczyna się 10 od ściany (skos)
-SZ_X0, SZ_W, SZ_GL = 147, 165, 42
+POL_GL, POL_DZ = 30, 35          # głębokość półek, rozstaw płyt
+POL_REG_SW = 88.2                # regał nad biurkiem przy kominie: światło
+POL_G_DO_KOLANA = 10             # górna niska półka kończy się 10 od ścianki kolankowej
+
+# --- ściana B (szafy), skos przy lewej ---
+B_W = 312
+SW_W, SW_D = 147, 49             # szafa z wieszakami: szerokość, głębokość z tyłem i drzwiami
+SW_COKOL, SW_COKOL_COFN = 10, 5
+SW_H = KOLANO - 1                # 164: 1 cm do ścianki kolankowej
+SW_POLKA_SW = 30                 # światło 4 przegródek na dole
+SW_DRAZEK_Z = 155
+SW_NAD_H = 40                    # nadstawka: światło
+SW_NAD_X0 = 52.5                 # półka nadstawki od x = 52,5 (skos)
+SZ_X0, SZ_W, SZ_GL = 147, 165, 42   # szafa z półkami
 NOZKI = 10                       # cokół (dno szafy na 10)
 SZ_PRZ = 40                      # światło przedziałów szafy
-SZ_N_DOL = 4                     # przedziały części dolnej
-SZ_GORA_H = 100                  # boki nadstawki szafy
+SZ_N_DOL = 4
+SZ_GORA_H = 100
 
 # ======================= OBLICZENIA =======================
 def sufit_A(x): return H_POK if x <= A_W - SKOS else KOLANO + (A_W - x) * (H_POK - KOLANO) / SKOS
 def sufit_B(x): return H_POK if x >= SKOS else KOLANO + x * (H_POK - KOLANO) / SKOS
 
-REG_PW = REG_W - T                                   # szerokość półek regału
+REG_PW = REG_W - T
 WSP_H = max(REG_POLKI) + 10
-MOD_PRZ = MOD_X0 + MOD_W / 2                         # lewa krawędź przegrody modułu (jak w .scad)
-MOD_X1 = MOD_X0 + MOD_W
-MOD_SW_L = MOD_PRZ - (MOD_X0 + T)                    # światła komór modułu
-MOD_SW_P = (MOD_X1 - T) - (MOD_PRZ + T)
-NAD_Z = MOD_H + NAD_H                                # spód półki nadstawki
-NAD_X1 = MOD_X0 + NAD_W
-
 POL_Z = [POL_Z0 + i * POL_DZ for i in range(3)]      # spody płyt regału nad biurkiem
 POL_TOP = POL_Z[-1] + T
-POL_SW = POL_DZ - T                                  # światło półek
-POL_LP = POL_PX0 - 2 * T                             # lewa przegroda: x = 53,4
+POL_XR1 = BIU_X0 + POL_REG_SW + 2 * T                # prawa krawędź regału nad biurkiem
+POL_G_X1 = BIU_X1 - POL_G_DO_KOLANA                  # koniec górnej niskiej półki
+
+SW_D_KORP = SW_D - TB - T                            # korpus bez tyłu i drzwi
+SW_PRZEG = (SW_W - T) / 2                            # przegroda w osi (lewa krawędź)
+SW_KOM = SW_PRZEG - T                                # światło komory
+SW_WG = SW_H - T                                     # spód wieńca górnego
+SW_ZP = SW_COKOL + T + SW_POLKA_SW                   # spód półki nad przegródkami
+SW_PRZEGR = [T + (SW_KOM - T) / 2, SW_PRZEG + T + (SW_KOM - T) / 2]   # przegródki dolne
+SW_PRZEGR_SW = (SW_KOM - T) / 2                      # światło przegródki
+SW_NAD_Z = SW_H + SW_NAD_H                           # spód półki nadstawki
+def front_zakres(a, b, sa, sb):
+    o = lambda s: SZCZ / 2 if s == "front" else 0 if s == "wolna" else SZCZ
+    return a + o(sa), b - o(sb)
+SW_DRZWI = [front_zakres(0, SW_W / 2, "sciana", "front"), front_zakres(SW_W / 2, SW_W, "front", "korpus")]
+
 SZ_X1 = SZ_X0 + SZ_W
 SZ_DZ = SZ_PRZ + T
-SZ_Z = [NOZKI + i * SZ_DZ for i in range(SZ_N_DOL + 1)]   # spody płyt części dolnej
-SZ_DOL_TOP = SZ_Z[-1] + T                            # 179
-SZ_ZG = [SZ_DOL_TOP + SZ_PRZ, SZ_DOL_TOP + SZ_PRZ + SZ_DZ]  # półki nadstawki
-SZ_TOP = SZ_DOL_TOP + SZ_GORA_H                      # 279
-SZ_PRZEG = SZ_X0 + SZ_W / 2                          # lewa krawędź przegrody szafy
-SZ_SW_L = SZ_PRZEG - (SZ_X0 + T)
-SZ_SW_P = (SZ_X1 - T) - (SZ_PRZEG + T)
+SZ_Z = [NOZKI + i * SZ_DZ for i in range(SZ_N_DOL + 1)]
+SZ_DOL_TOP = SZ_Z[-1] + T
+SZ_ZG = [SZ_DOL_TOP + SZ_PRZ, SZ_DOL_TOP + SZ_PRZ + SZ_DZ]
+SZ_TOP = SZ_DOL_TOP + SZ_GORA_H
+SZ_PRZEG = SZ_X0 + SZ_W / 2
 
-# luzy pod skosem (sprawdzane na najdalszej od wysokiego końca krawędzi elementu)
+def cm_(v): return f"{round(v, 2):g}".replace(".", ",")
 LUZY = [
-    ("A: płyta górna modułu przy ściance kolankowej", sufit_A(MOD_X1) - MOD_H),
-    ("A: koniec półki nadstawki (x = %s)" % f"{NAD_X1:g}".replace(".", ","), sufit_A(NAD_X1) - (NAD_Z + T)),
-    ("A: przegroda nadstawki", sufit_A(MOD_PRZ + T) - NAD_Z),
-    ("B: lewa dolna półka nad biurkiem (x = 0)", sufit_B(0) - (POL_Z[0] + T)),
-    ("B: lewa górna półka (x = 10)", sufit_B(POL_LX0_GORA) - (POL_Z[1] + T)),
-    ("B: prawy regał nad biurkiem (x = 55,2)", sufit_B(POL_LP + T) - POL_TOP),
-    ("B: szafa do sufitu", H_POK - SZ_TOP),
+    ("A: regał nad biurkiem przy kominie (x = %s)" % cm_(POL_XR1), sufit_A(POL_XR1) - POL_TOP),
+    ("A: koniec górnej niskiej półki (x = %s)" % cm_(POL_G_X1), sufit_A(POL_G_X1) - (POL_Z[1] + T)),
+    ("A: niska półka dolna przy ściance kolankowej", sufit_A(BIU_X1) - (POL_Z[0] + T)),
+    ("B: szafa z wieszakami przy ściance kolankowej (x = 0)", sufit_B(0) - SW_H),
+    ("B: koniec półki nadstawki (x = %s)" % cm_(SW_NAD_X0), sufit_B(SW_NAD_X0) - (SW_NAD_Z + T)),
+    ("B: szafa z półkami do sufitu", H_POK - SZ_TOP),
 ]
 
 # ======================= RYSOWANIE =======================
@@ -165,12 +172,16 @@ def poziom(w, x_od, x, v, etykieta, kolor=WYM3):
     tekst_px(w.X(x) + 3, w.Y(v) + 3.5, etykieta, 9, kolor)
 
 def tytul_widoku(w, x, v, t): text(w, x, v, t, 12, "#000", "start", bold=True)
+def drzwi(w, x0, z0, x1, z1, zawias):
+    """Drzwi półprzezroczyste (widać wnętrze i jego wymiary); uchwyt po stronie przeciwnej do zawiasu."""
+    rect(w, x0, z0, x1, z1, "#7fb0e0", "#245", 1.4, op=0.18)
+    hx = x1 - 4 if zawias == "L" else x0 + 4
+    line(w, hx, 95, hx, 115, "#222", 3)
 
 # ------------------------------------------------------------------ ŚCIANA A
 OXA = 150; OYA = 110
-FA = Widok(OXA, OYA, H_POK + 15)                        # widok z przodu
+FA = Widok(OXA, OYA, H_POK + 15)
 tytul_widoku(FA, -10, H_POK + 22, "Ściana A (z kominem): widok z przodu od strony pokoju")
-# otoczenie
 x_sk = A_W - SKOS
 poly(FA, [(0, 0), (A_W, 0), (A_W, KOLANO), (x_sk, H_POK), (0, H_POK)], "#f5f5f5", "#aaa", "6,4")
 otoczenie(FA, -6, 0, 0, H_POK)
@@ -184,114 +195,133 @@ for i, t in enumerate(["komin", f"{cm(KOM_W)} × {cm(KOM_GL)}", "(wystaje", "ze 
 # 1. regał przy kominie
 for z in REG_POLKI: plyta(FA, 0, z, REG_PW, z + T)
 plyta(FA, REG_PW, 0, REG_W, WSP_H)
-zs = [0] + REG_POLKI + [WSP_H]
-for a, b in zip([0] + [z + T for z in REG_POLKI], REG_POLKI + [None]):
-    if b is not None: text(FA, REG_PW / 2, (a + b) / 2, f"{cm(b - a)} w świetle", 9, dy=3)
+for a, b in zip([0] + [z + T for z in REG_POLKI], REG_POLKI):
+    text(FA, REG_PW / 2, (a + b) / 2, f"{cm(b - a)} w świetle", 9, dy=3)
 text(FA, REG_PW / 2, REG_POLKI[-1] + T + 14, f"{cm(H_POK - REG_POLKI[-1] - T)} do sufitu", 9, "#666", dy=3)
 text(FA, REG_PW / 2, H_POK - 8, "1. regał otwarty", 10, bold=True)
 text(FA, REG_PW / 2, H_POK - 15, "(półki na lewej ścianie", 8, "#555")
 text(FA, REG_PW / 2, H_POK - 20, f"i listwach {cm(T)} × {cm(WSP_GL)} przy kominie)", 8, "#555")
-# 2. moduł z drążkiem
-plyta(FA, MOD_X0, MOD_H - T, MOD_X1, MOD_H)                     # płyta górna
-plyta(FA, MOD_X1 - T, 0, MOD_X1, MOD_H - T)                     # bok przy ściance kolankowej
-plyta(FA, MOD_PRZ, 0, MOD_PRZ + T, MOD_H - T)                   # przegroda
-plyta(FA, MOD_X0, 0, MOD_X0 + T, MOD_H - T)                     # listwa drabinki przy kominie
-ukryta(FA, MOD_X0, POPRZ_Z0, MOD_X0 + T, POPRZ_Z0 + POPRZ_H)
-rect(FA, MOD_X0 + T, DRAZEK_Z - DRAZEK_R, MOD_X1 - T, DRAZEK_Z + DRAZEK_R, "#999", "#444")   # drążek
-plyta(FA, MOD_X0, NAD_Z, NAD_X1, NAD_Z + T)                     # półka nadstawki
-plyta(FA, MOD_PRZ, MOD_H, MOD_PRZ + T, NAD_Z)                   # przegroda nadstawki
-plyta(FA, MOD_X0, MOD_H, MOD_X0 + T, NAD_Z)                     # listwa nadstawki
-for x0, x1, xn in [(MOD_X0 + T, MOD_PRZ, MOD_PRZ), (MOD_PRZ + T, MOD_X1 - T, NAD_X1)]:
-    xc = (x0 + x1) / 2
-    text(FA, xc, 95, "wieszaki", 10, "#555")
-    text(FA, xc, 85, f"{cm(MOD_H - T)} w świetle", 9)
-    text(FA, xc, 77, f"drążek ø{cm(2 * DRAZEK_R)}, oś {cm(DRAZEK_Z)}", 8, "#555")
-    text(FA, (x0 + xn) / 2, (MOD_H + NAD_Z) / 2, f"{cm(NAD_H)} w świetle", 9, dy=3)
-text(FA, (MOD_X0 + MOD_X1) / 2, 118, "2. moduł z drążkiem", 10, bold=True)
-text(FA, MOD_X0 + 3, POPRZ_Z0 - 5, "poprzeczka drabinki (za listwą)", 8, "#8a6a3a", "start")
-
-# wymiary poziome pod widokiem
-lancuch_h(FA, [0, REG_PW, REG_W, KOM_X0 + KOM_W, MOD_X1], 0, 22, opisy={2: f"komin {cm(KOM_W)}", 3: f"moduł {cm(MOD_W)}"})
-lancuch_h(FA, [MOD_X0, MOD_X0 + T, MOD_PRZ, MOD_PRZ + T, MOD_X1 - T, MOD_X1], 0, 44, WYM2)
-text(FA, MOD_X0 - 2, 0, "w świetle:", 9, WYM2, "end", dy=44 - 3)
+text(FA, 1, REG_POLKI[-1] + T + 4, "półki regału: spody na " + ", ".join(cm(z) for z in REG_POLKI), 8, WYM, "start")
+# 2. biurko
+plyta(FA, BIU_X0, BIU_Z, BIU_X1, BIU_Z + T)
+plyta(FA, BIU_X0, BIU_Z - OBRZ, BIU_X0 + T, BIU_Z); plyta(FA, BIU_X1 - T, BIU_Z - OBRZ, BIU_X1, BIU_Z)
+ukryta(FA, BIU_X0 + T, BIU_Z - OBRZ, BIU_X1 - T, BIU_Z)
+text(FA, (BIU_X0 + BIU_X1) / 2, BIU_Z - 6, f"obrzeże {cm(OBRZ)} przy ścianie (z tyłu)", 8, "#8a6a3a")
+text(FA, (BIU_X0 + BIU_X1) / 2, 40, "2. biurko (blat na obrzeżach,", 10, bold=True)
+text(FA, (BIU_X0 + BIU_X1) / 2, 33, "przykręcony do komina i ścianki kolankowej)", 9, "#555")
+text(FA, (BIU_X0 + BIU_X1) / 2, (BIU_Z + T + POL_Z0) / 2, f"{cm(POL_Z0 - BIU_Z - T)} nad blatem", 9, dy=3)
+# 3. półki nad biurkiem
+for z in POL_Z: plyta(FA, BIU_X0 + T, z, POL_XR1 - T, z + T)
+plyta(FA, BIU_X0, POL_Z0, BIU_X0 + T, POL_TOP); plyta(FA, POL_XR1 - T, POL_Z0, POL_XR1, POL_TOP)
+plyta(FA, POL_XR1, POL_Z0, POL_XR1 + T, POL_Z[1] + T)
+plyta(FA, POL_XR1 + T, POL_Z[0], BIU_X1, POL_Z[0] + T)
+plyta(FA, POL_XR1 + T, POL_Z[1], POL_G_X1, POL_Z[1] + T)
+for i in range(2):
+    a, b = POL_Z[i] + T, POL_Z[i + 1]
+    text(FA, (BIU_X0 + POL_XR1) / 2, (a + b) / 2, f"{cm(b - a)} w świetle", 9, dy=3)
+text(FA, (POL_XR1 + BIU_X1) / 2 - 8, (POL_Z[0] + T + POL_Z[1]) / 2, cm(POL_Z[1] - POL_Z[0] - T), 9, dy=3)
+text(FA, (BIU_X0 + POL_XR1) / 2, POL_TOP + 13, "3. półki nad biurkiem (gł. 30)", 10, bold=True)
+# wymiary poziome
+lancuch_h(FA, [0, REG_PW, REG_W, BIU_X0, BIU_X1], 0, 22, opisy={2: f"komin {cm(KOM_W)}", 3: f"biurko {cm(BIU_X1 - BIU_X0)}"})
 text(FA, REG_W, 0, f"listwa {cm(T)}", 8, WYM, dy=22 + 12)
+lancuch_h(FA, [BIU_X0, BIU_X0 + T, BIU_X1 - T, BIU_X1], BIU_Z - OBRZ, 16, WYM2)
 wym_h(FA, 0, A_W, 0, f"ściana A {cm(A_W)}", 66, "#000")
-# wymiary poziome nad widokiem
-wym_h(FA, MOD_X0, NAD_X1, NAD_Z + T, f"półka nadstawki {cm(NAD_W)}", -10, WYM2)
+lancuch_h(FA, [BIU_X0, BIU_X0 + T, POL_XR1 - T, POL_XR1, POL_XR1 + T, BIU_X1], POL_Z0, 18, WYM2, 14)
+lancuch_h(FA, [POL_XR1 + T, POL_G_X1, BIU_X1], POL_Z[1] + T, -8, WYM2, 14)
+wym_h(FA, BIU_X0, POL_XR1, POL_TOP, f"regał {cm(POL_XR1 - BIU_X0)}", -18, WYM)
 wym_h(FA, x_sk, A_W, H_POK, f"zasięg skosu {cm(SKOS)}", -26, "#666")
 wym_h(FA, 0, x_sk, H_POK, f"płaski sufit {cm(x_sk)}", -26, "#666")
-# łańcuch pionowy regału (z lewej) i listwy
+# wymiary pionowe
 lancuch_v(FA, 0, [0] + sum([[z, z + T] for z in REG_POLKI], []) + [H_POK], -30)
 wym_v(FA, 0, 0, WSP_H, f"listwy przy kominie {cm(WSP_H)}", -55, WYM2)
 wym_v(FA, 0, 0, H_POK, f"wysokość pomieszczenia {cm(H_POK)}", -80, "#000")
-# łańcuch pionowy modułu (z prawej)
-lancuch_v(FA, A_W, [0, DRAZEK_Z, MOD_H - T, MOD_H], 30, opisy={1: f"{cm(MOD_H - T - DRAZEK_Z)}"})
+lancuch_v(FA, A_W, [0, BIU_Z - OBRZ, BIU_Z, BIU_Z + T, POL_Z[0], POL_Z[0] + T, POL_Z[1], POL_Z[1] + T, POL_Z[2], POL_TOP], 30)
 wym_v(FA, A_W, 0, KOLANO, f"ścianka kolankowa {cm(KOLANO)}", 55, "#000")
-lancuch_v(FA, NAD_X1, [MOD_H, NAD_Z, NAD_Z + T], 14, WYM2)
-wym_v(FA, A_W, POPRZ_Z0, POPRZ_Z0 + POPRZ_H, "", 30)
-poziom(FA, MOD_X1 - T, A_W + 62, DRAZEK_Z, f"{cm(DRAZEK_Z)} oś drążka")
-poziom(FA, MOD_X1 - T, A_W + 62, MOD_H - T, f"{cm(MOD_H - T)}–{cm(MOD_H)} płyta górna")
-poziom(FA, NAD_X1, A_W + 62, NAD_Z, f"{cm(NAD_Z)}–{cm(NAD_Z + T)} półka nadstawki")
-poziom(FA, MOD_X0, A_W + 62, POPRZ_Z0, f"{cm(POPRZ_Z0)}–{cm(POPRZ_Z0 + POPRZ_H)} poprzeczka")
-poziom(FA, x_sk, A_W + 62, H_POK, f"{cm(H_POK)} sufit")
-for z in REG_POLKI:
-    poziom(FA, REG_PW, REG_W + 4, z + T, "", "#c88")
-text(FA, 1, REG_POLKI[-1] + T + 4, "półki regału: spody na " + ", ".join(cm(z) for z in REG_POLKI), 8, WYM, "start")
+for z, l in [(BIU_Z + T, "blat"), (BIU_Z - OBRZ, "obrzeże"), (POL_Z[0], "półka"), (POL_Z[1], "półka"), (POL_TOP, "góra regału")]:
+    poziom(FA, BIU_X1, A_W + 30, z, f"{cm(z)} {l}")
 
-# rzut z góry ściany A
+# przekrój boczny A (przez biurko i regał nad nim)
+XA_PRZ = 200
+PAs = Widok(FA.X(A_W) + 240, OYA, H_POK + 15, sx=1.4)
+tytul_widoku(PAs, -6, H_POK + 22, f"Ściana A: przekrój boczny (x = {XA_PRZ})")
+text(PAs, -6, H_POK + 22, "ściana tylna po lewej, pokój po prawej", 9, "#555", "start", dy=14)
+otoczenie(PAs, -5, 0, 0, sufit_A(XA_PRZ))
+line(PAs, -5, sufit_A(XA_PRZ), 70, sufit_A(XA_PRZ), OTOCZ_S, 1, KRESKA)
+text(PAs, 66, sufit_A(XA_PRZ), f"skos na x = {XA_PRZ}: {cm(round(sufit_A(XA_PRZ), 1))}", 8, "#666", "end", dy=-4)
+rect(PAs, 0, 0, KOM_GL, H_POK, "none", "#999", 1, "8,3")
+text(PAs, KOM_GL - 1, 30, "lico komina (w tle)", 8, "#888", "end")
+plyta(PAs, 0, BIU_Z, BIU_GL, BIU_Z + T)
+plyta(PAs, 0, BIU_Z - OBRZ, T, BIU_Z)
+ukryta(PAs, T, BIU_Z - OBRZ, BIU_GL, BIU_Z)
+for z in POL_Z: plyta(PAs, 0, z, POL_GL, z + T)
+ukryta(PAs, 0, POL_Z0, POL_GL, POL_TOP)
+lancuch_h(PAs, [0, POL_GL], POL_TOP, -10)
+lancuch_h(PAs, [0, T, KOM_GL, BIU_GL], 0, 22, min_px=14)
+text(PAs, BIU_GL / 2, BIU_Z + T, f"blat {cm(BIU_GL)}", 9, dy=-4)
+text(PAs, T + 1, BIU_Z - OBRZ - 6, f"obrzeże tylne {cm(T)} × {cm(OBRZ)}", 8, "#8a6a3a", "start")
+text(PAs, KOM_GL, 0, "blat wystaje 6 przed komin", 8, "#555", "middle", dy=38)
+lancuch_v(PAs, BIU_GL, [0, BIU_Z - OBRZ, BIU_Z, BIU_Z + T, POL_Z0], 22)
+lancuch_v(PAs, POL_GL, [POL_Z0, POL_Z0 + T, POL_Z[1], POL_Z[1] + T, POL_Z[2], POL_TOP], 60)
+
+# rzut z góry A
 PA = Widok(OXA, OYA + (H_POK + 15) * S + 130, 0, plan=True)
 tytul_widoku(PA, -10, -16, "Ściana A: rzut z góry (pokój na dole)")
-otoczenie(PA, -6, -6, 0, REG_GL + 20); otoczenie(PA, A_W, -6, A_W + 6, REG_GL + 20)
-otoczenie(PA, 0, -6, KOM_X0, 0); otoczenie(PA, MOD_X0, -6, A_W, 0)
+otoczenie(PA, -6, -6, 0, BIU_GL + 15); otoczenie(PA, A_W, -6, A_W + 6, BIU_GL + 15)
+otoczenie(PA, 0, -6, KOM_X0, 0); otoczenie(PA, BIU_X0, -6, A_W, 0)
 otoczenie(PA, KOM_X0, -6, KOM_X0 + KOM_W, KOM_GL, f"komin {cm(KOM_W)} × {cm(KOM_GL)}")
 plyta(PA, 0, 0, REG_PW, REG_GL, 0.8)
 plyta(PA, REG_PW, 0, REG_W, WSP_GL); plyta(PA, REG_PW, REG_GL - WSP_GL, REG_W, REG_GL)
 text(PA, REG_PW / 2, REG_GL / 2, f"półki {cm(REG_PW)} × {cm(REG_GL)}", 9, dy=3)
-plyta(PA, MOD_X0, 0, MOD_X1, MOD_GL, 0.8)
-ukryta(PA, MOD_PRZ, 0, MOD_PRZ + T, MOD_GL); ukryta(PA, MOD_X0, POPRZ_H, MOD_X0 + T, MOD_GL - POPRZ_H)
-line(PA, MOD_X0 + T, MOD_GL / 2, MOD_X1 - T, MOD_GL / 2, "#555", 2, "6,3")
-text(PA, (MOD_X0 + MOD_PRZ) / 2, MOD_GL / 2 - 4, f"płyta górna {cm(MOD_W)} × {cm(MOD_GL)}", 9)
-text(PA, (MOD_PRZ + MOD_X1) / 2, MOD_GL / 2 - 4, f"drążek w osi ({cm(MOD_GL / 2)} od ściany)", 9)
-rect(PA, MOD_X0, 0, NAD_X1, MOD_GL, "none", WYM2, 1, "8,3")
-text(PA, (MOD_X0 + NAD_X1) / 2, MOD_GL - 4, f"półka nadstawki {cm(NAD_W)} × {cm(MOD_GL)} (wyżej)", 8, WYM2)
+plyta(PA, BIU_X0, 0, BIU_X1, BIU_GL, 0.8)
+ukryta(PA, BIU_X0, 0, BIU_X0 + T, KOM_GL); ukryta(PA, BIU_X1 - T, 0, BIU_X1, BIU_GL); ukryta(PA, BIU_X0 + T, 0, BIU_X1 - T, T)
+rect(PA, BIU_X0, 0, BIU_X1, POL_GL, "none", WYM2, 1, "8,3")
+text(PA, (BIU_X0 + BIU_X1) / 2, POL_GL - 4, "półki nad biurkiem, gł. 30 (wyżej)", 8, WYM2)
+text(PA, (BIU_X0 + BIU_X1) / 2, BIU_GL - 6, f"blat {cm(BIU_X1 - BIU_X0)} × {cm(BIU_GL)}", 9)
+text(PA, BIU_X0 + 3, KOM_GL - 3, f"obrzeże przy kominie gł. {cm(KOM_GL)}", 8, "#8a6a3a", "start")
 lancuch_v(PA, 0, [0, REG_GL], -18)
 lancuch_v(PA, REG_W, [0, WSP_GL, REG_GL - WSP_GL, REG_GL], 0, WYM2, 14)
-lancuch_v(PA, A_W, [0, MOD_GL], 18)
-lancuch_v(PA, MOD_X0, [0, POPRZ_H, MOD_GL - POPRZ_H, MOD_GL], 0, WYM2, 14)
+lancuch_v(PA, A_W, [0, POL_GL, BIU_GL], 18)
 text(PA, REG_W + 1, WSP_GL + 7, "listwy", 8, WYM2, "start")
-text(PA, MOD_X0 + 2, POPRZ_H + 7, "drabinka", 8, WYM2, "start")
-lancuch_h(PA, [0, REG_PW, REG_W, KOM_X0 + KOM_W, MOD_PRZ, MOD_PRZ + T, MOD_X1], REG_GL + 20, 18)
+lancuch_h(PA, [0, REG_PW, REG_W, BIU_X0, BIU_X1], BIU_GL + 15, 18)
 
 # ------------------------------------------------------------------ ŚCIANA B
-OYB = PA.Y(REG_GL + 20) + 170
+OYB = PA.Y(BIU_GL + 15) + 170
 FB = Widok(OXA, OYB, H_POK + 15)
-tytul_widoku(FB, -10, H_POK + 22, "Ściana B (z biurkiem): widok z przodu od strony pokoju")
+tytul_widoku(FB, -10, H_POK + 22, "Ściana B (szafy): widok z przodu od strony pokoju")
 poly(FB, [(0, 0), (B_W, 0), (B_W, H_POK), (SKOS, H_POK), (0, KOLANO)], "#f5f5f5", "#aaa", "6,4")
 otoczenie(FB, -6, 0, 0, KOLANO)
 otoczenie(FB, B_W, 0, B_W + 6, H_POK)
 poly(FB, [(-6, KOLANO), (0, KOLANO), (SKOS, H_POK), (B_W + 6, H_POK), (B_W + 6, H_POK + 8),
           (SKOS, H_POK + 8), (-6, KOLANO + 6)], OTOCZ)
-text(FB, SKOS / 2 - 22, (H_POK + KOLANO) / 2 + 12, "skos sufitu", 9, "#666")
-# 3. biurko
-plyta(FB, 0, BIU_Z, BIU_W, BIU_Z + T)
-plyta(FB, 0, BIU_Z - OBRZ, T, BIU_Z); plyta(FB, BIU_W - T, BIU_Z - OBRZ, BIU_W, BIU_Z)
-ukryta(FB, T, BIU_Z - OBRZ, BIU_W - T, BIU_Z)
-text(FB, BIU_W / 2, BIU_Z - 6, f"obrzeże {cm(OBRZ)} przy ścianie (z tyłu)", 8, "#8a6a3a")
-text(FB, BIU_W / 2, 40, "3. biurko (blat na obrzeżach,", 10, bold=True)
-text(FB, BIU_W / 2, 33, "przykręcony do ścian i boku szafy)", 9, "#555")
-text(FB, BIU_W / 2, (BIU_Z + T + POL_Z0) / 2, f"{cm(POL_Z0 - BIU_Z - T)} nad blatem", 9, dy=3)
-# 4. półki nad biurkiem
-for z in POL_Z: plyta(FB, POL_PX0, z, BIU_W - T, z + T)
-plyta(FB, POL_PX0 - T, POL_Z0, POL_PX0, POL_TOP); plyta(FB, BIU_W - T, POL_Z0, BIU_W, POL_TOP)
-plyta(FB, POL_LP, POL_Z0, POL_LP + T, POL_Z[1] + T)
-plyta(FB, 0, POL_Z[0], POL_LP, POL_Z[0] + T)
-plyta(FB, POL_LX0_GORA, POL_Z[1], POL_LP, POL_Z[1] + T)
-for i in range(2):
-    a, b = POL_Z[i] + T, POL_Z[i + 1]
-    text(FB, (POL_PX0 + BIU_W - T) / 2, (a + b) / 2, f"{cm(b - a)} w świetle", 9, dy=3)
-text(FB, POL_LP / 2 + 5, (POL_Z[0] + T + POL_Z[1]) / 2, f"{cm(POL_Z[1] - POL_Z[0] - T)}", 9, dy=3)
-text(FB, (POL_PX0 + BIU_W) / 2, POL_TOP + 13, "4. półki nad biurkiem (gł. 30)", 10, bold=True)
-# 5. szafa
+text(FB, SKOS / 2 - 30, (H_POK + KOLANO) / 2 + 12, "skos sufitu", 9, "#666")
+# 4. szafa z wieszakami
+rect(FB, 0, 0, SW_W, SW_COKOL, "#d8c19a", "#333")                       # cokół (cofnięty)
+plyta(FB, 0, SW_COKOL, SW_W, SW_COKOL + T); plyta(FB, 0, SW_WG, SW_W, SW_H)
+plyta(FB, 0, SW_COKOL + T, T, SW_WG); plyta(FB, SW_W - T, SW_COKOL + T, SW_W, SW_WG)
+plyta(FB, SW_PRZEG, SW_COKOL + T, SW_PRZEG + T, SW_WG)
+for xk in (T, SW_PRZEG + T):
+    plyta(FB, xk, SW_ZP, xk + SW_KOM, SW_ZP + T)
+    rect(FB, xk, SW_DRAZEK_Z - 1.25, xk + SW_KOM, SW_DRAZEK_Z + 1.25, "#999", "#444")
+    xc = xk + SW_KOM / 2
+    text(FB, xc, 135, "wieszaki", 10, "#555")
+    text(FB, xc, 127, f"{cm(SW_WG - SW_ZP - T)} w świetle", 9)
+    text(FB, xc, 120, f"drążek ø2,5, oś {cm(SW_DRAZEK_Z)}", 8, "#555")
+for xp in SW_PRZEGR: plyta(FB, xp, SW_COKOL + T, xp + T, SW_ZP)
+for x0 in (T, SW_PRZEGR[0] + T, SW_PRZEG + T, SW_PRZEGR[1] + T):
+    text(FB, x0 + SW_PRZEGR_SW / 2, SW_COKOL + T + SW_POLKA_SW / 2 + 3, f"{cm(SW_PRZEGR_SW)} × {cm(SW_POLKA_SW)}", 8, dy=3)
+text(FB, SW_W / 2, SW_COKOL / 2, f"cokół cofnięty {cm(SW_COKOL_COFN)}", 8, "#555", dy=3)
+# nadstawka
+plyta(FB, SW_W - T, SW_H, SW_W, SW_NAD_Z + T)
+plyta(FB, SW_PRZEG, SW_H, SW_PRZEG + T, SW_NAD_Z)
+plyta(FB, SW_NAD_X0, SW_NAD_Z, SW_W - T, SW_NAD_Z + T)
+text(FB, (SW_PRZEG + T + SW_W - T) / 2, (SW_H + SW_NAD_Z) / 2, f"{cm(SW_NAD_H)} w świetle", 9, dy=3)
+text(FB, (SW_NAD_X0 + SW_PRZEG) / 2 + 4, SW_H + 6, f"{cm(SW_NAD_H)}", 9)
+text(FB, (SW_PRZEG + T + SW_W - T) / 2, SW_H + 8, "nadstawka (otwarta)", 8, "#555")
+# drzwi
+for (a, b), zaw in zip(SW_DRZWI, "LP"): drzwi(FB, a, SW_COKOL, b, SW_H, zaw)
+text(FB, SW_W / 2, 75, "4. szafa z wieszakami, gł. 49", 10, bold=True)
+text(FB, SW_W / 2, 68, "korpus + tył HDF + 2 drzwi (półprzezroczyste na szkicu)", 8, "#555")
+# 5. szafa z półkami
 plyta(FB, SZ_X0, 0, SZ_X0 + T, SZ_DOL_TOP); plyta(FB, SZ_X1 - T, 0, SZ_X1, SZ_DOL_TOP)
 for z in SZ_Z: plyta(FB, SZ_X0 + T, z, SZ_X1 - T, z + T)
 plyta(FB, SZ_PRZEG, 0, SZ_PRZEG + T, NOZKI)
@@ -308,96 +338,101 @@ for x0, x1 in [(SZ_X0 + T, SZ_PRZEG), (SZ_PRZEG + T, SZ_X1 - T)]:
     text(FB, (x0 + x1) / 2, NOZKI / 2, "cokół", 8, "#555", dy=3)
 text(FB, (SZ_X0 + SZ_X1) / 2, SZ_TOP - 7, "5. szafa z półkami, gł. 42 (bez tyłu, otwarta)", 10, bold=True)
 # wymiary poziome
-lancuch_h(FB, [0, BIU_W, SZ_X1], 0, 22, opisy={0: f"biurko {cm(BIU_W)}", 1: f"szafa {cm(SZ_W)}"})
+lancuch_h(FB, [0, SW_W, SZ_X1], 0, 22, opisy={0: f"szafa z wieszakami {cm(SW_W)}", 1: f"szafa z półkami {cm(SZ_W)}"})
+lancuch_h(FB, [0, T, SW_PRZEGR[0], SW_PRZEGR[0] + T, SW_PRZEG, SW_PRZEG + T, SW_PRZEGR[1], SW_PRZEGR[1] + T, SW_W - T, SW_W], 0, 44, WYM2, 14)
 lancuch_h(FB, [SZ_X0, SZ_X0 + T, SZ_PRZEG, SZ_PRZEG + T, SZ_X1 - T, SZ_X1], 0, 44, WYM2)
-lancuch_h(FB, [0, T, BIU_W - T, BIU_W], BIU_Z - OBRZ, 16, WYM2)
+lancuch_h(FB, [0, T, SW_PRZEG, SW_PRZEG + T, SW_W - T, SW_W], SW_ZP + T, 14, WYM2, 14)
 wym_h(FB, 0, B_W, 0, f"ściana B {cm(B_W)}", 66, "#000")
-lancuch_h(FB, [0, POL_LP, POL_LP + T, POL_PX0, BIU_W - T, BIU_W], POL_Z0, 18, WYM2, 14)
-lancuch_h(FB, [POL_LX0_GORA, POL_LP], POL_Z[1] + T, -8, WYM2)
-wym_h(FB, 0, POL_LX0_GORA, POL_Z[1] + T, "", -8, WYM2)
-text(FB, POL_LX0_GORA / 2, POL_Z[1] + T, cm(POL_LX0_GORA), 9, WYM2, dy=-12)
-wym_h(FB, POL_PX0 - T, BIU_W, POL_TOP, f"regał {cm(BIU_W - POL_PX0 + T)}", -18, WYM)
+# drzwi: szerokości i szczeliny (nad szafą, pod nadstawką)
+d = SW_DRZWI
+lancuch_h(FB, [0, d[0][0], d[0][1], d[1][0], d[1][1], SW_W], 0, 90, "#245", 14,
+          opisy={1: f"drzwi {cm(d[0][1] - d[0][0])}", 3: f"drzwi {cm(d[1][1] - d[1][0])}"})
+text(FB, SW_W / 2, 0, f"szczeliny drzwi {cm(SZCZ * 10)} mm: przy ścianie, między drzwiami, przy szafie z półkami", 8, "#245", dy=104)
+wym_h(FB, SW_NAD_X0, SW_W - T, SW_NAD_Z + T, f"półka nadstawki {cm(SW_W - T - SW_NAD_X0)}", -10, WYM2)
+wym_h(FB, 0, SW_NAD_X0, SW_NAD_Z + T, cm(SW_NAD_X0), -10, "#666")
 wym_h(FB, 0, SKOS, H_POK, f"zasięg skosu {cm(SKOS)}", -26, "#666")
 wym_h(FB, SKOS, B_W, H_POK, f"płaski sufit {cm(B_W - SKOS)}", -26, "#666")
-# łańcuchy pionowe: biurko i półki (z lewej), szafa (z prawej)
-lancuch_v(FB, 0, [0, BIU_Z - OBRZ, BIU_Z, BIU_Z + T, POL_Z[0], POL_Z[0] + T, POL_Z[1], POL_Z[1] + T, POL_Z[2], POL_TOP], -30)
-wym_v(FB, 0, 0, KOLANO, f"ścianka kolankowa {cm(KOLANO)}", -55, "#000")
-wym_v(FB, 0, 0, H_POK, f"wysokość pomieszczenia {cm(H_POK)}", -80, "#000")
+# wymiary pionowe: szafa z wieszakami (z lewej), szafa z półkami (z prawej)
+lancuch_v(FB, 0, [0, SW_COKOL, SW_COKOL + T, SW_ZP, SW_ZP + T, SW_DRAZEK_Z, SW_WG, SW_H, SW_NAD_Z, SW_NAD_Z + T], -30,
+          opisy={5: cm(SW_WG - SW_DRAZEK_Z)})
+wym_v(FB, 0, SW_COKOL, SW_H, f"drzwi {cm(SW_H - SW_COKOL)}", -55, "#245")
+wym_v(FB, 0, 0, KOLANO, f"ścianka kolankowa {cm(KOLANO)}", -80, "#000")
+wym_v(FB, 0, 0, H_POK, f"wysokość pomieszczenia {cm(H_POK)}", -105, "#000")
 lancuch_v(FB, B_W, [0] + sum([[z, z + T] for z in SZ_Z], []) + sum([[z, z + T] for z in SZ_ZG], []) + [SZ_TOP, H_POK], 30)
 wym_v(FB, B_W, 0, SZ_DOL_TOP, f"boki dolne {cm(SZ_DOL_TOP)}", 55, WYM2)
 wym_v(FB, B_W, SZ_DOL_TOP, SZ_TOP, f"boki górne {cm(SZ_GORA_H)}", 55, WYM2)
 wym_v(FB, B_W, 0, SZ_TOP, f"szafa {cm(SZ_TOP)}", 80, "#000")
-for z, l in [(BIU_Z - OBRZ, "spód obrzeża"), (BIU_Z + T, "blat (wierzch)")] + \
-            [(z, f"półka nad biurkiem (spód)") for z in POL_Z] + [(POL_TOP, "góra regału nad biurkiem")]:
-    poziom(FB, 0, -2, z, "")
 for z in SZ_Z + SZ_ZG:
     poziom(FB, SZ_X1, B_W + 100, z + T, "")
 tekst_px(FB.X(B_W) + 103, FB.Y(SZ_TOP) - 4, "płyty szafy, wierzch:", 9, WYM3)
-for i, z in enumerate(SZ_Z + SZ_ZG):
+for z in SZ_Z + SZ_ZG:
     tekst_px(FB.X(B_W) + 103, FB.Y(z + T) + 3.5, cm(z + T), 9, WYM3)
 
-# przekrój boczny ściany B (przez półki nad biurkiem, x ≈ 100)
-X_PRZ = 100
-PB = Widok(FB.X(B_W) + 175, OYB, H_POK + 15, sx=1.4)
-tytul_widoku(PB, -6, H_POK + 12, f"Ściana B: przekrój boczny (x = {X_PRZ})")
-text(PB, -6, H_POK + 12, "ściana tylna po lewej, pokój po prawej", 9, "#555", "start", dy=14)
-otoczenie(PB, -5, 0, 0, sufit_B(X_PRZ))
-line(PB, -5, sufit_B(X_PRZ), 70, sufit_B(X_PRZ), OTOCZ_S, 1, KRESKA)
-text(PB, 66, sufit_B(X_PRZ), f"skos na x = {X_PRZ}: {cm(round(sufit_B(X_PRZ), 1))}", 8, "#666", "end", dy=-4)
-rect(PB, 0, 0, SZ_GL, SZ_TOP, "none", WYM2, 1, "8,3")
-text(PB, SZ_GL - 1, 30, "szafa (w tle)", 8, WYM2, "end")
-plyta(PB, 0, BIU_Z, BIU_GL, BIU_Z + T)
-plyta(PB, 0, BIU_Z - OBRZ, T, BIU_Z)
-ukryta(PB, T, BIU_Z - OBRZ, BIU_GL, BIU_Z)
-for z in POL_Z: plyta(PB, 0, z, POL_GL, z + T)
-ukryta(PB, 0, POL_Z0, POL_GL, POL_TOP)
-lancuch_h(PB, [0, POL_GL], POL_TOP, -10, WYM)
-lancuch_h(PB, [0, SZ_GL], SZ_TOP, -10, WYM2)
-lancuch_h(PB, [0, T, BIU_GL], 0, 22, WYM)
-text(PB, BIU_GL / 2, BIU_Z + T, f"blat {cm(BIU_GL)}", 9, dy=-4)
-text(PB, POL_GL + 2, POL_Z0 + 10, "półki 30", 9, "#222", "start")
-text(PB, T + 1, BIU_Z - OBRZ - 6, f"obrzeże tylne {cm(T)} × {cm(OBRZ)}", 8, "#8a6a3a", "start")
-lancuch_v(PB, BIU_GL, [0, BIU_Z - OBRZ, BIU_Z, BIU_Z + T, POL_Z0], 22)
-lancuch_v(PB, POL_GL, [POL_Z0, POL_Z0 + T, POL_Z[1], POL_Z[1] + T, POL_Z[2], POL_TOP], 60)
+# przekrój boczny B (przez szafę z wieszakami)
+XB_PRZ = 100
+PBs = Widok(FB.X(B_W) + 175, OYB, H_POK + 15, sx=1.4)
+tytul_widoku(PBs, -6, H_POK + 22, f"Ściana B: przekrój boczny (x = {XB_PRZ})")
+text(PBs, -6, H_POK + 22, "ściana tylna po lewej, pokój po prawej", 9, "#555", "start", dy=14)
+otoczenie(PBs, -5, 0, 0, sufit_B(XB_PRZ))
+line(PBs, -5, sufit_B(XB_PRZ), 70, sufit_B(XB_PRZ), OTOCZ_S, 1, KRESKA)
+text(PBs, 66, sufit_B(XB_PRZ), f"skos na x = {XB_PRZ}: {cm(round(sufit_B(XB_PRZ), 1))}", 8, "#666", "end", dy=-4)
+rect(PBs, 0, 0, SZ_GL, SZ_TOP, "none", WYM2, 1, "8,3")
+text(PBs, SZ_GL - 1, 250, "szafa z półkami (w tle)", 8, WYM2, "end")
+yk0, yk1 = TB, TB + SW_D_KORP
+rect(PBs, 0, SW_COKOL + T - 1.35, TB, SW_WG + 1.35, "#6a4", "#363")                 # HDF
+plyta(PBs, yk0, 0, yk0 + T, SW_COKOL); plyta(PBs, yk1 - SW_COKOL_COFN - T, 0, yk1 - SW_COKOL_COFN, SW_COKOL)
+for z in (SW_COKOL, SW_ZP, SW_WG): plyta(PBs, yk0, z, yk1, z + T)
+rect(PBs, yk0, SW_COKOL + T, yk1, SW_WG, "#f3e6cc", "#999", op=0.5)                  # obrys boku/przegrody
+out.append(f'<circle cx="{PBs.X(yk0 + SW_D_KORP / 2):.1f}" cy="{PBs.Y(SW_DRAZEK_Z):.1f}" r="{1.25 * S * 1.4:.1f}" fill="#999" stroke="#444"/>')
+rect(PBs, yk1, SW_COKOL, SW_D, SW_H, "#7fb0e0", "#245", 1.2, op=0.6)              # drzwi
+plyta(PBs, yk0, SW_H, yk1, SW_H + T + SW_NAD_H)                                     # bok nadstawki (widok)
+rect(PBs, yk0, SW_H, yk1, SW_NAD_Z, "#f3e6cc", "#999", op=0.9)
+plyta(PBs, yk0, SW_NAD_Z, yk1, SW_NAD_Z + T)
+lancuch_h(PBs, [0, TB, yk1 - SW_COKOL_COFN, yk1, SW_D], 0, 22, min_px=14)
+text(PBs, TB, 0, "HDF 0,3", 8, "#363", "start", dy=36)
+text(PBs, yk1, 0, f"korpus {cm(SW_D_KORP)}, drzwi {cm(T)}", 8, "#222", "middle", dy=48)
+lancuch_v(PBs, SW_D, [0, SW_COKOL, SW_COKOL + T, SW_ZP, SW_ZP + T, SW_DRAZEK_Z, SW_WG, SW_H, SW_NAD_Z, SW_NAD_Z + T], 22,
+          opisy={5: cm(SW_WG - SW_DRAZEK_Z)})
+text(PBs, yk0 + SW_D_KORP / 2, SW_DRAZEK_Z, f"drążek w osi ({cm(TB + SW_D_KORP / 2)} od ściany)", 8, "#444", dy=-8)
+text(PBs, (yk0 + yk1) / 2, SW_COKOL + T + 12, "przegródki", 8, "#555")
 
-# rzut z góry ściany B
-PBp = Widok(OXA, OYB + (H_POK + 15) * S + 130, 0, plan=True)
+# rzut z góry B
+PBp = Widok(OXA, OYB + (H_POK + 15) * S + 165, 0, plan=True)
 tytul_widoku(PBp, -10, -16, "Ściana B: rzut z góry (pokój na dole)")
-otoczenie(PBp, -6, -6, 0, BIU_GL + 15); otoczenie(PBp, B_W, -6, B_W + 6, BIU_GL + 15)
+otoczenie(PBp, -6, -6, 0, SW_D + 15); otoczenie(PBp, B_W, -6, B_W + 6, SW_D + 15)
 otoczenie(PBp, 0, -6, B_W, 0)
-plyta(PBp, 0, 0, BIU_W, BIU_GL, 0.8)
-ukryta(PBp, BIU_W - T, 0, BIU_W, OBRZ_P_GL); ukryta(PBp, 0, 0, T, BIU_GL); ukryta(PBp, T, 0, BIU_W - T, T)
+rect(PBp, 0, 0, SW_W, TB, "#6a4", "#363")
+plyta(PBp, 0, TB, SW_W, TB + SW_D_KORP, 0.8)
+ukryta(PBp, SW_PRZEG, TB, SW_PRZEG + T, TB + SW_D_KORP)
+line(PBp, T, TB + SW_D_KORP / 2, SW_W - T, TB + SW_D_KORP / 2, "#555", 2, "6,3")
+for a, b in SW_DRZWI: rect(PBp, a, TB + SW_D_KORP, b, SW_D, "#7fb0e0", "#245", 1.2, op=0.6)
+text(PBp, SW_W / 2, SW_D / 2 - 6, f"szafa z wieszakami {cm(SW_W)} × {cm(SW_D)}", 9)
 plyta(PBp, SZ_X0, 0, SZ_X1, SZ_GL, 0.8)
 ukryta(PBp, SZ_PRZEG, 0, SZ_PRZEG + T, SZ_GL)
-rect(PBp, 0, 0, BIU_W, POL_GL, "none", WYM2, 1, "8,3")
-text(PBp, BIU_W / 2, POL_GL - 4, "półki nad biurkiem, gł. 30 (wyżej)", 8, WYM2)
-text(PBp, BIU_W / 2, BIU_GL - 6, f"blat {cm(BIU_W)} × {cm(BIU_GL)}", 9)
-text(PBp, (SZ_X0 + SZ_X1) / 2, SZ_GL / 2, f"szafa {cm(SZ_W)} × {cm(SZ_GL)}", 9, dy=3)
-text(PBp, BIU_W - 3, OBRZ_P_GL - 3, f"obrzeże prawe gł. {cm(OBRZ_P_GL)}", 8, "#8a6a3a", "end")
-lancuch_v(PBp, 0, [0, POL_GL, BIU_GL], -18)
+text(PBp, (SZ_X0 + SZ_X1) / 2, SZ_GL / 2, f"szafa z półkami {cm(SZ_W)} × {cm(SZ_GL)}", 9, dy=3)
+lancuch_v(PBp, 0, [0, TB, TB + SW_D_KORP, SW_D], -18, min_px=14)
 lancuch_v(PBp, B_W, [0, SZ_GL], 18)
-lancuch_v(PBp, BIU_W, [0, OBRZ_P_GL], 0, WYM2, 14)
-lancuch_h(PBp, [0, BIU_W, SZ_PRZEG, SZ_PRZEG + T, SZ_X1], BIU_GL + 15, 18)
+lancuch_h(PBp, [0, SW_W, SZ_PRZEG, SZ_PRZEG + T, SZ_X1], SW_D + 15, 18)
 
 # ------------------------------------------------------------------ luzy, legenda
-y_uw = PBp.Y(BIU_GL + 15) + 75
+y_uw = PBp.Y(SW_D + 15) + 75
 tekst_px(OXA - 60, y_uw, "Luzy pod skosem i do sufitu (liczone przez skrypt; reguła: min. 1 cm):", 11, "#000", bold=True)
 for i, (opis, luz) in enumerate(LUZY):
     kol = "#c00" if luz < 1 else "#222"
     tekst_px(OXA - 50, y_uw + 16 * (i + 1), f"• {opis}: {cm(round(luz, 1))} cm" + ("  ← za mało" if luz < 1 else ""), 10, kol)
 
-tekst_px(20, 28, f"{TYTUL}: szkic poglądowy z wymiarami (cm), odtworzony z duza_garderoba.scad", 16, "#000", bold=True)
-tekst_px(20, 48, "szare/przerywane = otoczenie (ściany, komin, skos), nie produkt · brązowe = płyta 18 mm · "
+tekst_px(20, 28, f"{TYTUL}: szkic poglądowy z wymiarami (cm), zgodny z duza_garderoba.scad", 16, "#000", bold=True)
+tekst_px(20, 48, "szare/przerywane = otoczenie (ściany, komin, skos), nie produkt · brązowe = płyta 18 mm · niebieskie = drzwi · zielone = HDF · "
          "brązowe przerywane = elementy zasłonięte · niebieskie przerywane = obrys elementów wyżej/w tle", 10, "#555")
 tekst_px(20, 64, "czerwone = wymiary zewnętrzne i łańcuchy · niebieskie = wymiary w świetle i elementów wewnętrznych · "
          "zielone = poziomy od podłogi · płyty 1,8 bez etykiety w łańcuchach", 10, "#555")
 
-w = int(PB.X(80) + 40); h = int(y_uw + 16 * (len(LUZY) + 2))
+w = int(max(PAs.X(80), PBs.X(80)) + 40); h = int(y_uw + 16 * (len(LUZY) + 2))
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
        '<rect width="100%" height="100%" fill="#fff"/>' + "".join(out) + '</svg>')
 html = f'''<!doctype html><html lang="pl"><meta charset="utf-8"><title>{TYTUL} – szkic</title>
 <body style="font-family:sans-serif;background:#fff;margin:20px">
 <h2>{TYTUL}: szkic poglądowy</h2>
-<p>Ściana A (z kominem) i ściana B (z biurkiem): widoki z przodu od strony pokoju, rzuty z góry i przekrój boczny ściany B.
-Wymiary w cm. Specyfikacja: duza_garderoba.md.</p>{svg}</body></html>'''
+<p>Ściana A (z kominem: regał, biurko z półkami) i ściana B (szafa z wieszakami z drzwiami, szafa z półkami):
+widoki z przodu od strony pokoju, przekroje boczne i rzuty z góry. Wymiary w cm. Specyfikacja: duza_garderoba.md.</p>{svg}</body></html>'''
 open(sys.argv[1], "w", encoding="utf-8").write(html)
