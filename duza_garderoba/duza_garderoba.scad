@@ -1,6 +1,11 @@
 use <../libs/plyta.scad>
 
-sciany();
+// Dwie ściany garderoby: A (z kominem) w X = 0..310, B (z biurkiem) przesunięta o 400 w X.
+// Front (strona pokoju) w -Y, więc obserwator w pokoju ma +X po prawej. Specyfikacja: duza_garderoba.md.
+POKAZ_OTOCZENIE = true;   // false = sam mebel, bez ścian/sufitu (renderowanie: -D POKAZ_OTOCZENIE=false)
+POKAZ_FRONTY = true;      // mebel nie ma frontów; zmienna tylko dla skilla render-mebla
+
+if (POKAZ_OTOCZENIE) color("gray", 0.35) sciany();
 
 color("white") {
     komin_lewa();
@@ -8,7 +13,7 @@ color("white") {
 }
 
 translate([400,0,0]) {
-    sciany2();
+    if (POKAZ_OTOCZENIE) color("gray", 0.35) sciany2();
     color("white") {
         szafka_prawa();
         biurko();
