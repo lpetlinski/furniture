@@ -37,6 +37,10 @@ Status fazy: **zamknięta** (2026-12-17). Schemat poglądowy z wymiarami: [`spec
     - **Blenda 3 cm przy lewej ścianie.** Kolumna jest odsunięta od lewej ściany o 3 cm (X = 3–55, szerokość 52). Szczelinę zasłania blenda z płyty 18 mm w płaszczyźnie drzwiczek, 3 × 264 (od nóżek do góry kolumny), przykręcona do boku kolumny przez listewki dystansowe. Dzięki niej drzwiczki kolumny (zawiasy od strony ściany) otwierają się swobodnie, ponad 90°. W kolumnie jest 48,4 w świetle, więc drukarka (42,5) dalej się mieści.
     - **Szafka pod wnęką ma same szuflady:** zamiast drzwiczek i półki są 3 szuflady o równych frontach (ok. 21,6). Segregatory są tylko w kolumnie.
     - **Moduły stojące (1, 2, 3) pogłębione do 40** (w środku 37,7). Drukarka z rozłożonym podajnikiem potrzebuje ok. 39. Jeśli przy drukowaniu zabraknie miejsca, wystarczy otworzyć drzwiczki (decyzja użytkownika). Fronty stoją 41,8 od ściany.
+11. **Zmiany z 2026-12-21 (uwagi do modelu):**
+    - **Blat szafki pod wnęką wystaje nad fronty szuflad** i kończy się w ich licu (41,8 od ściany), więc przykrywa je od góry.
+    - **Blat dochodzi do samej ściany** (78,5 × 41,8). Wyjmowaną listwę maskującą 2,3 cm usunięto, bo była za wąska, żeby wyciąć w niej przeloty. Przeloty na kable i otwory wentylacyjne użytkownik wytnie sam w tylnej części blatu, nad kanałem 2 cm. HDF modułu 3 kończy się pod blatem.
+    - **Szafki wiszące bez drewnianych listew:** usunięto listwę nośną 231,5 × 10, wewnętrzne listwy montażowe i wycięcia w bokach. Użytkownik zawiesi szafki na metalowej szynie i zawieszkach. To okucia, nie formatki, i nie ma ich w modelu.
 
 ## 3. Układ (od lewej do prawej)
 
@@ -45,7 +49,7 @@ Status fazy: **zamknięta** (2026-12-17). Schemat poglądowy z wymiarami: [`spec
 | Blenda (stała, płyta 18 mm) | 0–3 | 10–274 | zasłania szczelinę przy lewej ścianie | — |
 | 1. Kolumna dolna (na nóżkach), głęb. 40 | 3–55 | 10–160 | od dołu: 34,5 segregatory, 34,5 segregatory, **37,5 drukarka**, 34,5 segregatory | 2 drzwiczki: dolne ok. 52 × 73,5, górne ok. 52 × 76,5, styk na osi półki ok. 83,5; drukarka za górnymi |
 | 2. Kolumna górna (stoi na module 1), głęb. 40 | 3–55 | 160–274 | 3 × ok. 35,6: segregatory | 1 drzwiczki ok. 52 × 114 |
-| 3. Szafka pod wnęką (na nóżkach), głęb. 40 | 55–133,5 | 10–76,5 | bez półek: **3 szuflady** (skrzynki ok. 15 wys.) | 3 fronty szuflad ok. 78,5 × 21,6, pod blatem; blat wysunięty do lica frontów (39,5 głęb.) |
+| 3. Szafka pod wnęką (na nóżkach), głęb. 40 | 55–133,5 | 10–76,5 | bez półek: **3 szuflady** (skrzynki ok. 15 wys.) | 3 fronty szuflad ok. 78,5 × 21,6, pod blatem; blat od ściany do lica frontów (41,8 głęb.), przykrywa fronty |
 | Wnęka na komputer | 55–133,5 | 76,5–160 | komputer na blacie modułu 3, bez frontu | — |
 | Biurko (istniejące) | 134–248 | — | bez zabudowy po bokach | — |
 | Szafka (istniejąca) | ok. 249–287 | 0–60 | — | — |
@@ -82,11 +86,11 @@ Ciepło z podłogi wchodzi pod meble przez otwarte nóżki, nagrzewa się za ple
   - Wnętrze od frontu do HDF: moduły stojące 37,7 (drukarka 31, z rozłożonym podajnikiem ok. 39; segregatory 28,5), szafki wiszące 30.
 - **Dołem:** wieńce dolne modułów 1 i 3 kończą się na HDF. Za nimi zostaje szczelina wlotowa 2 cm, niewidoczna, bo jest pod meblem, z tyłu, na wysokości nóżek.
 - **Górą kolumny (274):** kanał wychodzi szczeliną za wieńcem górnym, 1 cm pod sufitem. Patrząc z dołu nie da się jej zobaczyć.
-- **Za blatem modułu 3 (dno wnęki na 76,5)** to jedyne miejsce, gdzie szczelinę widać z góry.
-  - Rozwiązanie: wyjmowana listwa maskująca z otworami lub szczelinami wentylacyjnymi albo z przepustami.
-  - Ta sama szczelina służy jako pionowy kanał kablowy z wnęki w dół.
+- **Nad modułem 3 (dno wnęki na 76,5)** blat dochodzi do samej ściany i zakrywa kanał od góry. HDF kończy się pod blatem.
+  - Przeloty na kable i otwory wentylacyjne użytkownik wycina sam w tylnym pasie blatu (2 cm nad kanałem), tam gdzie będą potrzebne.
+  - Kanał za modułem 3 służy jako pionowy kanał kablowy z wnęki w dół.
 - **Szafki wiszące 4a–4c:** boki 32,3 do ściany, wieniec dolny też dochodzi do ściany. Pod nimi nie jest potrzebny wlot powietrza, a dołem nie widać szczeliny.
-  - W kanale 2 cm za HDF jest listwa nośna (płyta 18 mm), przykręcona do ściany kotwami. Jest tam też poziomy kanał kablowy.
+  - W kanale 2 cm za HDF jest metalowa szyna do zawieszek (dobiera użytkownik). Jest tam też poziomy kanał kablowy.
 - **Wynik:** lica od ściany: fronty modułów stojących 41,8, w jednej linii, a szafki wiszące 32,3, cofnięte o ok. 9,5.
 
 ## 5. Konstrukcja i mocowanie
@@ -98,18 +102,17 @@ Ciepło z podłogi wchodzi pod meble przez otwarte nóżki, nagrzewa się za ple
   - Pełna segregatorów jest ciężka i wysoka (274), z ciężarem także na samej górze. Moduły 1 i 2 są skręcone ze sobą, a **oba przykręcone do ściany** (zabezpieczenie przed przewróceniem).
   - Górne piętra (do ok. 272) wymagają podnóżka.
   - Drukarka: kabel zasilający i USB przechodzą przez przepust w HDF do kanału za meblem. Przy drukowaniu górne drzwiczki modułu 1 są otwarte, bo wysunięta taca na kartki ma ok. 41.
-- **Listwa nośna a boki do ściany:** wspólna listwa nośna (płyta 18 mm, 231,5 × 10, tuż pod wieńcem górnym) leży w kanale 2 cm za HDF. Boki szafek 4a–4c mają w tylnym górnym rogu wycięcie 2 × 10, przez które przechodzi listwa. W każdej szafce przed HDF, pod wieńcem górnym, jest wewnętrzna listwa montażowa 18 mm × 10. Szafkę przykręca się wkrętami przez nią i HDF do listwy nośnej.
-- **Konstrukcja szafek wiszących 4a–4c (odwrotna niż stojących):** boki na całą wysokość (114), wieniec dolny i górny wpuszczone między boki i przykręcone do nich. Szafka wisi na bokach (listwa nośna w ich wycięciach), więc ciężar wieńców i półek przechodzi na boki. W modułach stojących (1, 2, 3) jest odwrotnie: boki stoją na wieńcu dolnym, a ciężar idzie przez wieńce na nóżki.
-- **Szafki 4a–4c:** wiszą. Do porothermu kotwy chemiczne z tulejami siatkowymi M8–M10, wiercenie bez udaru. Wspólna listwa nośna na całą szerokość (ok. 231) z punktami co 40–50 cm wyznacza jedną poziomą linię dla wszystkich trzech szafek. Montaż kolejno: każda szafka jest dosuwana, przykręcana do listwy (bez zawieszek, więc nie potrzeba luzu na podnoszenie) i skręcana z sąsiednią.
+- **Zawieszenie szafek 4a–4c:** na metalowej szynie i zawieszkach, które dobiera i montuje użytkownik. W modelu nie ma listew ani wycięć w bokach. Boki dochodzą do ściany, więc szyna musi się zmieścić w kanale 2 cm za HDF: odcinek w każdej szafce między jej bokami albo, przy ciągłej szynie, wycięcia w tylnych rogach boków wykonane na miejscu.
+- **Konstrukcja szafek wiszących 4a–4c (odwrotna niż stojących):** boki na całą wysokość (114), wieniec dolny i górny wpuszczone między boki i przykręcone do nich. Szafka wisi na bokach (zawieszki w tylnych górnych rogach), więc ciężar wieńców i półek przechodzi na boki. W modułach stojących (1, 2, 3) jest odwrotnie: boki stoją na wieńcu dolnym, a ciężar idzie przez wieńce na nóżki.
+- **Szafki 4a–4c:** wiszą. Szynę do porothermu mocuje się kotwami chemicznymi z tulejami siatkowymi M8–M10, wiercenie bez udaru. Szyna wyznacza jedną poziomą linię dla wszystkich trzech szafek. Montaż kolejno: każda szafka jest zawieszana, poziomowana zawieszkami i skręcana z sąsiednią.
 - **Półki:** przykręcone na stałe wkrętami przez boki własnej szafki (nie na podpórkach). Na stykach szafek nie ma kolizji wkrętów, bo każda półka ma swój bok.
 - **Rozpiętość półek:** w szafkach wiszących ok. 73–75 w świetle. Przy książkach do rozważenia listwa wzmacniająca pod tylną krawędzią.
 - **Szuflady (moduł 3, 3 szt.):** prowadnice kulkowe pełnego wysuwu 35 cm, skrzynki z płyty 16 mm (dno HDF 3 mm), ok. 72,3 × 35 × 15. Fronty nakładane 18 mm, równe, ok. 21,6 wysokości.
-- **Listwa maskująca za blatem wnęki:** płyta 12 mm, 74,9 × 2,3, wyjmowana, z otworami wentylacyjnymi lub przepustem kablowym, równo z blatem.
-- **Kable:** przepust z wnęki do kanału za HDF i poziomy kanał w szczelinie 2 cm za szafkami 4a–4c.
+- **Blat modułu 3:** płyta 18 mm, 78,5 × 41,8, od ściany do lica frontów szuflad. Przeloty na kable i wentylację wycina użytkownik.
+- **Kable:** przelot w blacie z wnęki do kanału za HDF i poziomy kanał w szczelinie 2 cm za szafkami 4a–4c.
 - **Formatki:**
   - Najdłuższa płyta korpusu to bok modułu 1, 148,2. Wieńce szafek wiszących mają 74,9 i 72,9, więc pojedynczą płytę łatwo przenieść i zamontować.
   - Boki: moduł 1 148,2 × 40, moduł 2 112,2 × 40, moduł 3 62,9 × 40, szafki 4a–4c 114 × 32,3.
-  - Listwa nośna ok. 231 też mieści się w arkuszu 280.
   - Największe drzwiczki: moduł 2, 52 × 114.
   - Blenda: 264 × 3.
 

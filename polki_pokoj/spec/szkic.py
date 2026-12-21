@@ -103,7 +103,7 @@ for x0,x1,l in [(0,3,"3"),(3,55,"52"),(55,133.5,"78,5"),(134,248,"biurko 114"),(
 for x0,x1,l in [(55,133.5,"78,5"),(133.5,210,"76,5"),(210,286.5,"76,5")]:
     out.append(f'<line x1="{X(x0)}" y1="{Y(H)-14}" x2="{X(x1)}" y2="{Y(H)-14}" stroke="#06c"/>')
     text((x0+x1)/2,H+8,l,11,"#06c")
-for z,l in [(274,"274 góra"),(PODZ,"160 podział"),(121.5,"121,5 góra PC"),(76.5,"76,5 blat"),(NOZ,"10 nóżki")]:
+for z,l in [(274,"274 góra"),(PODZ,"160 podział"),(121.5,"121,5 góra PC"),(76.5,"76,5 blat do ściany"),(NOZ,"10 nóżki")]:
     hline(z,l)
 
 # ---------- przekrój boczny (Y = odległość od ściany) ----------
@@ -133,6 +133,7 @@ PT(44,TOP-6,"bok 40 do ściany",9); PT(44,TOP-18,"zasłania szczelinę",9)
 PT(44,200,"HDF cofnięty 2 cm:",9); PT(44,188,"kanał powietrza",9); PT(44,176,"i kabli za plecami",9)
 PT(44,NOZ+4,"nóżki 10, przód",9); PT(44,NOZ-6,"bez osłony",9)
 PT(44,PODZ+3,"drzwi 1,8",9); PT(44,k1[2][0]+5,"drukarka 31 (39) w 37,7",9)
+PT(44,60,"szafka pod wnęką:",9,"#555"); PT(44,48,"blat 41,8 od ściany,",9,"#555"); PT(44,36,"nad frontami szuflad",9,"#555")
 PT(0,-12,"0",9,"#c00"); PT(GL_KOL,-12,"40",9,"#c00","middle"); PT(GL_KOL+T,-24,"41,8",9,"#c00","middle")
 
 out.append(f'<text x="{M}" y="24" font-size="16" font-weight="bold" font-family="DejaVu Sans">Półki w pokoju – widok z przodu i przekrój boczny kolumny (wymiary w cm)</text>')
@@ -143,7 +144,7 @@ svg=(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox=
      +"".join(out)+'</svg>')
 html=f'''<!doctype html><html lang="pl"><meta charset="utf-8"><title>Półki w pokoju – szkic roboczy</title>
 <body style="font-family:sans-serif;background:#fff;margin:20px">
-<h2>Półki w pokoju: szkic roboczy v6</h2>
+<h2>Półki w pokoju: szkic roboczy v7</h2>
 <p>Widok z przodu i przekrój boczny kolumny, wymiary w cm. Szare i przerywane linie to otoczenie, nie produkt. Kolor brązowy to płyta 18 mm, ciemniejsze prostokąty z uchwytem to drzwiczki, zielony to HDF.
 Moduły: (1) kolumna dolna 10–160, (2) kolumna górna 160–274, (3) szafka pod wnęką 10–76,5, (4a, 4b, 4c) trzy szafki wiszące; blenda 3 cm przy lewej ścianie; 55–286,5 × 160–274.</p>{svg}</body></html>'''
 open(sys.argv[1],"w").write(svg if sys.argv[1].endswith(".svg") else html)
