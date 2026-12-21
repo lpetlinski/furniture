@@ -14,3 +14,6 @@
 - Poprawki znalezione przy weryfikacji: `polki_pokoj` — blat modułu 3 od HDF do lica frontów (Y 2,3–41,8, zgodnie ze spec), listwa maskująca 2 cm w kanale (nie nachodzi na HDF), fronty na `front_zakres()` (4 mm) zamiast 3 mm; spec, szkic.py/szkic.html/preview.png zaktualizowane.
 - `wneka_pod_schodami` — płyta stała pod regałem od X = 0,3 (HDF regału nie wchodzi w nią), front regału 4 mm nad frontem skrzyni 2 (wcześniej 2 mm); spec zaktualizowana.
 - Formatki i koszty obu mebli wygenerowane ponownie. Zostaje: skrzynki szuflad do przeliczenia pod Blum Tandem (wymaga katalogu).
+
+## 2026-12-21 (3)
+- Poprzedni wpis błędnie podawał, że koszty zostały odświeżone: skrypt kosztów był w katalogu tymczasowym sesji i zniknął. Teraz skrypt jest w repo (`libs/koszty/koszty_mebla.py`, okucia w `libs/koszty/okucia/<mebel>.json`), a sekcje kosztów wszystkich czterech mebli są wygenerowane ponownie (zmiany o pojedyncze złote).

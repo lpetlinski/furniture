@@ -63,7 +63,7 @@ Wymiary w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość. Okleina: licz
 
 ## Koszt orientacyjny (2026-12-21)
 
-Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z listy formatek powyżej (`formatki.csv`). Ceny to średnie z typowych cen detalicznych brutto (forplyt.pl i podobne hurtownie płyt, sklepy z okuciami Blum). **Nie sprawdzono ich w sieci w dniu wyceny, więc przed zamówieniem trzeba je potwierdzić w aktualnym cenniku.** Założenia:
+Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z listy formatek powyżej (`formatki.csv`). Ceny to średnie z typowych cen detalicznych brutto (forplyt.pl i podobne hurtownie płyt, sklepy z okuciami Blum). **Nie sprawdzono ich w sieci w dniu wyceny, więc przed zamówieniem trzeba je potwierdzić w aktualnym cenniku.** Wylicza je `libs/koszty/koszty_mebla.py`. Założenia:
 
 - płyta laminowana 18 mm 55 zł/m², 16 mm 50 zł/m², 12 mm 45 zł/m², HDF 3 mm 18 zł/m², plus 20% na rozkrój i niepełne arkusze;
 - cięcie 2,5 zł/mb, a długość cięcia to suma długości i szerokości każdej formatki;
@@ -73,7 +73,7 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 
 | Pozycja | Ilość | Cena jedn. | Koszt [zł] |
 |---|---:|---:|---:|
-| MDF lakierowany 18 mm – fronty z lakierni (frez, lakier, cięcie) | 2,86 m² | 450 zł/m² | 1286 |
+| MDF lakierowany 18 mm – fronty z lakierni (frez, lakier, cięcie) | 2,86 m² | 450 zł/m² | 1285 |
 | płyta 18 mm (+20% na rozkrój) | 14,06 m² | 55 zł/m² | 928 |
 | płyta 3 mm (+20% na rozkrój) | 3,88 m² | 18 zł/m² | 84 |
 | Cięcie (szacunek: długość + szerokość każdej formatki) | 47,7 mb | 2,5 zł/mb | 119 |
