@@ -15,3 +15,7 @@
 - Szafa: pełne boki zamiast drabinki, korpus na cokole + tył HDF, 2 drzwi przez `front_zakres()`, rząd 4 przegródek 34,5 × 30 na dole, wysokość 164 (1 cm do kolana, assert w .scad).
 - Szkic przebudowany (przekroje boczne obu ścian, wymiary i szczeliny drzwi), rendery przeliczone (`--wymus-definicje`).
 - Do potwierdzenia: głębokość szafy 49, wysokość przegródek 30, otwarta nadstawka.
+
+## 2026-12-21 (głębokość szafy)
+- Głębokość szafy z wieszakami zwiększona z 49 do 55 (korpus 52,9, drążek 26,75 od ściany); parametr SW_D w .scad i szkic.py, opis głębokości na szkicu liczony z parametru.
+- Szkic, preview.png i rendery odświeżone (kamery z render.txt nadal mieszczą mebel). Spec: uwaga o głębokości zamknięta.

@@ -30,7 +30,7 @@ PA_GORNA_DO_KOLANA = 10;  // górna niska półka kończy się 10 od ścianki ko
 
 // --- ściana B: szafa z wieszakami między ścianką kolankową (x = 0) a szafą z półkami (x = 147), ściana tylna na y = 60
 SW_W = 147;
-SW_D = 49;                // głębokość z tyłem i drzwiami
+SW_D = 55;                // głębokość z tyłem i drzwiami
 SW_D_KORP = SW_D - TB - T;
 SW_Y0 = 60 - SW_D;        // lico drzwi (strona pokoju)
 SW_YK = SW_Y0 + T;        // lico korpusu

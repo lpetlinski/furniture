@@ -38,7 +38,7 @@ POL_G_DO_KOLANA = 10             # górna niska półka kończy się 10 od ścia
 
 # --- ściana B (szafy), skos przy lewej ---
 B_W = 312
-SW_W, SW_D = 147, 49             # szafa z wieszakami: szerokość, głębokość z tyłem i drzwiami
+SW_W, SW_D = 147, 55             # szafa z wieszakami: szerokość, głębokość z tyłem i drzwiami
 SW_COKOL, SW_COKOL_COFN = 10, 5
 SW_H = KOLANO - 1                # 164: 1 cm do ścianki kolankowej
 SW_POLKA_SW = 30                 # światło 4 przegródek na dole
@@ -319,7 +319,7 @@ text(FB, (SW_NAD_X0 + SW_PRZEG) / 2 + 4, SW_H + 6, f"{cm(SW_NAD_H)}", 9)
 text(FB, (SW_PRZEG + T + SW_W - T) / 2, SW_H + 8, "nadstawka (otwarta)", 8, "#555")
 # drzwi
 for (a, b), zaw in zip(SW_DRZWI, "LP"): drzwi(FB, a, SW_COKOL, b, SW_H, zaw)
-text(FB, SW_W / 2, 75, "4. szafa z wieszakami, gł. 49", 10, bold=True)
+text(FB, SW_W / 2, 75, f"4. szafa z wieszakami, gł. {cm(SW_D)}", 10, bold=True)
 text(FB, SW_W / 2, 68, "korpus + tył HDF + 2 drzwi (półprzezroczyste na szkicu)", 8, "#555")
 # 5. szafa z półkami
 plyta(FB, SZ_X0, 0, SZ_X0 + T, SZ_DOL_TOP); plyta(FB, SZ_X1 - T, 0, SZ_X1, SZ_DOL_TOP)

@@ -21,6 +21,7 @@ W modelu ściana B jest przesunięta o 400 w X, żeby obie ściany było widać 
    - **Szafa ma oba boki pełne** (płyty 18 mm na całą głębokość), bez listew i poprzeczki dawnej drabinki.
    - **Szafa ma drzwi:** dwa skrzydła przykręcone do lica korpusu, ze szczelinami 4 mm (`front_zakres()`).
    - **Na dole szafy jest jeden rząd 4 przegródek:** półka w każdej komorze i przegródka w połowie komory.
+   - **Głębokość szafy zwiększona do 55** (z 49), żeby wieszaki mieściły się prosto.
    - Przy okazji szafa dostała pełny korpus zgodny ze standardem repo: cokół, wieniec dolny i górny, tył HDF. Ma też 1 cm luzu do ścianki kolankowej, więc znika dawny problem z luzem 0.
 
 ## 3. Ściana A (z kominem)
@@ -42,9 +43,9 @@ W modelu ściana B jest przesunięta o 400 w X, żeby obie ściany było widać 
 
 | Moduł | X | Z | Głęb. | Opis |
 |---|---|---|---|---|
-| 4. Szafa z wieszakami | 0–147 | 0–164 | 49 (tył 0,3 + korpus 46,9 + drzwi 1,8) | Cokół 10 z płyt 18 na kant (przód cofnięty 5 od lica korpusu, tył i dwa boczki). Wieniec dolny 147 × 46,9 na 10–11,8, wieniec górny na 162,2–164. Boki i przegroda w osi (x = 72,6) stoją między wieńcami i mają po 150,4. Dwie komory po 70,8 w świetle mają drążki ø2,5 z osią na 155 (7,2 pod wieńcem górnym), w połowie głębokości. Na dole jest jeden rząd **4 przegródek 34,5 × 30** (półki 70,8 na 41,8–43,6 i przegródki w połowie komór). Nad przegródkami do wieńca górnego jest 118,6 na wieszaki. Tył HDF z zakładką 0,75·T na boki i wieńce. |
+| 4. Szafa z wieszakami | 0–147 | 0–164 | 55 (tył 0,3 + korpus 52,9 + drzwi 1,8) | Cokół 10 z płyt 18 na kant (przód cofnięty 5 od lica korpusu, tył i dwa boczki). Wieniec dolny 147 × 52,9 na 10–11,8, wieniec górny na 162,2–164. Boki i przegroda w osi (x = 72,6) stoją między wieńcami i mają po 150,4. Dwie komory po 70,8 w świetle mają drążki ø2,5 z osią na 155 (7,2 pod wieńcem górnym), w połowie głębokości korpusu (26,75 od ściany). Na dole jest jeden rząd **4 przegródek 34,5 × 30** (półki 70,8 na 41,8–43,6 i przegródki w połowie komór). Nad przegródkami do wieńca górnego jest 118,6 na wieszaki. Tył HDF z zakładką 0,75·T na boki i wieńce. |
 | 4. Drzwi | 0,4–73,3 i 73,7–146,6 | 10–164 | 1,8 | Dwa skrzydła 72,9 × 154 przykręcone do lica korpusu. Szczelina 4 mm jest przy ściance kolankowej, między skrzydłami i przy szafie z półkami. Góra i dół kończą się równo z korpusem (nad drzwiami jest nadstawka cofnięta za lico drzwi, pod nimi cofnięty cokół). Zawiasy po zewnętrznych stronach. |
-| 4a. Nadstawka (otwarta) | 52,5–147 | 164–205,8 | 46,9 | Stoi na wieńcu górnym. Bok 41,8 przy szafie z półkami, przegroda 40 w osi szafy, półka 92,7 na 204–205,8, od x = 52,5 (dalej jest już skos). |
+| 4a. Nadstawka (otwarta) | 52,5–147 | 164–205,8 | 52,9 | Stoi na wieńcu górnym. Bok 41,8 przy szafie z półkami, przegroda 40 w osi szafy, półka 92,7 na 204–205,8, od x = 52,5 (dalej jest już skos). |
 | 5. Szafa z półkami | 147–312 | 0–279 | 42 | Bez zmian. Otwarta, bez tyłu i bez frontów. Część dolna ma boki 179 i dno na cokole 10, w środku przegrodę cokołową. Są 4 przedziały po 40 i płyta górna 177,2–179. Część górna ma boki 100 (179–279) postawione na bokach dolnych i 2 półki (219, 260,8). Przedziały mają po 40, a u góry zostaje otwarte 16,4. Przegroda na x = 229,5 we wszystkich przedziałach. |
 
 ### Wymiary w świetle (ściana B)
@@ -71,7 +72,7 @@ Skrypt szkicu liczy luzy na najdalszej od wysokiego końca skosu krawędzi eleme
 
 ## 6. Uwagi do modelu (do decyzji)
 
-1. **Głębokość szafy z wieszakami to 49** (z drzwiami), tyle co dawny moduł z drążkiem. Wystaje więc 7 przed szafę z półkami (42). Na wieszaki z marynarkami zwykle zaleca się ok. 55–60; przy 49 w świetle zostaje 46,9 i wieszak trzeba będzie lekko skosić. **Do potwierdzenia.**
+1. **Głębokość szafy z wieszakami to 55** (z drzwiami; zwiększona z 49 na prośbę użytkownika). W środku korpusu jest 52,9, więc wieszak (ok. 45–50) mieści się prosto. Szafa wystaje 13 przed szafę z półkami (42), dlatego prawe skrzydło drzwi ma pełną szczelinę 4 mm od jej boku.
 2. **Wysokość przegródek (30)** przyjęto tak, żeby nad nimi zostało 118,6 na wieszaki (koszule, marynarki; płaszcze się nie zmieszczą). **Do potwierdzenia.**
 3. Nadstawka szafy jest otwarta (bez drzwi), bo jej przód ścina skos. Gdyby miała mieć drzwi, trzeba by je ściąć pod skos.
 4. Regał (1), biurko (2), półki nad biurkiem (3) i szafa z półkami (5) nie mają tyłów HDF i opierają się na ścianach. To odbiega od standardu repo, więc trzeba ustalić, czy tak ma zostać i jak meble będą zakotwione do ściany.
