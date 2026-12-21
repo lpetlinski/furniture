@@ -2,7 +2,7 @@
 
 Zabudowa wnęki w wiatrołapie: szafa na kurtki i ubrania wierzchnie, buty, czapki i rękawiczki. Wszystkie wymiary w cm.
 
-Schemat poglądowy z wymiarami: [`spec/preview.png`](./spec/preview.png) (generator: `spec/preview.js`).
+Schemat poglądowy z wymiarami: [`spec/preview.png`](./spec/preview.png) (generator: `spec/szkic.py` → `spec/szkic.html`, skill `szkic-mebla`).
 
 Oznaczenia: **[ustalone]** — potwierdzone przez użytkownika; **[propozycja]** — padło w rozmowie, niepotwierdzone; **[do decyzji]** — otwarte, do rozstrzygnięcia z wykonawcą/użytkownikiem.
 

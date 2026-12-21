@@ -43,3 +43,7 @@ Ustalenia: drzwi górne otwierane do boku (zwykłe zawiasy, bez podnośników), 
 ## 2026-12-18 (4)
 
 Uchwyty szuflad takie same jak w drzwiach (rozstaw 128 mm), poziomo na środku frontu, w polu wewnątrz ramki frezu — moduł `uchwyty_szuflad()`. Spec, formatki (12 uchwytów), preview i rendery zaktualizowane. Otwarte: tylko model uchwytów i dokładne położenie uchwytów drzwi (z wykonawcą).
+
+## 2026-12-21
+
+Schemat przeniesiony na nowe zasady szkicu: `spec/preview.js` (node + resvg) zastąpiony `spec/szkic.py` (Python stdlib, skill `szkic-mebla`), wygenerowane `spec/szkic.html` i `spec/preview.png` (rsvg-convert). Widoki: z przodu z frontami (x = 0 przy lewej ścianie, jak widzi obserwator), wnętrze bez frontów ze światłami liczonymi z poziomów półek, przekrój części wieszakowej, rzut z góry z łukami drzwi. Wymiary jak w modelu `.scad` (w tym szczelina frontów 3 mm — nowy standard 4 mm nie był migrowany). Model bez zmian.
