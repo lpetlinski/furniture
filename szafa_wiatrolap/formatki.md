@@ -154,7 +154,7 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 | Cięcie (szacunek: długość + szerokość każdej formatki) | 63,0 mb | 2,5 zł/mb | 158 |
 | Oklejanie ABS z obrzeżem | 41,2 mb | 5,0 zł/mb | 206 |
 | Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (3 drzwi × 3 + 3 drzwi górne × 2) | 15 szt. | 32 zł | 480 |
-| GTV AXIS PRO B (bok 120), NL 550, cichy domyk, 40 kg | 6 szt. | 140 zł | 840 |
+| GTV AXIS PRO B (bok 120, „średnia H-116”), NL 550, biała, cichy domyk, 40 kg (belmeb.pl 23.GTV.AXISPRO.550/116.BI, 2026-12-22) | 6 szt. | 99.46 zł | 597 |
 | Uchwyty meblowe 128 mm (6 drzwi + 6 szuflad) | 12 szt. | 25 zł | 300 |
 | Drążek owalny ok. 104 cm z 2 wspornikami | 1 szt. | 40 zł | 40 |
 | Złącza, wkręty, kołki, gwoździki do HDF (komplet) | 1 szt. | 80 zł | 80 |
@@ -164,7 +164,7 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 | Płyty i fronty | 3103 |
 | Cięcie | 158 |
 | Okleina | 206 |
-| Okucia | 1740 |
-| **Razem (orientacyjnie)** | **5210** |
+| Okucia | 1497 |
+| **Razem (orientacyjnie)** | **4960** |
 
 <!-- koszt-orientacyjny:end -->
