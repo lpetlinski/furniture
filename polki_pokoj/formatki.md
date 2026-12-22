@@ -89,8 +89,8 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 | Cięcie (szacunek: długość + szerokość każdej formatki) | 73,0 mb | 2,5 zł/mb | 183 |
 | Oklejanie ABS z obrzeżem | 60,3 mb | 5,0 zł/mb | 302 |
 | Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (drzwiczki 2+2+3) | 7 szt. | 32 zł | 224 |
-| GTV AXIS PRO C (bok 168), NL 350, cichy domyk, 40 kg | 3 szt. | 140 zł | 420 |
-| GTV synchronizator PB-AXISPRO-SYNCHRO-P2O (szuflada szersza niż NL) | 3 szt. | 30 zł | 90 |
+| GTV AXIS PRO C (bok 168), NL 350, biała, cichy domyk, 40 kg (belmeb.pl 23.GTV.AXISPRO.350/167.BI, 2026-12-22) | 3 szt. | 99.46 zł | 298 |
+| GTV synchronizator PB-AXISPRO-SYNCHRO-P2O (szuflada szersza niż NL; brak w belmeb.pl, cena szacunkowa) | 3 szt. | 30 zł | 90 |
 | Uchwyty meblowe 128 mm (3 drzwiczki + 3 szuflady) | 6 szt. | 25 zł | 150 |
 | Nóżki regulowane 10 cm (moduły 1 i 3) | 8 szt. | 4 zł | 32 |
 | Kotwy chemiczne M8 z tulejami siatkowymi + wkręty do listwy nośnej | 1 szt. | 100 zł | 100 |
@@ -101,7 +101,7 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 | Płyty i fronty | 971 |
 | Cięcie | 183 |
 | Okleina | 302 |
-| Okucia | 1076 |
-| **Razem (orientacyjnie)** | **2530** |
+| Okucia | 954 |
+| **Razem (orientacyjnie)** | **2410** |
 
 <!-- koszt-orientacyjny:end -->

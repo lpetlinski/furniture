@@ -7,7 +7,7 @@ Standard szuflad w repozytorium: wybór klasy i systemu, formatki i użycie `lib
 > **Źródła liczb GTV** (sprawdzone 2026-12-22):
 > - Modern Box PRO: [instrukcja / karta techniczna](https://assets.gtv.com.pl/assets/attachments/karta_techniczna/Modern_Box_PRO__instrukcja_fina%C5%82.pdf) (s. 1 parametry, s. 6 wymiary montażowe, s. 7 wymiary elementów z płyty), [katalog systemu](https://gtv.com.pl/wp-content/uploads/2025/04/drawer-system-MODERN_BOX_PRO-EN_PL.pdf) (s. 7–10) i strony produktów, np. [PB-MBPRO-KPL500C-30](https://gtv.com.pl/produkt/PB-MBPRO-KPL500C-30).
 > - AXIS PRO: [karta techniczna 06/24](https://api2.gtv.com.pl/pimcore/assets/attachments/instrukcja/Axis_Pro_karta%20techniczna%2006_24.pdf) (s. 1 parametry, s. 6–7 wymiary montażowe, s. 8 wymiary elementów z płyty, s. 11 push to open) i strony produktów, np. [PB-AXISPRO-KPL350C](https://gtv.com.pl/en/produkt/PB-AXISPRO-KPL350C).
-> - Ceny GTV nie są publikowane na stronie ani w katalogach; ceny w kosztach mebli to szacunek.
+> - Ceny GTV nie są publikowane przez producenta. Orientacyjne ceny brutto kompletów ze sklepu [belmeb.pl](https://www.belmeb.pl/p/zestawy-szuflad-gtv) (2026-12-22, kolor biały, płyta 16 mm): AXIS PRO NL 350 — A 81 · B 86 · C 99 · D 105 zł; NL 550 — A 96 · B 99 · C 117 · D 123 zł. Modern Box PRO NL 350 — A 104 · B 115 · C 118 zł; NL 550 — A 120 · B 111 · C 124 zł. Synchronizatora AXIS PRO w belmeb.pl nie ma.
 >
 > Niesprawdzone zostały tylko luz nad skrzynką Blum (1 cm) i schematyczna geometria rysunku (`[WERYFIKUJ]`). Liczby poprawia się **tylko** w sekcji "Dane systemów" w `libs/szuflada.scad`; tabele niżej je powtarzają.
 
