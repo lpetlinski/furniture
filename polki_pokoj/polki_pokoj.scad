@@ -272,18 +272,19 @@ module szafka_pod_wneka_fronty() {
     }
 }
 
-// Szuflady modułu 3: klasa standard (pokój), GTV Modern Box PRO (libs/szuflady.md), 3 w pionie między wieńcem
-// dolnym a blatem, bez półek. Miejsce dla każdej = 1/3 światła (21,0). Wysokość C (16,7) — wg przewodnika dla
-// frontu ok. 20 cm; D (19,9 + luz 1) zmieściłaby się z zapasem 0,7 mm, za mało. NL — największa w głębokości
-// w świetle od lica (GL) do HDF (Y_KORP): 37,7 → 35. Cichy domyk (fronty z uchwytem).
-SZ_SYSTEM = "modernbox";
+// Szuflady modułu 3: klasa standard (pokój), GTV AXIS PRO (libs/szuflady.md), 3 w pionie między wieńcem dolnym
+// a blatem, bez półek. Miejsce dla każdej = 1/3 światła (21,0) → najwyższa mieszcząca się wysokość C (bok 168 mm,
+// min. 198 mm w pionie wg GTV). NL — największa w głębokości w świetle od lica (GL) do HDF (Y_KORP): 37,7 → 35
+// (AXIS PRO: NL + 10 mm). Szuflada (74,9) jest szersza niż NL, więc GTV zaleca synchronizator — szuflada() dodaje go
+// do okuć. AXIS PRO zamiast domyślnego Modern Box PRO, bo Modern Box nie ma synchronizatora, a jego wysokość C
+// (min. 224 mm) się nie mieści. Cichy domyk (fronty z uchwytem).
+SZ_SYSTEM = "axis";
 SZ_PODZIALKA = (BLAT - T - (NOZ + T)) / 3;
-SZ_WYS = "C";
-assert(szuflada_min_miejsce(SZ_SYSTEM, SZ_WYS) <= SZ_PODZIALKA, "szuflady modułu 3 nie mieszczą się w pionie");
+SZ_WYS = szuflada_max_wys(SZ_SYSTEM, SZ_PODZIALKA);      // -> "C"
 SZ_NL = szuflada_nl(SZ_SYSTEM, d_pol(GL), h = SZ_WYS);   // -> 35
 
-// Szuflady ruszają się z frontami, więc rysujemy je razem z nimi (POKAZ_FRONTY). Skrzynka stalowa, jedyną
-// formatką jest dno 16 mm (bez okleiny); okucia w logu jako "OKUCIE".
+// Szuflady ruszają się z frontami, więc rysujemy je razem z nimi (POKAZ_FRONTY). Boki stalowe, z płyty 16 mm
+// dno (bez okleiny) i tył (oklejona górna krawędź); okucia w logu jako "OKUCIE".
 module szafka_pod_wneka_szuflady() {
     for (i = [0 : 2])
         translate([x0m(SZ3) + T, GL, NOZ + T + i * SZ_PODZIALKA])

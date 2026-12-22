@@ -56,8 +56,8 @@ X_KOL = [BLENDA + i * KOL for i in range(4)]     # granice kolumn (od lewej ści
 X_WIESZ = (X_KOL[0], X_KOL[2])                    # korpus wieszakowy: sekcje lewa + środkowa
 X_PRAWA = (X_KOL[2], X_KOL[3])                    # korpus sekcji prawej
 Z_SZUFLADA_SRODEK = H_COKOL + (Z_SZUFLADY - H_COKOL) / 2
-# szuflady GTV Modern Box PRO C (skrzynka 16,7), NL 55: 2 w pionie co połowę pasa od wieńca dolnego do półki 50
-H_SKRZ, NL = 16.7, 55
+# szuflady GTV Modern Box PRO D (167 mm; system 18,2 nad płytą), NL 55: 2 w pionie co połowę pasa od wieńca dolnego do półki 50
+H_SKRZ, NL = 18.2, 55
 PODZ_SZ = (Z_SZUFLADY - T - (H_COKOL + T)) / 2
 SKRZYNKI = [(z, z + H_SKRZ) for z in (H_COKOL + T, H_COKOL + T + PODZ_SZ)]
 
@@ -192,7 +192,7 @@ v2.plyta(xs - T / 2, H_COKOL + T, xs + T / 2, Z_SZUFLADY - T)
 for xa, xb in [(X_WIESZ[0] + T, xs - T / 2), (xs + T / 2, X_WIESZ[1] - T), (X_PRAWA[0] + T, X_PRAWA[1] - T)]:
     for z0, z1 in SKRZYNKI:
         v2.rect(xa + 1.3, z0, xb - 1.3, z1, "#d9dcdf", "#7a7f85")
-        v2.text((xa + xb) / 2, (z0 + z1) / 2 - 2, f"Modern Box PRO C, LW {cm(xb - xa)}", 8, "#555")
+        v2.text((xa + xb) / 2, (z0 + z1) / 2 - 2, f"Modern Box PRO D, LW {cm(xb - xa)}", 8, "#555")
 # drążek
 v2.rect(X_WIESZ[0] + T, Z_DRAZEK - 0.75, X_WIESZ[1] - T, Z_DRAZEK + 0.75, "#888", "#444")
 v2.text(sum(X_WIESZ) / 2, Z_DRAZEK + 3, f"drążek owalny 30×15, {cm(X_WIESZ[1] - X_WIESZ[0] - 2 * T)}, bez wspornika", 8, "#444")
@@ -282,7 +282,7 @@ leg = [(DRZWI, "fronty MDF lakierowany mat (Flügger Dawn 01), frez-ramka: drzwi
        (DREWNO, "płyta korpusu 18 mm"), (HDF, "tył HDF 3 mm, doklejony od strony ściany"),
        (ZAWIAS, "zawiasy z cichym domykaniem: lewe drzwi z lewej, środkowe i prawe z prawej"),
        (OKUCIE, "uchwyty 128 mm: w drzwiach pionowo przy krawędzi otwierania, w szufladach poziomo na środku"),
-       ("#d9dcdf", f"szuflady GTV Modern Box PRO C (skrzynka {cm(H_SKRZ)}), NL {cm(NL * 10)}, cichy domyk; dno płyta 16 mm"),
+       ("#d9dcdf", f"szuflady GTV Modern Box PRO D (167 mm), NL {cm(NL * 10)}, cichy domyk; dno i tył płyta 16 mm"),
        (OTOCZ_FILL, "otoczenie (ściany, sufit, podłoga) – nie produkt")]
 for i, (kol, opis) in enumerate(leg):
     prect(lx, ly + i * 22, 18, 14, kol, "#333", 1, KRESKA if kol == OTOCZ_FILL else None)

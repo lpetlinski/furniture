@@ -4,7 +4,12 @@ Standard szuflad w repozytorium: wybór klasy i systemu, formatki i użycie `lib
 
 > **Źródło liczb Blum:** Blum, *Catalogue and technical manual 2024-2025* (EN), [publications.blum.com/2024/catalogue/en/](https://publications.blum.com/2024/catalogue/en/297/): TANDEMBOX antaro s. 297–335, MERIVOBOX s. 251–289 (numer strony = numer w URL). Sprawdzone 2026-12-22. Wymiary cięcia odczytano z opisów rysunków katalogu, więc przed pierwszym zamówieniem porównaj je z rysunkiem albo z konfiguratorem Blum E-SERVICES.
 >
-> **Liczby GTV (Modern Box PRO, AXIS PRO) nie są jeszcze sprawdzone.** 2026-12-22 sesja nie miała dostępu do sieci, więc wysokości, długości, nośności i wzory cięcia GTV są założeniami na wzór systemów Blum (`[WERYFIKUJ GTV]` w `.scad`). Przed pierwszym zamówieniem trzeba je porównać z kartą techniczną na [gtv.com.pl](https://www.gtv.com.pl/) i poprawić. Niesprawdzone są też luz nad skrzynką (1 cm) i schematyczna geometria rysunku (`[WERYFIKUJ]`). Liczby poprawia się **tylko** w sekcji "Dane systemów" w `libs/szuflada.scad`; tabele niżej je powtarzają.
+> **Źródła liczb GTV** (sprawdzone 2026-12-22):
+> - Modern Box PRO: [instrukcja / karta techniczna](https://assets.gtv.com.pl/assets/attachments/karta_techniczna/Modern_Box_PRO__instrukcja_fina%C5%82.pdf) (s. 1 parametry, s. 6 wymiary montażowe, s. 7 wymiary elementów z płyty), [katalog systemu](https://gtv.com.pl/wp-content/uploads/2025/04/drawer-system-MODERN_BOX_PRO-EN_PL.pdf) (s. 7–10) i strony produktów, np. [PB-MBPRO-KPL500C-30](https://gtv.com.pl/produkt/PB-MBPRO-KPL500C-30).
+> - AXIS PRO: [karta techniczna 06/24](https://api2.gtv.com.pl/pimcore/assets/attachments/instrukcja/Axis_Pro_karta%20techniczna%2006_24.pdf) (s. 1 parametry, s. 6–7 wymiary montażowe, s. 8 wymiary elementów z płyty, s. 11 push to open) i strony produktów, np. [PB-AXISPRO-KPL350C](https://gtv.com.pl/en/produkt/PB-AXISPRO-KPL350C).
+> - Ceny GTV nie są publikowane na stronie ani w katalogach; ceny w kosztach mebli to szacunek.
+>
+> Niesprawdzone zostały tylko luz nad skrzynką Blum (1 cm) i schematyczna geometria rysunku (`[WERYFIKUJ]`). Liczby poprawia się **tylko** w sekcji "Dane systemów" w `libs/szuflada.scad`; tabele niżej je powtarzają.
 
 ## Klasa: premium czy standard
 
@@ -21,22 +26,26 @@ Klasa standard jest wyraźnie tańsza (komplet GTV kosztuje ułamek kompletu Blu
 
 ### Klasa standard: GTV
 
-**Domyślnie: GTV Modern Box PRO** (`"modernbox"`). Skrzynka ze stalowymi bokami i stalowym tyłem, prowadnice pełnego wysuwu z cichym domykiem (albo push-to-open). Ze stolarki zostaje tylko **dno** (płyta 16 mm) i front. Jest odpowiednikiem TANDEMBOX: mało formatek, prosty montaż.
+Oba systemy GTV mają stalowe boki z prowadnicami pełnego wysuwu, nośność 40 kg i cichy domyk. Ze stolarki są **dno i tył z płyty 16 mm** (tył stoi na dnie, mocowany stalowymi złączkami) oraz front.
 
-**GTV AXIS PRO** (`"axis"`) to same prowadnice podszufladowe (ukryte pod skrzynką) do skrzynki z płyty 16 mm: boki, przód, tył i dno idą na listę formatek. Wybieraj ją, gdy Modern Box PRO czegoś nie da:
+**Domyślnie: GTV Modern Box PRO** (`"modernbox"`). Bok 84 mm, a wyższe szuflady powstają z relingów: A 84 (sam bok), B 135 (bok + reling), D 167 (bok + reling kwadratowy, opcja), C 199 (bok + 2 relingi). NL 300–550. Najnowszy system GTV, polecany przez producenta do kuchni.
 
-- potrzebna wysokość skrzynki, której Modern Box PRO nie ma (np. bardzo niska albo wysoka szuflada z pełnym bokiem zamiast relingów);
-- skrzynka ma być w dekorze mebla (drewniane boki widoczne po wysunięciu);
-- nietypowa skrzynka (wycięcia na syfon, przegrody wkręcane w boki).
+**GTV AXIS PRO** (`"axis"`) ma cienki (14 mm) pełny bok stalowy bez relingów: A 86, B 120, C 168, D 200 mm. NL 250–600. Wybieraj go, gdy Modern Box PRO czegoś nie da:
+
+- **push to open** (front bez uchwytu) — Modern Box PRO tego wariantu nie ma w dokumentacji;
+- **szuflada szersza niż NL** (szeroka i płytka) — GTV zaleca wtedy synchronizator PB-AXISPRO-SYNCHRO-P2O, a `szuflada()` dodaje go do okuć sama;
+- wysoka szuflada z **pełnym bokiem** zamiast relingów albo wysokość, której Modern Box nie ma w danym miejscu;
+- NL 600 albo 250.
+
+**Szerokość szuflady ≤ NL.** Obaj producenci GTV piszą, że szerokość szuflady nie powinna (AXIS PRO: nie może) przekraczać długości nominalnej prowadnicy. `szuflada()` ostrzega (`UWAGA`) przy Modern Box PRO, a przy AXIS PRO dodaje synchronizator.
 
 | Sytuacja | System | Wysokość / uwagi |
 |---|---|---|
-| zwykła szuflada z frontem (komoda, garderoba, szafka) | Modern Box PRO | **M** |
-| płytka szuflada: biżuteria, akcesoria | Modern Box PRO | **N** |
-| średnia szuflada: buty, ubrania, zabawki, front ok. 20 cm | Modern Box PRO | **C** (bok N + reling) |
-| wysoka szuflada: pościel, front ok. 22 cm i więcej | Modern Box PRO | **D** (bok N + 2 relingi) |
-| wysoka szuflada z pełnym bokiem, skrzynka w dekorze, nietypowa skrzynka | **AXIS PRO** | wysokość boku w cm (`h = 15`) |
-| głębokość szuflady > 55 cm albo ładunek > 40 kg | klasa premium albo zapytaj | Blum TANDEMBOX (do NL 65, 65 kg) |
+| zwykła szuflada z frontem (komoda, garderoba, szafka) | Modern Box PRO | **A** (84) albo **B** (135) |
+| średnia szuflada: buty, ubrania, zabawki, front ok. 20 cm | Modern Box PRO | **D** (167, min. 192 w pionie) |
+| wysoka szuflada: pościel, front ok. 23 cm i więcej | Modern Box PRO | **C** (199, min. 224 w pionie) |
+| push to open, szuflada szersza niż NL, pełny wysoki bok, NL 600 | **AXIS PRO** | A 86 · B 120 · C 168 · D 200 |
+| głębokość szuflady > NL 600 albo ładunek > 40 kg | klasa premium albo zapytaj | Blum TANDEMBOX (do NL 65, 65 kg) |
 
 ### Klasa premium: Blum
 
@@ -64,7 +73,7 @@ LEGRABOX, MOVENTO, starsze TANDEM i inne systemy GTV nie są standardem. Proponu
 Domyślnie (`ruch` pominięty) GTV ma cichy domyk, a Blum BLUMOTION.
 
 - **cichy domyk** (GTV) / **BLUMOTION** (Blum): domyślnie, szuflada z uchwytem.
-- **push-to-open** (GTV): front bez uchwytu, otwieranie naciśnięciem; szczelina 4 mm jak w standardzie frontów.
+- **push to open** (tylko GTV AXIS PRO, komplety P2O): front bez uchwytu, otwieranie naciśnięciem; szczelina 4 mm jak w standardzie frontów. Modern Box PRO z `ruch = "push to open"` zatrzymuje się błędem.
 - **TIP-ON BLUMOTION**: front bez uchwytu, otwieranie naciśnięciem. Front musi mieć szczelinę 4 mm (standard frontów i tak to zapewnia).
 - **SERVO-DRIVE**: elektryczne otwieranie bez uchwytu. Wymaga zasilania w szafce. Proponuj tylko na życzenie (kuchnia, kosz na śmieci).
 
@@ -72,28 +81,33 @@ Domyślnie (`ruch` pominięty) GTV ma cichy domyk, a Blum BLUMOTION.
 
 Oznaczenia (jak u Blum): **LW**: szerokość korpusu w świetle (między bokami), **NL**: długość nominalna szuflady (prowadnicy).
 
-### GTV Modern Box PRO [WERYFIKUJ GTV: cała tabela]
+### GTV Modern Box PRO (instrukcja s. 1, 4, 6, 7)
 
 | | |
 |---|---|
-| Wysokość skrzynki | N 86 · M 118 mm (= wysokość boku) · C 167 · D 199 mm (bok N + 1 / 2 relingi); litery to oznaczenia repo |
-| NL (mm) | 270, 300, 350 … 550 |
-| Nośność | 40 kg |
-| Min. głębokość korpusu w świetle | NL + 10 mm (z zapasem) |
-| Formatki | **dno 16 mm: (LW − 75) × (NL − 22) mm** przy tyle stalowym, bez okleiny |
-| Okucia z GTV | boki z prowadnicami, tył stalowy, relingi (C, D), mocowania frontu |
+| Wysokość skrzynki (H) | A 84 (sam bok) · B 135 (bok + reling) · D 167 (bok + reling kwadratowy + złączka tylna D, opcja) · C 199 (bok + 2 relingi); bok zawsze 84 mm |
+| Wysokość systemu nad płytą / min. miejsce w pionie | A 100 / 105 · B 150 / 160 · D 182 / 192 · C 214 / 224 mm |
+| NL (mm) | 300, 350 … 550 |
+| Nośność | 40 kg; 60 000 cykli |
+| Napęd | cichy domyk (push to open w dokumentacji brak) |
+| Min. głębokość korpusu w świetle | NL + 3 mm (szuflada wewnętrzna NL + 10 mm) |
+| Formatki (płyta 16 mm) | **dno (LW − 75) × (NL − 24)**, bez okleiny; **tył (LW − 87) × H**, H = A 84 · B 135 · D 167 · C 199, oklejona górna krawędź |
+| Szerokość | szerokość szuflady nie powinna przekraczać NL |
+| Okucia z GTV | komplet (boki z prowadnicami, złączki tyłu, złączki frontu, zaślepki, relingi B/C); D: komplet A + złączka tylna PB-MBPRO-ZLATYLD + reling PB-MBPRO-RELKW; szuflada wewnętrzna: zestaw PB-MBPRO-ZESWEW (panel cięty na LW − 98) |
 
-### GTV AXIS PRO [WERYFIKUJ GTV: cała tabela]
+### GTV AXIS PRO (karta techniczna s. 1, 6–8, 11)
 
 | | |
 |---|---|
-| Prowadnice | podszufladowe, pełny wysuw, cichy domyk albo push-to-open, z zatrzaskami |
-| NL (mm) | 250, 300, 350 … 550 |
-| Nośność | 30 kg |
+| Wysokość boku | A 86 · B 120 · C 168 · D 200 mm (pełny bok 14 mm, bez relingów; karta wymienia też H 68 bez wymiarów montażowych, biblioteka go nie obsługuje) |
+| Wysokość systemu nad płytą / min. miejsce w pionie | A 107 / 115 · B 139 / 147 · C 190 / 198 · D 222 / 230 mm |
+| NL (mm) | 250, 300 … 600 |
+| Nośność | 40 kg; 60 000 cykli |
+| Napęd | cichy domyk albo push to open (komplety P2O, pręt synchronizujący cięty na LW − 127) |
 | Min. głębokość korpusu w świetle | NL + 10 mm |
-| Skrzynka | płyta 16 mm, szerokość zewnętrzna **LW − 10 mm**, długość **NL − 10 mm**, spód boków 3 mm nad płytą pod szufladą |
-| Formatki | 2 boki (NL − 10) × h; przód (LW − 42) × h; tył (LW − 42) × (h − 29) (stoi na dnie); dno (LW − 42) × (NL − 26), wpuszczone 13 mm nad spodem boków. Okleina: górne krawędzie boków, przodu i tyłu; dno bez okleiny |
-| Okucia z GTV | para prowadnic, zatrzaski (sprzęgła) do skrzynki, ewentualnie push-to-open |
+| Formatki (płyta 16 mm) | **dno (LW − 75) × (NL − 24)**, bez okleiny; **tył (LW − 87) × H**, H = A 84 · B 116 · C 167 · D 199, oklejona górna krawędź |
+| Szerokość | szerokość szuflady nie może przekraczać NL; przy przekroczeniu synchronizator PB-AXISPRO-SYNCHRO-P2O |
+| Okucia z GTV | komplet (boki z prowadnicami, złączki tyłu, złączki frontu, zaślepki); opcjonalnie reling wzdłużny (zalecany dla frontów wyższych niż 284 mm) |
 
 ### TANDEMBOX antaro (katalog s. 297–335)
 
@@ -121,8 +135,8 @@ Oznaczenia (jak u Blum): **LW**: szerokość korpusu w świetle (między bokami)
 
 ### Planowanie w pionie
 
-- Skrzynka zajmuje od płyty pod nią (z = 0) do `szuflada_wys(system, h)`. Nad nią musi zostać luz: `szuflada_min_miejsce()` (wysokość + 1 cm; tego luzu nie ma w katalogu, przyjęty z zapasem).
-- Gdy szuflady leżą jedna nad drugą w jednym korpusie (bez półek), miejscem dla szuflady jest odstęp między kolejnymi prowadnicami, czyli zwykle podziałka frontów. `szuflada_max_wys(system, miejsce)` (dla TANDEMBOX skrót `tb_max_wys(miejsce)`) zwraca najwyższą wysokość, która się zmieści (dla AXIS PRO: typową wysokość boku w cm).
+- Skrzynka zajmuje od płyty pod nią (z = 0) do `szuflada_wys(system, h)`. Minimalne miejsce w pionie zwraca `szuflada_min_miejsce()`: dla GTV z wymiarów montażowych producenta, dla Blum wysokość + 1 cm (tego luzu nie ma w katalogu, przyjęty z zapasem).
+- Gdy szuflady leżą jedna nad drugą w jednym korpusie (bez półek), miejscem dla szuflady jest odstęp między kolejnymi prowadnicami, czyli zwykle podziałka frontów. `szuflada_max_wys(system, miejsce)` (dla TANDEMBOX skrót `tb_max_wys(miejsce)`) zwraca najwyższą wysokość, która się zmieści .
 - Front zewnętrzny jest zwykłym frontem mebla ("Standardy frontów" w `AGENTS.md`: szczeliny 4 mm, `front_zakres()`), przykręcanym do skrzynki przed licem korpusu. Front zwykle zaczyna się niżej niż skrzynka (zakrywa wieniec/półkę i prowadnicę) i sięga wyżej niż jej bok.
 
 ## Użycie w `.scad`
@@ -146,5 +160,5 @@ if (POKAZ_FRONTY) szuflady();             // szuflady to elementy ruchome: rysuj
 
 - Układ lokalny: x = 0..LW (światło), y = 0 to lico korpusu (skrzynka idzie w −Y, wysuw w +Y), z = 0 to góra płyty pod szufladą. Dla modułu otwieranego w inną stronę obróć wywołanie (`rotate`).
 - Nie owijaj `szuflada()` w `color()`, bo okucia stracą kolor stali. Kolor płyt ustawia się parametrem `kolor`.
-- Płyty szuflady (dno; w AXIS PRO cała skrzynka) idą przez `plyta()`, więc skill `formatki-mebla` sam je zbierze. Okucia trafiają do logu jako `ECHO: "OKUCIE", system, opis, ilość`. Na ich podstawie składa się zamówienie u dystrybutora GTV albo Blum.
+- Płyty szuflady (dno, a w GTV także tył) idą przez `plyta()`, więc skill `formatki-mebla` sam je zbierze. Okucia trafiają do logu jako `ECHO: "OKUCIE", system, opis, ilość`. Na ich podstawie składa się zamówienie u dystrybutora GTV albo Blum.
 - `gl` (opcjonalne) włącza `assert`, który pilnuje minimalnej głębokości korpusu (z uwzględnieniem `cofniecie`).

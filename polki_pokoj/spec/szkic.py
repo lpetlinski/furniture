@@ -84,7 +84,7 @@ for i in range(3):
     z0=NOZ+i*(hf+SZ); z1=z0+hf
     rect(55+SZ/2,z0,WNEKA_P,z1,"#c9a86a","#5a4220",1.2,op=0.55)
     out.append(f'<line x1="{X(mid-8):.1f}" y1="{Y(z1-4):.1f}" x2="{X(mid+8):.1f}" y2="{Y(z1-4):.1f}" stroke="#222" stroke-width="3"/>')
-    text(94.25,(z0+z1)/2-4,f"szuflada GTV Modern Box C (front {hf:.1f})",9)
+    text(94.25,(z0+z1)/2-4,f"szuflada GTV AXIS PRO C (front {hf:.1f})",9)
 # ---------- moduły 4a/4b/4c: trzy osobne szafki wiszące 160–274 ----------
 # każda ma własne dwa boki (półki przykręcane wkrętami przez własny bok)
 def wiszaca(x0,x1,n,opis,nazwa):
