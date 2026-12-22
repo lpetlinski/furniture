@@ -30,7 +30,8 @@ def main():
     mat = {}
     for r in csv.DictReader(open(os.path.join(m, "formatki.csv"), encoding="utf-8-sig"), delimiter=";"):
         n = int(r["Ilość [szt.]"])
-        L = float(r["Długość [mm]"].replace(",", ".")); W = float(r["Szerokość [mm]"].replace(",", "."))
+        # formatki.csv podaje wymiary w cm; dalej liczymy w mm
+        L = 10 * float(r["Długość [cm]"].replace(",", ".")); W = 10 * float(r["Szerokość [cm]"].replace(",", "."))
         od = int(r["Okleina na długości (0-2)"]); osz = int(r["Okleina na szerokości (0-2)"])
         d = mat.setdefault(r["Materiał"], [0, 0, 0])
         d[0] += n * L * W / 1e6; d[1] += n * (L + W) / 1000; d[2] += n * (od * L + osz * W) / 1000

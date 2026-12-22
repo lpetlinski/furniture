@@ -1,28 +1,28 @@
-﻿Lp;Materiał;Grubość [mm];Długość [mm];Szerokość [mm];Ilość [szt.];Okleina na długości (0-2);Okleina na szerokości (0-2);Elementy
-1;MDF lakierowany 18 mm;18;1796;446;1;0;0;front regału
-2;MDF lakierowany 18 mm;18;1321;530;2;0;0;drzwi szafy ×2
-3;MDF lakierowany 18 mm;18;1114;370;1;0;0;front skrzyni
-4;MDF lakierowany 18 mm;18;656;370;1;0;0;front skrzyni
-5;płyta 18 mm;18;1782;447;2;1;0;bok regału ×2
-6;płyta 18 mm;18;1289;1029;2;1;0;bok szafy ×2
-7;płyta 18 mm;18;1120;1029;1;0;0;wieniec dolny skrzyni
-8;płyta 18 mm;18;1120;80;1;0;0;cokół
-9;płyta 18 mm;18;1084;334;1;1;0;ścianka przednia skrzyni
-10;płyta 18 mm;18;1070;1029;2;1;2;wieniec dolny szafy, wieniec górny szafy
-11;płyta 18 mm;18;1070;80;1;0;0;cokół
-12;płyta 18 mm;18;1032;447;1;1;2;wieniec górny regału
-13;płyta 18 mm;18;1029;660;1;0;0;wieniec dolny skrzyni
-14;płyta 18 mm;18;1029;447;1;1;1;płyta stała pod regałem
-15;płyta 18 mm;18;1029;334;3;1;0;bok skrzyni ×3
-16;płyta 18 mm;18;1029;334;1;0;0;bok skrzyni
-17;płyta 18 mm;18;996;447;3;1;0;półka regału ×3
-18;płyta 18 mm;18;921;664;1;2;2;wieko
-19;płyta 18 mm;18;921;654;1;2;2;wieko
-20;płyta 18 mm;18;670;100;1;1;2;listwa zawiasowa
-21;płyta 18 mm;18;660;100;1;1;2;listwa zawiasowa
-22;płyta 18 mm;18;660;80;1;0;0;cokół
-23;płyta 18 mm;18;624;334;1;1;0;ścianka przednia skrzyni
-24;płyta 3 mm;3;1809;1023;1;0;0;tył regału HDF
-25;płyta 3 mm;3;1316;1061;1;0;0;tył HDF
-26;płyta 3 mm;3;1111;361;1;0;0;tył HDF
-27;płyta 3 mm;3;651;361;1;0;0;tył HDF
+﻿Lp;Materiał;Grubość [mm];Długość [cm];Szerokość [cm];Ilość [szt.];Okleina na długości (0-2);Okleina na szerokości (0-2);Elementy
+1;MDF lakierowany 18 mm;18;179,6;44,6;1;0;0;front regału
+2;MDF lakierowany 18 mm;18;132,1;53;2;0;0;drzwi szafy ×2
+3;MDF lakierowany 18 mm;18;111,4;37;1;0;0;front skrzyni
+4;MDF lakierowany 18 mm;18;65,6;37;1;0;0;front skrzyni
+5;płyta 18 mm;18;178,2;44,7;2;1;0;bok regału ×2
+6;płyta 18 mm;18;128,9;102,9;2;1;0;bok szafy ×2
+7;płyta 18 mm;18;112;102,9;1;0;0;wieniec dolny skrzyni
+8;płyta 18 mm;18;112;8;1;0;0;cokół
+9;płyta 18 mm;18;108,4;33,4;1;1;0;ścianka przednia skrzyni
+10;płyta 18 mm;18;107;102,9;2;1;2;wieniec dolny szafy, wieniec górny szafy
+11;płyta 18 mm;18;107;8;1;0;0;cokół
+12;płyta 18 mm;18;103,2;44,7;1;1;2;wieniec górny regału
+13;płyta 18 mm;18;102,9;66;1;0;0;wieniec dolny skrzyni
+14;płyta 18 mm;18;102,9;44,7;1;1;1;płyta stała pod regałem
+15;płyta 18 mm;18;102,9;33,4;3;1;0;bok skrzyni ×3
+16;płyta 18 mm;18;102,9;33,4;1;0;0;bok skrzyni
+17;płyta 18 mm;18;99,6;44,7;3;1;0;półka regału ×3
+18;płyta 18 mm;18;92,1;66,4;1;2;2;wieko
+19;płyta 18 mm;18;92,1;65,4;1;2;2;wieko
+20;płyta 18 mm;18;67;10;1;1;2;listwa zawiasowa
+21;płyta 18 mm;18;66;10;1;1;2;listwa zawiasowa
+22;płyta 18 mm;18;66;8;1;0;0;cokół
+23;płyta 18 mm;18;62,4;33,4;1;1;0;ścianka przednia skrzyni
+24;płyta 3 mm;3;180,9;102,3;1;0;0;tył regału HDF
+25;płyta 3 mm;3;131,6;106,1;1;0;0;tył HDF
+26;płyta 3 mm;3;111,1;36,1;1;0;0;tył HDF
+27;płyta 3 mm;3;65,1;36,1;1;0;0;tył HDF

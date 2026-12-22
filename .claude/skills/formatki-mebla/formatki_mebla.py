@@ -14,7 +14,8 @@ Działanie:
   3. Grupuje formatki po (materiał, grubość, długość, szerokość, okleina) i zapisuje
      <katalog>/formatki.csv (dla hurtowni) i sekcję między znacznikami w <katalog>/formatki.md.
 
-Wymiary w pliku .scad w cm, na liście w mm, zaokrąglone do 0,5 mm. Sam Python 3 (stdlib).
+Wymiary w pliku .scad w cm i na liście też w cm (zaokrąglone do 0,05 cm, czyli 0,5 mm); grubość płyty
+w mm, jak w nazwie materiału. Sam Python 3 (stdlib).
 """
 
 import argparse
@@ -90,6 +91,11 @@ def liczba(x):
     return ("%d" % x if x == int(x) else "%.1f" % x).replace(".", ",")
 
 
+def cm(x_mm):
+    """mm (wewnętrznie, do 0,5 mm) -> napis w cm z przecinkiem, bez zbędnych zer (np. 1073,5 -> "107,35")."""
+    return ("%.2f" % (x_mm / 10)).rstrip("0").rstrip(".").replace(".", ",")
+
+
 def nazwa_materialu(e):
     return e["material"] or "płyta %s mm" % liczba(e["grub"])
 
@@ -112,11 +118,11 @@ def opis_elementow(g):
 def zapisz_csv(sciezka, grupy):
     buf = io.StringIO()
     w = csv.writer(buf, delimiter=";", lineterminator="\n")
-    w.writerow(["Lp", "Materiał", "Grubość [mm]", "Długość [mm]", "Szerokość [mm]", "Ilość [szt.]",
+    w.writerow(["Lp", "Materiał", "Grubość [mm]", "Długość [cm]", "Szerokość [cm]", "Ilość [szt.]",
                 "Okleina na długości (0-2)", "Okleina na szerokości (0-2)", "Elementy"])
     for i, (k, g) in enumerate(grupy, 1):
         mat, grub, dl, szer, od, osz = k
-        w.writerow([i, mat, liczba(grub), liczba(dl), liczba(szer), g["szt"], od, osz, opis_elementow(g)])
+        w.writerow([i, mat, liczba(grub), cm(dl), cm(szer), g["szt"], od, osz, opis_elementow(g)])
     with open(sciezka, "w", encoding="utf-8-sig") as f:      # BOM -> Excel poprawnie czyta polskie znaki
         f.write(buf.getvalue())
 
@@ -124,7 +130,7 @@ def zapisz_csv(sciezka, grupy):
 def sekcja_md(grupy, plik_scad, ostrzezenia):
     linie = [ZNACZNIK_POCZ, "",
              "## Lista dla hurtowni (wygenerowana z `%s`)" % os.path.basename(plik_scad), "",
-             "Wymiary w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość. Okleina: liczba oklejonych krawędzi "
+             "Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w mm (jak w nazwie materiału). Okleina: liczba oklejonych krawędzi "
              "na długości / na szerokości (0–2), zgodnie z parametrem `okleina` w `plyta()` (domyślnie 4 krawędzie, "
              "HDF bez okleiny). Ta sama lista jest w `formatki.csv`."]
     mat_poprz = None
@@ -133,11 +139,11 @@ def sekcja_md(grupy, plik_scad, ostrzezenia):
         mat, grub, dl, szer, od, osz = k
         if mat != mat_poprz:
             linie += ["", "### %s" % mat, "",
-                      "| Lp | Długość | Szerokość | Szt. | Okleina dł. | Okleina szer. | Elementy |",
+                      "| Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |",
                       "|---:|---:|---:|---:|:---:|:---:|---|"]
             mat_poprz = mat
         linie.append("| %d | %s | %s | %d | %d | %d | %s |" % (
-            i, liczba(dl), liczba(szer), g["szt"], od, osz, opis_elementow(g)))
+            i, cm(dl), cm(szer), g["szt"], od, osz, opis_elementow(g)))
         s = sumy.setdefault(mat, [0, 0.0, 0.0])
         s[0] += g["szt"]
         s[1] += g["szt"] * dl * szer / 1e6
@@ -203,8 +209,8 @@ def main():
     for e in plyty:
         maks = ARKUSZ_HDF if e["grub"] < 8 else ARKUSZ
         if e["dl"] > maks[0] or e["szer"] > maks[1]:
-            ostrzezenia.append("formatka %s × %s × %s mm przekracza arkusz %d × %d mm"
-                               % (liczba(e["dl"]), liczba(e["szer"]), liczba(e["grub"]), maks[0], maks[1]))
+            ostrzezenia.append("formatka %s × %s cm (grub. %s mm) przekracza arkusz %s × %s cm"
+                               % (cm(e["dl"]), cm(e["szer"]), liczba(e["grub"]), cm(maks[0]), cm(maks[1])))
     grupy = grupuj(plyty)
 
     wyj = a.wyjscie or katalog

@@ -20,9 +20,9 @@ python3 .claude/skills/formatki-mebla/formatki_mebla.py <katalog_mebla> [--plik 
 3. Grupuje formatki po (materiał, grubość, długość, szerokość, okleina dł., okleina szer.) i liczy sztuki. Zapisuje:
    - `<katalog>/formatki.csv`: separator `;`, przecinek dziesiętny, UTF-8 z BOM (otwiera się w Excelu), gotowy do wysłania do hurtowni;
    - `<katalog>/formatki.md`: sekcję między znacznikami `<!-- formatki-mebla:start ... -->` / `<!-- formatki-mebla:end -->` z tabelami per materiał i podsumowaniem (m² płyty, mb okleiny). Ręczna treść poza znacznikami zostaje. Gdy plik istnieje bez znaczników, sekcja jest dopisywana na końcu. Wtedy powiedz użytkownikowi, że stara, ręczna tabela została i może ją usunąć. Sam jej nie usuwaj.
-4. Ostrzega (`UWAGA:`) o formatkach większych niż arkusz (2800 × 2100 mm płyta, 2850 × 2070 mm HDF) i o braku przełącznika `POKAZ_OTOCZENIE`.
+4. Ostrzega (`UWAGA:`) o formatkach większych niż arkusz (280 × 210 cm płyta, 285 × 207 cm HDF) i o braku przełącznika `POKAZ_OTOCZENIE`.
 
-Wymiary w `.scad` są w cm, na liście w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość.
+Wymiary w `.scad` są w cm i na liście też w cm (zaokrąglone do 0,05 cm, czyli 0,5 mm), długość ≥ szerokość. Grubość płyty jest w mm, tak jak w nazwie materiału (`płyta 18 mm`).
 
 ## Okleina jest zawsze zdefiniowana w pliku .scad
 
