@@ -43,17 +43,16 @@ Szczeliny wg standardu (`front_zakres()` w `libs/plyta.scad`): 4 mm między fron
 
 Zawiasy: lewe drzwi z lewej, środkowe i prawe z prawej (oba pasy). Drzwi lewe i środkowe stykają się bez ścianki za nimi (wspólna część wieszakowa).
 
-## Skrzynki szuflad (6 szt.)
+## Szuflady (6 szt.) — Blum TANDEMBOX antaro C, NL 550
+
+Skrzynki są stalowe (boki z prowadnicami, tył, relingi z Blum). Ze stolarki jest tylko dno.
 
 | Element | Wymiar | Szt. | Materiał |
 |---|---|---|---|
-| Bok skrzynki — szuflady dolne | 50 × 15 | 12 | płyta 16 mm |
-| Przód/tył skrzynki — szuflady dolne, sekcje lewa i środkowa | 45,15 × 15 | 8 | płyta 16 mm |
-| Przód/tył skrzynki — szuflady dolne, sekcja prawa | 44,25 × 15 | 4 | płyta 16 mm |
-| Dno — szuflady dolne, sekcje lewa i środkowa | 50 × 48,35 | 4 | HDF 3 mm |
-| Dno — szuflady dolne, sekcja prawa | 50 × 47,45 | 2 | HDF 3 mm |
+| Dno — kolumny lewa i środkowa (LW 51,0) | 52,8 × 43,45 | 4 | płyta 16 mm, bez okleiny |
+| Dno — kolumna prawa (LW 50,1) | 52,8 × 42,55 | 2 | płyta 16 mm, bez okleiny |
 
-Szerokości skrzynek zakładają prowadnice pełnego wysuwu (500 mm), 13 mm z każdej strony — dopasować do konkretnych prowadnic wykonawcy.
+Dno: (LW − 7,5) × (NL − 2,2) cm według `libs/szuflada.scad`. Przed zamówieniem porównaj z konfiguratorem Blum E-SERVICES.
 
 ## Uwagi do okleiny
 
@@ -64,7 +63,7 @@ Szerokości skrzynek zakładają prowadnice pełnego wysuwu (500 mm), 13 mm z ka
 
 - Lustro 4 mm, 33 × 128 cm, z folią bezpieczną, wpuszczone w kieszeń środkowych drzwi (62–190 cm od podłogi).
 - Drążek stalowy owalny 30 × 15, dł. ok. 103,7 cm — 1 szt. (na 165 cm), bez wspornika środkowego.
-- Prowadnice pełnego wysuwu: 500 mm — 6 kpl., 450 mm — 2 kpl.
+- Blum TANDEMBOX antaro C, NL 550, 30 kg, BLUMOTION — 6 kpl. (boki z prowadnicami, tył stalowy, relingi podłużne, mocowania frontu); tył stalowy na szerokość LW 51,0 — 4 szt., 50,1 — 2 szt.
 - Zawiasy z cichym domykaniem — 15 szt. (3 drzwi × 3 + 3 drzwi × 2).
 - Uchwyty — 12 szt., jeden model, rozstaw 128 mm (model do ustalenia z wykonawcą): 6 w drzwiach (pionowo), 6 w szufladach (poziomo, na środku frontu).
 
@@ -107,20 +106,17 @@ Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w 
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 20 | 50 | 15 | 12 | 1 | 0 | bok skrzynki ×12 |
-| 21 | 45,15 | 15 | 8 | 1 | 0 | tył skrzynki ×4, przód skrzynki ×4 |
-| 22 | 44,25 | 15 | 4 | 1 | 0 | tył skrzynki ×2, przód skrzynki ×2 |
+| 20 | 52,8 | 43,45 | 4 | 0 | 0 | szuflada dolna lewa — dno TANDEMBOX, szuflada górna lewa — dno TANDEMBOX, szuflada dolna środkowa — dno TANDEMBOX, szuflada górna środkowa — dno TANDEMBOX |
+| 21 | 52,8 | 42,55 | 2 | 0 | 0 | szuflada dolna prawa — dno TANDEMBOX, szuflada górna prawa — dno TANDEMBOX |
 
 ### płyta 3 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 23 | 196,1 | 106,45 | 1 | 0 | 0 | tył HDF |
-| 24 | 196,1 | 52,75 | 1 | 0 | 0 | tył HDF |
-| 25 | 106,45 | 66,1 | 1 | 0 | 0 | tył HDF |
-| 26 | 66,1 | 52,75 | 1 | 0 | 0 | tył HDF |
-| 27 | 50 | 48,35 | 4 | 0 | 0 | dno skrzynki HDF ×4 |
-| 28 | 50 | 47,45 | 2 | 0 | 0 | dno skrzynki HDF ×2 |
+| 22 | 196,1 | 106,45 | 1 | 0 | 0 | tył HDF |
+| 23 | 196,1 | 52,75 | 1 | 0 | 0 | tył HDF |
+| 24 | 106,45 | 66,1 | 1 | 0 | 0 | tył HDF |
+| 25 | 66,1 | 52,75 | 1 | 0 | 0 | tył HDF |
 
 ### Podsumowanie
 
@@ -128,8 +124,8 @@ Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w 
 |---|---:|---:|---:|
 | MDF lakierowany 18 mm | 15 | 4,39 | 0,0 |
 | płyta 18 mm | 34 | 14,19 | 38,7 |
-| płyta 16 mm | 24 | 1,71 | 11,4 |
-| płyta 3 mm | 10 | 5,62 | 0,0 |
+| płyta 16 mm | 6 | 1,37 | 0,0 |
+| płyta 3 mm | 4 | 4,17 | 0,0 |
 
 <!-- formatki-mebla:end -->
 
@@ -145,28 +141,26 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 - fronty z MDF lakierowanego 450 zł/m² w lakierni (z cięciem i frezem; forplyt ich nie lakieruje);
 - okucia Blum w średnich cenach sklepowych, pozostałe okucia orientacyjnie.
 
-Blum Tandem to prowadnice podszufladowe. Skrzynki szuflad w modelu są liczone pod prowadnice boczne (1,3 cm luzu na stronę), więc przed zamówieniem trzeba je przeliczyć według katalogu Blum (szerokość, wysokość i wpuszczone dno).
-
 | Pozycja | Ilość | Cena jedn. | Koszt [zł] |
 |---|---:|---:|---:|
 | MDF lakierowany 18 mm – fronty z lakierni (frez, lakier, cięcie) | 4,39 m² | 450 zł/m² | 1978 |
 | płyta 18 mm (+20% na rozkrój) | 14,19 m² | 55 zł/m² | 936 |
-| płyta 16 mm (+20% na rozkrój) | 1,71 m² | 50 zł/m² | 102 |
-| płyta 3 mm (+20% na rozkrój) | 5,62 m² | 18 zł/m² | 121 |
-| Cięcie (szacunek: długość + szerokość każdej formatki) | 74,9 mb | 2,5 zł/mb | 187 |
-| Oklejanie ABS z obrzeżem | 50,1 mb | 5,0 zł/mb | 250 |
+| płyta 16 mm (+20% na rozkrój) | 1,37 m² | 50 zł/m² | 82 |
+| płyta 3 mm (+20% na rozkrój) | 4,17 m² | 18 zł/m² | 90 |
+| Cięcie (szacunek: długość + szerokość każdej formatki) | 59,8 mb | 2,5 zł/mb | 150 |
+| Oklejanie ABS z obrzeżem | 38,7 mb | 5,0 zł/mb | 194 |
 | Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (3 drzwi × 3 + 3 drzwi górne × 2) | 15 szt. | 32 zł | 480 |
-| Blum Tandem plus Blumotion, pełny wysuw 500 mm, komplet ze sprzęgłami | 6 szt. | 200 zł | 1200 |
+| Blum TANDEMBOX antaro C, NL 550, 30 kg, BLUMOTION: boki z prowadnicami, tył stalowy, relingi, mocowanie frontu | 6 szt. | 380 zł | 2280 |
 | Uchwyty meblowe 128 mm (6 drzwi + 6 szuflad) | 12 szt. | 25 zł | 300 |
 | Drążek owalny ok. 104 cm z 2 wspornikami | 1 szt. | 40 zł | 40 |
 | Złącza, wkręty, kołki, gwoździki do HDF (komplet) | 1 szt. | 80 zł | 80 |
 
 | Podsumowanie | Koszt [zł] |
 |---|---:|
-| Płyty i fronty | 3138 |
-| Cięcie | 187 |
-| Okleina | 250 |
-| Okucia | 2100 |
-| **Razem (orientacyjnie)** | **5680** |
+| Płyty i fronty | 3086 |
+| Cięcie | 150 |
+| Okleina | 194 |
+| Okucia | 3180 |
+| **Razem (orientacyjnie)** | **6610** |
 
 <!-- koszt-orientacyjny:end -->

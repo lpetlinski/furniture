@@ -38,34 +38,32 @@ Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w 
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 24 | 69,1 | 15 | 6 | 1 | 0 | tył skrzynki ×3, przód skrzynki ×3 |
-| 25 | 35 | 15 | 6 | 1 | 0 | bok skrzynki ×6 |
+| 24 | 67,4 | 32,8 | 3 | 0 | 0 | szuflada 1 — dno TANDEMBOX, szuflada 2 — dno TANDEMBOX, szuflada 3 — dno TANDEMBOX |
 
 ### płyta 12 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 26 | 74,9 | 2 | 1 | 0 | 0 | listwa maskująca |
+| 25 | 74,9 | 2 | 1 | 0 | 0 | listwa maskująca |
 
 ### płyta 3 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 27 | 150 | 50 | 1 | 0 | 0 | tył HDF |
-| 28 | 114 | 50 | 1 | 0 | 0 | tył HDF |
-| 29 | 112,2 | 76,5 | 1 | 0 | 0 | tył HDF |
-| 30 | 112,2 | 74,5 | 2 | 0 | 0 | tył HDF ×2 |
-| 31 | 76,5 | 66,5 | 1 | 0 | 0 | tył HDF |
-| 32 | 72,3 | 35 | 3 | 0 | 0 | dno skrzynki HDF ×3 |
+| 26 | 150 | 50 | 1 | 0 | 0 | tył HDF |
+| 27 | 114 | 50 | 1 | 0 | 0 | tył HDF |
+| 28 | 112,2 | 76,5 | 1 | 0 | 0 | tył HDF |
+| 29 | 112,2 | 74,5 | 2 | 0 | 0 | tył HDF ×2 |
+| 30 | 76,5 | 66,5 | 1 | 0 | 0 | tył HDF |
 
 ### Podsumowanie
 
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
 | płyta 18 mm | 47 | 12,38 | 58,3 |
-| płyta 16 mm | 12 | 0,94 | 6,2 |
+| płyta 16 mm | 3 | 0,66 | 0,0 |
 | płyta 12 mm | 1 | 0,01 | 0,0 |
-| płyta 3 mm | 9 | 5,12 | 0,0 |
+| płyta 3 mm | 6 | 4,36 | 0,0 |
 
 <!-- formatki-mebla:end -->
 
@@ -81,18 +79,16 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 - fronty z MDF lakierowanego 450 zł/m² w lakierni (z cięciem i frezem; forplyt ich nie lakieruje);
 - okucia Blum w średnich cenach sklepowych, pozostałe okucia orientacyjnie.
 
-Blum Tandem to prowadnice podszufladowe. Skrzynki szuflad w modelu są liczone pod prowadnice boczne (1,3 cm luzu na stronę), więc przed zamówieniem trzeba je przeliczyć według katalogu Blum (szerokość, wysokość i wpuszczone dno).
-
 | Pozycja | Ilość | Cena jedn. | Koszt [zł] |
 |---|---:|---:|---:|
 | płyta 18 mm (+20% na rozkrój) | 12,38 m² | 55 zł/m² | 817 |
-| płyta 16 mm (+20% na rozkrój) | 0,94 m² | 50 zł/m² | 56 |
+| płyta 16 mm (+20% na rozkrój) | 0,66 m² | 50 zł/m² | 40 |
 | płyta 12 mm (+20% na rozkrój) | 0,01 m² | 45 zł/m² | 1 |
-| płyta 3 mm (+20% na rozkrój) | 5,12 m² | 18 zł/m² | 111 |
-| Cięcie (szacunek: długość + szerokość każdej formatki) | 78,8 mb | 2,5 zł/mb | 197 |
-| Oklejanie ABS z obrzeżem | 64,6 mb | 5,0 zł/mb | 323 |
+| płyta 3 mm (+20% na rozkrój) | 4,36 m² | 18 zł/m² | 94 |
+| Cięcie (szacunek: długość + szerokość każdej formatki) | 70,6 mb | 2,5 zł/mb | 176 |
+| Oklejanie ABS z obrzeżem | 58,3 mb | 5,0 zł/mb | 292 |
 | Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (drzwiczki 2+2+3) | 7 szt. | 32 zł | 224 |
-| Blum Tandem plus Blumotion, pełny wysuw 350 mm, komplet ze sprzęgłami | 3 szt. | 180 zł | 540 |
+| Blum TANDEMBOX antaro C, NL 350, 30 kg, BLUMOTION: boki z prowadnicami, tył stalowy, relingi, mocowanie frontu | 3 szt. | 360 zł | 1080 |
 | Uchwyty meblowe 128 mm (3 drzwiczki + 3 szuflady) | 6 szt. | 25 zł | 150 |
 | Nóżki regulowane 10 cm (moduły 1 i 3) | 8 szt. | 4 zł | 32 |
 | Kotwy chemiczne M8 z tulejami siatkowymi + wkręty do listwy nośnej | 1 szt. | 100 zł | 100 |
@@ -100,10 +96,10 @@ Blum Tandem to prowadnice podszufladowe. Skrzynki szuflad w modelu są liczone p
 
 | Podsumowanie | Koszt [zł] |
 |---|---:|
-| Płyty i fronty | 984 |
-| Cięcie | 197 |
-| Okleina | 323 |
-| Okucia | 1106 |
-| **Razem (orientacyjnie)** | **2610** |
+| Płyty i fronty | 952 |
+| Cięcie | 176 |
+| Okleina | 292 |
+| Okucia | 1646 |
+| **Razem (orientacyjnie)** | **3070** |
 
 <!-- koszt-orientacyjny:end -->

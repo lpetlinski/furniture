@@ -45,7 +45,7 @@ Status fazy: **zamknięta** (2026-12-17). Schemat poglądowy z wymiarami: [`spec
 | Blenda (stała, płyta 18 mm) | 0–3 | 10–274 | zasłania szczelinę przy lewej ścianie | — |
 | 1. Kolumna dolna (na nóżkach), głęb. 40 | 3–55 | 10–160 | od dołu: 34,5 segregatory, 34,5 segregatory, **37,5 drukarka**, 34,5 segregatory | 2 drzwiczki: dolne ok. 52 × 73,5, górne ok. 52 × 76,5, styk na osi półki ok. 83,5; drukarka za górnymi |
 | 2. Kolumna górna (stoi na module 1), głęb. 40 | 3–55 | 160–274 | 3 × ok. 35,6: segregatory | 1 drzwiczki ok. 52 × 114 |
-| 3. Szafka pod wnęką (na nóżkach), głęb. 40 | 55–133,5 | 10–76,5 | bez półek: **3 szuflady** (skrzynki ok. 15 wys.) | 3 fronty szuflad ok. 78,3 × 21,2, pod blatem; blat wysunięty do lica frontów (39,5 głęb.) |
+| 3. Szafka pod wnęką (na nóżkach), głęb. 40 | 55–133,5 | 10–76,5 | bez półek: **3 szuflady** Blum TANDEMBOX antaro C (skrzynki 16,7 wys.) | 3 fronty szuflad ok. 78,3 × 21,2, pod blatem; blat wysunięty do lica frontów (39,5 głęb.) |
 | Wnęka na komputer | 55–133,5 | 76,5–160 | komputer na blacie modułu 3, bez frontu | — |
 | Biurko (istniejące) | 134–248 | — | bez zabudowy po bokach | — |
 | Szafka (istniejąca) | ok. 249–287 | 0–60 | — | — |
@@ -104,7 +104,7 @@ Ciepło z podłogi wchodzi pod meble przez otwarte nóżki, nagrzewa się za ple
 - **Szafki 4a–4c:** wiszą. Do porothermu kotwy chemiczne z tulejami siatkowymi M8–M10, wiercenie bez udaru. Wspólna listwa nośna na całą szerokość (ok. 231) z punktami co 40–50 cm wyznacza jedną poziomą linię dla wszystkich trzech szafek. Montaż kolejno: każda szafka jest dosuwana, przykręcana do listwy (bez zawieszek, więc nie potrzeba luzu na podnoszenie) i skręcana z sąsiednią.
 - **Półki:** przykręcone na stałe wkrętami przez boki własnej szafki (nie na podpórkach). Na stykach szafek nie ma kolizji wkrętów, bo każda półka ma swój bok.
 - **Rozpiętość półek:** w szafkach wiszących ok. 73–75 w świetle. Przy książkach do rozważenia listwa wzmacniająca pod tylną krawędzią.
-- **Szuflady (moduł 3, 3 szt.):** prowadnice kulkowe pełnego wysuwu 35 cm, skrzynki z płyty 16 mm (dno HDF 3 mm), ok. 72,3 × 35 × 15. Fronty nakładane 18 mm, równe, ok. 21,2 wysokości.
+- **Szuflady (moduł 3, 3 szt., 2026-12-22 według standardu szuflad Blum z `AGENTS.md` i `libs/szuflady_blum.md`):** **Blum TANDEMBOX antaro, wysokość C** (skrzynka 16,7: bok M + relingi podłużne), **NL 350**, nośność 30 kg, napęd **BLUMOTION** (fronty z uchwytem). Światło LW 74,9, głębokość w świetle od lica do HDF 37,7, więc NL 350 jest najdłuższą, która się mieści. Szuflady leżą jedna nad drugą co 21,0 (światło 62,9 / 3). C wybrano według przewodnika dla frontu ok. 20 cm; D (19,9 + luz 1 cm) zostawiałaby tylko 0,7 mm zapasu. Skrzynki są stalowe, ze stolarki jest tylko dno 16 mm (formatka na liście, bez okleiny). Fronty nakładane 18 mm, równe, ok. 21,2 wysokości.
 - **Listwa maskująca za blatem wnęki:** płyta 12 mm, 74,9 × 2, leży w kanale między ścianą a HDF, wyjmowana, z otworami wentylacyjnymi lub przepustem kablowym, równo z blatem.
 - **Kable:** przepust z wnęki do kanału za HDF i poziomy kanał w szczelinie 2 cm za szafkami 4a–4c.
 - **Formatki:**

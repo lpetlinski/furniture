@@ -18,12 +18,9 @@
 17;płyta 18 mm;18;57,9;50,05;7;0;1;półka ×7
 18;płyta 18 mm;18;57,9;38,4;1;0;1;przegroda szuflad
 19;płyta 18 mm;18;50,3;8;5;1;0;cokół – poprzeczka ×5
-20;płyta 16 mm;16;50;15;12;1;0;bok skrzynki ×12
-21;płyta 16 mm;16;45,15;15;8;1;0;tył skrzynki ×4, przód skrzynki ×4
-22;płyta 16 mm;16;44,25;15;4;1;0;tył skrzynki ×2, przód skrzynki ×2
-23;płyta 3 mm;3;196,1;106,45;1;0;0;tył HDF
-24;płyta 3 mm;3;196,1;52,75;1;0;0;tył HDF
-25;płyta 3 mm;3;106,45;66,1;1;0;0;tył HDF
-26;płyta 3 mm;3;66,1;52,75;1;0;0;tył HDF
-27;płyta 3 mm;3;50;48,35;4;0;0;dno skrzynki HDF ×4
-28;płyta 3 mm;3;50;47,45;2;0;0;dno skrzynki HDF ×2
+20;płyta 16 mm;16;52,8;43,45;4;0;0;szuflada dolna lewa — dno TANDEMBOX, szuflada górna lewa — dno TANDEMBOX, szuflada dolna środkowa — dno TANDEMBOX, szuflada górna środkowa — dno TANDEMBOX
+21;płyta 16 mm;16;52,8;42,55;2;0;0;szuflada dolna prawa — dno TANDEMBOX, szuflada górna prawa — dno TANDEMBOX
+22;płyta 3 mm;3;196,1;106,45;1;0;0;tył HDF
+23;płyta 3 mm;3;196,1;52,75;1;0;0;tył HDF
+24;płyta 3 mm;3;106,45;66,1;1;0;0;tył HDF
+25;płyta 3 mm;3;66,1;52,75;1;0;0;tył HDF
