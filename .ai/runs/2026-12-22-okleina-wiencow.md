@@ -11,3 +11,6 @@
 ## 2026-12-22 (2)
 - Formatki w cm zamiast mm: `formatki_mebla.py` zapisuje długość i szerokość w cm (do 0,05 cm), grubość dalej w mm (jak w nazwie materiału); wewnętrznie liczy w mm (grupowanie, kontrola arkusza). `libs/koszty/koszty_mebla.py` czyta kolumny `[cm]`. SKILL.md zaktualizowany.
 - Formatki i koszty czterech mebli wygenerowane ponownie; koszty bez zmian (kontrola przeliczenia). Ręczne tabele poglądowe w `szafa_wiatrolap/formatki.md` i `wiatrolap_siedzisko/formatki.md` też przeliczone na cm.
+
+## 2026-12-22 (3)
+- `duza_garderoba`: pierwsza lista formatek (`formatki.csv`, `formatki.md`, w cm). Poprawiona literówka materiału `"biala"` → `"biała"` (2 płyty trafiały do osobnej tabeli). Brak `POKAZ_OTOCZENIE` w pliku, ale ściany nie idą przez `plyta()`, więc lista jest czysta; brak pliku okuć, więc bez sekcji kosztów.
