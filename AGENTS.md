@@ -98,6 +98,13 @@ Okleinę każdej płyty ustawia się jawnie parametrem `okleina` w `plyta()` (pa
 5. **HDF i dna szuflad** są bez okleiny. W skrzynkach szuflad oklejone są tylko górne krawędzie boków, przodu i tyłu.
 6. Okleinę wpisuje się w lokalnym układzie `v`. Gdy plik mebla przelicza osie (np. `X = W - x_spec`), opisz w komentarzu, która ściana (`"+X"`/`"-X"`) to lewa, a która prawa.
 
+### Standardy szuflad
+
+1. **Domyślnie Blum TANDEMBOX antaro, a MERIVOBOX tylko wtedy, gdy TANDEMBOX czegoś nie da.** Powody, dla których wybiera się MERIVOBOX: ładunek powyżej 65 kg (do 70 kg) albo wysoka szuflada z zamkniętym (BOXCAP) lub szklanym (BOXCOVER) bokiem zamiast relingów. Gdy żaden z dwóch systemów się nie nadaje (np. głębokość powyżej NL 65 cm), zapytaj użytkownika. Przewodnik wyboru (wysokość N/M/K/C/D do zastosowania, nośność, napęd BLUMOTION / TIP-ON / SERVO-DRIVE) i dane systemów są w `libs/szuflady_blum.md`. W fazie analizy proponuj system i wysokość według tego przewodnika, a w specyfikacji mebla zapisz dla każdej szuflady system, wysokość, NL i napęd.
+2. **Szuflady rysuje `szuflada()` z `libs/szuflada.scad`** (`use <../libs/szuflada.scad>`), nie ręcznie w pliku mebla. Moduł rysuje skrzynkę z okuciami. Jedyną formatką szuflady jest dno; idzie ono przez `plyta()` i trafia na listę formatek. Okucia moduł wypisuje jako `ECHO: "OKUCIE"`. NL dobieraj funkcją `szuflada_nl(system, głębokość)`, a wysokość dla danego miejsca funkcją `szuflada_max_wys(system, miejsce)`. Wymiarów formatek szuflad nie wpisuje się w pliku mebla.
+3. Front zewnętrzny szuflady to zwykły front ("Standardy frontów" wyżej), przykręcony do skrzynki przed licem korpusu. Skrzynka kończy się na licu (y = 0 w układzie `szuflada()`). Szuflada wewnętrzna za drzwiami: `wewnetrzna = true` i `cofniecie` za zawiasy/drzwi.
+4. Liczby systemów Blum żyją tylko w sekcji "Dane systemów" w `libs/szuflada.scad`. Pochodzą z katalogu Blum 2024-2025 (źródło opisane w pliku). Gdy Blum wyda nowy katalog albo coś się nie zgadza, poprawia się je tam, a nie w pliku mebla.
+
 ### Standardy pliku OpenSCAD
 
 1. Każda większa część projektu to osobny moduł (`module`) — nie rysuj dużych fragmentów bezpośrednio w głównym zakresie pliku.
