@@ -18,18 +18,12 @@ translate([400,0,0]) {
 module komin_lewa() {
     wysokosci = [40, 80, 120, 160, 200, 240];
     for(w = wysokosci) {
-        translate([0,72-49,w]) {
-            plyta([89.5-1.8, 49, 1.8]);
-        }
+        plyta([89.5-1.8, 49, 1.8], [0,72-49,w], "wszystkie", "biała", "polki komin");
     }
     
     wysokosc_wspornika = max(wysokosci)+10;
-    translate([89.5-1.8,72-49,0]) {
-        plyta([1.8, 10, wysokosc_wspornika]);
-    }
-    translate([89.5-1.8,72-10,0]) {
-        plyta([1.8, 10, wysokosc_wspornika]);
-    }
+    plyta([1.8, 10, wysokosc_wspornika], [89.5-1.8,72-49,0], "wszystkie", "biała", "polki komin wspornik");
+    plyta([1.8, 10, wysokosc_wspornika], [89.5-1.8,72-10,0], "wszystkie", "biała", "polki komin wspornik");
 }
 
 module komin_prawa() {
@@ -39,36 +33,16 @@ module komin_prawa() {
                 cylinder(h=162.5, r=2);
             }
         }
-        translate([0,0,165-1.8]) {
-            plyta([162.5, 49, 1.8]);
-        }
-        translate([162.5-1.8,0,0]) {
-            plyta([1.8, 49, 165-1.8]);
-        }
-        translate([162.5/2,0,0]) {
-            plyta([1.8, 49, 165-1.8]);
-        }
-        translate([0,0,0]) {
-            plyta([1.8, 10, 165-1.8]);
-        }
-        translate([0,49-10,0]) {
-            plyta([1.8, 10, 165-1.8]);
-        }
-        translate([0,10,165-15]) {
-            plyta([1.8, 49-20, 10]);
-        }
-        translate([0,0,165+40]) {
-            plyta([110, 49, 1.8]);
-        }
-        translate([162.5/2,0,165]) {
-            plyta([1.8, 49, 40]);
-        }
-        translate([0,0,165]) {
-            plyta([1.8, 10, 40]);
-        }
-        translate([0,49-10,165]) {
-            plyta([1.8, 10, 40]);
-        }
+        plyta([162.5, 49, 1.8],[0,0,165-1.8], "wszystkie", "biała", "komin prawa polka srodkowa");
+        plyta([1.8, 49, 165-1.8], [162.5-1.8,0,0], "wszystkie", "biala", "komin prawa podstawa");
+        plyta([1.8, 49, 165-1.8], [162.5/2,0,0], "wszystkie", "biala", "komin prawa podstawa");
+        plyta([1.8, 10, 165-1.8], [0,0,0], "wszystkie", "biała", "komin prawa noga");
+        plyta([1.8, 10, 165-1.8], [0,49-10,0], "wszystkie", "biała", "komin prawa noga");
+        plyta([1.8, 49-20, 10], [0,10,165-15], "wszystkie", "biała", "komin prawa wieszak");
+        plyta([110, 49, 1.8], [0,0,165+40], "wszystkie", "biała", "komin prawa polka gorna");
+        plyta([1.8, 49, 40], [162.5/2,0,165], "wszystkie", "biała", "komin prawa przegroda");
+        plyta([1.8, 10, 40], [0,0,165], "wszystkie", "biała", "komin prawa noga gorna");
+        plyta([1.8, 10, 40], [0,49-10,165], "wszystkie", "biała", "komin prawa noga gorna");
     }
 }
 
@@ -76,46 +50,24 @@ module szafka_prawa() {
     nozki = 10;
     translate([312-165,60-42,0]) {
         //dol
-        translate([0,0,0]) {
-            plyta([1.8, 42, 4*41.8+nozki+1.8]);
-        }
-        translate([165-1.8,0,0]) {
-            plyta([1.8, 42, 4*41.8+nozki+1.8]);
-        }
+        plyta([1.8, 42, 4*41.8+nozki+1.8], [0,0,0], "wszystkie", "biała", "regał bok dolny");
+        plyta([1.8, 42, 4*41.8+nozki+1.8], [165-1.8,0,0], "wszystkie", "biała", "regał bok dolny");
         for(w = [0: 1: 4]) {
-            translate([1.8,0,41.8*w+nozki]) {
-                plyta([165-2*1.8, 42, 1.8]);
-            }
+            plyta([165-2*1.8, 42, 1.8], [1.8,0,41.8*w+nozki], ["+Y", "-Y"], "biała", "regał półka");
             if(w>0) {
-                translate([165/2,0,41.8*(w-1)+nozki+1.8]) {
-                    plyta([1.8, 42, 40]);
-                }
+                plyta([1.8, 42, 40], [165/2,0,41.8*(w-1)+nozki+1.8], ["+Y", "-Y"], "biała", "regał przegroda");
             } else {
-                translate([165/2,0,0]) {
-                    plyta([1.8, 42, nozki]);
-                }
+                plyta([1.8, 42, nozki], [165/2,0,0], ["-Z", "+Y", "-Y"], "biała", "regał noga");
             }
         }
         //gora
         translate([0,0,4*41.8+nozki+1.8]) {
-            translate([0,0,0]) {
-                plyta([1.8, 42, 100]);
-            }
-            translate([165-1.8,0,0]) {
-                plyta([1.8, 42, 100]);
-            }
-            translate([1.8,0,40]) {
-                plyta([165-2*1.8, 42, 1.8]);
-            }
-            translate([165/2,0,0]) {
-                plyta([1.8, 42, 40]);
-            }
-            translate([1.8,0,40+41.8]) {
-                plyta([165-2*1.8, 42, 1.8]);
-            }
-            translate([165/2,0,41.8]) {
-                plyta([1.8, 42, 40]);
-            }
+            plyta([1.8, 42, 100], [0,0,0], "wszystkie", "biała", "regał bok górny");
+            plyta([1.8, 42, 100], [165-1.8,0,0], "wszystkie", "biała", "regał bok górny");
+            plyta([165-2*1.8, 42, 1.8], [1.8,0,40], ["+Y", "-Y"], "biała", "regał półka");
+            plyta([1.8, 42, 40], [165/2,0,0], ["+Y", "-Y"], "biała", "regał przegroda");
+            plyta([165-2*1.8, 42, 1.8], [1.8,0,40+41.8], ["+Y", "-Y"], "biała", "regał półka");
+            plyta([1.8, 42, 40], [165/2,0,41.8], ["+Y", "-Y"], "biała", "regał przegroda");
         }
         
     }
@@ -123,39 +75,23 @@ module szafka_prawa() {
 
 module biurko() {
     translate([0,5,74]) {
-        plyta([147, 55, 1.8]);
-        plyta([1.8,55,10], [0,0,-10]);
-        plyta([147-1.8*2,1.8,10], [1.8,55-1.8,-10]);
-        plyta([1.8,42,10], [147-1.8,55-42,-10]);
+        plyta([147, 55, 1.8], [0,0,0], "wszystkie", "biała", "blat biurka");
+        plyta([1.8,55,10], [0,0,-10], "wszystkie", "biała", "wspornik blatu");
+        plyta([147-1.8*2,1.8,10], [1.8,55-1.8,-10], "wszystkie", "biała", "wspornik blatu");
+        plyta([1.8,42,10], [147-1.8,55-42,-10], "wszystkie", "biała", "wspornik blatu");
         
         translate([0,55-30,60]) {
             //prawa szafka
-            translate([57,0,0]) {
-                plyta([90-1.8, 30, 1.8]);
-            }
-            translate([57,0,35]) {
-                plyta([90-1.8, 30, 1.8]);
-            }
-            translate([57,0,70]) {
-                plyta([90-1.8, 30, 1.8]);
-            }
-            translate([147-1.8,0,0]) {
-                plyta([1.8, 30, 70+1.8]);
-            }
-            translate([57-1.8,0,0]) {
-                plyta([1.8, 30, 70+1.8]);
-            }
+            plyta([90-1.8, 30, 1.8], [57,0,0], ["+Y", "-Y"], "biała", "szafka wisząca prawa półka");
+            plyta([90-1.8, 30, 1.8], [57,0,35], ["+Y", "-Y"], "biała", "szafka wisząca prawa półka");
+            plyta([90-1.8, 30, 1.8], [57,0,70], ["+Y", "-Y"], "biała", "szafka wisząca prawa półka");
+            plyta([1.8, 30, 70+1.8], [147-1.8,0,0], "wszystkie", "biała", "szafka wisząca prawa bok");
+            plyta([1.8, 30, 70+1.8], [57-1.8,0,0], "wszystkie", "biała", "szafka wisząca prawa bok");
             
             //lewa szafka
-            translate([57-1.8-1.8,0,0]) {
-                plyta([1.8, 30, 35+1.8]);
-            }
-            translate([0,0,0]) {
-                plyta([57-2*1.8, 30, 1.8]);
-            }
-            translate([10,0,35]) {
-                plyta([47-2*1.8, 30, 1.8]);
-            }
+            plyta([1.8, 30, 35+1.8], [57-1.8-1.8,0,0], "wszystkie", "biała", "szafka wisząca lewa bok");
+            plyta([57-2*1.8, 30, 1.8], [0,0,0], ["+Y", "-Y", "-X"], "biała", "szafka wisząca lewa dol");
+            plyta([47-2*1.8, 30, 1.8], [10,0,35], ["+Y", "-Y", "-X"], "biała", "szafka wisząca lewa gora");
         }
     }
 }
