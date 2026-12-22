@@ -5,27 +5,29 @@
 4;płyta 18 mm;18;1140;323;6;1;1;bok szafki wiszącej ×6
 5;płyta 18 mm;18;1138;514;1;2;2;drzwiczki
 6;płyta 18 mm;18;1122;400;2;1;0;bok ×2
-7;płyta 18 mm;18;785;395;1;1;1;wieniec górny
-8;płyta 18 mm;18;785;377;1;1;1;wieniec dolny
+7;płyta 18 mm;18;785;395;1;1;2;wieniec górny
+8;płyta 18 mm;18;785;377;1;1;2;wieniec dolny
 9;płyta 18 mm;18;783;211,5;3;2;2;front szuflady ×3
 10;płyta 18 mm;18;761;514;1;2;2;drzwiczki
-11;płyta 18 mm;18;749;323;1;1;0;wieniec dolny szafki wiszącej
-12;płyta 18 mm;18;749;300;4;1;0;wieniec górny szafki wiszącej, półka ×3
-13;płyta 18 mm;18;749;100;1;1;0;listwa montażowa
-14;płyta 18 mm;18;733;514;1;2;2;drzwiczki
-15;płyta 18 mm;18;729;323;2;1;0;wieniec dolny szafki wiszącej ×2
-16;płyta 18 mm;18;729;300;6;1;0;wieniec górny szafki wiszącej ×2, półka ×4
-17;płyta 18 mm;18;729;100;2;1;0;listwa montażowa ×2
-18;płyta 18 mm;18;629;400;2;1;0;bok ×2
-19;płyta 18 mm;18;520;377;1;1;1;wieniec górny
-20;płyta 18 mm;18;520;377;1;1;0;wieniec dolny
-21;płyta 18 mm;18;484;377;7;1;0;wieniec górny, półka ×5, wieniec dolny
-22;płyta 16 mm;16;691;150;6;1;0;tył skrzynki ×3, przód skrzynki ×3
-23;płyta 16 mm;16;350;150;6;1;0;bok skrzynki ×6
-24;płyta 12 mm;12;749;20;1;0;0;listwa maskująca
-25;płyta 3 mm;3;1500;500;1;0;0;tył HDF
-26;płyta 3 mm;3;1140;500;1;0;0;tył HDF
-27;płyta 3 mm;3;1122;765;1;0;0;tył HDF
-28;płyta 3 mm;3;1122;745;2;0;0;tył HDF ×2
-29;płyta 3 mm;3;765;665;1;0;0;tył HDF
-30;płyta 3 mm;3;723;350;3;0;0;dno skrzynki HDF ×3
+11;płyta 18 mm;18;749;323;1;1;2;wieniec dolny szafki wiszącej
+12;płyta 18 mm;18;749;300;1;1;2;wieniec górny szafki wiszącej
+13;płyta 18 mm;18;749;300;3;1;0;półka ×3
+14;płyta 18 mm;18;749;100;1;1;0;listwa montażowa
+15;płyta 18 mm;18;733;514;1;2;2;drzwiczki
+16;płyta 18 mm;18;729;323;2;1;2;wieniec dolny szafki wiszącej ×2
+17;płyta 18 mm;18;729;300;2;1;2;wieniec górny szafki wiszącej ×2
+18;płyta 18 mm;18;729;300;4;1;0;półka ×4
+19;płyta 18 mm;18;729;100;2;1;0;listwa montażowa ×2
+20;płyta 18 mm;18;629;400;2;1;0;bok ×2
+21;płyta 18 mm;18;520;377;2;1;2;wieniec dolny, wieniec górny
+22;płyta 18 mm;18;484;377;2;1;2;wieniec górny, wieniec dolny
+23;płyta 18 mm;18;484;377;5;1;0;półka ×5
+24;płyta 16 mm;16;691;150;6;1;0;tył skrzynki ×3, przód skrzynki ×3
+25;płyta 16 mm;16;350;150;6;1;0;bok skrzynki ×6
+26;płyta 12 mm;12;749;20;1;0;0;listwa maskująca
+27;płyta 3 mm;3;1500;500;1;0;0;tył HDF
+28;płyta 3 mm;3;1140;500;1;0;0;tył HDF
+29;płyta 3 mm;3;1122;765;1;0;0;tył HDF
+30;płyta 3 mm;3;1122;745;2;0;0;tył HDF ×2
+31;płyta 3 mm;3;765;665;1;0;0;tył HDF
+32;płyta 3 mm;3;723;350;3;0;0;dno skrzynki HDF ×3

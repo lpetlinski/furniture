@@ -66,13 +66,13 @@ Wymiary w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość. Okleina: licz
 | 4 | 882 | 202 | 1 | 1 | 1 | bok lewy słupka – dół |
 | 5 | 846 | 217 | 1 | 1 | 2 | drzwi L – skrzydło frontowe |
 | 6 | 846 | 200 | 1 | 2 | 2 | drzwi L – skrzydło boczne |
-| 7 | 800 | 350 | 1 | 1 | 2 | siedzisko |
-| 8 | 800 | 350 | 1 | 1 | 1 | siedzisko |
-| 9 | 774 | 202 | 1 | 1 | 0 | bok lewy słupka – góra |
-| 10 | 764 | 350 | 2 | 1 | 0 | półka na buty ×2 |
-| 11 | 402 | 350 | 2 | 1 | 1 | bok siedziska ×2 |
-| 12 | 350 | 282 | 2 | 1 | 1 | bok siedziska ×2 |
-| 13 | 240 | 202 | 3 | 1 | 1 | półka słupka pełna ×2, wieniec górny słupka |
+| 7 | 800 | 350 | 2 | 2 | 2 | siedzisko ×2 |
+| 8 | 774 | 202 | 1 | 1 | 0 | bok lewy słupka – góra |
+| 9 | 764 | 350 | 2 | 1 | 0 | półka na buty ×2 |
+| 10 | 402 | 350 | 2 | 1 | 1 | bok siedziska ×2 |
+| 11 | 350 | 282 | 2 | 1 | 1 | bok siedziska ×2 |
+| 12 | 240 | 202 | 1 | 1 | 2 | wieniec górny słupka |
+| 13 | 240 | 202 | 2 | 1 | 1 | półka słupka pełna ×2 |
 | 14 | 222 | 202 | 2 | 1 | 1 | półka słupka otwarta ×2 |
 | 15 | 222 | 190 | 1 | 0 | 0 | maskownica – front |
 | 16 | 220 | 190 | 1 | 0 | 1 | maskownica – bok |
@@ -81,7 +81,7 @@ Wymiary w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość. Okleina: licz
 
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
-| płyta 18 mm | 22 | 6,53 | 24,4 |
+| płyta 18 mm | 22 | 6,53 | 26,6 |
 
 <!-- formatki-mebla:end -->
 
@@ -101,7 +101,7 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 |---|---:|---:|---:|
 | płyta 18 mm (+20% na rozkrój) | 6,53 m² | 55 zł/m² | 431 |
 | Cięcie (szacunek: długość + szerokość każdej formatki) | 22,5 mb | 2,5 zł/mb | 56 |
-| Oklejanie ABS z obrzeżem | 24,4 mb | 5,0 zł/mb | 122 |
+| Oklejanie ABS z obrzeżem | 26,6 mb | 5,0 zł/mb | 133 |
 | Blum Clip top Blumotion 110°, wpuszczany, z prowadnikiem (drzwi L) | 3 szt. | 35 zł | 105 |
 | Uchwyt meblowy do drzwi L | 1 szt. | 25 zł | 25 |
 | Profil narożny aluminiowy do sklejenia skrzydeł drzwi L | 1 szt. | 40 zł | 40 |
@@ -115,8 +115,8 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 |---|---:|
 | Płyty i fronty | 431 |
 | Cięcie | 56 |
-| Okleina | 122 |
+| Okleina | 133 |
 | Okucia | 414 |
-| **Razem (orientacyjnie)** | **1020** |
+| **Razem (orientacyjnie)** | **1030** |
 
 <!-- koszt-orientacyjny:end -->

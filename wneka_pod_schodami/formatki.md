@@ -24,37 +24,36 @@ Wymiary w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość. Okleina: licz
 | 7 | 1120 | 1029 | 1 | 0 | 0 | wieniec dolny skrzyni |
 | 8 | 1120 | 80 | 1 | 0 | 0 | cokół |
 | 9 | 1084 | 334 | 1 | 1 | 0 | ścianka przednia skrzyni |
-| 10 | 1070 | 1029 | 1 | 1 | 1 | wieniec górny szafy |
-| 11 | 1070 | 1029 | 1 | 1 | 0 | wieniec dolny szafy |
-| 12 | 1070 | 80 | 1 | 0 | 0 | cokół |
-| 13 | 1032 | 447 | 1 | 1 | 0 | wieniec górny regału |
-| 14 | 1029 | 660 | 1 | 0 | 0 | wieniec dolny skrzyni |
-| 15 | 1029 | 447 | 1 | 1 | 0 | płyta stała pod regałem |
-| 16 | 1029 | 334 | 3 | 1 | 0 | bok skrzyni ×3 |
-| 17 | 1029 | 334 | 1 | 0 | 0 | bok skrzyni |
-| 18 | 996 | 447 | 3 | 1 | 0 | półka regału ×3 |
-| 19 | 921 | 664 | 1 | 2 | 2 | wieko |
-| 20 | 921 | 654 | 1 | 2 | 2 | wieko |
-| 21 | 670 | 100 | 1 | 1 | 0 | listwa zawiasowa |
-| 22 | 660 | 100 | 1 | 1 | 0 | listwa zawiasowa |
-| 23 | 660 | 80 | 1 | 0 | 0 | cokół |
-| 24 | 624 | 334 | 1 | 1 | 0 | ścianka przednia skrzyni |
+| 10 | 1070 | 1029 | 2 | 1 | 2 | wieniec dolny szafy, wieniec górny szafy |
+| 11 | 1070 | 80 | 1 | 0 | 0 | cokół |
+| 12 | 1032 | 447 | 1 | 1 | 2 | wieniec górny regału |
+| 13 | 1029 | 660 | 1 | 0 | 0 | wieniec dolny skrzyni |
+| 14 | 1029 | 447 | 1 | 1 | 1 | płyta stała pod regałem |
+| 15 | 1029 | 334 | 3 | 1 | 0 | bok skrzyni ×3 |
+| 16 | 1029 | 334 | 1 | 0 | 0 | bok skrzyni |
+| 17 | 996 | 447 | 3 | 1 | 0 | półka regału ×3 |
+| 18 | 921 | 664 | 1 | 2 | 2 | wieko |
+| 19 | 921 | 654 | 1 | 2 | 2 | wieko |
+| 20 | 670 | 100 | 1 | 1 | 2 | listwa zawiasowa |
+| 21 | 660 | 100 | 1 | 1 | 2 | listwa zawiasowa |
+| 22 | 660 | 80 | 1 | 0 | 0 | cokół |
+| 23 | 624 | 334 | 1 | 1 | 0 | ścianka przednia skrzyni |
 
 ### płyta 3 mm
 
 | Lp | Długość | Szerokość | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 25 | 1809 | 1023 | 1 | 0 | 0 | tył regału HDF |
-| 26 | 1316 | 1061 | 1 | 0 | 0 | tył HDF |
-| 27 | 1111 | 361 | 1 | 0 | 0 | tył HDF |
-| 28 | 651 | 361 | 1 | 0 | 0 | tył HDF |
+| 24 | 1809 | 1023 | 1 | 0 | 0 | tył regału HDF |
+| 25 | 1316 | 1061 | 1 | 0 | 0 | tył HDF |
+| 26 | 1111 | 361 | 1 | 0 | 0 | tył HDF |
+| 27 | 651 | 361 | 1 | 0 | 0 | tył HDF |
 
 ### Podsumowanie
 
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
 | MDF lakierowany 18 mm | 5 | 2,86 | 0,0 |
-| płyta 18 mm | 26 | 14,06 | 26,8 |
+| płyta 18 mm | 26 | 14,06 | 31,6 |
 | płyta 3 mm | 4 | 3,88 | 0,0 |
 
 <!-- formatki-mebla:end -->
@@ -77,7 +76,7 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 | płyta 18 mm (+20% na rozkrój) | 14,06 m² | 55 zł/m² | 928 |
 | płyta 3 mm (+20% na rozkrój) | 3,88 m² | 18 zł/m² | 84 |
 | Cięcie (szacunek: długość + szerokość każdej formatki) | 47,7 mb | 2,5 zł/mb | 119 |
-| Oklejanie ABS z obrzeżem | 26,8 mb | 5,0 zł/mb | 134 |
+| Oklejanie ABS z obrzeżem | 31,6 mb | 5,0 zł/mb | 158 |
 | Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (drzwi szafy 2 × 3) | 6 szt. | 32 zł | 192 |
 | Blum Clip top 110° do wiek na listwie zawiasowej (2 wieka × 2) + ogranicznik kąta | 4 szt. | 37 zł | 148 |
 | Podnośnik / amortyzator gazowy do wieka (Blum nie ma okucia do skrzyń) | 4 szt. | 40 zł | 160 |
@@ -88,8 +87,8 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 |---|---:|
 | Płyty i fronty | 2297 |
 | Cięcie | 119 |
-| Okleina | 134 |
+| Okleina | 158 |
 | Okucia | 620 |
-| **Razem (orientacyjnie)** | **3170** |
+| **Razem (orientacyjnie)** | **3190** |
 
 <!-- koszt-orientacyjny:end -->

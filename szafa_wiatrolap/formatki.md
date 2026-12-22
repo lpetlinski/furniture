@@ -95,10 +95,10 @@ Wymiary w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość. Okleina: licz
 |---:|---:|---:|---:|:---:|:---:|---|
 | 11 | 1934 | 579 | 4 | 1 | 0 | bok ×4 |
 | 12 | 1610 | 80 | 2 | 1 | 0 | cokół – listwa frontowa, cokół – listwa tylna |
-| 13 | 1073,5 | 579 | 4 | 1 | 0 | wieniec dolny ×2, wieniec górny ×2 |
+| 13 | 1073,5 | 579 | 4 | 1 | 2 | wieniec dolny ×2, wieniec górny ×2 |
 | 14 | 1037,5 | 579 | 3 | 1 | 0 | półka ×3 |
 | 15 | 634 | 579 | 4 | 1 | 0 | bok ×4 |
-| 16 | 579 | 536,5 | 4 | 0 | 1 | wieniec dolny ×2, wieniec górny ×2 |
+| 16 | 579 | 536,5 | 4 | 2 | 1 | wieniec dolny ×2, wieniec górny ×2 |
 | 17 | 579 | 500,5 | 7 | 0 | 1 | półka ×7 |
 | 18 | 579 | 384 | 1 | 0 | 1 | przegroda szuflad |
 | 19 | 503 | 80 | 5 | 1 | 0 | cokół – poprzeczka ×5 |
@@ -127,7 +127,7 @@ Wymiary w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość. Okleina: licz
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
 | MDF lakierowany 18 mm | 15 | 4,39 | 0,0 |
-| płyta 18 mm | 34 | 14,19 | 29,4 |
+| płyta 18 mm | 34 | 14,19 | 38,7 |
 | płyta 16 mm | 24 | 1,71 | 11,4 |
 | płyta 3 mm | 10 | 5,62 | 0,0 |
 
@@ -154,7 +154,7 @@ Blum Tandem to prowadnice podszufladowe. Skrzynki szuflad w modelu są liczone p
 | płyta 16 mm (+20% na rozkrój) | 1,71 m² | 50 zł/m² | 102 |
 | płyta 3 mm (+20% na rozkrój) | 5,62 m² | 18 zł/m² | 121 |
 | Cięcie (szacunek: długość + szerokość każdej formatki) | 74,9 mb | 2,5 zł/mb | 187 |
-| Oklejanie ABS z obrzeżem | 40,8 mb | 5,0 zł/mb | 204 |
+| Oklejanie ABS z obrzeżem | 50,1 mb | 5,0 zł/mb | 250 |
 | Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (3 drzwi × 3 + 3 drzwi górne × 2) | 15 szt. | 32 zł | 480 |
 | Blum Tandem plus Blumotion, pełny wysuw 500 mm, komplet ze sprzęgłami | 6 szt. | 200 zł | 1200 |
 | Uchwyty meblowe 128 mm (6 drzwi + 6 szuflad) | 12 szt. | 25 zł | 300 |
@@ -165,8 +165,8 @@ Blum Tandem to prowadnice podszufladowe. Skrzynki szuflad w modelu są liczone p
 |---|---:|
 | Płyty i fronty | 3138 |
 | Cięcie | 187 |
-| Okleina | 204 |
+| Okleina | 250 |
 | Okucia | 2100 |
-| **Razem (orientacyjnie)** | **5630** |
+| **Razem (orientacyjnie)** | **5680** |
 
 <!-- koszt-orientacyjny:end -->

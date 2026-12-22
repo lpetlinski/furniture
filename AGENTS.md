@@ -85,7 +85,7 @@ Poniższe standardy obowiązują nowe pliki i aktualizacje istniejących. Nie mi
 Okleinę każdej płyty ustawia się jawnie parametrem `okleina` w `plyta()` (patrz reguła 4 w "Standardach pliku OpenSCAD"). Krawędź okleja się według tych zasad:
 
 1. **Krawędź widoczna jest oklejona.** Chodzi o krawędź widoczną z pomieszczenia przy zamkniętych frontach albo po otwarciu drzwi, szuflady lub wieka: przednie krawędzie boków, wieńców, półek i przegród, wolne końce półek i siedzisk, krawędzie otwartego boku regału, dolne krawędzie szafek wiszących.
-2. **Krawędź niewidoczna nie jest oklejona.** Dotyczy to krawędzi:
+2. **Krawędź niewidoczna nie jest oklejona** (wyjątek: wieńce, patrz pkt 7). Dotyczy to krawędzi:
    - przy ścianie, suficie, podłodze (poza strefą mokrą, patrz pkt 4) i tyle (HDF albo kanał za nim);
    - dochodzącej do innej płyty (połączenie, styk z sąsiednim korpusem);
    - zasłoniętej na stałe przez front przykręcony do korpusu albo przez inną płytę;
@@ -97,6 +97,10 @@ Okleinę każdej płyty ustawia się jawnie parametrem `okleina` w `plyta()` (pa
 4. **Strefa mokra** (wiatrołap, łazienka): dolne krawędzie płyt stojących na podłodze (boki, cokół, płyty na ścianie) są oklejone, chociaż ich nie widać. Obrzeże ABS 2 mm chroni płytę przed wodą z butów.
 5. **HDF i dna szuflad** są bez okleiny. W skrzynkach szuflad oklejone są tylko górne krawędzie boków, przodu i tyłu.
 6. Okleinę wpisuje się w lokalnym układzie `v`. Gdy plik mebla przelicza osie (np. `X = W - x_spec`), opisz w komentarzu, która ściana (`"+X"`/`"-X"`) to lewa, a która prawa.
+7. **Wieńce: oklejone są też krawędzie stykające się z krawędzią widoczną.** Dotyczy wieńców dolnych i górnych, także płyt, które pełnią ich rolę (blat szafki, płyta siedziska leżąca na bokach, stała listwa lub płyta w miejscu wieńca). Gdy wieniec ma choć jedną widoczną krawędź (pkt 1), oklejone są też obie krawędzie, które się z nią stykają w narożnikach. Dotyczy to także krawędzi przy boku korpusu, ścianie, sąsiednim korpusie albo zasłoniętych frontem. Wieniec bez żadnej widocznej krawędzi zostaje bez okleiny.
+   - Najczęstszy przypadek: widoczny jest tylko przód wieńca, więc oklejone są przód i oba boki (`["+Y", "+X", "-X"]`).
+   - Tylna krawędź (naprzeciw otwarcia) jest oklejona tylko w wieńcu górnym, którego wierzch widać z pomieszczenia (mebel niższy niż sufit, wierzchu nie zakrywa blenda ani inna płyta) i którego tylnej krawędzi HDF nie zakrywa: nie zachodzi na nią, nie dochodzi do jej górnej płaszczyzny albo tyłu nie ma wcale.
+   - Krawędź docinana na miejscu do ściany lub sufitu zostaje bez okleiny, bo i tak zostanie ścięta.
 
 ### Standardy szuflad
 

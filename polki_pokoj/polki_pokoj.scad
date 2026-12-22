@@ -133,13 +133,13 @@ module otoczenie() {
 //
 // Checklista skrzynki (AGENTS.md pkt 10): wieniec dolny ✓, 2 boki ✓, wieniec górny ✓, tył HDF ✓,
 // przód = drzwiczki w modułach 1, 2, 3 (osobne moduły frontów) albo otwarty (szafki wiszące 4a–4c).
-// okl_x   — okleina końców wieńców na całą szerokość ("+X"/"-X"), gdy tworzą widoczny bok mebla
 //
 // Okleina (AGENTS.md, "Standardy okleiny"): przednie krawędzie boków, wieńców i półek (widoczne po otwarciu
 // drzwiczek albo w otwartych szafkach); dolne krawędzie boków szafek wiszących (widać je od dołu); bez okleiny
-// krawędzie przy ścianie, przy HDF i przy innych płytach.
-module korpus(r, z0, z1, z_polek, gl = GL, wiszacy = false, dol_miedzy = false, gora_miedzy = false, gl_gory = undef,
-              okl_x = []) {
+// krawędzie przy ścianie, przy HDF i przy innych płytach. Wieńce mają widoczny przód, więc oklejone są też
+// oba ich końce (pkt 7), także przy bokach i przy sąsiednim module. Tył wieńców bez okleiny: wierzch wieńców
+// górnych na wys. 274 jest niewidoczny, a tylną krawędź blatu modułu 3 zasłania HDF dochodzący do jego wierzchu.
+module korpus(r, z0, z1, z_polek, gl = GL, wiszacy = false, dol_miedzy = false, gora_miedzy = false, gl_gory = undef) {
     dp = d_pol(gl);
     glg = gl_gory == undef ? dp : gl_gory;
     x0 = x0m(r);
@@ -152,15 +152,16 @@ module korpus(r, z0, z1, z_polek, gl = GL, wiszacy = false, dol_miedzy = false, 
     // wieńce: na całą szerokość albo między bokami
     function xw(m) = m ? x0 + T : x0;
     function sw(m) = m ? s - 2*T : s;
+    okl_w = ["+Y", "+X", "-X"];   // okleina wieńców: przód i oba końce
 
     // wieniec dolny
     if (wiszacy)
-        plyta([sw(dm), gl, T], [xw(dm), 0, z0], okleina = ["+Y"], nazwa = "wieniec dolny szafki wiszącej");   // do ściany
+        plyta([sw(dm), gl, T], [xw(dm), 0, z0], okleina = okl_w, nazwa = "wieniec dolny szafki wiszącej");   // do ściany
     else
-        plyta([sw(dm), dp, T], [xw(dm), Y_KORP, z0], okleina = concat(["+Y"], dm ? [] : okl_x),
+        plyta([sw(dm), dp, T], [xw(dm), Y_KORP, z0], okleina = okl_w,
               nazwa = "wieniec dolny"); // za nim szczelina wlotowa 2,3 cm
     // wieniec górny
-    plyta([sw(gm), glg, T], [xw(gm), Y_KORP, z1 - T], okleina = concat(["+Y"], gm ? [] : okl_x),
+    plyta([sw(gm), glg, T], [xw(gm), Y_KORP, z1 - T], okleina = okl_w,
           nazwa = wiszacy ? "wieniec górny szafki wiszącej" : "wieniec górny");
     // boki — do ściany (Y=0..gl), zasłaniają kanał za HDF; w wiszących wycięcie na listwę nośną
     for (xb = [x0, x0 + s - T]) {
@@ -187,9 +188,8 @@ module kolumna_dolna_korpus() {
 
 // === Moduł 2: kolumna górna (stoi na module 1; segregatory, 3 przedziały, drzwiczki) ===
 module kolumna_gorna_korpus() {
-    // wieniec dolny między bokami (styk z modułem 1); prawy koniec wieńca górnego (-X) widoczny przed bokiem
-    // płytszej szafki 4a (32,3 vs 40)
-    korpus(KOL, PODZ, TOP, polki(PODZ, TOP, 3), dol_miedzy = true, okl_x = ["-X"]);
+    // wieniec dolny między bokami (styk z modułem 1)
+    korpus(KOL, PODZ, TOP, polki(PODZ, TOP, 3), dol_miedzy = true);
 }
 
 // === Blenda przy lewej ścianie: płyta 18 mm w płaszczyźnie drzwiczek kolumny, na całą wysokość kolumny ===
@@ -203,8 +203,7 @@ module blenda() {
 // === Moduł 3: szafka pod wnęką (3 szuflady); wieniec górny = blat wnęki ===
 module szafka_pod_wneka_korpus() {
     // półka w linii z pierwszą półką kolumny
-    // prawy koniec wieńców (x_spec 133,5, czyli -X) to widoczny bok szafki przy biurku; lewy styka się z kolumną
-    korpus(SZ3, NOZ, BLAT, [], gl_gory = d_pol(GL) + T, okl_x = ["-X"]);  // bez półek (same szuflady); blat wysunięty do lica frontów
+    korpus(SZ3, NOZ, BLAT, [], gl_gory = d_pol(GL) + T);  // bez półek (same szuflady); blat wysunięty do lica frontów
     listwa_maskujaca_wneki();
 }
 

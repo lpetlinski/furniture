@@ -75,7 +75,8 @@ function polki_buty(wys, n) = [for (i = [1 : n - 1]) i * poziom_buty(wys, n) + (
 // Okleina (AGENTS.md, "Standardy okleiny"): krawędzie widoczne (przednie, prawe krawędzie słupka bez prawego
 // boku, wolne końce siedzisk, płyty i półki), drzwi L na obwodzie (bez krawędzi sklejenia skrzydeł). Wiatrołap
 // to strefa mokra: dolne krawędzie stojące na płytkach oklejone (ABS 2 mm). Bez okleiny krawędzie przy ścianach,
-// suficie (maskownica docinana na miejscu) i przy innych płytach.
+// suficie (maskownica docinana na miejscu) i przy innych płytach — poza wieńcami (wieniec górny słupka,
+// siedziska), w których oklejone są też krawędzie stykające się z widoczną (pkt 7).
 module plyta_s(xs0, xs1, y0, dy, z0, dz, okleina, nazwa) {
     plyta([xs1 - xs0, dy, dz], [xm(xs1), y0, z0], okleina = okleina, nazwa = nazwa);
 }
@@ -140,7 +141,9 @@ module slupek_korpus() {
     // okleina: przód i prawa krawędź (słupek nie ma prawego boku)
     plyta_s(0, SL_W, T, SL_D - T, SL_ZAMK[0] - T, T, okleina = ["+Y", "-X"], nazwa = "półka słupka pełna");
     plyta_s(0, SL_W, T, SL_D - T, SL_ZAMK[1], T, okleina = ["+Y", "-X"], nazwa = "półka słupka pełna");
-    plyta_s(0, SL_W, T, SL_D - T, SL_TOP - T, T, okleina = ["+Y", "-X"], nazwa = "wieniec górny słupka");
+    // wieniec górny: przód i oba końce (AGENTS.md, okleina pkt 7 — lewy koniec przy ścianie też); tył przy plecach,
+    // wierzch pod maskownicą
+    plyta_s(0, SL_W, T, SL_D - T, SL_TOP - T, T, okleina = ["+Y", "+X", "-X"], nazwa = "wieniec górny słupka");
     for (z = SL_POLKI) plyta_s(T, SL_W, T, SL_D - T, z, T, okleina = ["+Y", "-X"], nazwa = "półka słupka otwarta");
 }
 
@@ -167,10 +170,9 @@ module siedziska() {
         x0 = s[0]; x1 = s[1]; wys = s[2];
         plyta_s(x0, x0 + T, SIEDZ_Y, SIEDZ_D, 0, wys - T, okleina = ["+Y", "-Z"], nazwa = "bok siedziska");   // bok lewy
         plyta_s(x1 - T, x1, SIEDZ_Y, SIEDZ_D, 0, wys - T, okleina = ["+Y", "-Z"], nazwa = "bok siedziska");   // bok prawy
-        // siedzisko: lewy koniec widoczny, chyba że dochodzi do wyższego boku sąsiedniego siedziska
-        lewy_zasloniety = len([for (o = SIEDZ) if (o[1] == x0 && o[2] > wys) o]) > 0;
-        plyta_s(x0, x1, SIEDZ_Y, SIEDZ_D, wys - T, T, okleina = concat(["+Y", "-X"], lewy_zasloniety ? [] : ["+X"]),
-                nazwa = "siedzisko");                                                                       // siedzisko
+        // siedzisko (w roli wieńca górnego, AGENTS.md okleina pkt 7): przód i oba końce, także lewy przy wyższym
+        // boku sąsiedniego siedziska; tył też — wierzch jest widoczny, a siedzisko nie ma HDF
+        plyta_s(x0, x1, SIEDZ_Y, SIEDZ_D, wys - T, T, okleina = "wszystkie", nazwa = "siedzisko");          // siedzisko
         for (z = polki_buty(wys, N_POZ)) plyta_s(x0 + T, x1 - T, SIEDZ_Y, SIEDZ_D, z, T, okleina = ["+Y"], nazwa = "półka na buty");
     }
 }
