@@ -38,7 +38,7 @@ Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w 
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 24 | 67,4 | 32,8 | 3 | 0 | 0 | szuflada 1 — dno TANDEMBOX, szuflada 2 — dno TANDEMBOX, szuflada 3 — dno TANDEMBOX |
+| 24 | 67,4 | 32,8 | 3 | 0 | 0 | szuflada 1 — dno GTV Modern Box PRO, szuflada 2 — dno GTV Modern Box PRO, szuflada 3 — dno GTV Modern Box PRO |
 
 ### płyta 12 mm
 
@@ -88,7 +88,7 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 | Cięcie (szacunek: długość + szerokość każdej formatki) | 70,6 mb | 2,5 zł/mb | 176 |
 | Oklejanie ABS z obrzeżem | 58,3 mb | 5,0 zł/mb | 292 |
 | Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (drzwiczki 2+2+3) | 7 szt. | 32 zł | 224 |
-| Blum TANDEMBOX antaro C, NL 350, 30 kg, BLUMOTION: boki z prowadnicami, tył stalowy, relingi, mocowanie frontu | 3 szt. | 360 zł | 1080 |
+| GTV Modern Box PRO C, NL 350, 40 kg, cichy domyk: boki z prowadnicami, tył stalowy, relingi, mocowanie frontu | 3 szt. | 140 zł | 420 |
 | Uchwyty meblowe 128 mm (3 drzwiczki + 3 szuflady) | 6 szt. | 25 zł | 150 |
 | Nóżki regulowane 10 cm (moduły 1 i 3) | 8 szt. | 4 zł | 32 |
 | Kotwy chemiczne M8 z tulejami siatkowymi + wkręty do listwy nośnej | 1 szt. | 100 zł | 100 |
@@ -99,7 +99,7 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 | Płyty i fronty | 952 |
 | Cięcie | 176 |
 | Okleina | 292 |
-| Okucia | 1646 |
-| **Razem (orientacyjnie)** | **3070** |
+| Okucia | 986 |
+| **Razem (orientacyjnie)** | **2410** |
 
 <!-- koszt-orientacyjny:end -->

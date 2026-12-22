@@ -64,10 +64,10 @@ function swiatlo_szuflad(s) =
     s == 1 ? [X_WIESZ + T,    SZ_KOL - 1.5*T] :
              [x_kol(2) + T,   SZ_SWIATLO];
 
-// Szuflady na buty: Blum TANDEMBOX antaro (libs/szuflady_blum.md), 2 w pionie w pasie od wieńca dolnego
-// (H_COKOL + T) do półki 50, bez półki między nimi. Miejsce dla każdej = połowa pasa (19,2), więc
-// najwyższa mieszcząca się wysokość to C (16,7 + luz 1). NL — największa w głębokości korpusu (57,9 → 55).
-SZ_SYSTEM = "tandembox";
+// Szuflady na buty: klasa standard (wiatrołap), GTV Modern Box PRO (libs/szuflady.md), 2 w pionie w pasie
+// od wieńca dolnego (H_COKOL + T) do półki 50, bez półki między nimi. Miejsce dla każdej = połowa pasa (19,2),
+// więc najwyższa mieszcząca się wysokość to C (16,7 + luz 1). NL — największa w głębokości korpusu (57,9 → 55).
+SZ_SYSTEM = "modernbox";
 SZ_PODZIALKA = (Z_SZUFLADY - T - (H_COKOL + T)) / 2;     // odstęp prowadnic dwóch szuflad
 SZ_WYS = szuflada_max_wys(SZ_SYSTEM, SZ_PODZIALKA);      // -> "C"
 SZ_NL = szuflada_nl(SZ_SYSTEM, D_KORP, h = SZ_WYS);      // -> 55
@@ -254,9 +254,9 @@ module lustro() {
             cube([LUSTRO[0], GL_LUSTRA, LUSTRO[1]]);
 }
 
-// === Szuflady (2 na sekcję, między bokiem a bokiem/przegrodą): Blum TANDEMBOX antaro, libs/szuflada.scad ===
+// === Szuflady (2 na sekcję, między bokiem a bokiem/przegrodą): GTV Modern Box PRO, libs/szuflada.scad ===
 // Skrzynka stalowa, jedyną formatką jest dno 16 mm (bez okleiny); okucia w logu jako "OKUCIE".
-// Front zewnętrzny jest w fronty(), uchwyty w uchwyty_szuflad() (napęd BLUMOTION).
+// Front zewnętrzny jest w fronty(), uchwyty w uchwyty_szuflad() (cichy domyk).
 module szuflady(s) {
     sw = swiatlo_szuflad(s);
     nazwy = ["lewa", "środkowa", "prawa"];

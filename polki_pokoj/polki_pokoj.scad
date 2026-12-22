@@ -272,11 +272,11 @@ module szafka_pod_wneka_fronty() {
     }
 }
 
-// Szuflady modułu 3: Blum TANDEMBOX antaro (libs/szuflady_blum.md), 3 w pionie między wieńcem dolnym a blatem,
-// bez półek. Miejsce dla każdej = 1/3 światła (21,0). Wysokość C (16,7) — wg przewodnika dla frontu ok. 20 cm;
-// D (19,9 + luz 1) zmieściłaby się z zapasem 0,7 mm, za mało. NL — największa w głębokości w świetle
-// od lica (GL) do HDF (Y_KORP): 37,7 → 35. Napęd BLUMOTION (fronty z uchwytem).
-SZ_SYSTEM = "tandembox";
+// Szuflady modułu 3: klasa standard (pokój), GTV Modern Box PRO (libs/szuflady.md), 3 w pionie między wieńcem
+// dolnym a blatem, bez półek. Miejsce dla każdej = 1/3 światła (21,0). Wysokość C (16,7) — wg przewodnika dla
+// frontu ok. 20 cm; D (19,9 + luz 1) zmieściłaby się z zapasem 0,7 mm, za mało. NL — największa w głębokości
+// w świetle od lica (GL) do HDF (Y_KORP): 37,7 → 35. Cichy domyk (fronty z uchwytem).
+SZ_SYSTEM = "modernbox";
 SZ_PODZIALKA = (BLAT - T - (NOZ + T)) / 3;
 SZ_WYS = "C";
 assert(szuflada_min_miejsce(SZ_SYSTEM, SZ_WYS) <= SZ_PODZIALKA, "szuflady modułu 3 nie mieszczą się w pionie");

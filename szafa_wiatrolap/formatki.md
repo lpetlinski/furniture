@@ -43,16 +43,16 @@ Szczeliny wg standardu (`front_zakres()` w `libs/plyta.scad`): 4 mm między fron
 
 Zawiasy: lewe drzwi z lewej, środkowe i prawe z prawej (oba pasy). Drzwi lewe i środkowe stykają się bez ścianki za nimi (wspólna część wieszakowa).
 
-## Szuflady (6 szt.) — Blum TANDEMBOX antaro C, NL 550
+## Szuflady (6 szt.) — GTV Modern Box PRO C, NL 550
 
-Skrzynki są stalowe (boki z prowadnicami, tył, relingi z Blum). Ze stolarki jest tylko dno.
+Skrzynki są stalowe (boki z prowadnicami, tył, relingi z GTV). Ze stolarki jest tylko dno.
 
 | Element | Wymiar | Szt. | Materiał |
 |---|---|---|---|
 | Dno — kolumny lewa i środkowa (LW 51,0) | 52,8 × 43,45 | 4 | płyta 16 mm, bez okleiny |
 | Dno — kolumna prawa (LW 50,1) | 52,8 × 42,55 | 2 | płyta 16 mm, bez okleiny |
 
-Dno: (LW − 7,5) × (NL − 2,2) cm według `libs/szuflada.scad`. Przed zamówieniem porównaj z konfiguratorem Blum E-SERVICES.
+Dno: (LW − 7,5) × (NL − 2,2) cm według `libs/szuflada.scad`. Wzór GTV jest jeszcze niesprawdzony (`[WERYFIKUJ GTV]`), więc przed zamówieniem porównaj go z kartą techniczną GTV.
 
 ## Uwagi do okleiny
 
@@ -63,7 +63,7 @@ Dno: (LW − 7,5) × (NL − 2,2) cm według `libs/szuflada.scad`. Przed zamówi
 
 - Lustro 4 mm, 33 × 128 cm, z folią bezpieczną, wpuszczone w kieszeń środkowych drzwi (62–190 cm od podłogi).
 - Drążek stalowy owalny 30 × 15, dł. ok. 103,7 cm — 1 szt. (na 165 cm), bez wspornika środkowego.
-- Blum TANDEMBOX antaro C, NL 550, 30 kg, BLUMOTION — 6 kpl. (boki z prowadnicami, tył stalowy, relingi podłużne, mocowania frontu); tył stalowy na szerokość LW 51,0 — 4 szt., 50,1 — 2 szt.
+- GTV Modern Box PRO C, NL 550, 40 kg, cichy domyk — 6 kpl. (boki z prowadnicami, tył stalowy, relingi podłużne, mocowania frontu); tył stalowy na szerokość LW 51,0 — 4 szt., 50,1 — 2 szt.
 - Zawiasy z cichym domykaniem — 15 szt. (3 drzwi × 3 + 3 drzwi × 2).
 - Uchwyty — 12 szt., jeden model, rozstaw 128 mm (model do ustalenia z wykonawcą): 6 w drzwiach (pionowo), 6 w szufladach (poziomo, na środku frontu).
 
@@ -106,8 +106,8 @@ Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w 
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 20 | 52,8 | 43,45 | 4 | 0 | 0 | szuflada dolna lewa — dno TANDEMBOX, szuflada górna lewa — dno TANDEMBOX, szuflada dolna środkowa — dno TANDEMBOX, szuflada górna środkowa — dno TANDEMBOX |
-| 21 | 52,8 | 42,55 | 2 | 0 | 0 | szuflada dolna prawa — dno TANDEMBOX, szuflada górna prawa — dno TANDEMBOX |
+| 20 | 52,8 | 43,45 | 4 | 0 | 0 | szuflada dolna lewa — dno GTV Modern Box PRO, szuflada górna lewa — dno GTV Modern Box PRO, szuflada dolna środkowa — dno GTV Modern Box PRO, szuflada górna środkowa — dno GTV Modern Box PRO |
+| 21 | 52,8 | 42,55 | 2 | 0 | 0 | szuflada dolna prawa — dno GTV Modern Box PRO, szuflada górna prawa — dno GTV Modern Box PRO |
 
 ### płyta 3 mm
 
@@ -150,7 +150,7 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 | Cięcie (szacunek: długość + szerokość każdej formatki) | 59,8 mb | 2,5 zł/mb | 150 |
 | Oklejanie ABS z obrzeżem | 38,7 mb | 5,0 zł/mb | 194 |
 | Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (3 drzwi × 3 + 3 drzwi górne × 2) | 15 szt. | 32 zł | 480 |
-| Blum TANDEMBOX antaro C, NL 550, 30 kg, BLUMOTION: boki z prowadnicami, tył stalowy, relingi, mocowanie frontu | 6 szt. | 380 zł | 2280 |
+| GTV Modern Box PRO C, NL 550, 40 kg, cichy domyk: boki z prowadnicami, tył stalowy, relingi, mocowanie frontu | 6 szt. | 150 zł | 900 |
 | Uchwyty meblowe 128 mm (6 drzwi + 6 szuflad) | 12 szt. | 25 zł | 300 |
 | Drążek owalny ok. 104 cm z 2 wspornikami | 1 szt. | 40 zł | 40 |
 | Złącza, wkręty, kołki, gwoździki do HDF (komplet) | 1 szt. | 80 zł | 80 |
@@ -160,7 +160,7 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 | Płyty i fronty | 3086 |
 | Cięcie | 150 |
 | Okleina | 194 |
-| Okucia | 3180 |
-| **Razem (orientacyjnie)** | **6610** |
+| Okucia | 1800 |
+| **Razem (orientacyjnie)** | **5230** |
 
 <!-- koszt-orientacyjny:end -->

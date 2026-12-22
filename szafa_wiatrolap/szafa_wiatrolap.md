@@ -29,7 +29,7 @@ Półki 180 i 240 mają rozpiętość ok. 103,7 bez podparcia w środku — na l
 
 | Element | Wysokość od podłogi | Uwagi |
 |---|---|---|
-| Szuflady na buty | 8–50 nad cokołem 8 (2 szt. na sekcję, fronty po ok. 21) | szer. ok. 50, Blum TANDEMBOX antaro (szczegóły niżej) **[ustalone]** |
+| Szuflady na buty | 8–50 nad cokołem 8 (2 szt. na sekcję, fronty po ok. 21) | szer. ok. 50, GTV Modern Box PRO (szczegóły niżej) **[ustalone]** |
 | Drążek | ok. 165 | jeden, na całą szerokość części wieszakowej (ok. 104), stalowy owalny, bez wspornika środkowego; ubrania do 110 (dół ok. 55 nad podłogą) **[ustalone]** |
 | Półka | ok. 180 | jedna, na całą szerokość części wieszakowej **[ustalone]** |
 | Półka | ok. 205 | tylko ze stołka; = podział modułów **[ustalone]** |
@@ -79,6 +79,6 @@ Faza analizy: **zamknięta** (2026-12-17) — użytkownik zatwierdził przejści
 
 Faza 2 (model): `szafa_wiatrolap.scad`, lista formatek: `formatki.md`, rzuty: `render/` (definicje w `render.txt`). Założenia przyjęte w modelu tam, gdzie spec zostawia otwarte pytania: blendy 3 cm (boczne od podłogi do sufitu), korpus wieszakowy (sekcje lewa + środkowa) i korpus prawej sekcji w obu modułach, uchwyty drzwi pionowe ok. 16 cm przy krawędzi otwierania, uchwyty szuflad poziomo na środku frontu, cokół cofnięty 4 cm za lico korpusu.
 
-**Szuflady (2026-12-22, standard szuflad Blum z `AGENTS.md` i `libs/szuflady_blum.md`):** 6 szt. (2 w każdej kolumnie, jedna nad drugą, bez półki między nimi), **Blum TANDEMBOX antaro, wysokość C** (skrzynka 16,7: bok M + relingi podłużne), **NL 550**, nośność 30 kg, napęd **BLUMOTION** (fronty z uchwytami). C to najwyższa wysokość, która mieści się w połowie pasa 9,8–48,2 (19,2 na szufladę), a NL 550 to najdłuższa prowadnica w korpusie głębokości 57,9. Światło LW: 51,0 w kolumnach lewej i środkowej (między bokiem a przegrodą), 50,1 w prawej. Skrzynki są stalowe, ze stolarki jest tylko dno 16 mm (formatka na liście, bez okleiny), resztę zamawia się jako okucia Blum. MERIVOBOX niepotrzebny: buty to mały ładunek, a boki relingowe wystarczą.
+**Szuflady (2026-12-22, standard szuflad z `AGENTS.md` i `libs/szuflady.md`):** klasa **standard** (wiatrołap, szuflady otwierane kilka razy dziennie, lekki ładunek), czyli GTV zamiast Blum. 6 szt. (2 w każdej kolumnie, jedna nad drugą, bez półki między nimi), **GTV Modern Box PRO, wysokość C** (skrzynka 16,7: bok niski + reling), **NL 550**, nośność 40 kg, **cichy domyk** (fronty z uchwytami). C to najwyższa wysokość, która mieści się w połowie pasa 9,8–48,2 (19,2 na szufladę), a NL 550 to najdłuższa prowadnica w korpusie głębokości 57,9. Światło LW: 51,0 w kolumnach lewej i środkowej (między bokiem a przegrodą), 50,1 w prawej. Skrzynki są stalowe, ze stolarki jest tylko dno 16 mm (formatka na liście, bez okleiny), resztę zamawia się jako okucia GTV. Dane GTV są jeszcze niesprawdzone w karcie technicznej (`[WERYFIKUJ GTV]` w `libs/szuflada.scad`), więc wysokość, NL i wymiar dna trzeba potwierdzić przed zamówieniem. Wcześniej (2026-12-22) był tu Blum TANDEMBOX antaro C; zmieniony na GTV ze względu na koszt.
 
 Uwaga: w repo jest starszy, niezgodny ze standardami plik `wiatrolap.scad/wiatrolap.scad` (mury wiatrołapu, szafa, siedzisko) — może zawierać wymiary otoczenia przydatne w fazie 2.
