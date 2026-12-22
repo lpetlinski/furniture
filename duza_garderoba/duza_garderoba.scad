@@ -34,8 +34,8 @@ module komin_prawa() {
             }
         }
         plyta([162.5, 49, 1.8],[0,0,165-1.8], "wszystkie", "biała", "komin prawa polka srodkowa");
-        plyta([1.8, 49, 165-1.8], [162.5-1.8,0,0], "wszystkie", "biala", "komin prawa podstawa");
-        plyta([1.8, 49, 165-1.8], [162.5/2,0,0], "wszystkie", "biala", "komin prawa podstawa");
+        plyta([1.8, 49, 165-1.8], [162.5-1.8,0,0], "wszystkie", "biała", "komin prawa podstawa");
+        plyta([1.8, 49, 165-1.8], [162.5/2,0,0], "wszystkie", "biała", "komin prawa podstawa");
         plyta([1.8, 10, 165-1.8], [0,0,0], "wszystkie", "biała", "komin prawa noga");
         plyta([1.8, 10, 165-1.8], [0,49-10,0], "wszystkie", "biała", "komin prawa noga");
         plyta([1.8, 49-20, 10], [0,10,165-15], "wszystkie", "biała", "komin prawa wieszak");
