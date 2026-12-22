@@ -276,8 +276,7 @@ module szafka_pod_wneka_fronty() {
 // a blatem, bez półek. Miejsce dla każdej = 1/3 światła (21,0) → najwyższa mieszcząca się wysokość C (bok 168 mm,
 // min. 198 mm w pionie wg GTV). NL — największa w głębokości w świetle od lica (GL) do HDF (Y_KORP): 37,7 → 35
 // (AXIS PRO: NL + 10 mm). Szuflada (74,9) jest szersza niż NL, więc GTV zaleca synchronizator — szuflada() dodaje go
-// do okuć. AXIS PRO zamiast domyślnego Modern Box PRO, bo Modern Box nie ma synchronizatora, a jego wysokość C
-// (min. 224 mm) się nie mieści. Cichy domyk (fronty z uchwytem).
+// do okuć. AXIS PRO to domyślny system GTV (bez relingów). Cichy domyk (fronty z uchwytem).
 SZ_SYSTEM = "axis";
 SZ_PODZIALKA = (BLAT - T - (NOZ + T)) / 3;
 SZ_WYS = szuflada_max_wys(SZ_SYSTEM, SZ_PODZIALKA);      // -> "C"

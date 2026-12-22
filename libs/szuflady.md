@@ -28,23 +28,20 @@ Klasa standard jest wyraźnie tańsza (komplet GTV kosztuje ułamek kompletu Blu
 
 Oba systemy GTV mają stalowe boki z prowadnicami pełnego wysuwu, nośność 40 kg i cichy domyk. Ze stolarki są **dno i tył z płyty 16 mm** (tył stoi na dnie, mocowany stalowymi złączkami) oraz front.
 
-**Domyślnie: GTV Modern Box PRO** (`"modernbox"`). Bok 84 mm, a wyższe szuflady powstają z relingów: A 84 (sam bok), B 135 (bok + reling), D 167 (bok + reling kwadratowy, opcja), C 199 (bok + 2 relingi). NL 300–550. Najnowszy system GTV, polecany przez producenta do kuchni.
+**Domyślnie: GTV AXIS PRO** (`"axis"`). Cienki (14 mm) pełny bok stalowy **bez relingów** we wszystkich wysokościach: A 86, B 120, C 168, D 200 mm. NL 250–600, cichy domyk albo push to open. Domyślny, bo w meblach w tym repo nie chcemy relingów (ustalenie użytkownika 2026-12-22).
 
-**GTV AXIS PRO** (`"axis"`) ma cienki (14 mm) pełny bok stalowy bez relingów: A 86, B 120, C 168, D 200 mm. NL 250–600. Wybieraj go, gdy Modern Box PRO czegoś nie da:
+**GTV Modern Box PRO** (`"modernbox"`) ma bok 84 mm, a wyższe szuflady powstają z relingów: A 84 (sam bok), B 135 (bok + reling), D 167 (bok + reling kwadratowy, opcja), C 199 (bok + 2 relingi). NL 300–550, tylko cichy domyk. Proponuj go tylko na życzenie użytkownika (np. gdy relingi mu nie przeszkadzają, a chce systemu polecanego przez GTV do kuchni).
 
-- **push to open** (front bez uchwytu) — Modern Box PRO tego wariantu nie ma w dokumentacji;
-- **szuflada szersza niż NL** (szeroka i płytka) — GTV zaleca wtedy synchronizator PB-AXISPRO-SYNCHRO-P2O, a `szuflada()` dodaje go do okuć sama;
-- wysoka szuflada z **pełnym bokiem** zamiast relingów albo wysokość, której Modern Box nie ma w danym miejscu;
-- NL 600 albo 250.
-
-**Szerokość szuflady ≤ NL.** Obaj producenci GTV piszą, że szerokość szuflady nie powinna (AXIS PRO: nie może) przekraczać długości nominalnej prowadnicy. `szuflada()` ostrzega (`UWAGA`) przy Modern Box PRO, a przy AXIS PRO dodaje synchronizator.
+**Szerokość szuflady ≤ NL.** GTV pisze, że szerokość szuflady nie może (Modern Box PRO: nie powinna) przekraczać długości nominalnej prowadnicy. Przy AXIS PRO zalecany jest wtedy synchronizator PB-AXISPRO-SYNCHRO-P2O, a `szuflada()` dodaje go do okuć sama. Przy Modern Box PRO `szuflada()` tylko ostrzega (`UWAGA`).
 
 | Sytuacja | System | Wysokość / uwagi |
 |---|---|---|
-| zwykła szuflada z frontem (komoda, garderoba, szafka) | Modern Box PRO | **A** (84) albo **B** (135) |
-| średnia szuflada: buty, ubrania, zabawki, front ok. 20 cm | Modern Box PRO | **D** (167, min. 192 w pionie) |
-| wysoka szuflada: pościel, front ok. 23 cm i więcej | Modern Box PRO | **C** (199, min. 224 w pionie) |
-| push to open, szuflada szersza niż NL, pełny wysoki bok, NL 600 | **AXIS PRO** | A 86 · B 120 · C 168 · D 200 |
+| płytka szuflada: akcesoria, biżuteria | AXIS PRO | **A** (86, min. 115 w pionie) |
+| zwykła szuflada z frontem (komoda, garderoba, szafka), buty | AXIS PRO | **B** (120, min. 147 w pionie) |
+| średnia szuflada: ubrania, zabawki, front ok. 20 cm | AXIS PRO | **C** (168, min. 198 w pionie) |
+| wysoka szuflada: pościel, front ok. 23 cm i więcej | AXIS PRO | **D** (200, min. 230 w pionie); reling wzdłużny (opcja) zalecany dla frontu > 284 mm |
+| szuflada szersza niż NL | AXIS PRO | synchronizator dodawany automatycznie |
+| użytkownik chce Modern Box PRO (relingi) | Modern Box PRO | A 84 · B 135 · D 167 · C 199 |
 | głębokość szuflady > NL 600 albo ładunek > 40 kg | klasa premium albo zapytaj | Blum TANDEMBOX (do NL 65, 65 kg) |
 
 ### Klasa premium: Blum
@@ -147,12 +144,12 @@ use <../libs/szuflada.scad>
 
 LW = 56.4;                                // światło korpusu między bokami
 GL = 55.2;                                // głębokość korpusu w świetle (od lica do tyłu, bez HDF)
-NL = szuflada_nl("modernbox", GL);        // największa NL, która się mieści -> 50
+NL = szuflada_nl("axis", GL);             // największa NL, która się mieści -> 50
 
 module szuflady() {
     for (i = [0 : 2])
         translate([X_SWIATLO, Y_LICO, Z_WIENIEC + i * 20])     // lewy bok światła, lico korpusu, góra płyty pod szufladą
-            szuflada("modernbox", lw = LW, nl = NL, h = szuflada_max_wys("modernbox", 20), gl = GL,
+            szuflada("axis", lw = LW, nl = NL, h = szuflada_max_wys("axis", 20), gl = GL,
                      nazwa = str("szuflada ", i + 1));
 }
 if (POKAZ_FRONTY) szuflady();             // szuflady to elementy ruchome: rysujemy je razem z frontami

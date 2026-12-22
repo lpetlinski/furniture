@@ -1,5 +1,5 @@
 // Szuflady: klasa standard GTV (domyślnie) i premium Blum.
-//   GTV Modern Box PRO ("modernbox", domyślnie) i GTV AXIS PRO ("axis") — klasa standard;
+//   GTV AXIS PRO ("axis", domyślnie, bez relingów) i GTV Modern Box PRO ("modernbox") — klasa standard;
 //   Blum TANDEMBOX antaro ("tandembox") i MERIVOBOX ("merivobox") — klasa premium (np. kuchnia).
 // Wszystkie cztery to systemy "box": stalowe boki z prowadnicami, ze stolarki dno (GTV: też tył z płyty).
 // Standard, wybór klasy i systemu, formatki: libs/szuflady.md oraz AGENTS.md, "Standardy szuflad".
@@ -190,7 +190,7 @@ function szuflada_szer_ok(system, lw, nl) = szuflada_klasa(system) == "premium" 
 // ============================================================================================
 
 // szuflada(system, lw, nl, h, ...)
-//   system     — "modernbox" (domyślnie, GTV Modern Box PRO) | "axis" (GTV AXIS PRO) |
+//   system     — "axis" (domyślnie, GTV AXIS PRO) | "modernbox" (GTV Modern Box PRO, z relingami) |
 //                "tandembox" | "merivobox" (Blum, klasa premium);
 //   lw         — szerokość korpusu w świetle (cm);
 //   nl         — długość nominalna (cm), z listy systemu; zwykle szuflada_nl(system, głębokość);
@@ -205,7 +205,7 @@ function szuflada_szer_ok(system, lw, nl) = szuflada_klasa(system) == "premium" 
 //   nazwa      — opis do listy formatek (np. "szuflada 1 lewa");
 //   kolor      — kolor płyt skrzynki. Nie owijaj szuflada() w color(): zewnętrzny color() w OpenSCAD
 //                przykrywa wewnętrzne, więc okucia straciłyby swój (stalowy) kolor.
-module szuflada(system = "modernbox", lw, nl, h, nosnosc, ruch, wewnetrzna = false,
+module szuflada(system = "axis", lw, nl, h, nosnosc, ruch, wewnetrzna = false,
                 cofniecie = 0, gl, nazwa = "szuflada", kolor = "BurlyWood") {
     assert(len([for (s = szuflada_systemy()) if (s == system) s]) == 1,
            str("szuflada(): nieznany system ", system, " (", szuflada_systemy(), ")"));

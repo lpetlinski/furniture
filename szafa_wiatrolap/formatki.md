@@ -43,18 +43,18 @@ Szczeliny wg standardu (`front_zakres()` w `libs/plyta.scad`): 4 mm między fron
 
 Zawiasy: lewe drzwi z lewej, środkowe i prawe z prawej (oba pasy). Drzwi lewe i środkowe stykają się bez ścianki za nimi (wspólna część wieszakowa).
 
-## Szuflady (6 szt.) — GTV Modern Box PRO D (167 mm), NL 550
+## Szuflady (6 szt.) — GTV AXIS PRO B (bok 120 mm, bez relingów), NL 550
 
-Boki, prowadnice, złączki i relingi są z GTV. Ze stolarki są dno i tył z płyty 16 mm.
+Boki z prowadnicami i złączki są z GTV. Ze stolarki są dno i tył z płyty 16 mm.
 
 | Element | Wymiar | Szt. | Materiał |
 |---|---|---|---|
 | Dno — kolumny lewa i środkowa (LW 51,0) | 52,6 × 43,45 | 4 | płyta 16 mm, bez okleiny |
 | Dno — kolumna prawa (LW 50,1) | 52,6 × 42,55 | 2 | płyta 16 mm, bez okleiny |
-| Tył — kolumny lewa i środkowa | 42,25 × 16,7 | 4 | płyta 16 mm, oklejona górna krawędź |
-| Tył — kolumna prawa | 41,35 × 16,7 | 2 | płyta 16 mm, oklejona górna krawędź |
+| Tył — kolumny lewa i środkowa | 42,25 × 11,6 | 4 | płyta 16 mm, oklejona górna krawędź |
+| Tył — kolumna prawa | 41,35 × 11,6 | 2 | płyta 16 mm, oklejona górna krawędź |
 
-Wzory GTV (instrukcja Modern Box PRO, s. 7): dno (LW − 7,5) × (NL − 2,4) cm, tył (LW − 8,7) × H cm, dla D H = 16,7 cm. Wymiary dla hurtowni są w tabeli generowanej niżej.
+Wzory GTV (karta techniczna AXIS PRO, s. 8): dno (LW − 7,5) × (NL − 2,4) cm, tył (LW − 8,7) × H cm, dla B H = 11,6 cm. Wymiary dla hurtowni są w tabeli generowanej niżej.
 
 ## Uwagi do okleiny
 
@@ -65,7 +65,7 @@ Wzory GTV (instrukcja Modern Box PRO, s. 7): dno (LW − 7,5) × (NL − 2,4) cm
 
 - Lustro 4 mm, 33 × 128 cm, z folią bezpieczną, wpuszczone w kieszeń środkowych drzwi (62–190 cm od podłogi).
 - Drążek stalowy owalny 30 × 15, dł. ok. 103,7 cm — 1 szt. (na 165 cm), bez wspornika środkowego.
-- GTV Modern Box PRO D, NL 550, 40 kg, cichy domyk — 6 kpl. (komplet A + złączka tylna PB-MBPRO-ZLATYLD + reling kwadratowy PB-MBPRO-RELKW550)
+- GTV AXIS PRO B (bok 120 mm), NL 550, 40 kg, cichy domyk — 6 kpl.
 - Zawiasy z cichym domykaniem — 15 szt. (3 drzwi × 3 + 3 drzwi × 2).
 - Uchwyty — 12 szt., jeden model, rozstaw 128 mm (model do ustalenia z wykonawcą): 6 w drzwiach (pionowo), 6 w szufladach (poziomo, na środku frontu).
 
@@ -108,10 +108,10 @@ Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w 
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 20 | 52,6 | 43,45 | 4 | 0 | 0 | szuflada dolna lewa — dno GTV Modern Box PRO, szuflada górna lewa — dno GTV Modern Box PRO, szuflada dolna środkowa — dno GTV Modern Box PRO, szuflada górna środkowa — dno GTV Modern Box PRO |
-| 21 | 52,6 | 42,55 | 2 | 0 | 0 | szuflada dolna prawa — dno GTV Modern Box PRO, szuflada górna prawa — dno GTV Modern Box PRO |
-| 22 | 42,25 | 16,7 | 4 | 1 | 0 | szuflada dolna lewa — tył GTV Modern Box PRO, szuflada górna lewa — tył GTV Modern Box PRO, szuflada dolna środkowa — tył GTV Modern Box PRO, szuflada górna środkowa — tył GTV Modern Box PRO |
-| 23 | 41,35 | 16,7 | 2 | 1 | 0 | szuflada dolna prawa — tył GTV Modern Box PRO, szuflada górna prawa — tył GTV Modern Box PRO |
+| 20 | 52,6 | 43,45 | 4 | 0 | 0 | szuflada dolna lewa — dno GTV AXIS PRO, szuflada górna lewa — dno GTV AXIS PRO, szuflada dolna środkowa — dno GTV AXIS PRO, szuflada górna środkowa — dno GTV AXIS PRO |
+| 21 | 52,6 | 42,55 | 2 | 0 | 0 | szuflada dolna prawa — dno GTV AXIS PRO, szuflada górna prawa — dno GTV AXIS PRO |
+| 22 | 42,25 | 11,6 | 4 | 1 | 0 | szuflada dolna lewa — tył GTV AXIS PRO, szuflada górna lewa — tył GTV AXIS PRO, szuflada dolna środkowa — tył GTV AXIS PRO, szuflada górna środkowa — tył GTV AXIS PRO |
+| 23 | 41,35 | 11,6 | 2 | 1 | 0 | szuflada dolna prawa — tył GTV AXIS PRO, szuflada górna prawa — tył GTV AXIS PRO |
 
 ### płyta 3 mm
 
@@ -128,7 +128,7 @@ Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w 
 |---|---:|---:|---:|
 | MDF lakierowany 18 mm | 15 | 4,39 | 0,0 |
 | płyta 18 mm | 34 | 14,19 | 38,7 |
-| płyta 16 mm | 12 | 1,78 | 2,5 |
+| płyta 16 mm | 12 | 1,65 | 2,5 |
 | płyta 3 mm | 4 | 4,17 | 0,0 |
 
 <!-- formatki-mebla:end -->
@@ -149,22 +149,22 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 |---|---:|---:|---:|
 | MDF lakierowany 18 mm – fronty z lakierni (frez, lakier, cięcie) | 4,39 m² | 450 zł/m² | 1978 |
 | płyta 18 mm (+20% na rozkrój) | 14,19 m² | 55 zł/m² | 936 |
-| płyta 16 mm (+20% na rozkrój) | 1,78 m² | 50 zł/m² | 107 |
+| płyta 16 mm (+20% na rozkrój) | 1,65 m² | 50 zł/m² | 99 |
 | płyta 3 mm (+20% na rozkrój) | 4,17 m² | 18 zł/m² | 90 |
-| Cięcie (szacunek: długość + szerokość każdej formatki) | 63,3 mb | 2,5 zł/mb | 158 |
+| Cięcie (szacunek: długość + szerokość każdej formatki) | 63,0 mb | 2,5 zł/mb | 158 |
 | Oklejanie ABS z obrzeżem | 41,2 mb | 5,0 zł/mb | 206 |
 | Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (3 drzwi × 3 + 3 drzwi górne × 2) | 15 szt. | 32 zł | 480 |
-| GTV Modern Box PRO D (komplet A NL 550 + złączka tylna D + reling kwadratowy), cichy domyk, 40 kg | 6 szt. | 150 zł | 900 |
+| GTV AXIS PRO B (bok 120), NL 550, cichy domyk, 40 kg | 6 szt. | 140 zł | 840 |
 | Uchwyty meblowe 128 mm (6 drzwi + 6 szuflad) | 12 szt. | 25 zł | 300 |
 | Drążek owalny ok. 104 cm z 2 wspornikami | 1 szt. | 40 zł | 40 |
 | Złącza, wkręty, kołki, gwoździki do HDF (komplet) | 1 szt. | 80 zł | 80 |
 
 | Podsumowanie | Koszt [zł] |
 |---|---:|
-| Płyty i fronty | 3111 |
+| Płyty i fronty | 3103 |
 | Cięcie | 158 |
 | Okleina | 206 |
-| Okucia | 1800 |
-| **Razem (orientacyjnie)** | **5280** |
+| Okucia | 1740 |
+| **Razem (orientacyjnie)** | **5210** |
 
 <!-- koszt-orientacyjny:end -->
