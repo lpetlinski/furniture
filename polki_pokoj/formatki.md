@@ -4,63 +4,65 @@
 
 ## Lista dla hurtowni (wygenerowana z `polki_pokoj.scad`)
 
-Wymiary w mm (zaokrąglone do 0,5 mm), długość ≥ szerokość. Okleina: liczba oklejonych krawędzi na długości / na szerokości (0–2), zgodnie z parametrem `okleina` w `plyta()` (domyślnie 4 krawędzie, HDF bez okleiny). Ta sama lista jest w `formatki.csv`.
+Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w mm (jak w nazwie materiału). Okleina: liczba oklejonych krawędzi na długości / na szerokości (0–2), zgodnie z parametrem `okleina` w `plyta()` (domyślnie 4 krawędzie, HDF bez okleiny). Ta sama lista jest w `formatki.csv`.
 
 ### płyta 18 mm
 
-| Lp | Długość | Szerokość | Szt. | Okleina dł. | Okleina szer. | Elementy |
+| Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 1 | 2640 | 30 | 1 | 1 | 2 | blenda |
-| 2 | 2315 | 100 | 1 | 0 | 0 | listwa nośna |
-| 3 | 1482 | 400 | 2 | 1 | 0 | bok ×2 |
-| 4 | 1140 | 323 | 6 | 1 | 1 | bok szafki wiszącej ×6 |
-| 5 | 1138 | 514 | 1 | 2 | 2 | drzwiczki |
-| 6 | 1122 | 400 | 2 | 1 | 0 | bok ×2 |
-| 7 | 785 | 395 | 1 | 1 | 1 | wieniec górny |
-| 8 | 785 | 377 | 1 | 1 | 1 | wieniec dolny |
-| 9 | 783 | 211,5 | 3 | 2 | 2 | front szuflady ×3 |
-| 10 | 761 | 514 | 1 | 2 | 2 | drzwiczki |
-| 11 | 749 | 323 | 1 | 1 | 0 | wieniec dolny szafki wiszącej |
-| 12 | 749 | 300 | 4 | 1 | 0 | wieniec górny szafki wiszącej, półka ×3 |
-| 13 | 749 | 100 | 1 | 1 | 0 | listwa montażowa |
-| 14 | 733 | 514 | 1 | 2 | 2 | drzwiczki |
-| 15 | 729 | 323 | 2 | 1 | 0 | wieniec dolny szafki wiszącej ×2 |
-| 16 | 729 | 300 | 6 | 1 | 0 | wieniec górny szafki wiszącej ×2, półka ×4 |
-| 17 | 729 | 100 | 2 | 1 | 0 | listwa montażowa ×2 |
-| 18 | 629 | 400 | 2 | 1 | 0 | bok ×2 |
-| 19 | 520 | 377 | 1 | 1 | 1 | wieniec górny |
-| 20 | 520 | 377 | 1 | 1 | 0 | wieniec dolny |
-| 21 | 484 | 377 | 7 | 1 | 0 | wieniec górny, półka ×5, wieniec dolny |
+| 1 | 264 | 3 | 1 | 1 | 2 | blenda |
+| 2 | 231,5 | 10 | 1 | 0 | 0 | listwa nośna |
+| 3 | 148,2 | 40 | 2 | 1 | 0 | bok ×2 |
+| 4 | 114 | 32,3 | 6 | 1 | 1 | bok szafki wiszącej ×6 |
+| 5 | 113,8 | 51,4 | 1 | 2 | 2 | drzwiczki |
+| 6 | 112,2 | 40 | 2 | 1 | 0 | bok ×2 |
+| 7 | 78,5 | 39,5 | 1 | 1 | 2 | wieniec górny |
+| 8 | 78,5 | 37,7 | 1 | 1 | 2 | wieniec dolny |
+| 9 | 78,3 | 21,15 | 3 | 2 | 2 | front szuflady ×3 |
+| 10 | 76,1 | 51,4 | 1 | 2 | 2 | drzwiczki |
+| 11 | 74,9 | 32,3 | 1 | 1 | 2 | wieniec dolny szafki wiszącej |
+| 12 | 74,9 | 30 | 1 | 1 | 2 | wieniec górny szafki wiszącej |
+| 13 | 74,9 | 30 | 3 | 1 | 0 | półka ×3 |
+| 14 | 74,9 | 10 | 1 | 1 | 0 | listwa montażowa |
+| 15 | 73,3 | 51,4 | 1 | 2 | 2 | drzwiczki |
+| 16 | 72,9 | 32,3 | 2 | 1 | 2 | wieniec dolny szafki wiszącej ×2 |
+| 17 | 72,9 | 30 | 2 | 1 | 2 | wieniec górny szafki wiszącej ×2 |
+| 18 | 72,9 | 30 | 4 | 1 | 0 | półka ×4 |
+| 19 | 72,9 | 10 | 2 | 1 | 0 | listwa montażowa ×2 |
+| 20 | 62,9 | 40 | 2 | 1 | 0 | bok ×2 |
+| 21 | 52 | 37,7 | 2 | 1 | 2 | wieniec dolny, wieniec górny |
+| 22 | 48,4 | 37,7 | 2 | 1 | 2 | wieniec górny, wieniec dolny |
+| 23 | 48,4 | 37,7 | 5 | 1 | 0 | półka ×5 |
 
 ### płyta 16 mm
 
-| Lp | Długość | Szerokość | Szt. | Okleina dł. | Okleina szer. | Elementy |
+| Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 22 | 691 | 150 | 6 | 1 | 0 | tył skrzynki ×3, przód skrzynki ×3 |
-| 23 | 350 | 150 | 6 | 1 | 0 | bok skrzynki ×6 |
+| 24 | 69,1 | 15 | 6 | 1 | 0 | tył skrzynki ×3, przód skrzynki ×3 |
+| 25 | 35 | 15 | 6 | 1 | 0 | bok skrzynki ×6 |
 
 ### płyta 12 mm
 
-| Lp | Długość | Szerokość | Szt. | Okleina dł. | Okleina szer. | Elementy |
+| Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 24 | 749 | 20 | 1 | 0 | 0 | listwa maskująca |
+| 26 | 74,9 | 2 | 1 | 0 | 0 | listwa maskująca |
 
 ### płyta 3 mm
 
-| Lp | Długość | Szerokość | Szt. | Okleina dł. | Okleina szer. | Elementy |
+| Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 25 | 1500 | 500 | 1 | 0 | 0 | tył HDF |
-| 26 | 1140 | 500 | 1 | 0 | 0 | tył HDF |
-| 27 | 1122 | 765 | 1 | 0 | 0 | tył HDF |
-| 28 | 1122 | 745 | 2 | 0 | 0 | tył HDF ×2 |
-| 29 | 765 | 665 | 1 | 0 | 0 | tył HDF |
-| 30 | 723 | 350 | 3 | 0 | 0 | dno skrzynki HDF ×3 |
+| 27 | 150 | 50 | 1 | 0 | 0 | tył HDF |
+| 28 | 114 | 50 | 1 | 0 | 0 | tył HDF |
+| 29 | 112,2 | 76,5 | 1 | 0 | 0 | tył HDF |
+| 30 | 112,2 | 74,5 | 2 | 0 | 0 | tył HDF ×2 |
+| 31 | 76,5 | 66,5 | 1 | 0 | 0 | tył HDF |
+| 32 | 72,3 | 35 | 3 | 0 | 0 | dno skrzynki HDF ×3 |
 
 ### Podsumowanie
 
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
-| płyta 18 mm | 47 | 12,38 | 51,2 |
+| płyta 18 mm | 47 | 12,38 | 58,3 |
 | płyta 16 mm | 12 | 0,94 | 6,2 |
 | płyta 12 mm | 1 | 0,01 | 0,0 |
 | płyta 3 mm | 9 | 5,12 | 0,0 |
@@ -88,7 +90,7 @@ Blum Tandem to prowadnice podszufladowe. Skrzynki szuflad w modelu są liczone p
 | płyta 12 mm (+20% na rozkrój) | 0,01 m² | 45 zł/m² | 1 |
 | płyta 3 mm (+20% na rozkrój) | 5,12 m² | 18 zł/m² | 111 |
 | Cięcie (szacunek: długość + szerokość każdej formatki) | 78,8 mb | 2,5 zł/mb | 197 |
-| Oklejanie ABS z obrzeżem | 57,4 mb | 5,0 zł/mb | 287 |
+| Oklejanie ABS z obrzeżem | 64,6 mb | 5,0 zł/mb | 323 |
 | Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (drzwiczki 2+2+3) | 7 szt. | 32 zł | 224 |
 | Blum Tandem plus Blumotion, pełny wysuw 350 mm, komplet ze sprzęgłami | 3 szt. | 180 zł | 540 |
 | Uchwyty meblowe 128 mm (3 drzwiczki + 3 szuflady) | 6 szt. | 25 zł | 150 |
@@ -100,8 +102,8 @@ Blum Tandem to prowadnice podszufladowe. Skrzynki szuflad w modelu są liczone p
 |---|---:|
 | Płyty i fronty | 984 |
 | Cięcie | 197 |
-| Okleina | 287 |
+| Okleina | 323 |
 | Okucia | 1106 |
-| **Razem (orientacyjnie)** | **2570** |
+| **Razem (orientacyjnie)** | **2610** |
 
 <!-- koszt-orientacyjny:end -->

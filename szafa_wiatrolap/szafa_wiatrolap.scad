@@ -22,7 +22,8 @@ TS = 1.6;           // boki i przody/tyły skrzynek szuflad: płyta 16 mm
 MAT_FRONT = "MDF lakierowany 18 mm";   // fronty i blendy: krawędzie lakierowane, bez okleiny
 
 // Okleina (AGENTS.md, "Standardy okleiny"): w korpusie przednie krawędzie boków, wieńców, półek i przegrody
-// (widoczne po otwarciu frontów); bez okleiny krawędzie przy ścianach, przy HDF i przy innych płytach.
+// (widoczne po otwarciu frontów), w wieńcach też oba końce (pkt 7); poza tym bez okleiny krawędzie przy ścianach,
+// przy HDF i przy innych płytach.
 // Wiatrołap = strefa mokra: dolne krawędzie płyt stojących na płytkach (cokół) oklejone.
 ZAK = 0.75 * T;     // zakładka HDF na boki/wieńce (do przybicia, bez wystawania poza obrys)
 
@@ -134,9 +135,11 @@ module cokol() {
 // Checklista: wieniec dolny, wieniec górny, bok lewy, bok prawy, tył HDF (przód = fronty).
 module skrzynka_korpusu(x0, szer, z0, z1) {
     wys_boku = z1 - z0 - 2*T;
-    // końce wieńców i boki stoją przy blendach/ścianach albo przy sąsiednim korpusie, więc tylko przód oklejony
-    plyta([szer, D_KORP, T], [x0, TB, z0], okleina = ["+Y"], nazwa = "wieniec dolny");                 // wieniec dolny
-    plyta([szer, D_KORP, T], [x0, TB, z1 - T], okleina = ["+Y"], nazwa = "wieniec górny");             // wieniec górny
+    // wieńce: przód widoczny po otwarciu frontów, więc oklejone też oba końce (AGENTS.md, okleina pkt 7); tył bez
+    // okleiny — wierzch wieńca górnego zasłania nadstawka albo blenda górna, a HDF zachodzi na tylne krawędzie.
+    // Boki stoją przy blendach/ścianach albo przy sąsiednim korpusie, więc tylko przód oklejony.
+    plyta([szer, D_KORP, T], [x0, TB, z0], okleina = ["+Y", "+X", "-X"], nazwa = "wieniec dolny");     // wieniec dolny
+    plyta([szer, D_KORP, T], [x0, TB, z1 - T], okleina = ["+Y", "+X", "-X"], nazwa = "wieniec górny"); // wieniec górny
     plyta([T, D_KORP, wys_boku], [x0, TB, z0 + T], okleina = ["+Y"], nazwa = "bok");                   // bok
     plyta([T, D_KORP, wys_boku], [x0 + szer - T, TB, z0 + T], okleina = ["+Y"], nazwa = "bok");        // bok
     plyta([szer - 2*T + 2*ZAK, TB, wys_boku + 2*ZAK], [x0 + T - ZAK, 0, z0 + T - ZAK], nazwa = "tył HDF");   // tył HDF

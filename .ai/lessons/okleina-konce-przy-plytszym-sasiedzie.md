@@ -5,3 +5,5 @@
 **Przyczyna.** Krawędź uznana za „przy sąsiednim korpusie” bez porównania głębokości (i wysokości) obu modułów.
 
 **Na przyszłość.** Przy każdej krawędzi „przy sąsiedzie” sprawdź, czy sąsiad zasłania ją na CAŁEJ długości (ta sama głębokość, ta sama wysokość, ten sam zakres). Jeśli choć fragment jest widoczny z pomieszczenia, krawędź okleja się w całości (formatka ma jedną okleinę na krawędź). Zasady okleiny: `AGENTS.md`, „Standardy okleiny”.
+
+**Aktualizacja 2026-12-22.** Dla wieńców sprawa jest prostsza: od teraz wieniec z widoczną krawędzią ma oklejone też krawędzie, które się z nią stykają, niezależnie od sąsiada (`AGENTS.md`, "Standardy okleiny", pkt 7). Sprawdzanie zasłonięcia przez sąsiada dotyczy dalej boków, półek i pozostałych płyt.

@@ -23,7 +23,9 @@ MAT_FRONT = "MDF lakierowany 18 mm"; // fronty frezowane (drzwi szafy, fronty sk
 
 // Okleina (AGENTS.md, "Standardy okleiny"): krawędzie widoczne z pokoju albo po otwarciu drzwi/wieka; wieka
 // (płyta laminowana) na obwodzie; bez okleiny krawędzie przy ścianach, przy HDF, przy innych płytach i zasłonięte
-// na stałe frontem przykręconym do korpusu (przednie krawędzie korpusów skrzyń i regału).
+// na stałe frontem przykręconym do korpusu (przednie krawędzie korpusów skrzyń i regału). Wyjątek: w wieńcach
+// (i płytach w ich roli: listwy zawiasowe, płyta stała pod regałem) z widoczną krawędzią oklejone są też
+// krawędzie stykające się z nią (pkt 7); tylne krawędzie wieńców zakrywa zakładka HDF, więc zostają bez okleiny.
 
 // Kolejność od X=0 (prawa strona wnęki, ściana z drzwiami) do X=W (lewa strona, szafa)
 X_REGAL = 0;         SZ_REGAL = 45;
@@ -102,10 +104,12 @@ module szafa_korpus() {
     wys = topZ - 2*T - z0;
 
     // wieniec dolny — na całą szerokość i głębokość korpusu (D_KORP, kończy się przed drzwiami); ścianki boczne stoją na nim (nie na nóżkach/wkrętach)
-    plyta([SZ_SZAFA, D_KORP, T], [X_SZAFA, TB, z0], okleina = ["+Y"], nazwa = "wieniec dolny szafy");
+    // okleina: przód widoczny po otwarciu drzwi, więc też oba końce (pkt 7)
+    plyta([SZ_SZAFA, D_KORP, T], [X_SZAFA, TB, z0], okleina = ["+Y", "+X", "-X"], nazwa = "wieniec dolny szafy");
     // wieniec górny — na całą szerokość szafy, sięga do ściany lewej (bez odstępu); też kończy się przed drzwiami
-    // okleina: przód i prawy koniec (-X, nad skrzynią 1 bok szafy jest widoczny pod skosem)
-    plyta([SZ_SZAFA, D_KORP, T], [X_SZAFA, TB, topZ - T], okleina = ["+Y", "-X"], nazwa = "wieniec górny szafy");
+    // okleina: przód, prawy koniec (-X, nad skrzynią 1 bok szafy jest widoczny pod skosem) i lewy koniec przy ścianie
+    // (pkt 7); tył bez okleiny — zachodzi na niego HDF
+    plyta([SZ_SZAFA, D_KORP, T], [X_SZAFA, TB, topZ - T], okleina = ["+Y", "+X", "-X"], nazwa = "wieniec górny szafy");
     // ścianki boczne
     plyta([T, D_KORP, wys], [X_SZAFA, TB, z_sciana], okleina = ["+Y"], nazwa = "bok szafy");
     plyta([T, D_KORP, wys], [X_SZAFA + SZ_SZAFA - T, TB, z_sciana], okleina = ["+Y"], nazwa = "bok szafy");
@@ -183,7 +187,9 @@ module skrzynie_wieka() {
 // stała listwa z tyłu otworu skrzyni (nieotwierana), na której przykręcane są zawiasy wieka —
 // wieko samo jest pomniejszone o jej głębokość, bo zawias potrzebuje pełnego, stałego oparcia
 module listwa_zawiasowa(x0, szer, topZ) {
-    plyta([szer, GL_LISTWY_ZAWIASOWEJ, T], [x0, TB, topZ - T], okleina = ["+Y"], nazwa = "listwa zawiasowa");   // widoczna krawędź od strony wieka
+    // okleina: krawędź od strony wieka widoczna, więc też oba końce (w roli wieńca górnego, pkt 7);
+    // tył bez okleiny — zachodzi na niego HDF skrzyni
+    plyta([szer, GL_LISTWY_ZAWIASOWEJ, T], [x0, TB, topZ - T], okleina = ["+Y", "+X", "-X"], nazwa = "listwa zawiasowa");
 }
 
 // wieko skrzyni: zx = [x0, szer] (patrz wieko1_x/wieko2_x); w Y od listwy zawiasowej do frontu
@@ -199,8 +205,9 @@ module skrzynia2_plyta_stala() {
     topZ = H_SKRZYNIA;
     // zaczyna się za HDF tyłu regału (X = TB), który schodzi z zakładką ZAK na jej górną krawędź przy ścianie
     // (regał ma korpus od X = TB, a jego HDF leży na X 0..TB) — bez tego HDF wchodziłby w płytę stałą
-    // okleina: tylko koniec od strony wieka 2 (+X); przód zasłonięty frontami, reszta przy ścianach
-    plyta([SZ_PLYTA2 - TB, D_KORP, T], [X_SKRZ2 + TB, TB, topZ - T], okleina = ["+X"], nazwa = "płyta stała pod regałem");
+    // okleina: koniec od strony wieka 2 (+X) widoczny, więc też przód zasłonięty frontem (pkt 7); tył bez okleiny —
+    // zachodzi na niego HDF skrzyni 2; koniec przy ścianie prawej (-X) nie styka się z widoczną krawędzią
+    plyta([SZ_PLYTA2 - TB, D_KORP, T], [X_SKRZ2 + TB, TB, topZ - T], okleina = ["+X", "+Y"], nazwa = "płyta stała pod regałem");
 }
 
 // === Regał (stoi na skrzyni 2, dostęp z boku — otwarta strona zwrócona w stronę skrzyń) ===
@@ -229,7 +236,9 @@ module regal_korpus() {
     // ścianka boczna od strony pokoju (prawa, patrząc od strony skrzyń) — zwykła płyta korpusu, zasłonięta frontem
     plyta([sz_korp, T, wys], [x_korp, Y_FRONT - T, z0], okleina = ["+X"], nazwa = "bok regału");
     // góra — na całą szerokość i głębokość korpusu regału (wieniec górny), spoczywa na obu ściankach bocznych
-    plyta([sz_korp, Y_FRONT, T], [x_korp, 0, topZ - T], okleina = ["+X"], nazwa = "wieniec górny regału");
+    // okleina: otwarty bok (+X) i stykające się z nim krawędzie przy ścianie tylnej (-Y) i przy froncie (+Y), pkt 7;
+    // tył regału (-X) bez okleiny — zachodzi na niego HDF, a wierzch jest pod skosem
+    plyta([sz_korp, Y_FRONT, T], [x_korp, 0, topZ - T], okleina = ["+X", "+Y", "-Y"], nazwa = "wieniec górny regału");
 
     // 3 środkowe półki (razem z płytą stałą skrzyni 2 i górą dają 4 równe przestrzenie po 45,75cm)
     // zredukowane o grubość obu ścianek bocznych (Y) — otwarty bok (od skrzyń, X wysokie) sięga do samego brzegu regału

@@ -1,24 +1,24 @@
-﻿Lp;Materiał;Grubość [mm];Długość [mm];Szerokość [mm];Ilość [szt.];Okleina na długości (0-2);Okleina na szerokości (0-2);Elementy
-1;biała;18;2500;100;2;2;2;polki komin wspornik ×2
-2;biała;18;1790;420;2;2;2;regał bok dolny ×2
-3;biała;18;1632;490;2;2;2;komin prawa podstawa ×2
-4;biała;18;1632;100;2;2;2;komin prawa noga ×2
-5;biała;18;1625;490;1;2;2;komin prawa polka srodkowa
-6;biała;18;1614;420;7;2;0;regał półka ×7
-7;biała;18;1470;550;1;2;2;blat biurka
-8;biała;18;1434;100;1;2;2;wspornik blatu
-9;biała;18;1100;490;1;2;2;komin prawa polka gorna
-10;biała;18;1000;420;2;2;2;regał bok górny ×2
-11;biała;18;882;300;3;2;0;szafka wisząca prawa półka ×3
-12;biała;18;877;490;6;2;2;polki komin ×6
-13;biała;18;718;300;2;2;2;szafka wisząca prawa bok ×2
-14;biała;18;550;100;1;2;2;wspornik blatu
-15;biała;18;534;300;1;2;1;szafka wisząca lewa dol
-16;biała;18;490;400;1;2;2;komin prawa przegroda
-17;biała;18;434;300;1;2;1;szafka wisząca lewa gora
-18;biała;18;420;400;6;0;2;regał przegroda ×6
-19;biała;18;420;100;1;2;2;wspornik blatu
-20;biała;18;420;100;1;1;2;regał noga
-21;biała;18;400;100;2;2;2;komin prawa noga gorna ×2
-22;biała;18;368;300;1;2;2;szafka wisząca lewa bok
-23;biała;18;290;100;1;2;2;komin prawa wieszak
+﻿Lp;Materiał;Grubość [mm];Długość [cm];Szerokość [cm];Ilość [szt.];Okleina na długości (0-2);Okleina na szerokości (0-2);Elementy
+1;biała;18;250;10;2;2;2;polki komin wspornik ×2
+2;biała;18;179;42;2;2;2;regał bok dolny ×2
+3;biała;18;163,2;49;2;2;2;komin prawa podstawa ×2
+4;biała;18;163,2;10;2;2;2;komin prawa noga ×2
+5;biała;18;162,5;49;1;2;2;komin prawa polka srodkowa
+6;biała;18;161,4;42;7;2;0;regał półka ×7
+7;biała;18;147;55;1;2;2;blat biurka
+8;biała;18;143,4;10;1;2;2;wspornik blatu
+9;biała;18;110;49;1;2;2;komin prawa polka gorna
+10;biała;18;100;42;2;2;2;regał bok górny ×2
+11;biała;18;88,2;30;3;2;0;szafka wisząca prawa półka ×3
+12;biała;18;87,7;49;6;2;2;polki komin ×6
+13;biała;18;71,8;30;2;2;2;szafka wisząca prawa bok ×2
+14;biała;18;55;10;1;2;2;wspornik blatu
+15;biała;18;53,4;30;1;2;1;szafka wisząca lewa dol
+16;biała;18;49;40;1;2;2;komin prawa przegroda
+17;biała;18;43,4;30;1;2;1;szafka wisząca lewa gora
+18;biała;18;42;40;6;0;2;regał przegroda ×6
+19;biała;18;42;10;1;2;2;wspornik blatu
+20;biała;18;42;10;1;1;2;regał noga
+21;biała;18;40;10;2;2;2;komin prawa noga gorna ×2
+22;biała;18;36,8;30;1;2;2;szafka wisząca lewa bok
+23;biała;18;29;10;1;2;2;komin prawa wieszak
