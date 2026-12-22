@@ -43,16 +43,18 @@ Szczeliny wg standardu (`front_zakres()` w `libs/plyta.scad`): 4 mm między fron
 
 Zawiasy: lewe drzwi z lewej, środkowe i prawe z prawej (oba pasy). Drzwi lewe i środkowe stykają się bez ścianki za nimi (wspólna część wieszakowa).
 
-## Szuflady (6 szt.) — Blum TANDEMBOX antaro C, NL 550
+## Szuflady (6 szt.) — GTV AXIS PRO B (bok 120 mm, bez relingów), NL 550
 
-Skrzynki są stalowe (boki z prowadnicami, tył, relingi z Blum). Ze stolarki jest tylko dno.
+Boki z prowadnicami i złączki są z GTV. Ze stolarki są dno i tył z płyty 16 mm.
 
 | Element | Wymiar | Szt. | Materiał |
 |---|---|---|---|
-| Dno — kolumny lewa i środkowa (LW 51,0) | 52,8 × 43,45 | 4 | płyta 16 mm, bez okleiny |
-| Dno — kolumna prawa (LW 50,1) | 52,8 × 42,55 | 2 | płyta 16 mm, bez okleiny |
+| Dno — kolumny lewa i środkowa (LW 51,0) | 52,6 × 43,45 | 4 | płyta 16 mm, bez okleiny |
+| Dno — kolumna prawa (LW 50,1) | 52,6 × 42,55 | 2 | płyta 16 mm, bez okleiny |
+| Tył — kolumny lewa i środkowa | 42,25 × 11,6 | 4 | płyta 16 mm, oklejona górna krawędź |
+| Tył — kolumna prawa | 41,35 × 11,6 | 2 | płyta 16 mm, oklejona górna krawędź |
 
-Dno: (LW − 7,5) × (NL − 2,2) cm według `libs/szuflada.scad`. Przed zamówieniem porównaj z konfiguratorem Blum E-SERVICES.
+Wzory GTV (karta techniczna AXIS PRO, s. 8): dno (LW − 7,5) × (NL − 2,4) cm, tył (LW − 8,7) × H cm, dla B H = 11,6 cm. Wymiary dla hurtowni są w tabeli generowanej niżej.
 
 ## Uwagi do okleiny
 
@@ -63,7 +65,7 @@ Dno: (LW − 7,5) × (NL − 2,2) cm według `libs/szuflada.scad`. Przed zamówi
 
 - Lustro 4 mm, 33 × 128 cm, z folią bezpieczną, wpuszczone w kieszeń środkowych drzwi (62–190 cm od podłogi).
 - Drążek stalowy owalny 30 × 15, dł. ok. 103,7 cm — 1 szt. (na 165 cm), bez wspornika środkowego.
-- Blum TANDEMBOX antaro C, NL 550, 30 kg, BLUMOTION — 6 kpl. (boki z prowadnicami, tył stalowy, relingi podłużne, mocowania frontu); tył stalowy na szerokość LW 51,0 — 4 szt., 50,1 — 2 szt.
+- GTV AXIS PRO B (bok 120 mm), NL 550, 40 kg, cichy domyk — 6 kpl.
 - Zawiasy z cichym domykaniem — 15 szt. (3 drzwi × 3 + 3 drzwi × 2).
 - Uchwyty — 12 szt., jeden model, rozstaw 128 mm (model do ustalenia z wykonawcą): 6 w drzwiach (pionowo), 6 w szufladach (poziomo, na środku frontu).
 
@@ -106,17 +108,19 @@ Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w 
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 20 | 52,8 | 43,45 | 4 | 0 | 0 | szuflada dolna lewa — dno TANDEMBOX, szuflada górna lewa — dno TANDEMBOX, szuflada dolna środkowa — dno TANDEMBOX, szuflada górna środkowa — dno TANDEMBOX |
-| 21 | 52,8 | 42,55 | 2 | 0 | 0 | szuflada dolna prawa — dno TANDEMBOX, szuflada górna prawa — dno TANDEMBOX |
+| 20 | 52,6 | 43,45 | 4 | 0 | 0 | szuflada dolna lewa — dno GTV AXIS PRO, szuflada górna lewa — dno GTV AXIS PRO, szuflada dolna środkowa — dno GTV AXIS PRO, szuflada górna środkowa — dno GTV AXIS PRO |
+| 21 | 52,6 | 42,55 | 2 | 0 | 0 | szuflada dolna prawa — dno GTV AXIS PRO, szuflada górna prawa — dno GTV AXIS PRO |
+| 22 | 42,25 | 11,6 | 4 | 1 | 0 | szuflada dolna lewa — tył GTV AXIS PRO, szuflada górna lewa — tył GTV AXIS PRO, szuflada dolna środkowa — tył GTV AXIS PRO, szuflada górna środkowa — tył GTV AXIS PRO |
+| 23 | 41,35 | 11,6 | 2 | 1 | 0 | szuflada dolna prawa — tył GTV AXIS PRO, szuflada górna prawa — tył GTV AXIS PRO |
 
 ### płyta 3 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 22 | 196,1 | 106,45 | 1 | 0 | 0 | tył HDF |
-| 23 | 196,1 | 52,75 | 1 | 0 | 0 | tył HDF |
-| 24 | 106,45 | 66,1 | 1 | 0 | 0 | tył HDF |
-| 25 | 66,1 | 52,75 | 1 | 0 | 0 | tył HDF |
+| 24 | 196,1 | 106,45 | 1 | 0 | 0 | tył HDF |
+| 25 | 196,1 | 52,75 | 1 | 0 | 0 | tył HDF |
+| 26 | 106,45 | 66,1 | 1 | 0 | 0 | tył HDF |
+| 27 | 66,1 | 52,75 | 1 | 0 | 0 | tył HDF |
 
 ### Podsumowanie
 
@@ -124,7 +128,7 @@ Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w 
 |---|---:|---:|---:|
 | MDF lakierowany 18 mm | 15 | 4,39 | 0,0 |
 | płyta 18 mm | 34 | 14,19 | 38,7 |
-| płyta 16 mm | 6 | 1,37 | 0,0 |
+| płyta 16 mm | 12 | 1,65 | 2,5 |
 | płyta 3 mm | 4 | 4,17 | 0,0 |
 
 <!-- formatki-mebla:end -->
@@ -145,22 +149,22 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 |---|---:|---:|---:|
 | MDF lakierowany 18 mm – fronty z lakierni (frez, lakier, cięcie) | 4,39 m² | 450 zł/m² | 1978 |
 | płyta 18 mm (+20% na rozkrój) | 14,19 m² | 55 zł/m² | 936 |
-| płyta 16 mm (+20% na rozkrój) | 1,37 m² | 50 zł/m² | 82 |
+| płyta 16 mm (+20% na rozkrój) | 1,65 m² | 50 zł/m² | 99 |
 | płyta 3 mm (+20% na rozkrój) | 4,17 m² | 18 zł/m² | 90 |
-| Cięcie (szacunek: długość + szerokość każdej formatki) | 59,8 mb | 2,5 zł/mb | 150 |
-| Oklejanie ABS z obrzeżem | 38,7 mb | 5,0 zł/mb | 194 |
+| Cięcie (szacunek: długość + szerokość każdej formatki) | 63,0 mb | 2,5 zł/mb | 158 |
+| Oklejanie ABS z obrzeżem | 41,2 mb | 5,0 zł/mb | 206 |
 | Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (3 drzwi × 3 + 3 drzwi górne × 2) | 15 szt. | 32 zł | 480 |
-| Blum TANDEMBOX antaro C, NL 550, 30 kg, BLUMOTION: boki z prowadnicami, tył stalowy, relingi, mocowanie frontu | 6 szt. | 380 zł | 2280 |
+| GTV AXIS PRO B (bok 120), NL 550, cichy domyk, 40 kg | 6 szt. | 140 zł | 840 |
 | Uchwyty meblowe 128 mm (6 drzwi + 6 szuflad) | 12 szt. | 25 zł | 300 |
 | Drążek owalny ok. 104 cm z 2 wspornikami | 1 szt. | 40 zł | 40 |
 | Złącza, wkręty, kołki, gwoździki do HDF (komplet) | 1 szt. | 80 zł | 80 |
 
 | Podsumowanie | Koszt [zł] |
 |---|---:|
-| Płyty i fronty | 3086 |
-| Cięcie | 150 |
-| Okleina | 194 |
-| Okucia | 3180 |
-| **Razem (orientacyjnie)** | **6610** |
+| Płyty i fronty | 3103 |
+| Cięcie | 158 |
+| Okleina | 206 |
+| Okucia | 1740 |
+| **Razem (orientacyjnie)** | **5210** |
 
 <!-- koszt-orientacyjny:end -->

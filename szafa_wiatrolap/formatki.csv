@@ -18,9 +18,11 @@
 17;płyta 18 mm;18;57,9;50,05;7;0;1;półka ×7
 18;płyta 18 mm;18;57,9;38,4;1;0;1;przegroda szuflad
 19;płyta 18 mm;18;50,3;8;5;1;0;cokół – poprzeczka ×5
-20;płyta 16 mm;16;52,8;43,45;4;0;0;szuflada dolna lewa — dno TANDEMBOX, szuflada górna lewa — dno TANDEMBOX, szuflada dolna środkowa — dno TANDEMBOX, szuflada górna środkowa — dno TANDEMBOX
-21;płyta 16 mm;16;52,8;42,55;2;0;0;szuflada dolna prawa — dno TANDEMBOX, szuflada górna prawa — dno TANDEMBOX
-22;płyta 3 mm;3;196,1;106,45;1;0;0;tył HDF
-23;płyta 3 mm;3;196,1;52,75;1;0;0;tył HDF
-24;płyta 3 mm;3;106,45;66,1;1;0;0;tył HDF
-25;płyta 3 mm;3;66,1;52,75;1;0;0;tył HDF
+20;płyta 16 mm;16;52,6;43,45;4;0;0;szuflada dolna lewa — dno GTV AXIS PRO, szuflada górna lewa — dno GTV AXIS PRO, szuflada dolna środkowa — dno GTV AXIS PRO, szuflada górna środkowa — dno GTV AXIS PRO
+21;płyta 16 mm;16;52,6;42,55;2;0;0;szuflada dolna prawa — dno GTV AXIS PRO, szuflada górna prawa — dno GTV AXIS PRO
+22;płyta 16 mm;16;42,25;11,6;4;1;0;szuflada dolna lewa — tył GTV AXIS PRO, szuflada górna lewa — tył GTV AXIS PRO, szuflada dolna środkowa — tył GTV AXIS PRO, szuflada górna środkowa — tył GTV AXIS PRO
+23;płyta 16 mm;16;41,35;11,6;2;1;0;szuflada dolna prawa — tył GTV AXIS PRO, szuflada górna prawa — tył GTV AXIS PRO
+24;płyta 3 mm;3;196,1;106,45;1;0;0;tył HDF
+25;płyta 3 mm;3;196,1;52,75;1;0;0;tył HDF
+26;płyta 3 mm;3;106,45;66,1;1;0;0;tył HDF
+27;płyta 3 mm;3;66,1;52,75;1;0;0;tył HDF

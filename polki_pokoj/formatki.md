@@ -38,30 +38,31 @@ Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w 
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 24 | 67,4 | 32,8 | 3 | 0 | 0 | szuflada 1 — dno TANDEMBOX, szuflada 2 — dno TANDEMBOX, szuflada 3 — dno TANDEMBOX |
+| 24 | 67,4 | 32,6 | 3 | 0 | 0 | szuflada 1 — dno GTV AXIS PRO, szuflada 2 — dno GTV AXIS PRO, szuflada 3 — dno GTV AXIS PRO |
+| 25 | 66,2 | 16,7 | 3 | 1 | 0 | szuflada 1 — tył GTV AXIS PRO, szuflada 2 — tył GTV AXIS PRO, szuflada 3 — tył GTV AXIS PRO |
 
 ### płyta 12 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 25 | 74,9 | 2 | 1 | 0 | 0 | listwa maskująca |
+| 26 | 74,9 | 2 | 1 | 0 | 0 | listwa maskująca |
 
 ### płyta 3 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 26 | 150 | 50 | 1 | 0 | 0 | tył HDF |
-| 27 | 114 | 50 | 1 | 0 | 0 | tył HDF |
-| 28 | 112,2 | 76,5 | 1 | 0 | 0 | tył HDF |
-| 29 | 112,2 | 74,5 | 2 | 0 | 0 | tył HDF ×2 |
-| 30 | 76,5 | 66,5 | 1 | 0 | 0 | tył HDF |
+| 27 | 150 | 50 | 1 | 0 | 0 | tył HDF |
+| 28 | 114 | 50 | 1 | 0 | 0 | tył HDF |
+| 29 | 112,2 | 76,5 | 1 | 0 | 0 | tył HDF |
+| 30 | 112,2 | 74,5 | 2 | 0 | 0 | tył HDF ×2 |
+| 31 | 76,5 | 66,5 | 1 | 0 | 0 | tył HDF |
 
 ### Podsumowanie
 
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
 | płyta 18 mm | 47 | 12,38 | 58,3 |
-| płyta 16 mm | 3 | 0,66 | 0,0 |
+| płyta 16 mm | 6 | 0,99 | 2,0 |
 | płyta 12 mm | 1 | 0,01 | 0,0 |
 | płyta 3 mm | 6 | 4,36 | 0,0 |
 
@@ -82,13 +83,14 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 | Pozycja | Ilość | Cena jedn. | Koszt [zł] |
 |---|---:|---:|---:|
 | płyta 18 mm (+20% na rozkrój) | 12,38 m² | 55 zł/m² | 817 |
-| płyta 16 mm (+20% na rozkrój) | 0,66 m² | 50 zł/m² | 40 |
+| płyta 16 mm (+20% na rozkrój) | 0,99 m² | 50 zł/m² | 59 |
 | płyta 12 mm (+20% na rozkrój) | 0,01 m² | 45 zł/m² | 1 |
 | płyta 3 mm (+20% na rozkrój) | 4,36 m² | 18 zł/m² | 94 |
-| Cięcie (szacunek: długość + szerokość każdej formatki) | 70,6 mb | 2,5 zł/mb | 176 |
-| Oklejanie ABS z obrzeżem | 58,3 mb | 5,0 zł/mb | 292 |
+| Cięcie (szacunek: długość + szerokość każdej formatki) | 73,0 mb | 2,5 zł/mb | 183 |
+| Oklejanie ABS z obrzeżem | 60,3 mb | 5,0 zł/mb | 302 |
 | Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (drzwiczki 2+2+3) | 7 szt. | 32 zł | 224 |
-| Blum TANDEMBOX antaro C, NL 350, 30 kg, BLUMOTION: boki z prowadnicami, tył stalowy, relingi, mocowanie frontu | 3 szt. | 360 zł | 1080 |
+| GTV AXIS PRO C (bok 168), NL 350, cichy domyk, 40 kg | 3 szt. | 140 zł | 420 |
+| GTV synchronizator PB-AXISPRO-SYNCHRO-P2O (szuflada szersza niż NL) | 3 szt. | 30 zł | 90 |
 | Uchwyty meblowe 128 mm (3 drzwiczki + 3 szuflady) | 6 szt. | 25 zł | 150 |
 | Nóżki regulowane 10 cm (moduły 1 i 3) | 8 szt. | 4 zł | 32 |
 | Kotwy chemiczne M8 z tulejami siatkowymi + wkręty do listwy nośnej | 1 szt. | 100 zł | 100 |
@@ -96,10 +98,10 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 
 | Podsumowanie | Koszt [zł] |
 |---|---:|
-| Płyty i fronty | 952 |
-| Cięcie | 176 |
-| Okleina | 292 |
-| Okucia | 1646 |
-| **Razem (orientacyjnie)** | **3070** |
+| Płyty i fronty | 971 |
+| Cięcie | 183 |
+| Okleina | 302 |
+| Okucia | 1076 |
+| **Razem (orientacyjnie)** | **2530** |
 
 <!-- koszt-orientacyjny:end -->

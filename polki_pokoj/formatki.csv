@@ -22,10 +22,11 @@
 21;płyta 18 mm;18;52;37,7;2;1;2;wieniec dolny, wieniec górny
 22;płyta 18 mm;18;48,4;37,7;2;1;2;wieniec górny, wieniec dolny
 23;płyta 18 mm;18;48,4;37,7;5;1;0;półka ×5
-24;płyta 16 mm;16;67,4;32,8;3;0;0;szuflada 1 — dno TANDEMBOX, szuflada 2 — dno TANDEMBOX, szuflada 3 — dno TANDEMBOX
-25;płyta 12 mm;12;74,9;2;1;0;0;listwa maskująca
-26;płyta 3 mm;3;150;50;1;0;0;tył HDF
-27;płyta 3 mm;3;114;50;1;0;0;tył HDF
-28;płyta 3 mm;3;112,2;76,5;1;0;0;tył HDF
-29;płyta 3 mm;3;112,2;74,5;2;0;0;tył HDF ×2
-30;płyta 3 mm;3;76,5;66,5;1;0;0;tył HDF
+24;płyta 16 mm;16;67,4;32,6;3;0;0;szuflada 1 — dno GTV AXIS PRO, szuflada 2 — dno GTV AXIS PRO, szuflada 3 — dno GTV AXIS PRO
+25;płyta 16 mm;16;66,2;16,7;3;1;0;szuflada 1 — tył GTV AXIS PRO, szuflada 2 — tył GTV AXIS PRO, szuflada 3 — tył GTV AXIS PRO
+26;płyta 12 mm;12;74,9;2;1;0;0;listwa maskująca
+27;płyta 3 mm;3;150;50;1;0;0;tył HDF
+28;płyta 3 mm;3;114;50;1;0;0;tył HDF
+29;płyta 3 mm;3;112,2;76,5;1;0;0;tył HDF
+30;płyta 3 mm;3;112,2;74,5;2;0;0;tył HDF ×2
+31;płyta 3 mm;3;76,5;66,5;1;0;0;tył HDF
