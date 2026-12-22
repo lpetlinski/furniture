@@ -1,4 +1,5 @@
 use <../libs/plyta.scad>
+use <../libs/szuflada.scad>
 
 // Półki w pokoju — model OpenSCAD (faza 2). Specyfikacja: polki_pokoj.md, schemat: spec/preview.png.
 // Jednostki: cm.
@@ -79,6 +80,7 @@ color("DimGray")     nozki();
 if (POKAZ_FRONTY) {
     color("SaddleBrown") kolumna_fronty();
     color("Sienna")      szafka_pod_wneka_fronty();
+    szafka_pod_wneka_szuflady();           // bez color(): okucia mają własny kolor (parametr kolor)
 }
 
 // === Otoczenie (nie produkt): ściany, sufit, biurko, monitory, istniejąca szafka, komputer ===
@@ -263,28 +265,28 @@ module szafka_pod_wneka_fronty() {
     // 3 szuflady o równych frontach na całą szerokość, pod blatem (blat wysunięty do lica frontów).
     // Szczeliny: z lewej drzwiczki kolumny ("front"), z prawej nic (równo z korpusem); dół równo z korpusem,
     // między frontami 4 mm, pod blatem 4 mm — fronty równej wysokości hf.
-    h = (BLAT - T - NOZ) / 3;
     hf = (BLAT - T - NOZ - 3 * SZ) / 3;
     for (i = [0 : 2]) {
         z0 = NOZ + i * (hf + SZ);
         drzwiczki(SZ3[0], SZ3[1], z0, z0 + hf, ["front", "wolna"], ["wolna", "wolna"], nazwa = "front szuflady");
-        szuflada_skrzynka(NOZ + i * h + (i == 0 ? T : 0) + 1.5, 15);   // dolna — nad wieńcem dolnym
     }
 }
 
-// Skrzynka szuflady (rusza się z frontem, więc należy do frontów): płyta 16 mm, dno HDF 3 mm,
-// prowadnice kulkowe pełnego wysuwu 35 cm (luz 1,3 cm na stronę). z0 — spód skrzynki, wys — wysokość boków.
-// Okleina: tylko górne krawędzie (widoczne po wysunięciu).
-module szuflada_skrzynka(z0, wys) {
-    t16 = 1.6;
-    luz_prow = 1.3;
-    gl = 35;
-    sz = szer(SZ3) - 2*T - 2*luz_prow;     // szerokość zewnętrzna skrzynki
-    x0 = x0m(SZ3) + T + luz_prow;
-    y0 = GL - gl;                           // tył skrzynki; przód przy licu korpusu (GL)
-    plyta([t16, gl, wys], [x0, y0, z0], okleina = ["+Z"], nazwa = "bok skrzynki");                    // bok
-    plyta([t16, gl, wys], [x0 + sz - t16, y0, z0], okleina = ["+Z"], nazwa = "bok skrzynki");         // bok
-    plyta([sz - 2*t16, t16, wys], [x0 + t16, y0, z0], okleina = ["+Z"], nazwa = "tył skrzynki");      // tył
-    plyta([sz - 2*t16, t16, wys], [x0 + t16, GL - t16, z0], okleina = ["+Z"], nazwa = "przód skrzynki"); // przód wewnętrzny (do niego mocowany front)
-    plyta([sz, gl, TB], [x0, y0, z0 - TB], nazwa = "dno skrzynki HDF");                 // dno HDF
+// Szuflady modułu 3: Blum TANDEMBOX antaro (libs/szuflady_blum.md), 3 w pionie między wieńcem dolnym a blatem,
+// bez półek. Miejsce dla każdej = 1/3 światła (21,0). Wysokość C (16,7) — wg przewodnika dla frontu ok. 20 cm;
+// D (19,9 + luz 1) zmieściłaby się z zapasem 0,7 mm, za mało. NL — największa w głębokości w świetle
+// od lica (GL) do HDF (Y_KORP): 37,7 → 35. Napęd BLUMOTION (fronty z uchwytem).
+SZ_SYSTEM = "tandembox";
+SZ_PODZIALKA = (BLAT - T - (NOZ + T)) / 3;
+SZ_WYS = "C";
+assert(szuflada_min_miejsce(SZ_SYSTEM, SZ_WYS) <= SZ_PODZIALKA, "szuflady modułu 3 nie mieszczą się w pionie");
+SZ_NL = szuflada_nl(SZ_SYSTEM, d_pol(GL), h = SZ_WYS);   // -> 35
+
+// Szuflady ruszają się z frontami, więc rysujemy je razem z nimi (POKAZ_FRONTY). Skrzynka stalowa, jedyną
+// formatką jest dno 16 mm (bez okleiny); okucia w logu jako "OKUCIE".
+module szafka_pod_wneka_szuflady() {
+    for (i = [0 : 2])
+        translate([x0m(SZ3) + T, GL, NOZ + T + i * SZ_PODZIALKA])
+            szuflada(SZ_SYSTEM, lw = szer(SZ3) - 2*T, nl = SZ_NL, h = SZ_WYS, gl = d_pol(GL),
+                     nazwa = str("szuflada ", i + 1), kolor = "Sienna");
 }

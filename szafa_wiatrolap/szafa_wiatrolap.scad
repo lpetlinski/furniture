@@ -1,4 +1,5 @@
 use <../libs/plyta.scad>
+use <../libs/szuflada.scad>
 
 // Szafa w wiatrołapie — wymiary w cm, patrz szafa_wiatrolap.md
 //
@@ -18,7 +19,6 @@ H = 275;            // wysokość wnęki (sufit)
 T  = 1.8;           // płyta korpusu 18 mm
 TB = 0.3;           // HDF tyłu 3 mm
 TF = 1.8;           // fronty: MDF lakierowany 18 mm
-TS = 1.6;           // boki i przody/tyły skrzynek szuflad: płyta 16 mm
 MAT_FRONT = "MDF lakierowany 18 mm";   // fronty i blendy: krawędzie lakierowane, bez okleiny
 
 // Okleina (AGENTS.md, "Standardy okleiny"): w korpusie przednie krawędzie boków, wieńców, półek i przegrody
@@ -64,6 +64,15 @@ function swiatlo_szuflad(s) =
     s == 1 ? [X_WIESZ + T,    SZ_KOL - 1.5*T] :
              [x_kol(2) + T,   SZ_SWIATLO];
 
+// Szuflady na buty: Blum TANDEMBOX antaro (libs/szuflady_blum.md), 2 w pionie w pasie od wieńca dolnego
+// (H_COKOL + T) do półki 50, bez półki między nimi. Miejsce dla każdej = połowa pasa (19,2), więc
+// najwyższa mieszcząca się wysokość to C (16,7 + luz 1). NL — największa w głębokości korpusu (57,9 → 55).
+SZ_SYSTEM = "tandembox";
+SZ_PODZIALKA = (Z_SZUFLADY - T - (H_COKOL + T)) / 2;     // odstęp prowadnic dwóch szuflad
+SZ_WYS = szuflada_max_wys(SZ_SYSTEM, SZ_PODZIALKA);      // -> "C"
+SZ_NL = szuflada_nl(SZ_SYSTEM, D_KORP, h = SZ_WYS);      // -> 55
+SZ_Z = [H_COKOL + T, H_COKOL + T + SZ_PODZIALKA];        // góra płyty pod szufladą / prowadnica górnej szuflady
+
 POKAZ_OTOCZENIE = true;   // false = sam mebel, bez ścian/sufitu/podłogi (renderowanie: -D POKAZ_OTOCZENIE=false)
 POKAZ_FRONTY = true;      // false = bez frontów i szuflad, widać wnętrza (renderowanie: -D POKAZ_FRONTY=false)
 
@@ -79,7 +88,7 @@ color("Wheat")     polki_nadstawek();
 color("Linen")     blendy();
 if (POKAZ_FRONTY) {
     for (s = [0 : 2]) {
-        color("SandyBrown") szuflady_skrzynki(s);
+        szuflady(s);
         color("Linen")      fronty(s);
     }
     color("DarkGoldenrod") uchwyty_drzwi();
@@ -245,27 +254,16 @@ module lustro() {
             cube([LUSTRO[0], GL_LUSTRA, LUSTRO[1]]);
 }
 
-// === Skrzynki szuflad (2 na sekcję, między bokiem a bokiem/przegrodą, prowadnice pełnego wysuwu 1,3 cm z każdej strony) ===
-// Checklista skrzynki: dno HDF, bok lewy, bok prawy, przód, tył (front zewnętrzny jest w fronty()).
-// Okleina: tylko górne krawędzie boków, przodu i tyłu (widoczne po wysunięciu).
-
-module szuflady_skrzynki(s) {
-    prowadnica = 1.3;
+// === Szuflady (2 na sekcję, między bokiem a bokiem/przegrodą): Blum TANDEMBOX antaro, libs/szuflada.scad ===
+// Skrzynka stalowa, jedyną formatką jest dno 16 mm (bez okleiny); okucia w logu jako "OKUCIE".
+// Front zewnętrzny jest w fronty(), uchwyty w uchwyty_szuflad() (napęd BLUMOTION).
+module szuflady(s) {
     sw = swiatlo_szuflad(s);
-    szer = sw[1] - 2*prowadnica;
-    gl = 50;                    // prowadnice 500 mm
-    wys = 15;
-    x = sw[0] + prowadnica;
-    for (z0 = [H_COKOL + T + 1, Z_SZUFLADA_SRODEK + 1.5])
-        skrzynka_szuflady(x, Y_FRONT - gl, z0, szer, gl, wys);
-}
-
-module skrzynka_szuflady(x, y, z, szer, gl, wys) {
-    plyta([szer, gl, TB], [x, y, z], nazwa = "dno skrzynki HDF");                                         // dno HDF
-    plyta([TS, gl, wys], [x, y, z + TB], okleina = ["+Z"], nazwa = "bok skrzynki");                       // bok
-    plyta([TS, gl, wys], [x + szer - TS, y, z + TB], okleina = ["+Z"], nazwa = "bok skrzynki");           // bok
-    plyta([szer - 2*TS, TS, wys], [x + TS, y, z + TB], okleina = ["+Z"], nazwa = "tył skrzynki");         // tył
-    plyta([szer - 2*TS, TS, wys], [x + TS, y + gl - TS, z + TB], okleina = ["+Z"], nazwa = "przód skrzynki");   // przód
+    nazwy = ["lewa", "środkowa", "prawa"];
+    for (i = [0 : 1])
+        translate([sw[0], Y_FRONT, SZ_Z[i]])
+            szuflada(SZ_SYSTEM, lw = sw[1], nl = SZ_NL, h = SZ_WYS, gl = D_KORP,
+                     nazwa = str("szuflada ", i == 0 ? "dolna " : "górna ", nazwy[s]), kolor = "SandyBrown");
 }
 
 // === Uchwyty drzwi (okucia, nie formatki) ===

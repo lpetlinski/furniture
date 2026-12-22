@@ -56,6 +56,10 @@ X_KOL = [BLENDA + i * KOL for i in range(4)]     # granice kolumn (od lewej ści
 X_WIESZ = (X_KOL[0], X_KOL[2])                    # korpus wieszakowy: sekcje lewa + środkowa
 X_PRAWA = (X_KOL[2], X_KOL[3])                    # korpus sekcji prawej
 Z_SZUFLADA_SRODEK = H_COKOL + (Z_SZUFLADY - H_COKOL) / 2
+# szuflady Blum TANDEMBOX antaro C (skrzynka 16,7), NL 55: 2 w pionie co połowę pasa od wieńca dolnego do półki 50
+H_SKRZ, NL = 16.7, 55
+PODZ_SZ = (Z_SZUFLADY - T - (H_COKOL + T)) / 2
+SKRZYNKI = [(z, z + H_SKRZ) for z in (H_COKOL + T, H_COKOL + T + PODZ_SZ)]
 
 def swiatla(z_dol, z_gora, polki):
     """Przedziały w świetle w korpusie z wieńcem dolnym (spód z_dol) i górnym (wierzch z_gora);
@@ -162,7 +166,7 @@ ptext(v2.X(W / 2), TOP + 20, "WNĘTRZE (bez frontów), światła w cm", 13, "#33
 wneka(v2)
 cokol(v2)
 blendy(v2)
-def korpus(v, xa, xb, z_dol, z_gora, polki, opisy=None):
+def korpus(v, xa, xb, z_dol, z_gora, polki, opisy=None, bez_swiatla=()):
     """Skrzynka: wieniec dolny i górny na całą szerokość, boki na wieńcu, półki; światła wpisane."""
     v.rect(xa, z_dol, xb, z_gora, "#f6efe2", "#999")                     # HDF w tle (widok od frontu)
     v.plyta(xa, z_dol, xb, z_dol + T); v.plyta(xa, z_gora - T, xb, z_gora)
@@ -173,11 +177,12 @@ def korpus(v, xa, xb, z_dol, z_gora, polki, opisy=None):
         opis = opisy[i] if opisy and i < len(opisy) else ""
         zt = (z0 + z1) / 2
         if opis: v.text((xa + xb) / 2, zt + 2, opis, 9, "#555")
+        if i in bez_swiatla: continue                                    # przedział zasłonięty (np. szufladami)
         v.text((xa + xb) / 2, zt - 7, cm(z1 - z0), 10, "#222", bold=True)
     return sw
 # moduł dolny
-korpus(v2, *X_WIESZ, H_COKOL, Z_PODZIAL, POLKI_WIESZ, ["", "wieszaki (drążek 165)", "półka"])
-korpus(v2, *X_PRAWA, H_COKOL, Z_PODZIAL, POLKI_PRAWA)
+korpus(v2, *X_WIESZ, H_COKOL, Z_PODZIAL, POLKI_WIESZ, ["", "wieszaki (drążek 165)", "półka"], bez_swiatla=(0,))
+korpus(v2, *X_PRAWA, H_COKOL, Z_PODZIAL, POLKI_PRAWA, bez_swiatla=(0,))
 # nadstawki
 korpus(v2, *X_WIESZ, Z_PODZIAL, Z_GORA, [POLKA_NADST])
 korpus(v2, *X_PRAWA, Z_PODZIAL, Z_GORA, [POLKA_NADST])
@@ -185,9 +190,9 @@ korpus(v2, *X_PRAWA, Z_PODZIAL, Z_GORA, [POLKA_NADST])
 xs = X_KOL[1]
 v2.plyta(xs - T / 2, H_COKOL + T, xs + T / 2, Z_SZUFLADY - T)
 for xa, xb in [(X_WIESZ[0] + T, xs - T / 2), (xs + T / 2, X_WIESZ[1] - T), (X_PRAWA[0] + T, X_PRAWA[1] - T)]:
-    for z0, z1 in [(H_COKOL + T + 1, H_COKOL + T + 16), (Z_SZUFLADA_SRODEK + 1.5, Z_SZUFLADA_SRODEK + 16.5)]:
-        v2.rect(xa + 1.3, z0, xb - 1.3, z1, "#e8dcc8", "#8a7a66")
-        v2.text((xa + xb) / 2, (z0 + z1) / 2 - 2, f"szuflada, św. {cm(xb - xa)}", 8, "#555")
+    for z0, z1 in SKRZYNKI:
+        v2.rect(xa + 1.3, z0, xb - 1.3, z1, "#d9dcdf", "#7a7f85")
+        v2.text((xa + xb) / 2, (z0 + z1) / 2 - 2, f"TANDEMBOX C, LW {cm(xb - xa)}", 8, "#555")
 # drążek
 v2.rect(X_WIESZ[0] + T, Z_DRAZEK - 0.75, X_WIESZ[1] - T, Z_DRAZEK + 0.75, "#888", "#444")
 v2.text(sum(X_WIESZ) / 2, Z_DRAZEK + 3, f"drążek owalny 30×15, {cm(X_WIESZ[1] - X_WIESZ[0] - 2 * T)}, bez wspornika", 8, "#444")
@@ -213,8 +218,8 @@ for z0, z1, polki in [(H_COKOL, Z_PODZIAL, POLKI_WIESZ), (Z_PODZIAL, Z_GORA, [PO
     for z in [z0, z1 - T] + [p - T for p in polki]: v3.plyta(TB, z, y_f, z + T)
 v3.rect(y_f - COKOL_COFN - T, 0, y_f - COKOL_COFN, H_COKOL, "#cfcac2")          # listwa cokołu (cofnięta)
 v3.rect(TB, 0, TB + T, H_COKOL, "#cfcac2")                                       # listwa tylna cokołu
-for z0, z1 in [(H_COKOL + T + 1, H_COKOL + T + 16), (Z_SZUFLADA_SRODEK + 1.5, Z_SZUFLADA_SRODEK + 16.5)]:
-    v3.rect(y_f - 50, z0, y_f, z1, "#e8dcc8", "#8a7a66")                         # skrzynki, prowadnice 500
+for z0, z1 in SKRZYNKI:
+    v3.rect(y_f - NL, z0, y_f, z1, "#d9dcdf", "#7a7f85")                         # skrzynki stalowe, NL 550
 for za, zb, _, sa, sb in pasy:
     z0, z1 = front_zakres(za, zb, sa, sb)
     v3.rect(y_f, z0, GL_SZAFY, z1, DRZWI, "#5a4220", 1, op=0.8)
@@ -277,6 +282,7 @@ leg = [(DRZWI, "fronty MDF lakierowany mat (Flügger Dawn 01), frez-ramka: drzwi
        (DREWNO, "płyta korpusu 18 mm"), (HDF, "tył HDF 3 mm, doklejony od strony ściany"),
        (ZAWIAS, "zawiasy z cichym domykaniem: lewe drzwi z lewej, środkowe i prawe z prawej"),
        (OKUCIE, "uchwyty 128 mm: w drzwiach pionowo przy krawędzi otwierania, w szufladach poziomo na środku"),
+       ("#d9dcdf", f"szuflady Blum TANDEMBOX antaro C (skrzynka {cm(H_SKRZ)}), NL {cm(NL * 10)}, BLUMOTION; dno płyta 16 mm"),
        (OTOCZ_FILL, "otoczenie (ściany, sufit, podłoga) – nie produkt")]
 for i, (kol, opis) in enumerate(leg):
     prect(lx, ly + i * 22, 18, 14, kol, "#333", 1, KRESKA if kol == OTOCZ_FILL else None)
