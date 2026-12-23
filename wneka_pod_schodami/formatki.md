@@ -10,50 +10,52 @@ Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w 
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 1 | 179,6 | 44,6 | 1 | 0 | 0 | front regału |
+| 1 | 179,4 | 44,6 | 1 | 0 | 0 | front regału |
 | 2 | 132,1 | 53 | 2 | 0 | 0 | drzwi szafy ×2 |
 | 3 | 111,4 | 37 | 1 | 0 | 0 | front skrzyni |
 | 4 | 65,6 | 37 | 1 | 0 | 0 | front skrzyni |
+| 5 | 44,6 | 29,05 | 1 | 0 | 0 | front nad regałem (gładki, trapez: 29.1 przy ścianie, 0.4 przy otwartym boku) |
 
 ### płyta 18 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 5 | 178,2 | 44,7 | 2 | 1 | 0 | bok regału ×2 |
-| 6 | 128,9 | 102,9 | 2 | 1 | 0 | bok szafy ×2 |
-| 7 | 112 | 102,9 | 1 | 0 | 0 | wieniec dolny skrzyni |
-| 8 | 112 | 8 | 1 | 0 | 0 | cokół |
-| 9 | 108,4 | 33,4 | 1 | 1 | 0 | ścianka przednia skrzyni |
-| 10 | 107 | 102,9 | 2 | 1 | 2 | wieniec dolny szafy, wieniec górny szafy |
-| 11 | 107 | 8 | 1 | 0 | 0 | cokół |
-| 12 | 103,2 | 44,7 | 1 | 1 | 2 | wieniec górny regału |
-| 13 | 102,9 | 66 | 1 | 0 | 0 | wieniec dolny skrzyni |
-| 14 | 102,9 | 44,7 | 1 | 1 | 1 | płyta stała pod regałem |
-| 15 | 102,9 | 33,4 | 3 | 1 | 0 | bok skrzyni ×3 |
-| 16 | 102,9 | 33,4 | 1 | 0 | 0 | bok skrzyni |
-| 17 | 99,6 | 44,7 | 3 | 1 | 0 | półka regału ×3 |
-| 18 | 92,1 | 66,4 | 1 | 2 | 2 | wieko |
-| 19 | 92,1 | 65,4 | 1 | 2 | 2 | wieko |
-| 20 | 67 | 10 | 1 | 1 | 2 | listwa zawiasowa |
-| 21 | 66 | 10 | 1 | 1 | 2 | listwa zawiasowa |
-| 22 | 66 | 8 | 1 | 0 | 0 | cokół |
-| 23 | 62,4 | 33,4 | 1 | 1 | 0 | ścianka przednia skrzyni |
+| 6 | 178,2 | 44,7 | 2 | 1 | 0 | bok regału ×2 |
+| 7 | 128,9 | 102,9 | 2 | 1 | 0 | bok szafy ×2 |
+| 8 | 112 | 102,9 | 1 | 0 | 0 | wieniec dolny skrzyni |
+| 9 | 112 | 8 | 1 | 0 | 0 | cokół |
+| 10 | 108,4 | 33,4 | 1 | 1 | 0 | ścianka przednia skrzyni |
+| 11 | 107 | 102,9 | 2 | 1 | 2 | wieniec dolny szafy, wieniec górny szafy |
+| 12 | 107 | 8 | 1 | 0 | 0 | cokół |
+| 13 | 103,2 | 44,7 | 1 | 1 | 2 | wieniec górny regału |
+| 14 | 102,9 | 66 | 1 | 0 | 0 | wieniec dolny skrzyni |
+| 15 | 102,9 | 44,7 | 1 | 1 | 1 | płyta stała pod regałem |
+| 16 | 102,9 | 33,4 | 3 | 1 | 0 | bok skrzyni ×3 |
+| 17 | 102,9 | 33,4 | 1 | 0 | 0 | bok skrzyni |
+| 18 | 101,1 | 10 | 1 | 1 | 0 | listwa oporowa wieka |
+| 19 | 99,6 | 44,7 | 3 | 1 | 0 | półka regału ×3 |
+| 20 | 92,1 | 66,4 | 1 | 2 | 2 | wieko |
+| 21 | 92,1 | 65,4 | 1 | 2 | 2 | wieko |
+| 22 | 67 | 10 | 1 | 1 | 2 | listwa zawiasowa |
+| 23 | 66 | 10 | 1 | 1 | 2 | listwa zawiasowa |
+| 24 | 66 | 8 | 1 | 0 | 0 | cokół |
+| 25 | 62,4 | 33,4 | 1 | 1 | 0 | ścianka przednia skrzyni |
 
 ### płyta 3 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 24 | 180,9 | 102,3 | 1 | 0 | 0 | tył regału HDF |
-| 25 | 131,6 | 106,1 | 1 | 0 | 0 | tył HDF |
-| 26 | 111,1 | 36,1 | 1 | 0 | 0 | tył HDF |
-| 27 | 65,1 | 36,1 | 1 | 0 | 0 | tył HDF |
+| 26 | 180,9 | 102,3 | 1 | 0 | 0 | tył regału HDF |
+| 27 | 131,6 | 106,1 | 1 | 0 | 0 | tył HDF |
+| 28 | 111,1 | 36,1 | 1 | 0 | 0 | tył HDF |
+| 29 | 65,1 | 36,1 | 1 | 0 | 0 | tył HDF |
 
 ### Podsumowanie
 
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
-| MDF lakierowany 18 mm | 5 | 2,86 | 0,0 |
-| płyta 18 mm | 26 | 14,06 | 31,6 |
+| MDF lakierowany 18 mm | 6 | 2,98 | 0,0 |
+| płyta 18 mm | 27 | 14,16 | 32,6 |
 | płyta 3 mm | 4 | 3,88 | 0,0 |
 
 <!-- formatki-mebla:end -->

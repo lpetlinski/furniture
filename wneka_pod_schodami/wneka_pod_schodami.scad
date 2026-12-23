@@ -34,7 +34,15 @@ SZ_PLYTA2 = 45;      SZ_WIEKO2 = 67;      // plyta2 sąsiaduje z regałem (X nis
 X_SKRZ1 = X_SKRZ2 + SZ_SKRZ2;   SZ_SKRZ1 = 66;              // 112
 X_SZAFA = X_SKRZ1 + SZ_SKRZ1;   SZ_SZAFA = 107;  H_SZAFA = 140.5;   // 178
 H_SKRZYNIA = 45;                          // wysokość skrzyń (z cokołem)
+H_SUFIT_PRAWA = 255;                       // wysokość skosu sufitu przy ścianie prawej (X=0); skos opada do H_SZAFA przy X=X_SZAFA
 H_REGAL = 225;                             // całkowita wysokość regału ze skrzynią 2 — ograniczona skosem sufitu: przy otwartym/dalszym brzegu regału (X=SZ_REGAL=45, licząc od ściany) skos daje tylko ok. 226cm, więc 225cm zostawia ok. 1cm luzu (dawniej błędnie 228cm, czyli nad skosem)
+
+WYSIEG_LISTWY_OPOROWEJ = 2;  // o ile listwa pod płytą stałą wystaje spod niej w stronę wieka 2 — na tym występie wieko opiera się prawym brzegiem
+SZ_LISTWY_OPOROWEJ = 10;     // szerokość tej listwy (8 cm pod płytą stałą, przykręcona do niej od spodu, + 2 cm występu)
+
+// skos sufitu (schody): wysokość nad podłogą w funkcji X, prosta od (0, H_SUFIT_PRAWA) do (X_SZAFA, H_SZAFA)
+function sufit_z(x) = H_SUFIT_PRAWA - (H_SUFIT_PRAWA - H_SZAFA) * x / X_SZAFA;
+KAT_SKOSU = atan((H_SUFIT_PRAWA - H_SZAFA) / X_SZAFA);   // ok. 32,8°
 
 POKAZ_OTOCZENIE = true;   // false = sam mebel, bez ścian/sufitu/adnotacji (używane przy renderach: -D POKAZ_OTOCZENIE=false)
 POKAZ_FRONTY = true;      // false = bez frontów (drzwi szafy, wieka skrzyń + leżące na nich siedzisko), widać wnętrza korpusów
@@ -81,7 +89,7 @@ module sciany() {
         rotate([90, 0, 0]) {
             translate([0, 0, -D]) {
                 linear_extrude(height = D) {
-                    polygon([[X_SZAFA, H_SZAFA], [W, H_SZAFA], [W, wys_sciany], [0, wys_sciany], [0, 255]]);
+                    polygon([[X_SZAFA, H_SZAFA], [W, H_SZAFA], [W, wys_sciany], [0, wys_sciany], [0, H_SUFIT_PRAWA]]);
                 }
             }
         }
@@ -208,6 +216,18 @@ module skrzynia2_plyta_stala() {
     // okleina: koniec od strony wieka 2 (+X) widoczny, więc też przód zasłonięty frontem (pkt 7); tył bez okleiny —
     // zachodzi na niego HDF skrzyni 2; koniec przy ścianie prawej (-X) nie styka się z widoczną krawędzią
     plyta([SZ_PLYTA2 - TB, D_KORP, T], [X_SKRZ2 + TB, TB, topZ - T], okleina = ["+X", "+Y"], nazwa = "płyta stała pod regałem");
+    listwa_oporowa_wieka2();
+}
+
+// listwa oporowa pod prawym brzegiem wieka 2: wnętrze skrzyni 2 ciągnie się pod regał bez przegrody, więc
+// prawy brzeg wieka (przy płycie stałej) nie miałby się na czym oprzeć. Listwa jest przykręcona od spodu do
+// płyty stałej i wystaje spod niej o WYSIEG_LISTWY_OPOROWEJ na całej głębokości — wieko (zaczynające się 4 mm
+// za płytą stałą) leży na tym występie. W Y od HDF tyłu skrzyni do ścianki przedniej skrzyni.
+// okleina: tylko krawędź występu (+X), widoczna po otwarciu wieka; reszta pod płytą stałą albo przy HDF/ściance
+module listwa_oporowa_wieka2() {
+    x1 = X_SKRZ2 + SZ_PLYTA2 + WYSIEG_LISTWY_OPOROWEJ;
+    plyta([SZ_LISTWY_OPOROWEJ, Y_FRONT - T - TB, T], [x1 - SZ_LISTWY_OPOROWEJ, TB, H_SKRZYNIA - 2*T], okleina = ["+X"],
+          nazwa = "listwa oporowa wieka");
 }
 
 // === Regał (stoi na skrzyni 2, dostęp z boku — otwarta strona zwrócona w stronę skrzyń) ===
@@ -252,11 +272,42 @@ module regal_korpus() {
 // front regału: przykręcony od pokoju do gotowego korpusu (do ścianki bocznej od strony pokoju).
 // X: 4mm od ściany prawej, przy otwartym boku równo z korpusem (wolna krawędź).
 // Z: 4mm nad frontem skrzyni 2 (pełna szczelina po stronie regału, bo front skrzyni kończy się równo z korpusem —
-// nad resztą jego długości jest cofnięte wieko), góra równo z korpusem (pod skosem jest jeszcze ok. 1cm luzu).
+// nad resztą jego długości jest cofnięte wieko), u góry szczelina dzielona z frontem nad regałem.
 module regal_front() {
     zx = front_zakres(X_REGAL, X_REGAL + SZ_REGAL, "sciana", "wolna");
-    zz = front_zakres(H_SKRZYNIA, H_REGAL, "front skrzyni", "wolna");
+    zz = front_zakres(H_SKRZYNIA, H_REGAL, "front skrzyni", "front");
     front_frezowany([zx[1], T, zz[1]], [zx[0], Y_FRONT, zz[0]], okleina = "brak", material = MAT_FRONT, nazwa = "front regału");
+    front_nad_regalem();
+}
+
+// front nad regałem: zabudowa trójkąta między górą regału a skosem sufitu, w płaszczyźnie frontów.
+// Gładki (bez frezu) MDF lakierowany, przykręcony na kątowniki do wieńca górnego regału; stały, nie otwiera się.
+// X: jak front regału (4mm od ściany prawej, równo z otwartym bokiem regału).
+// Z: dół — szczelina dzielona z frontem regału; góra — równoległa do skosu, 4mm od niego (prostopadle).
+// Formatka to prostokąt (obrys), z którego wycina się trapez: wysokość przy ścianie `wys`, przy otwartym boku `wys_k`.
+module front_nad_regalem() {
+    zx = front_zakres(X_REGAL, X_REGAL + SZ_REGAL, "sciana", "wolna");
+    xa = zx[0];
+    xb = zx[0] + zx[1];
+    z0 = front_zakres(H_REGAL, sufit_z(xa), "front", "sufit")[0];
+    function gora(x) = sufit_z(x) - SZ / cos(KAT_SKOSU);
+    wys = gora(xa) - z0;
+    wys_k = gora(xb) - z0;
+    assert(wys_k > 0, "front nad regałem: skos schodzi poniżej dołu frontu przed otwartym bokiem regału");
+    // render(): bez niego podgląd OpenSCAD (OpenCSG) pokazuje intersection jako pełny prostokąt
+    render() intersection() {
+        plyta([zx[1], T, wys], [xa, Y_FRONT, z0], okleina = "brak", material = MAT_FRONT,
+              nazwa = str("front nad regałem (gładki, trapez: ", round(wys * 10) / 10, " przy ścianie, ",
+                          round(wys_k * 10) / 10, " przy otwartym boku)"));
+        // obrys trapezu (XZ), wyciągnięty na całą głębokość
+        rotate([90, 0, 0]) {
+            translate([0, 0, -D - 1]) {
+                linear_extrude(height = D + 2) {
+                    polygon([[xa, z0 - 1], [xb, z0 - 1], [xb, gora(xb)], [xa, gora(xa)]]);
+                }
+            }
+        }
+    }
 }
 
 // Płyta HDF tyłu z zakładką 3/4 grubości T na otaczające wieńce/ścianki (żeby dało się ją przybić),

@@ -7,39 +7,39 @@
 plik = wneka_pod_schodami.scad
 przod = +Y
 rozmiar = 1600,1200
-01 | rzut z przodu, z otoczeniem, z frontami | o | tak | tak | 142.50,682.48,112.50 | 142.50,52.50,112.50
-02 | rzut z tyłu, z otoczeniem, z frontami | o | tak | tak | 142.50,-577.48,112.50 | 142.50,52.50,112.50
-03 | rzut z lewej, z otoczeniem, z frontami | o | tak | tak | 772.48,52.50,112.50 | 142.50,52.50,112.50
-04 | rzut z prawej, z otoczeniem, z frontami | o | tak | tak | -487.48,52.50,112.50 | 142.50,52.50,112.50
-05 | rzut z góry, z otoczeniem, z frontami | o | tak | tak | 142.50,53.10,710.98 | 142.50,52.50,112.50
-06 | rzut z dołu, z otoczeniem, z frontami | o | tak | tak | 142.50,53.10,-485.98 | 142.50,52.50,112.50
-07 | rzut z przodu, bez otoczenia, z frontami | o | nie | tak | 142.50,682.48,112.50 | 142.50,52.50,112.50
-08 | rzut z tyłu, bez otoczenia, z frontami | o | nie | tak | 142.50,-577.48,112.50 | 142.50,52.50,112.50
-09 | rzut z lewej, bez otoczenia, z frontami | o | nie | tak | 772.48,52.50,112.50 | 142.50,52.50,112.50
-10 | rzut z prawej, bez otoczenia, z frontami | o | nie | tak | -487.48,52.50,112.50 | 142.50,52.50,112.50
-11 | rzut z góry, bez otoczenia, z frontami | o | nie | tak | 142.50,53.10,710.98 | 142.50,52.50,112.50
-12 | rzut z dołu, bez otoczenia, z frontami | o | nie | tak | 142.50,53.10,-485.98 | 142.50,52.50,112.50
-13 | perspektywa z przodu na wprost, z otoczeniem, z frontami | p | tak | tak | 142.50,734.37,112.50 | 142.50,52.50,112.50
-14 | perspektywa 45° od lewej, z otoczeniem, z frontami | p | tak | tak | 624.52,515.87,112.50 | 151.82,43.18,112.50
-15 | perspektywa 45° od prawej, z otoczeniem, z frontami | p | tak | tak | -405.69,583.42,112.50 | 133.86,43.86,112.50
-16 | perspektywa z przodu na wprost, bez otoczenia, z frontami | p | nie | tak | 142.50,734.37,112.50 | 142.50,52.50,112.50
-17 | perspektywa 45° od lewej, bez otoczenia, z frontami | p | nie | tak | 624.52,515.87,112.50 | 151.82,43.18,112.50
-18 | perspektywa 45° od prawej, bez otoczenia, z frontami | p | nie | tak | -405.69,583.42,112.50 | 133.86,43.86,112.50
-19 | rzut z przodu, z otoczeniem, bez frontów | o | tak | nie | 142.50,682.48,112.50 | 142.50,52.50,112.50
-20 | rzut z tyłu, z otoczeniem, bez frontów | o | tak | nie | 142.50,-577.48,112.50 | 142.50,52.50,112.50
-21 | rzut z lewej, z otoczeniem, bez frontów | o | tak | nie | 772.48,52.50,112.50 | 142.50,52.50,112.50
-22 | rzut z prawej, z otoczeniem, bez frontów | o | tak | nie | -487.48,52.50,112.50 | 142.50,52.50,112.50
-23 | rzut z góry, z otoczeniem, bez frontów | o | tak | nie | 142.50,53.10,710.98 | 142.50,52.50,112.50
-24 | rzut z dołu, z otoczeniem, bez frontów | o | tak | nie | 142.50,53.10,-485.98 | 142.50,52.50,112.50
-25 | rzut z przodu, bez otoczenia, bez frontów | o | nie | nie | 142.50,682.48,112.50 | 142.50,52.50,112.50
-26 | rzut z tyłu, bez otoczenia, bez frontów | o | nie | nie | 142.50,-577.48,112.50 | 142.50,52.50,112.50
-27 | rzut z lewej, bez otoczenia, bez frontów | o | nie | nie | 772.48,52.50,112.50 | 142.50,52.50,112.50
-28 | rzut z prawej, bez otoczenia, bez frontów | o | nie | nie | -487.48,52.50,112.50 | 142.50,52.50,112.50
-29 | rzut z góry, bez otoczenia, bez frontów | o | nie | nie | 142.50,53.10,710.98 | 142.50,52.50,112.50
-30 | rzut z dołu, bez otoczenia, bez frontów | o | nie | nie | 142.50,53.10,-485.98 | 142.50,52.50,112.50
-31 | perspektywa z przodu na wprost, z otoczeniem, bez frontów | p | tak | nie | 142.50,734.37,112.50 | 142.50,52.50,112.50
-32 | perspektywa 45° od lewej, z otoczeniem, bez frontów | p | tak | nie | 624.52,515.87,112.50 | 151.82,43.18,112.50
-33 | perspektywa 45° od prawej, z otoczeniem, bez frontów | p | tak | nie | -405.69,583.42,112.50 | 133.86,43.86,112.50
-34 | perspektywa z przodu na wprost, bez otoczenia, bez frontów | p | nie | nie | 142.50,734.37,112.50 | 142.50,52.50,112.50
-35 | perspektywa 45° od lewej, bez otoczenia, bez frontów | p | nie | nie | 624.52,515.87,112.50 | 151.82,43.18,112.50
-36 | perspektywa 45° od prawej, bez otoczenia, bez frontów | p | nie | nie | -405.69,583.42,112.50 | 133.86,43.86,112.50
+01 | rzut z przodu, z otoczeniem, z frontami | o | tak | tak | 142.50,761.09,127.13 | 142.50,52.50,127.13
+02 | rzut z tyłu, z otoczeniem, z frontami | o | tak | tak | 142.50,-656.09,127.13 | 142.50,52.50,127.13
+03 | rzut z lewej, z otoczeniem, z frontami | o | tak | tak | 855.49,52.50,127.13 | 142.50,52.50,127.13
+04 | rzut z prawej, z otoczeniem, z frontami | o | tak | tak | -570.49,52.50,127.13 | 142.50,52.50,127.13
+05 | rzut z góry, z otoczeniem, z frontami | o | tak | tak | 142.50,53.09,721.30 | 142.50,52.50,127.13
+06 | rzut z dołu, z otoczeniem, z frontami | o | tak | tak | 142.50,53.09,-467.03 | 142.50,52.50,127.13
+07 | rzut z przodu, bez otoczenia, z frontami | o | nie | tak | 142.50,761.09,127.13 | 142.50,52.50,127.13
+08 | rzut z tyłu, bez otoczenia, z frontami | o | nie | tak | 142.50,-656.09,127.13 | 142.50,52.50,127.13
+09 | rzut z lewej, bez otoczenia, z frontami | o | nie | tak | 855.49,52.50,127.13 | 142.50,52.50,127.13
+10 | rzut z prawej, bez otoczenia, z frontami | o | nie | tak | -570.49,52.50,127.13 | 142.50,52.50,127.13
+11 | rzut z góry, bez otoczenia, z frontami | o | nie | tak | 142.50,53.09,721.30 | 142.50,52.50,127.13
+12 | rzut z dołu, bez otoczenia, z frontami | o | nie | tak | 142.50,53.09,-467.03 | 142.50,52.50,127.13
+13 | perspektywa z przodu na wprost, z otoczeniem, z frontami | p | tak | tak | 142.50,813.81,127.13 | 142.50,52.50,127.13
+14 | perspektywa 45° od lewej, z otoczeniem, z frontami | p | tak | tak | 671.87,564.93,127.13 | 150.97,44.03,127.13
+15 | perspektywa 45° od prawej, z otoczeniem, z frontami | p | tak | tak | -462.97,641.94,127.13 | 134.49,44.49,127.13
+16 | perspektywa z przodu na wprost, bez otoczenia, z frontami | p | nie | tak | 142.50,813.81,127.13 | 142.50,52.50,127.13
+17 | perspektywa 45° od lewej, bez otoczenia, z frontami | p | nie | tak | 671.87,564.93,127.13 | 150.97,44.03,127.13
+18 | perspektywa 45° od prawej, bez otoczenia, z frontami | p | nie | tak | -462.97,641.94,127.13 | 134.49,44.49,127.13
+19 | rzut z przodu, z otoczeniem, bez frontów | o | tak | nie | 142.50,761.09,127.13 | 142.50,52.50,127.13
+20 | rzut z tyłu, z otoczeniem, bez frontów | o | tak | nie | 142.50,-656.09,127.13 | 142.50,52.50,127.13
+21 | rzut z lewej, z otoczeniem, bez frontów | o | tak | nie | 855.49,52.50,127.13 | 142.50,52.50,127.13
+22 | rzut z prawej, z otoczeniem, bez frontów | o | tak | nie | -570.49,52.50,127.13 | 142.50,52.50,127.13
+23 | rzut z góry, z otoczeniem, bez frontów | o | tak | nie | 142.50,53.09,721.30 | 142.50,52.50,127.13
+24 | rzut z dołu, z otoczeniem, bez frontów | o | tak | nie | 142.50,53.09,-467.03 | 142.50,52.50,127.13
+25 | rzut z przodu, bez otoczenia, bez frontów | o | nie | nie | 142.50,761.09,127.13 | 142.50,52.50,127.13
+26 | rzut z tyłu, bez otoczenia, bez frontów | o | nie | nie | 142.50,-656.09,127.13 | 142.50,52.50,127.13
+27 | rzut z lewej, bez otoczenia, bez frontów | o | nie | nie | 855.49,52.50,127.13 | 142.50,52.50,127.13
+28 | rzut z prawej, bez otoczenia, bez frontów | o | nie | nie | -570.49,52.50,127.13 | 142.50,52.50,127.13
+29 | rzut z góry, bez otoczenia, bez frontów | o | nie | nie | 142.50,53.09,721.30 | 142.50,52.50,127.13
+30 | rzut z dołu, bez otoczenia, bez frontów | o | nie | nie | 142.50,53.09,-467.03 | 142.50,52.50,127.13
+31 | perspektywa z przodu na wprost, z otoczeniem, bez frontów | p | tak | nie | 142.50,813.81,127.13 | 142.50,52.50,127.13
+32 | perspektywa 45° od lewej, z otoczeniem, bez frontów | p | tak | nie | 671.87,564.93,127.13 | 150.97,44.03,127.13
+33 | perspektywa 45° od prawej, z otoczeniem, bez frontów | p | tak | nie | -462.97,641.94,127.13 | 134.49,44.49,127.13
+34 | perspektywa z przodu na wprost, bez otoczenia, bez frontów | p | nie | nie | 142.50,813.81,127.13 | 142.50,52.50,127.13
+35 | perspektywa 45° od lewej, bez otoczenia, bez frontów | p | nie | nie | 671.87,564.93,127.13 | 150.97,44.03,127.13
+36 | perspektywa 45° od prawej, bez otoczenia, bez frontów | p | nie | nie | -462.97,641.94,127.13 | 134.49,44.49,127.13
