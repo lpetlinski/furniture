@@ -15,7 +15,7 @@ Konstrukcja: korpus wieszakowy (sekcje lewa + środkowa, bez przegrody powyżej 
 | Półka części wieszakowej | 103,75 × 57,9 | 3 | 50 (nad szufladami), 180 (nad drążkiem), 240 (nadstawka) — bez podparcia w środku, na lekkie rzeczy |
 | Przegroda środkowa — strefa szuflad | 57,9 × 38,4 | 1 | między wieńcem dolnym a półką 50; do niej mocowane prowadnice |
 | Półka sekcji prawej | 57,9 × 50,05 | 7 | 50, 80, 105, 130, 155, 180, 240 |
-| Cokół — listwa frontowa | 161 × 8 | 1 | ze szczelinami wentylacyjnymi 7 × 2,5 cm (12 szt.), cofnięta 4 cm za lico korpusu, na klipsach do nóżek kuchennych (10 szt., okucia) |
+| Cokół — listwa frontowa | 167 × 8 | 1 | od ściany do ściany (także pod blendami), ze szczelinami wentylacyjnymi 7 × 2,5 cm (12 szt.), cofnięta 4 cm za lico korpusu, na klipsach do nóżek kuchennych (10 szt., okucia) |
 
 ## Tyły — HDF 3 mm
 
@@ -36,7 +36,7 @@ Szczeliny wg standardu (`front_zakres()` w `libs/plyta.scad`): 4 mm między fron
 | Front szuflady górnej — kolumny skrajne / środkowa | 53,05 × 20,6 / 53,25 × 20,6 | 2 + 1 | pas 29–50 cm |
 | Drzwi środkowe — kolumny skrajne / środkowa | 154,6 × 53,05 / 154,6 × 53,25 | 2 + 1 | pas 50–205 cm; 3 zawiasy z cichym domykaniem; środkowe z kieszenią na lustro |
 | Drzwi górne — kolumny skrajne / środkowa | 66,4 × 53,05 / 66,4 × 53,25 | 2 + 1 | pas 205–272 cm, 4 mm pod blendą górną; otwierane do boku, 2 zawiasy |
-| Blenda boczna | 275 × 3 | 2 | od podłogi do sufitu, przy obu ścianach |
+| Blenda boczna | 267 × 3 | 2 | od dołu szafy (8 cm, równo z dołem korpusu) do sufitu, przy obu ścianach |
 | Blenda górna | 161 × 3 | 1 | pod sufitem, między blendami bocznymi |
 
 Zawiasy: lewe drzwi z lewej, środkowe i prawe z prawej (oba pasy). Drzwi lewe i środkowe stykają się bez ścianki za nimi (wspólna część wieszakowa).
@@ -57,7 +57,7 @@ Wzory GTV (karta techniczna AXIS PRO, s. 8): dno (LW − 7,5) × (NL − 2,4) cm
 ## Uwagi do okleiny
 
 - Okleina płyty laminowanej jest ustalona w `szafa_wiatrolap.scad`. Lista dla hurtowni jest niżej, a ręczne tabele wyżej mają charakter poglądowy.
-- Fronty i blendy z MDF lakierowanego nie mają okleiny. Blendy boczne stoją na płytkach (strefa mokra), więc lakiernia ma polakierować także ich dolną krawędź.
+- Fronty i blendy z MDF lakierowanego nie mają okleiny. Blendy boczne kończą się równo z dołem szafy (nad cofniętym cokołem), więc ich dolna krawędź jest widoczna i musi być polakierowana.
 
 ## Pozostałe elementy (nie formatki)
 
@@ -77,7 +77,7 @@ Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w 
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 1 | 275 | 3 | 2 | 0 | 0 | blenda boczna ×2 |
+| 1 | 267 | 3 | 2 | 0 | 0 | blenda boczna ×2 |
 | 2 | 161 | 3 | 1 | 0 | 0 | blenda górna |
 | 3 | 154,6 | 53,25 | 1 | 0 | 0 | drzwi z lustrem |
 | 4 | 154,6 | 53,05 | 2 | 0 | 0 | drzwi ×2 |
@@ -93,7 +93,7 @@ Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
 | 11 | 193,4 | 57,9 | 4 | 1 | 0 | bok ×4 |
-| 12 | 161 | 8 | 1 | 1 | 0 | cokół – listwa frontowa |
+| 12 | 167 | 8 | 1 | 1 | 0 | cokół – listwa frontowa |
 | 13 | 107,35 | 57,9 | 4 | 1 | 2 | wieniec dolny ×2, wieniec górny ×2 |
 | 14 | 103,75 | 57,9 | 3 | 1 | 0 | półka ×3 |
 | 15 | 63,4 | 57,9 | 4 | 1 | 0 | bok ×4 |
