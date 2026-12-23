@@ -22,8 +22,10 @@ D_KORP = GL_SZAFY - TF - TB      # głębokość płyt korpusu
 BLENDA = 3                       # blendy: przy obu ścianach (od podłogi do sufitu) i pod sufitem
 KW = W - 2 * BLENDA              # szerokość korpusów
 KOL = KW / 3                     # kolumna frontów (3 równe)
-H_COKOL = 8                      # cokół widoczny, cofnięty 4 cm za lico korpusu, wentylacja
+H_COKOL = 8                      # korpus na nóżkach kuchennych; od frontu tylko cokół cofnięty 4 cm, wentylacja
 COKOL_COFN = 4
+NOZKA_FI = 3                     # nóżka kuchenna (poglądowo), oś 5 cm od krawędzi korpusu
+NOZKA_OD_KRAW = 5
 Z_SZUFLADY = 50                  # pas szuflad 8–50 (2 fronty po 21)
 Z_PODZIAL = 205                  # moduł dolny 8–205, nadstawka 205–272
 Z_GORA = H - BLENDA              # góra korpusu (nad nią blenda górna)
@@ -217,7 +219,9 @@ for z0, z1, polki in [(H_COKOL, Z_PODZIAL, POLKI_WIESZ), (Z_PODZIAL, Z_GORA, [PO
     v3.rect(TB, z0, y_f, z1, "#f3e6cc", "#999", op=0.6)                       # obrys boku
     for z in [z0, z1 - T] + [p - T for p in polki]: v3.plyta(TB, z, y_f, z + T)
 v3.rect(y_f - COKOL_COFN - T, 0, y_f - COKOL_COFN, H_COKOL, "#cfcac2")          # listwa cokołu (cofnięta)
-v3.rect(TB, 0, TB + T, H_COKOL, "#cfcac2")                                       # listwa tylna cokołu
+for yn in (TB + NOZKA_OD_KRAW, y_f - COKOL_COFN - T - NOZKA_FI):                 # nóżki kuchenne (bez ramy cokołu)
+    v3.rect(yn - NOZKA_FI / 2, 0, yn + NOZKA_FI / 2, H_COKOL, "#b8bcc0", "#555")
+v3.text((TB + y_f) / 2, 3, "nóżki kuchenne", 8, "#555")
 for z0, z1 in SKRZYNKI:
     v3.rect(y_f - NL, z0, y_f, z1, "#d9dcdf", "#7a7f85")                         # skrzynki stalowe, NL 550
 for za, zb, _, sa, sb in pasy:
@@ -288,7 +292,7 @@ for i, (kol, opis) in enumerate(leg):
     prect(lx, ly + i * 22, 18, 14, kol, "#333", 1, KRESKA if kol == OTOCZ_FILL else None)
     ptext(lx + 26, ly + i * 22 + 11, opis, 11, "#222", "start")
 ly2 = ly + len(leg) * 22 + 16
-for i, t in enumerate(["Wentylacja: szczeliny tylko w cokole. Bez oświetlenia LED.",
+for i, t in enumerate(["Korpus na nóżkach kuchennych (10 szt.), od frontu tylko cokół na klipsach. Wentylacja: szczeliny w cokole. Bez LED.",
                        f"Korpus w dwóch modułach: dolny {cm(H_COKOL)}–{cm(Z_PODZIAL)} i nadstawka {cm(Z_PODZIAL)}–{cm(Z_GORA)} (montaż, wnoszenie).",
                        f"Szczeliny {cm(SZCZ * 10)} mm między frontami i od blend; dół szuflad dolnych równo z korpusem (cofnięty cokół)."]):
     ptext(lx, ly2 + i * 18, t, 11, "#222", "start")

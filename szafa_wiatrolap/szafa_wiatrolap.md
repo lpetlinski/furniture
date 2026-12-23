@@ -18,6 +18,7 @@ Oznaczenia: **[ustalone]** — potwierdzone przez użytkownika; **[propozycja]**
 - Korpus z płyty 18 mm, tył HDF 3 mm doklejony od zewnątrz (głębokość korpusu pomniejszona o 0,3 — reguła 9 w `AGENTS.md`).
 - **Podział korpusu na dwa moduły w pionie: dolny 0–205 i nadstawka 205–272 (nad nią blenda 3).** **[ustalone]** Powód (poprawiony 2026-12-18): jednolity korpus 8–272 miałby 264 wys. bez cokołu — przekątna boku ok. 270, więc dałoby się go postawić pod sufitem 275, ale z zapasem tylko ok. 5 cm, a potem trzeba by go jeszcze podnieść o 8 cm na cokół (264 + 8 = 272, tuż pod sufit). Wcześniejsze uzasadnienie ("nie da się postawić") liczyło przekątną z cokołem i było błędne. Podział zostaje, bo montaż, transport i wnoszenie są dużo łatwiejsze. Podział na wysokości 205 pokrywa się z podziałem frontów i z półką na 205 (wieniec górny modułu dolnego / dolny nadstawki).
 - Cokół 8 cm, widoczny, cofnięty za lico frontów; fronty szuflad 2 × ok. 21 (pas 8–50). **[ustalone]**
+- **Podstawa (2026-12-23): korpusy dolne stoją na nóżkach kuchennych regulowanych, bez ramy cokołu** (bez listwy tylnej i poprzeczek). Od frontu zostaje tylko listwa cokołu 8 cm (płyta 18 mm, szczeliny wentylacyjne, cofnięta 4 cm za lico korpusu), przypinana klipsami do przednich nóżek. Nóżki: 10 szt. — po 4 w narożnikach obu korpusów dolnych + 2 pod przegrodą korpusu wieszakowego (rozpiętość 107), osie ok. 5 cm od krawędzi korpusu. Wysokość nóżek: regulacja musi obejmować 8 cm (nóżki niskie, np. 80–100 mm); przy typowych nóżkach od 10 cm trzeba by podnieść cokół i przeliczyć pas szuflad. **[ustalone]**
 
 ## 2. Wnętrze: dwie lewe sekcje — wspólna część wieszakowa
 
@@ -58,7 +59,7 @@ Półki 180 i 240 mają rozpiętość ok. 103,7 bez podparcia w środku — na l
 - Frez: lekki rowek ok. 3–5 mm w formie ramki ok. 6–8 cm od krawędzi. **[ustalone]** Na frontach szuflad (ok. 21 wys.) ten sam frez, ale mniejsza ramka: 4–5 cm od krawędzi. **[ustalone]**
 - Uchwyty drzwi: **normalne uchwyty** (nie push, nie frezowane). **[ustalone 2026-12-18]** Model i schemat: pionowy uchwyt ok. 16 cm (rozstaw 128 mm), ok. 4 cm od krawędzi po stronie otwierania — drzwi środkowego pasa ok. 100–116 od podłogi, drzwi górne przy dolnej krawędzi (ok. 210–226). Model uchwytu i dokładne położenie **[do ustalenia z wykonawcą]**.
 - Uchwyty szuflad: takie same jak w drzwiach (ok. 16 cm, rozstaw 128 mm), poziomo, na środku frontu — w polu wewnątrz ramki frezu. **[ustalone 2026-12-18]**
-- Wentylacja: szczeliny tylko w cokole. **[ustalone]**
+- Wentylacja: szczeliny tylko w cokole (frontowym; pod korpusem otwarta przestrzeń między nóżkami). **[ustalone]**
 - Oświetlenie LED: nie. **[ustalone]**
 - Podłoga: beżowe płytki drewnopodobne, mat (otoczenie, nie produkt).
 
@@ -77,7 +78,7 @@ Półki 180 i 240 mają rozpiętość ok. 103,7 bez podparcia w środku — na l
 
 Faza analizy: **zamknięta** (2026-12-17) — użytkownik zatwierdził przejście do modelu. 2026-12-18 naniesione ustalenia z wykonawcą: blendy 3 cm, bez przegród w części wieszakowej (także w nadstawce), 2 szuflady wewnętrzne w prawej sekcji (2026-12-21 zamienione z powrotem na półki).
 
-Faza 2 (model): `szafa_wiatrolap.scad`, lista formatek: `formatki.md`, rzuty: `render/` (definicje w `render.txt`). Założenia przyjęte w modelu tam, gdzie spec zostawia otwarte pytania: blendy 3 cm (boczne od podłogi do sufitu), korpus wieszakowy (sekcje lewa + środkowa) i korpus prawej sekcji w obu modułach, uchwyty drzwi pionowe ok. 16 cm przy krawędzi otwierania, uchwyty szuflad poziomo na środku frontu, cokół cofnięty 4 cm za lico korpusu.
+Faza 2 (model): `szafa_wiatrolap.scad`, lista formatek: `formatki.md`, rzuty: `render/` (definicje w `render.txt`). Założenia przyjęte w modelu tam, gdzie spec zostawia otwarte pytania: blendy 3 cm (boczne od podłogi do sufitu), korpus wieszakowy (sekcje lewa + środkowa) i korpus prawej sekcji w obu modułach, uchwyty drzwi pionowe ok. 16 cm przy krawędzi otwierania, uchwyty szuflad poziomo na środku frontu, cokół frontowy cofnięty 4 cm za lico korpusu, korpusy na 10 nóżkach kuchennych.
 
 **Szuflady (2026-12-22, standard szuflad z `AGENTS.md` i `libs/szuflady.md`):** klasa **standard** (wiatrołap, szuflady otwierane kilka razy dziennie, lekki ładunek), czyli GTV zamiast Blum. 6 szt. (2 w każdej kolumnie, jedna nad drugą, bez półki między nimi), **GTV AXIS PRO, wysokość B** (pełny bok stalowy 120 mm, **bez relingów**), **NL 550**, nośność 40 kg, **cichy domyk** (fronty z uchwytami). B to najwyższa wysokość, która mieści się w połowie pasa 9,8–48,2 (19,2 na szufladę; GTV wymaga dla B min. 14,7, a dla C 19,8), a NL 550 to najdłuższa prowadnica w korpusie głębokości 57,9 (AXIS PRO: NL + 10 mm). Światło LW: 51,0 w kolumnach lewej i środkowej (między bokiem a przegrodą), 50,1 w prawej, czyli mniej niż NL, jak wymaga GTV. Boki stalowe; z płyty 16 mm są dno (bez okleiny) i tył (oklejona górna krawędź), resztę zamawia się jako okucia GTV. Dane GTV z karty technicznej AXIS PRO (źródła w `libs/szuflada.scad`). Historia: Blum TANDEMBOX antaro C → GTV Modern Box PRO D (koszt) → AXIS PRO B (bez relingów, 2026-12-22).
 

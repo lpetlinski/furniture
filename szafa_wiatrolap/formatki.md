@@ -15,9 +15,7 @@ Konstrukcja: korpus wieszakowy (sekcje lewa + środkowa, bez przegrody powyżej 
 | Półka części wieszakowej | 103,75 × 57,9 | 3 | 50 (nad szufladami), 180 (nad drążkiem), 240 (nadstawka) — bez podparcia w środku, na lekkie rzeczy |
 | Przegroda środkowa — strefa szuflad | 57,9 × 38,4 | 1 | między wieńcem dolnym a półką 50; do niej mocowane prowadnice |
 | Półka sekcji prawej | 57,9 × 50,05 | 7 | 50, 80, 105, 130, 155, 180, 240 |
-| Cokół — listwa frontowa | 161 × 8 | 1 | ze szczelinami wentylacyjnymi 7 × 2,5 cm (12 szt.), cofnięta 4 cm za lico korpusu |
-| Cokół — listwa tylna | 161 × 8 | 1 | |
-| Cokół — poprzeczka | 50,3 × 8 | 5 | pod bokami korpusów dolnych i pod przegrodą środkową |
+| Cokół — listwa frontowa | 161 × 8 | 1 | ze szczelinami wentylacyjnymi 7 × 2,5 cm (12 szt.), cofnięta 4 cm za lico korpusu, na klipsach do nóżek kuchennych (10 szt., okucia) |
 
 ## Tyły — HDF 3 mm
 
@@ -95,39 +93,38 @@ Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
 | 11 | 193,4 | 57,9 | 4 | 1 | 0 | bok ×4 |
-| 12 | 161 | 8 | 2 | 1 | 0 | cokół – listwa frontowa, cokół – listwa tylna |
+| 12 | 161 | 8 | 1 | 1 | 0 | cokół – listwa frontowa |
 | 13 | 107,35 | 57,9 | 4 | 1 | 2 | wieniec dolny ×2, wieniec górny ×2 |
 | 14 | 103,75 | 57,9 | 3 | 1 | 0 | półka ×3 |
 | 15 | 63,4 | 57,9 | 4 | 1 | 0 | bok ×4 |
 | 16 | 57,9 | 53,65 | 4 | 2 | 1 | wieniec dolny ×2, wieniec górny ×2 |
 | 17 | 57,9 | 50,05 | 7 | 0 | 1 | półka ×7 |
 | 18 | 57,9 | 38,4 | 1 | 0 | 1 | przegroda szuflad |
-| 19 | 50,3 | 8 | 5 | 1 | 0 | cokół – poprzeczka ×5 |
 
 ### płyta 16 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 20 | 52,6 | 43,45 | 4 | 0 | 0 | szuflada dolna lewa — dno GTV AXIS PRO, szuflada górna lewa — dno GTV AXIS PRO, szuflada dolna środkowa — dno GTV AXIS PRO, szuflada górna środkowa — dno GTV AXIS PRO |
-| 21 | 52,6 | 42,55 | 2 | 0 | 0 | szuflada dolna prawa — dno GTV AXIS PRO, szuflada górna prawa — dno GTV AXIS PRO |
-| 22 | 42,25 | 11,6 | 4 | 1 | 0 | szuflada dolna lewa — tył GTV AXIS PRO, szuflada górna lewa — tył GTV AXIS PRO, szuflada dolna środkowa — tył GTV AXIS PRO, szuflada górna środkowa — tył GTV AXIS PRO |
-| 23 | 41,35 | 11,6 | 2 | 1 | 0 | szuflada dolna prawa — tył GTV AXIS PRO, szuflada górna prawa — tył GTV AXIS PRO |
+| 19 | 52,6 | 43,45 | 4 | 0 | 0 | szuflada dolna lewa — dno GTV AXIS PRO, szuflada górna lewa — dno GTV AXIS PRO, szuflada dolna środkowa — dno GTV AXIS PRO, szuflada górna środkowa — dno GTV AXIS PRO |
+| 20 | 52,6 | 42,55 | 2 | 0 | 0 | szuflada dolna prawa — dno GTV AXIS PRO, szuflada górna prawa — dno GTV AXIS PRO |
+| 21 | 42,25 | 11,6 | 4 | 1 | 0 | szuflada dolna lewa — tył GTV AXIS PRO, szuflada górna lewa — tył GTV AXIS PRO, szuflada dolna środkowa — tył GTV AXIS PRO, szuflada górna środkowa — tył GTV AXIS PRO |
+| 22 | 41,35 | 11,6 | 2 | 1 | 0 | szuflada dolna prawa — tył GTV AXIS PRO, szuflada górna prawa — tył GTV AXIS PRO |
 
 ### płyta 3 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 24 | 196,1 | 106,45 | 1 | 0 | 0 | tył HDF |
-| 25 | 196,1 | 52,75 | 1 | 0 | 0 | tył HDF |
-| 26 | 106,45 | 66,1 | 1 | 0 | 0 | tył HDF |
-| 27 | 66,1 | 52,75 | 1 | 0 | 0 | tył HDF |
+| 23 | 196,1 | 106,45 | 1 | 0 | 0 | tył HDF |
+| 24 | 196,1 | 52,75 | 1 | 0 | 0 | tył HDF |
+| 25 | 106,45 | 66,1 | 1 | 0 | 0 | tył HDF |
+| 26 | 66,1 | 52,75 | 1 | 0 | 0 | tył HDF |
 
 ### Podsumowanie
 
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
 | MDF lakierowany 18 mm | 15 | 4,39 | 0,0 |
-| płyta 18 mm | 34 | 14,19 | 38,7 |
+| płyta 18 mm | 28 | 13,86 | 34,6 |
 | płyta 16 mm | 12 | 1,65 | 2,5 |
 | płyta 3 mm | 4 | 4,17 | 0,0 |
 
