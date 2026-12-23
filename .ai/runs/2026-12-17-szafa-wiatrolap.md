@@ -55,3 +55,7 @@ Szczeliny frontów wg standardu: w `.scad` zamiast stałej `SZCZ = 0.3` jest `fr
 ## 2026-12-21 (3)
 
 Na prośbę użytkownika w prawej sekcji usunięte 2 szuflady wewnętrzne (50–105) razem z listwą dystansową; zamiast nich wraca półka 80 (półki 50, 80, 105, 130, 155, 180, 240). Model, szkic + preview, spec, formatki (ręczna tabela i sekcja generowana) i 36 rzutów odświeżone. Otwarte jak wcześniej: okleina/materiał w `plyta()`.
+
+## 2026-12-23
+
+Na prośbę użytkownika usunięta rama cokołu (listwa tylna + 5 poprzeczek): korpusy dolne stoją na nóżkach kuchennych (10 szt.: narożniki obu korpusów + para pod przegrodą korpusu wieszakowego), od frontu zostaje tylko listwa cokołu z wentylacją, cofnięta 4 cm, na klipsach do nóżek. Nóżki w `.scad` jako okucie (`ECHO "OKUCIE"`, nie `plyta()`). Spec, szkic + preview, formatki i 36 rzutów odświeżone. Do sprawdzenia przy zakupie: nóżki z regulacją obejmującą 8 cm (typowe kuchenne zaczynają się od 10 cm — wtedy podnieść cokół i przeliczyć pas szuflad).

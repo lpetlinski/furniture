@@ -80,6 +80,7 @@ POKAZ_FRONTY = true;      // false = bez frontów i szuflad, widać wnętrza (re
 if (POKAZ_OTOCZENIE) sciany();
 
 color("DimGray") cokol();
+color("Silver")  nozki();
 color("BurlyWood") korpus_dolny();
 color("Wheat")     wnetrze_wieszakowe();
 color("Wheat")     polki_prawe();
@@ -118,24 +119,36 @@ module sciany() {
     color([0.85, 0.77, 0.62, 0.6]) translate([-g, -g, -1]) cube([W + 2*g, D + g + 60, 1]);
 }
 
-// === Cokół: listwa frontowa z wentylacją + listwa tylna + poprzeczki (płyta 18 mm na kant) ===
+// === Podstawa: nóżki kuchenne regulowane + cokół frontowy z wentylacją (płyta 18 mm na kant) ===
+// Korpusy dolne stoją na nóżkach kuchennych (bez ramy cokołu pod spodem); od frontu zasłania je
+// tylko listwa cokołu, przypinana do nóżek klipsami.
+
+COKOL_COFN = 4;                             // lico cokołu cofnięte względem lica korpusu
+NOZKA_FI = 3;                               // stopa/trzon nóżki (poglądowo)
+NOZKA_OD_KRAW = 5;                          // oś nóżki od krawędzi korpusu (w X i Y)
 
 module cokol() {
     szer = W - 2*BLENDA;
-    wsuniecie = 4;                          // lico cokołu cofnięte względem korpusu
-    y_przod = Y_FRONT - wsuniecie - T;
-    // listwa frontowa ze szczelinami wentylacyjnymi
+    y_przod = Y_FRONT - COKOL_COFN - T;
     difference() {
         plyta([szer, T, H_COKOL], [BLENDA, y_przod, 0], okleina = ["-Z"], nazwa = "cokół – listwa frontowa");
         n = 12;
         for (i = [0 : n - 1])
             translate([BLENDA + (i + 0.5) * szer / n - 3.5, y_przod - 0.1, 2.75]) cube([7, T + 0.2, 2.5]);
     }
-    // listwa tylna
-    plyta([szer, T, H_COKOL], [BLENDA, TB, 0], okleina = ["-Z"], nazwa = "cokół – listwa tylna");
-    // poprzeczki pod bokami korpusów dolnych i pod przegrodą środkową korpusu wieszakowego
-    for (x = [BLENDA, X_WIESZ - T, X_WIESZ, X_SRODEK - T/2, W - BLENDA - T])
-        plyta([T, y_przod - TB - T, H_COKOL], [x, TB + T, 0], okleina = ["-Z"], nazwa = "cokół – poprzeczka");
+}
+
+// osie X nóżek: narożniki obu korpusów dolnych + para pod przegrodą korpusu wieszakowego (rozpiętość 107)
+function nozki_x() = [x_kol(2) + NOZKA_OD_KRAW, X_WIESZ - NOZKA_OD_KRAW,
+                      X_WIESZ + NOZKA_OD_KRAW, X_SRODEK, W - BLENDA - NOZKA_OD_KRAW];
+
+module nozki() {
+    // tylne bliżej ściany, przednie za listwą cokołu (klipsy cokołu na przednich nóżkach)
+    ys = [TB + NOZKA_OD_KRAW, Y_FRONT - COKOL_COFN - T - NOZKA_FI];
+    for (x = nozki_x(), y = ys)
+        translate([x, y, 0]) cylinder(d = NOZKA_FI, h = H_COKOL, $fn = 24);
+    echo("OKUCIE", "nóżki kuchenne", str("regulowane, zakres obejmujący ", H_COKOL, " cm, z klipsami cokołu"),
+         len(nozki_x()) * len(ys));
 }
 
 // === Korpusy ===
@@ -155,7 +168,7 @@ module skrzynka_korpusu(x0, szer, z0, z1) {
     plyta([szer - 2*T + 2*ZAK, TB, wys_boku + 2*ZAK], [x0 + T - ZAK, 0, z0 + T - ZAK], nazwa = "tył HDF");   // tył HDF
 }
 
-// moduł dolny 8–205 (górny wieniec = "półka 205"), stoi na cokole:
+// moduł dolny 8–205 (górny wieniec = "półka 205"), stoi na nóżkach kuchennych (cokół tylko od frontu):
 // korpus wieszakowy (sekcje lewa + środkowa) i korpus sekcji prawej
 module korpus_dolny() {
     skrzynka_korpusu(X_WIESZ, SZ_WIESZ, H_COKOL, Z_PODZIAL);
