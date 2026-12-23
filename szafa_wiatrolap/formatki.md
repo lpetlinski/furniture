@@ -5,6 +5,7 @@
 - Lustro 4 mm, 33 × 128 cm, z folią bezpieczną, wpuszczone w kieszeń środkowych drzwi (62–190 cm od podłogi).
 - Drążek stalowy owalny 30 × 15, dł. ok. 103,7 cm — 1 szt. (na 165 cm), bez wspornika środkowego.
 - GTV AXIS PRO B (bok 120 mm), NL 550, 40 kg, cichy domyk — 6 kpl.
+- Nóżki kuchenne regulowane, zakres obejmujący 8 cm (np. 80–100 mm) — 10 szt., z klipsami do mocowania listwy cokołu do przednich nóżek.
 - Zawiasy z cichym domykaniem — 15 szt. (3 drzwi × 3 + 3 drzwi × 2).
 - Uchwyty — 12 szt., jeden model, rozstaw 128 mm (model do ustalenia z wykonawcą): 6 w drzwiach (pionowo), 6 w szufladach (poziomo, na środku frontu).
 
@@ -95,12 +96,11 @@
 | Okucia | 1497 |
 | **Razem (orientacyjnie)** | **4910** |
 
-Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z listy dla hurtowni powyżej. Ceny to średnie z typowych cen detalicznych brutto (forplyt.pl i podobne hurtownie płyt, sklepy z okuciami). **Nie sprawdzono ich w sieci w dniu wyceny, więc przed zamówieniem trzeba je potwierdzić w aktualnym cenniku.** Założenia:
+Założenia:
 
 - płyta laminowana 18 mm 55 zł/m², 16 mm 50 zł/m², 12 mm 45 zł/m², HDF 3 mm 18 zł/m², plus 20% na rozkrój i niepełne arkusze;
 - cięcie 2,5 zł/mb, a długość cięcia to suma długości i szerokości każdej formatki;
 - oklejanie ABS 5 zł/mb (obrzeże z usługą, średnio dla 0,8–2 mm);
-- fronty z MDF lakierowanego 450 zł/m² w lakierni (z cięciem i frezem; forplyt ich nie lakieruje);
-- okucia w średnich cenach sklepowych (źródło przy pozycji, jeśli sprawdzone), pozostałe orientacyjnie.
+- fronty z MDF lakierowanego 450 zł/m² w lakierni (z cięciem i frezem).
 
 <!-- koszt-orientacyjny:end -->

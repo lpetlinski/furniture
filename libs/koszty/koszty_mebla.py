@@ -62,15 +62,11 @@ def main():
     tandem = any("Tandem" in o[0] for o in okucia)
     # Najpierw tabele, pod nimi założenia (układ formatki.md: SKILL.md skilla formatki-mebla).
     sek = P + "\n\n## Koszt orientacyjny (%s)\n\n" % DATA + "\n".join(w) + "\n\n" + (
-        "Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z listy dla hurtowni powyżej. "
-        "Ceny to średnie z typowych cen detalicznych brutto (forplyt.pl i podobne hurtownie płyt, sklepy z okuciami). "
-        "**Nie sprawdzono ich w sieci w dniu wyceny, więc przed zamówieniem trzeba je potwierdzić w aktualnym cenniku.** "
         "Założenia:\n\n"
         "- płyta laminowana 18 mm 55 zł/m², 16 mm 50 zł/m², 12 mm 45 zł/m², HDF 3 mm 18 zł/m², plus 20% na rozkrój i niepełne arkusze;\n"
         "- cięcie 2,5 zł/mb, a długość cięcia to suma długości i szerokości każdej formatki;\n"
         "- oklejanie ABS 5 zł/mb (obrzeże z usługą, średnio dla 0,8–2 mm);\n"
-        "- fronty z MDF lakierowanego 450 zł/m² w lakierni (z cięciem i frezem; forplyt ich nie lakieruje);\n"
-        "- okucia w średnich cenach sklepowych (źródło przy pozycji, jeśli sprawdzone), pozostałe orientacyjnie.\n") + (
+        "- fronty z MDF lakierowanego 450 zł/m² w lakierni (z cięciem i frezem).\n") + (
         "\nBlum Tandem to prowadnice podszufladowe. Skrzynki szuflad w modelu są liczone pod prowadnice boczne "
         "(1,3 cm luzu na stronę), więc przed zamówieniem trzeba je przeliczyć według katalogu Blum "
         "(szerokość, wysokość i wpuszczone dno).\n" if tandem else "") + "\n" + Q

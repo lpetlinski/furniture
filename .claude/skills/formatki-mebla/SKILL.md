@@ -31,7 +31,7 @@ Plik ma dokładnie te sekcje, w tej kolejności:
 1. `# <Nazwa mebla> — lista formatek`, bez akapitu wstępnego (bez opisu źródła, konstrukcji, sposobu liczenia).
 2. `## Pozostałe elementy (nie formatki)`: jedyna ręczna sekcja i ważna, bo tych rzeczy nie ma na liście dla hurtowni. Wypisz wszystko, co trzeba kupić poza płytami, z ilościami: okucia (prowadnice, zawiasy, nóżki, klipsy cokołu), uchwyty, drążki, lustra, szkło itp. Dane bierz ze specyfikacji `<mebel>.md` i z `ECHO: "OKUCIE"` w logu openscad. Gdy skrypt założył szablon, uzupełnij go.
 3. `## Lista dla hurtowni` (generowana): od razu tabele `### <materiał>` i `### Podsumowanie`, bez opisu, z czego i jak powstała.
-4. `## Koszt orientacyjny (<data>)` (generowana przez `libs/koszty/koszty_mebla.py`, znaczniki `<!-- koszt-orientacyjny:start/end -->`), jeśli mebel ma wycenę: najpierw tabela pozycji i tabela podsumowania, pod nimi założenia.
+4. `## Koszt orientacyjny (<data>)` (generowana przez `libs/koszty/koszty_mebla.py`, znaczniki `<!-- koszt-orientacyjny:start/end -->`), jeśli mebel ma wycenę: najpierw tabela pozycji i tabela podsumowania, pod nimi „Założenia:” — sama lista cen jednostkowych (płyta, cięcie, okleina, lakiernia), bez wstępu o źródle cen.
 
 Nie dodawaj ręcznych tabel formatek, opisów konstrukcji, szczelin, frezów, zawiasów ani uwag o okleinie. To jest w specyfikacji `<mebel>.md` i w `.scad`. Lista dla hurtowni jest jedynym źródłem wymiarów formatek.
 
