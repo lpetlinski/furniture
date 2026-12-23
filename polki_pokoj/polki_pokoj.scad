@@ -38,8 +38,11 @@ PODZ = 160;         // podział modułów dolnych i górnych
 TOP = 274;          // góra mebla (1 cm do sufitu)
 BLAT = 76.5;        // blat szafki pod wnęką = dno wnęki na komputer
 
-H_LISTWY = 10;      // wysokość listwy nośnej szafek wiszących
-Z_LISTWY = TOP - T - H_LISTWY; // listwa tuż pod wieńcem górnym
+// Zawieszki szafek wiszących (ukryte, narożne, z regulacją): korpus z tworzywa przykręcony do boku w tylnym
+// górnym rogu (przed HDF, pod wieńcem górnym), hak przechodzi przez otwór w HDF i zaczepia o stalową szynę
+// zawieszkową przykręconą do ściany w kanale SZCZ za HDF. Wymiary orientacyjne, tylko do rysunku.
+ZAW = [1.7, 4.5, 6.5];   // korpus zawieszki: grubość (wzdłuż szerokości szafki) × głębokość × wysokość
+SZYNA = [1.0, 4.0];      // szyna zawieszkowa: głębokość od ściany × wysokość
 
 // Zakresy modułów w x_spec (od lewej ściany), patrz specyfikacja sekcja 3
 KOL = [3, 55];            // moduły 1 i 2 (kolumna) — 3 cm od lewej ściany, w szczelinie blenda
@@ -76,6 +79,7 @@ color("Tan")         kolumna_gorna_korpus();
 color("Peru")        blenda();
 color("Wheat")       szafka_pod_wneka_korpus();
 color("NavajoWhite") szafki_wiszace_korpus();
+zawieszki_szafek();                        // okucia: własne kolory
 color("DimGray")     nozki();
 if (POKAZ_FRONTY) {
     color("SaddleBrown") kolumna_fronty();
@@ -125,12 +129,14 @@ module otoczenie() {
 //   modułu 2 i tak schodzi przez boki modułu 1 na jego wieniec dolny)
 // gl      — głębokość boków (od ściany)
 // gl_gory — głębokość wieńca górnego od HDF (domyślnie d_pol(gl) — do lica korpusu; więcej = wysunięty nad fronty)
+// gora_do_sciany — wieniec górny (blat) dochodzi do ściany: zaczyna się na Y=0 zamiast przed HDF, HDF kończy się
+//   pod nim (blat modułu 3 zasłania kanał za HDF od góry, bez listwy maskującej)
 //
 // Konstrukcja zależy od tego, gdzie idzie ciężar (AGENTS.md pkt 7):
 //  - stojący: wieńce na całą szerokość; boki stoją NA wieńcu dolnym, wieniec górny leży na bokach —
 //    ciężar przechodzi przez wieńce na nóżki;
 //  - wiszący: boki na całą wysokość, wieńce dolny i górny WPUSZCZONE MIĘDZY boki i przykręcone do nich —
-//    szafka wisi na bokach (listwa nośna w wycięciach boków), więc wieńce i półki obciążają boki.
+//    szafka wisi na bokach (zawieszki przykręcone do boków), więc wieńce i półki obciążają boki.
 //    Wieniec dolny dochodzi do ściany (brak wlotu powietrza od dołu, nie widać szczeliny).
 //
 // Checklista skrzynki (AGENTS.md pkt 10): wieniec dolny ✓, 2 boki ✓, wieniec górny ✓, tył HDF ✓,
@@ -140,8 +146,9 @@ module otoczenie() {
 // drzwiczek albo w otwartych szafkach); dolne krawędzie boków szafek wiszących (widać je od dołu); bez okleiny
 // krawędzie przy ścianie, przy HDF i przy innych płytach. Wieńce mają widoczny przód, więc oklejone są też
 // oba ich końce (pkt 7), także przy bokach i przy sąsiednim module. Tył wieńców bez okleiny: wierzch wieńców
-// górnych na wys. 274 jest niewidoczny, a tylną krawędź blatu modułu 3 zasłania HDF dochodzący do jego wierzchu.
-module korpus(r, z0, z1, z_polek, gl = GL, wiszacy = false, dol_miedzy = false, gora_miedzy = false, gl_gory = undef) {
+// górnych na wys. 274 jest niewidoczny, a blat modułu 3 dochodzi tylną krawędzią do ściany.
+module korpus(r, z0, z1, z_polek, gl = GL, wiszacy = false, dol_miedzy = false, gora_miedzy = false, gl_gory = undef,
+              gora_do_sciany = false) {
     dp = d_pol(gl);
     glg = gl_gory == undef ? dp : gl_gory;
     x0 = x0m(r);
@@ -162,23 +169,22 @@ module korpus(r, z0, z1, z_polek, gl = GL, wiszacy = false, dol_miedzy = false, 
     else
         plyta([sw(dm), dp, T], [xw(dm), Y_KORP, z0], okleina = okl_w,
               nazwa = "wieniec dolny"); // za nim szczelina wlotowa 2,3 cm
-    // wieniec górny
-    plyta([sw(gm), glg, T], [xw(gm), Y_KORP, z1 - T], okleina = okl_w,
+    // wieniec górny (blat modułu 3: do ściany)
+    y_gory = gora_do_sciany ? 0 : Y_KORP;
+    plyta([sw(gm), glg + Y_KORP - y_gory, T], [xw(gm), y_gory, z1 - T], okleina = okl_w,
           nazwa = wiszacy ? "wieniec górny szafki wiszącej" : "wieniec górny");
-    // boki — do ściany (Y=0..gl), zasłaniają kanał za HDF; w wiszących wycięcie na listwę nośną
+    // boki — do ściany (Y=0..gl), zasłaniają kanał za HDF
     for (xb = [x0, x0 + s - T]) {
         if (wiszacy)
-            difference() {
-                plyta([T, gl, h_bok], [xb, 0, z_bok], okleina = ["+Y", "-Z"], nazwa = "bok szafki wiszącej");
-                translate([xb - 0.1, -0.1, Z_LISTWY]) cube([T + 0.2, SZCZ + 0.1, H_LISTWY + 0.1]);
-            }
+            plyta([T, gl, h_bok], [xb, 0, z_bok], okleina = ["+Y", "-Z"], nazwa = "bok szafki wiszącej");
         else
             plyta([T, gl, h_bok], [xb, 0, z_bok], okleina = ["+Y"], nazwa = "bok");
     }
     // tył HDF — we frezie w bokach, SZCZ od ściany (przybity do tylnych krawędzi wieńców);
-    // w wiszących stoi na wieńcu dolnym, który dochodzi do ściany
+    // w wiszących stoi na wieńcu dolnym, który dochodzi do ściany; pod blatem dochodzącym do ściany kończy się pod nim
     z_hdf0 = wiszacy ? z0 + T : z0;
-    plyta([s - 2*T + 2*FREZ, TB, z1 - z_hdf0], [x0 + T - FREZ, SZCZ, z_hdf0], nazwa = "tył HDF");
+    z_hdf1 = gora_do_sciany ? z1 - T : z1;
+    plyta([s - 2*T + 2*FREZ, TB, z_hdf1 - z_hdf0], [x0 + T - FREZ, SZCZ, z_hdf0], nazwa = "tył HDF");
     // półki — stałe, przykręcane przez boki
     for (zp = z_polek) plyta([s - 2*T, dp, T], [x0 + T, Y_KORP, zp], okleina = ["+Y"], nazwa = "półka");
 }
@@ -205,30 +211,33 @@ module blenda() {
 // === Moduł 3: szafka pod wnęką (3 szuflady); wieniec górny = blat wnęki ===
 module szafka_pod_wneka_korpus() {
     // półka w linii z pierwszą półką kolumny
-    korpus(SZ3, NOZ, BLAT, [], gl_gory = d_pol(GL) + T);  // bez półek (same szuflady); blat wysunięty do lica frontów
-    listwa_maskujaca_wneki();
+    // bez półek (same szuflady); blat od ściany do lica frontów — zasłania kanał za HDF, kable przez przepust w blacie
+    korpus(SZ3, NOZ, BLAT, [], gl_gory = d_pol(GL) + T, gora_do_sciany = true);
 }
 
-// Wyjmowana listwa maskująca szczelinę za blatem wnęki (z otworami wentylacyjnymi/przepustem kablowym).
-// Płyta 12 mm, leży w kanale między ścianą a HDF (SZCZ), między bokami modułu 3, równo z blatem. Element stały (nie front).
-module listwa_maskujaca_wneki() {
-    t12 = 1.2;
-    x0 = x0m(SZ3);
-    plyta([szer(SZ3) - 2*T, SZCZ, t12], [x0 + T, 0, BLAT - t12], okleina = "brak", nazwa = "listwa maskująca");   // krawędzie niewidoczne
-}
-
-// === Moduły 4a–4c: trzy osobne szafki wiszące (otwarte) + wspólna listwa nośna ===
+// === Moduły 4a–4c: trzy osobne szafki wiszące (otwarte), każda na dwóch zawieszkach ===
 module szafki_wiszace_korpus() {
     korpus(W4A, PODZ, TOP, polki(PODZ, TOP, 4), gl = GL_W, wiszacy = true);
     korpus(W4B, PODZ, TOP, polki(PODZ, TOP, 3), gl = GL_W, wiszacy = true);
     korpus(W4C, PODZ, TOP, polki(PODZ, TOP, 3), gl = GL_W, wiszacy = true);
-    // wspólna listwa nośna na ścianie (kotwy chemiczne co 40–50 cm), przechodzi przez wycięcia w bokach
-    plyta([W4C[1] - W4A[0], T, H_LISTWY], [xm(W4C[1]), 0, Z_LISTWY], okleina = "brak", nazwa = "listwa nośna");   // w kanale za HDF
-    // wewnętrzne listwy montażowe (przed HDF, pod wieńcem górnym) — przez nie i HDF szafka jest
-    // przykręcana do listwy nośnej
-    for (r = [W4A, W4B, W4C])
-        plyta([szer(r) - 2*T, T, H_LISTWY], [x0m(r) + T, Y_KORP, Z_LISTWY], okleina = ["-Z"],
-              nazwa = "listwa montażowa");   // widać dolną krawędź w otwartej szafce
+}
+
+// Zawieszki i szyny szafek wiszących (okucia, nie formatki). Na każdą szafkę dwie zawieszki, po jednej przy każdym
+// boku w tylnym górnym rogu, i jedna szyna zawieszkowa w kanale za HDF, na szerokość szafki w świetle (boki
+// dochodzą do ściany, więc szyna nie może przechodzić przez nie). Szyny trzech szafek na jednej wysokości.
+module zawieszki_szafek() {
+    z_zaw = TOP - T - ZAW[2];
+    for (r = [W4A, W4B, W4C]) {
+        x0 = x0m(r);
+        s = szer(r);
+        color("WhiteSmoke") for (xz = [x0 + T, x0 + s - T - ZAW[0]]) {
+            translate([xz, Y_KORP, z_zaw]) cube(ZAW);                                   // korpus zawieszki
+            translate([xz + 0.3, SZYNA[0], TOP - T - 1.5]) cube([ZAW[0] - 0.6, Y_KORP - SZYNA[0], 1]);  // hak przez HDF
+        }
+        color("Silver") translate([x0 + T, 0, TOP - T - 1.5 - SZYNA[1]]) cube([s - 2*T, SZYNA[0], SZYNA[1]]);  // szyna
+        echo("OKUCIE", "zawieszka", "zawieszka szafki wiszącej, narożna, z regulacją", 2);
+        echo("OKUCIE", "szyna zawieszkowa", str("szyna zawieszkowa stalowa, dł. ", s - 2*T, " cm"), 1);
+    }
 }
 
 // === Nóżki regulowane 10 cm pod modułami 1 i 3 (nie formatki) ===

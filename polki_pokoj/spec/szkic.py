@@ -129,7 +129,7 @@ PR(0,PODZ,GL_W,TOP,"none","#06c","4,3")                    # obrys szafek wiszą
 for y in (3,27): PR(y,0,y+1.5,NOZ,"#777")
 for z in (NOZ+3,140,250):
     out.append(f'<line x1="{PX(1)}" y1="{Y(z)}" x2="{PX(1)}" y2="{Y(z+18)}" stroke="#d33" stroke-width="2" marker-end="url(#a)"/>')
-PT(44,TOP-30,"szafki wiszące 32,3",9,"#06c"); PT(44,TOP-42,"(półki 30) — niebieski obrys",9,"#06c")
+PT(44,TOP-30,"szafki wiszące 32,3",9,"#06c"); PT(44,TOP-42,"(półki 30) — niebieski obrys",9,"#06c"); PT(44,TOP-54,"na zawieszkach, szyna w kanale",9,"#06c")
 PT(44,TOP-6,"bok 40 do ściany",9); PT(44,TOP-18,"zasłania szczelinę",9)
 PT(44,200,"HDF cofnięty 2 cm:",9); PT(44,188,"kanał powietrza",9); PT(44,176,"i kabli za plecami",9)
 PT(44,NOZ+4,"nóżki 10, przód",9); PT(44,NOZ-6,"bez osłony",9)
@@ -144,7 +144,7 @@ svg=(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox=
      +"".join(out)+'</svg>')
 html=f'''<!doctype html><html lang="pl"><meta charset="utf-8"><title>Półki w pokoju – szkic roboczy</title>
 <body style="font-family:sans-serif;background:#fff;margin:20px">
-<h2>Półki w pokoju: szkic roboczy v6</h2>
+<h2>Półki w pokoju: szkic roboczy v7</h2>
 <p>Widok z przodu i przekrój boczny kolumny, wymiary w cm. Szare i przerywane linie to otoczenie, nie produkt. Kolor brązowy to płyta 18 mm, ciemniejsze prostokąty z uchwytem to drzwiczki, zielony to HDF.
 Moduły: (1) kolumna dolna 10–160, (2) kolumna górna 160–274, (3) szafka pod wnęką 10–76,5, (4a, 4b, 4c) trzy szafki wiszące; blenda 3 cm przy lewej ścianie; 55–286,5 × 160–274.</p>{svg}</body></html>'''
 open(sys.argv[1],"w").write(svg if sys.argv[1].endswith(".svg") else html)

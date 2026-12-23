@@ -37,6 +37,9 @@ Status fazy: **zamknięta** (2026-12-17). Schemat poglądowy z wymiarami: [`spec
     - **Blenda 3 cm przy lewej ścianie.** Kolumna jest odsunięta od lewej ściany o 3 cm (X = 3–55, szerokość 52). Szczelinę zasłania blenda z płyty 18 mm w płaszczyźnie drzwiczek, 3 × 264 (od nóżek do góry kolumny), przykręcona do boku kolumny przez listewki dystansowe. Dzięki niej drzwiczki kolumny (zawiasy od strony ściany) otwierają się swobodnie, ponad 90°. W kolumnie jest 48,4 w świetle, więc drukarka (42,5) dalej się mieści.
     - **Szafka pod wnęką ma same szuflady:** zamiast drzwiczek i półki są 3 szuflady o równych frontach (ok. 21,2). Segregatory są tylko w kolumnie.
     - **Moduły stojące (1, 2, 3) pogłębione do 40** (w środku 37,7). Drukarka z rozłożonym podajnikiem potrzebuje ok. 39. Jeśli przy drukowaniu zabraknie miejsca, wystarczy otworzyć drzwiczki (decyzja użytkownika). Fronty stoją 41,8 od ściany.
+11. **Zmiany z 2026-12-23:**
+    - **Blat szafki pod wnęką dochodzi do ściany** (41,8 głęb., od ściany do lica frontów). Wyjmowana listwa maskująca za blatem jest usunięta. Kable idą przez przepust w blacie przy tylnej krawędzi.
+    - **Szafki wiszące wiszą na zawieszkach** (ukryte zawieszki narożne z tworzywa z hakiem stalowym i regulacją, wzór od użytkownika). Usunięto wspólną listwę nośną (płyta 18 mm), wycięcia na nią w bokach i wewnętrzne listwy montażowe.
 
 ## 3. Układ (od lewej do prawej)
 
@@ -45,7 +48,7 @@ Status fazy: **zamknięta** (2026-12-17). Schemat poglądowy z wymiarami: [`spec
 | Blenda (stała, płyta 18 mm) | 0–3 | 10–274 | zasłania szczelinę przy lewej ścianie | — |
 | 1. Kolumna dolna (na nóżkach), głęb. 40 | 3–55 | 10–160 | od dołu: 34,5 segregatory, 34,5 segregatory, **37,5 drukarka**, 34,5 segregatory | 2 drzwiczki: dolne ok. 52 × 73,5, górne ok. 52 × 76,5, styk na osi półki ok. 83,5; drukarka za górnymi |
 | 2. Kolumna górna (stoi na module 1), głęb. 40 | 3–55 | 160–274 | 3 × ok. 35,6: segregatory | 1 drzwiczki ok. 52 × 114 |
-| 3. Szafka pod wnęką (na nóżkach), głęb. 40 | 55–133,5 | 10–76,5 | bez półek: **3 szuflady** GTV AXIS PRO C (bok 16,8 wys.) | 3 fronty szuflad ok. 78,3 × 21,2, pod blatem; blat wysunięty do lica frontów (39,5 głęb.) |
+| 3. Szafka pod wnęką (na nóżkach), głęb. 40 | 55–133,5 | 10–76,5 | bez półek: **3 szuflady** GTV AXIS PRO C (bok 16,8 wys.) | 3 fronty szuflad ok. 78,3 × 21,2, pod blatem; blat od ściany do lica frontów (41,8 głęb.) |
 | Wnęka na komputer | 55–133,5 | 76,5–160 | komputer na blacie modułu 3, bez frontu | — |
 | Biurko (istniejące) | 134–248 | — | bez zabudowy po bokach | — |
 | Szafka (istniejąca) | ok. 249–287 | 0–60 | — | — |
@@ -82,11 +85,10 @@ Ciepło z podłogi wchodzi pod meble przez otwarte nóżki, nagrzewa się za ple
   - Wnętrze od frontu do HDF: moduły stojące 37,7 (drukarka 31, z rozłożonym podajnikiem ok. 39; segregatory 28,5), szafki wiszące 30.
 - **Dołem:** wieńce dolne modułów 1 i 3 kończą się na HDF. Za nimi zostaje szczelina wlotowa 2 cm, niewidoczna, bo jest pod meblem, z tyłu, na wysokości nóżek.
 - **Górą kolumny (274):** kanał wychodzi szczeliną za wieńcem górnym, 1 cm pod sufitem. Patrząc z dołu nie da się jej zobaczyć.
-- **Za blatem modułu 3 (dno wnęki na 76,5)** to jedyne miejsce, gdzie szczelinę widać z góry.
-  - Rozwiązanie: wyjmowana listwa maskująca z otworami lub szczelinami wentylacyjnymi albo z przepustami.
-  - Ta sama szczelina służy jako pionowy kanał kablowy z wnęki w dół.
+- **Za blatem modułu 3 (dno wnęki na 76,5)** szczelinę byłoby widać z góry, dlatego blat dochodzi do ściany i zakrywa kanał. HDF kończy się pod blatem.
+  - Kable z wnęki schodzą do kanału za HDF przez przepust w blacie przy tylnej krawędzi (otwór z maskownicą, np. ⌀ 60 mm). Kratka maskownicy wypuszcza też trochę ciepłego powietrza.
 - **Szafki wiszące 4a–4c:** boki 32,3 do ściany, wieniec dolny też dochodzi do ściany. Pod nimi nie jest potrzebny wlot powietrza, a dołem nie widać szczeliny.
-  - W kanale 2 cm za HDF jest listwa nośna (płyta 18 mm), przykręcona do ściany kotwami. Jest tam też poziomy kanał kablowy.
+  - W kanale 2 cm za HDF są stalowe szyny zawieszkowe, przykręcone do ściany kotwami (patrz sekcja 5). Jest tam też poziomy kanał kablowy.
 - **Wynik:** lica od ściany: fronty modułów stojących 41,8, w jednej linii, a szafki wiszące 32,3, cofnięte o ok. 9,5.
 
 ## 5. Konstrukcja i mocowanie
@@ -99,24 +101,22 @@ Ciepło z podłogi wchodzi pod meble przez otwarte nóżki, nagrzewa się za ple
   - Pełna segregatorów jest ciężka i wysoka (274), z ciężarem także na samej górze. Moduły 1 i 2 są skręcone ze sobą, a **oba przykręcone do ściany** (zabezpieczenie przed przewróceniem).
   - Górne piętra (do ok. 272) wymagają podnóżka.
   - Drukarka: kabel zasilający i USB przechodzą przez przepust w HDF do kanału za meblem. Przy drukowaniu górne drzwiczki modułu 1 są otwarte, bo wysunięta taca na kartki ma ok. 41.
-- **Listwa nośna a boki do ściany:** wspólna listwa nośna (płyta 18 mm, 231,5 × 10, tuż pod wieńcem górnym) leży w kanale 2 cm za HDF. Boki szafek 4a–4c mają w tylnym górnym rogu wycięcie 2 × 10, przez które przechodzi listwa. W każdej szafce przed HDF, pod wieńcem górnym, jest wewnętrzna listwa montażowa 18 mm × 10. Szafkę przykręca się wkrętami przez nią i HDF do listwy nośnej.
-- **Konstrukcja szafek wiszących 4a–4c (odwrotna niż stojących):** boki na całą wysokość (114), wieniec dolny i górny wpuszczone między boki i przykręcone do nich. Szafka wisi na bokach (listwa nośna w ich wycięciach), więc ciężar wieńców i półek przechodzi na boki. W modułach stojących (1, 2, 3) jest odwrotnie: boki stoją na wieńcu dolnym, a ciężar idzie przez wieńce na nóżki.
-- **Szafki 4a–4c:** wiszą. Do porothermu kotwy chemiczne z tulejami siatkowymi M8–M10, wiercenie bez udaru. Wspólna listwa nośna na całą szerokość (ok. 231) z punktami co 40–50 cm wyznacza jedną poziomą linię dla wszystkich trzech szafek. Montaż kolejno: każda szafka jest dosuwana, przykręcana do listwy (bez zawieszek, więc nie potrzeba luzu na podnoszenie) i skręcana z sąsiednią.
+- **Zawieszki szafek wiszących (2026-12-23):** każda szafka 4a–4c wisi na dwóch ukrytych zawieszkach narożnych (korpus z tworzywa, hak stalowy, regulacja w pionie i w głąb). Zawieszka jest przykręcona do boku w tylnym górnym rogu, przed HDF i pod wieńcem górnym. Jej hak przechodzi przez otwór w HDF i zaczepia o stalową szynę zawieszkową w kanale 2 cm za HDF. To typowy układ szafki z tyłem cofniętym o ok. 2 cm. Boki dochodzą do ściany, więc każda szafka ma własną szynę na szerokość w świetle (74,9 / 72,9 / 72,9). Szyny trzech szafek leżą na jednej poziomej linii, wyznaczonej laserem.
+- **Konstrukcja szafek wiszących 4a–4c (odwrotna niż stojących):** boki na całą wysokość (114), wieniec dolny i górny wpuszczone między boki i przykręcone do nich. Szafka wisi na bokach (zawieszki są przykręcone do boków), więc ciężar wieńców i półek przechodzi na boki. W modułach stojących (1, 2, 3) jest odwrotnie: boki stoją na wieńcu dolnym, a ciężar idzie przez wieńce na nóżki.
+- **Szafki 4a–4c:** wiszą. Szyny są przykręcone do porothermu kotwami chemicznymi z tulejami siatkowymi M8 co ok. 30–40 cm (wiercenie bez udaru). Montaż kolejno: szafkę zawiesza się na szynie przy zawieszkach wyregulowanych w dół. Nad szafką jest tylko 1 cm do sufitu, więc to musi wystarczyć, żeby hak wszedł nad szynę. Potem podnosi się ją śrubami regulacyjnymi do 274, dociąga do ściany i skręca z sąsiednią.
 - **Półki:** przykręcone na stałe wkrętami przez boki własnej szafki (nie na podpórkach). Na stykach szafek nie ma kolizji wkrętów, bo każda półka ma swój bok.
 - **Rozpiętość półek:** w szafkach wiszących ok. 73–75 w świetle. Przy książkach do rozważenia listwa wzmacniająca pod tylną krawędzią.
 - **Szuflady (moduł 3, 3 szt., 2026-12-22 według standardu szuflad z `AGENTS.md` i `libs/szuflady.md`):** klasa **standard** (pokój, szuflady używane rzadziej niż w kuchni), czyli GTV zamiast Blum. **GTV AXIS PRO, wysokość C** (pełny bok stalowy 168 mm), **NL 350**, nośność 40 kg, **cichy domyk** (fronty z uchwytem), z **synchronizatorem PB-AXISPRO-SYNCHRO-P2O** (pręt 622 mm). AXIS PRO jest domyślnym systemem GTV (bez relingów). Szuflada (LW 74,9) jest ponad dwa razy szersza niż NL, a GTV pisze, że szerokość nie może przekraczać NL; przy przekroczeniu zaleca synchronizator (decyzja użytkownika 2026-12-22). Nazwa synchronizatora sugeruje wariant push to open, więc jego zgodność z cichym domykiem trzeba potwierdzić u sprzedawcy. Głębokość w świetle od lica do HDF 37,7, a AXIS PRO wymaga NL + 10 mm, więc NL 350. Szuflady leżą jedna nad drugą co 21,0 (światło 62,9 / 3); C wymaga min. 19,8, D (min. 23,0) się nie mieści. Boki stalowe; z płyty 16 mm są dno (bez okleiny) i tył (oklejona górna krawędź). Fronty nakładane 18 mm, równe, ok. 21,2 wysokości. Wcześniej (2026-12-22) Blum TANDEMBOX antaro C; zmieniony na GTV ze względu na koszt.
-- **Listwa maskująca za blatem wnęki:** płyta 12 mm, 74,9 × 2, leży w kanale między ścianą a HDF, wyjmowana, z otworami wentylacyjnymi lub przepustem kablowym, równo z blatem.
-- **Kable:** przepust z wnęki do kanału za HDF i poziomy kanał w szczelinie 2 cm za szafkami 4a–4c.
+- **Kable:** przepust w blacie modułu 3 z wnęki do kanału za HDF i poziomy kanał w szczelinie 2 cm za szafkami 4a–4c.
 - **Formatki:**
   - Najdłuższa płyta korpusu to bok modułu 1, 148,2. Wieńce szafek wiszących mają 74,9 i 72,9, więc pojedynczą płytę łatwo przenieść i zamontować.
   - Boki: moduł 1 148,2 × 40, moduł 2 112,2 × 40, moduł 3 62,9 × 40, szafki 4a–4c 114 × 32,3.
-  - Listwa nośna ok. 231 też mieści się w arkuszu 280.
   - Największe drzwiczki: moduł 2, 52 × 114.
   - Blenda: 264 × 3.
 
 ## 6. Do potwierdzenia
 
-Brak. Wszystkie pytania użytkownika są zamknięte.
+- **Nośność zawieszek w szafce 4a (książki).** 4 półki po 74,9 z książkami to szacunkowo 100–120 kg, do tego szafka ok. 25 kg, a wszystko wisi na dwóch zawieszkach. Przed zakupem trzeba sprawdzić nośność pary w karcie produktu. Jeśli nie wystarcza, potrzebny jest mocniejszy model (stalowy). Ten sam model musi mieć skok regulacji pionowej, który pozwoli zawiesić szafkę przy 1 cm luzu do sufitu.
 
 ## 7. Zamknięcie fazy
 

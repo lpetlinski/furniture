@@ -78,3 +78,9 @@ Na prośbę użytkownika scalono `main` do gałęzi zadania przed wypchnięciem:
 - Zaktualizowane: spec, `spec/szkic.py` + `szkic.html` + `preview.png`, model, komplet renderów 01–36.
 - Formatki z echo: boki 114×32,3 (6), wieńce dolne 74,9/72,9×32,3, półki i wieńce górne ×30; openscad bez WARN/ERROR.
 - Do zrobienia: faza 3 (`formatki.md`).
+
+### 2026-12-23
+- Blat modułu 3 dochodzi do ściany (78,5 × 41,8, `korpus(..., gora_do_sciany = true)`), HDF kończy się pod nim. Usunięto wyjmowaną listwę maskującą za blatem; kable idą przez przepust w blacie.
+- Szafki wiszące 4a–4c wiszą na ukrytych zawieszkach narożnych (wzór od użytkownika). Usunięto listwę nośną, wycięcia w bokach i listwy montażowe. Zawieszki i szyny (po jednej na szafkę w kanale za HDF, bo boki dochodzą do ściany) są rysowane jako okucia (`ECHO "OKUCIE"`).
+- Odświeżone: spec (pkt 2.11, sekcje 3–6), szkic v7 + preview, formatki, koszt, rendery 01–36.
+- Do potwierdzenia: nośność pary zawieszek dla 4a z książkami i skok regulacji przy 1 cm do sufitu.
