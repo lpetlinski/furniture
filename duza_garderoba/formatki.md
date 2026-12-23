@@ -1,10 +1,12 @@
-# duza_garderoba — lista formatek
+# Duża garderoba — lista formatek
+
+## Pozostałe elementy (nie formatki)
+
+- Drążek ⌀ 4 cm, dł. ok. 162,5 cm, na wys. 155 cm (komin prawy) — 1 szt.
 
 <!-- formatki-mebla:start (sekcja generowana przez skill formatki-mebla — nie edytuj ręcznie) -->
 
-## Lista dla hurtowni (wygenerowana z `duza_garderoba.scad`)
-
-Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w mm (jak w nazwie materiału). Okleina: liczba oklejonych krawędzi na długości / na szerokości (0–2), zgodnie z parametrem `okleina` w `plyta()` (domyślnie 4 krawędzie, HDF bez okleiny). Ta sama lista jest w `formatki.csv`.
+## Lista dla hurtowni
 
 ### biała
 

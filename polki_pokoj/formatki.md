@@ -1,10 +1,20 @@
-# polki_pokoj — lista formatek
+# Półki w pokoju — lista formatek
+
+## Pozostałe elementy (nie formatki)
+
+- Zawiasy Blum Clip top Blumotion 110°, nakładane, z prowadnikiem — 7 szt. (drzwiczki: 2 + 2 + 3).
+- GTV AXIS PRO C (bok 168 mm), NL 350, 40 kg, cichy domyk — 3 kpl., każdy z synchronizatorem PB-AXISPRO-SYNCHRO-P2O (pręt cięty na 622 mm).
+- Uchwyty meblowe, rozstaw 128 mm — 6 szt. (3 drzwiczki + 3 szuflady).
+- Nóżki regulowane 10 cm — 8 szt. (moduły 1 i 3, pod wieńcem dolnym).
+- Zawieszki szafek wiszących, ukryte, narożne, z regulacją — 6 szt. (2 na szafkę 4a–4c); przed zakupem sprawdzić nośność pary dla szafki 4a z książkami.
+- Szyny zawieszkowe stalowe — 3 szt.: 2 × 72,9 cm i 1 × 74,9 cm.
+- Kotwy chemiczne M8 z tulejami siatkowymi (szyny co ok. 30–40 cm, porotherm) + wkręty.
+- Przepust kablowy z maskownicą ⌀ ok. 60 mm w blacie modułu 3 — 1 szt.; przepust w HDF za drukarką.
+- Poziomy kanał kablowy w szczelinie 2 cm za szafkami 4a–4c.
 
 <!-- formatki-mebla:start (sekcja generowana przez skill formatki-mebla — nie edytuj ręcznie) -->
 
-## Lista dla hurtowni (wygenerowana z `polki_pokoj.scad`)
-
-Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w mm (jak w nazwie materiału). Okleina: liczba oklejonych krawędzi na długości / na szerokości (0–2), zgodnie z parametrem `okleina` w `plyta()` (domyślnie 4 krawędzie, HDF bez okleiny). Ta sama lista jest w `formatki.csv`.
+## Lista dla hurtowni
 
 ### płyta 18 mm
 
@@ -62,14 +72,6 @@ Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w 
 
 ## Koszt orientacyjny (2026-12-21)
 
-Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z listy formatek powyżej (`formatki.csv`). Ceny to średnie z typowych cen detalicznych brutto (forplyt.pl i podobne hurtownie płyt, sklepy z okuciami Blum). **Nie sprawdzono ich w sieci w dniu wyceny, więc przed zamówieniem trzeba je potwierdzić w aktualnym cenniku.** Wylicza je `libs/koszty/koszty_mebla.py`. Założenia:
-
-- płyta laminowana 18 mm 55 zł/m², 16 mm 50 zł/m², 12 mm 45 zł/m², HDF 3 mm 18 zł/m², plus 20% na rozkrój i niepełne arkusze;
-- cięcie 2,5 zł/mb, a długość cięcia to suma długości i szerokości każdej formatki;
-- oklejanie ABS 5 zł/mb (obrzeże z usługą, średnio dla 0,8–2 mm);
-- fronty z MDF lakierowanego 450 zł/m² w lakierni (z cięciem i frezem; forplyt ich nie lakieruje);
-- okucia Blum w średnich cenach sklepowych, pozostałe okucia orientacyjnie.
-
 | Pozycja | Ilość | Cena jedn. | Koszt [zł] |
 |---|---:|---:|---:|
 | płyta 18 mm (+20% na rozkrój) | 11,94 m² | 55 zł/m² | 788 |
@@ -95,5 +97,12 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 | Okleina | 291 |
 | Okucia | 1057 |
 | **Razem (orientacyjnie)** | **2460** |
+
+Założenia:
+
+- płyta laminowana 18 mm 55 zł/m², 16 mm 50 zł/m², 12 mm 45 zł/m², HDF 3 mm 18 zł/m², plus 20% na rozkrój i niepełne arkusze;
+- cięcie 2,5 zł/mb, a długość cięcia to suma długości i szerokości każdej formatki;
+- oklejanie ABS 5 zł/mb (obrzeże z usługą, średnio dla 0,8–2 mm);
+- fronty z MDF lakierowanego 450 zł/m² w lakierni (z cięciem i frezem).
 
 <!-- koszt-orientacyjny:end -->

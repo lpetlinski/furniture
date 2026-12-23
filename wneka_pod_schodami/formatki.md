@@ -1,10 +1,17 @@
-# wneka_pod_schodami — lista formatek
+# Wnęka pod schodami — lista formatek
+
+## Pozostałe elementy (nie formatki)
+
+- Zawiasy Blum Clip top Blumotion 110°, nakładane, z prowadnikiem — 6 szt. (2 drzwi szafy × 3).
+- Zawiasy Blum Clip top 110° do wiek, na listwie zawiasowej, z ogranicznikiem otwarcia ok. 80–85° — 4 szt. (2 wieka × 2).
+- Podnośniki / amortyzatory gazowe do wiek — 4 szt. (2 na wieko).
+- Uchwyty meblowe, rozstaw 128 mm — 2 szt. (drzwi szafy).
+- Kratki wentylacyjne w listwach cokołu — 10 szt. (szafa 4, skrzynia 1 — 2, skrzynia 2 — 4).
+- Poduszki siedziska na wiekach skrzyń (siedzisko przymocowane do wieka, oparcie luźne), gr. ok. 8 cm.
 
 <!-- formatki-mebla:start (sekcja generowana przez skill formatki-mebla — nie edytuj ręcznie) -->
 
-## Lista dla hurtowni (wygenerowana z `wneka_pod_schodami.scad`)
-
-Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w mm (jak w nazwie materiału). Okleina: liczba oklejonych krawędzi na długości / na szerokości (0–2), zgodnie z parametrem `okleina` w `plyta()` (domyślnie 4 krawędzie, HDF bez okleiny). Ta sama lista jest w `formatki.csv`.
+## Lista dla hurtowni
 
 ### MDF lakierowany 18 mm
 
@@ -64,21 +71,13 @@ Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w 
 
 ## Koszt orientacyjny (2026-12-21)
 
-Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z listy formatek powyżej (`formatki.csv`). Ceny to średnie z typowych cen detalicznych brutto (forplyt.pl i podobne hurtownie płyt, sklepy z okuciami Blum). **Nie sprawdzono ich w sieci w dniu wyceny, więc przed zamówieniem trzeba je potwierdzić w aktualnym cenniku.** Wylicza je `libs/koszty/koszty_mebla.py`. Założenia:
-
-- płyta laminowana 18 mm 55 zł/m², 16 mm 50 zł/m², 12 mm 45 zł/m², HDF 3 mm 18 zł/m², plus 20% na rozkrój i niepełne arkusze;
-- cięcie 2,5 zł/mb, a długość cięcia to suma długości i szerokości każdej formatki;
-- oklejanie ABS 5 zł/mb (obrzeże z usługą, średnio dla 0,8–2 mm);
-- fronty z MDF lakierowanego 450 zł/m² w lakierni (z cięciem i frezem; forplyt ich nie lakieruje);
-- okucia Blum w średnich cenach sklepowych, pozostałe okucia orientacyjnie.
-
 | Pozycja | Ilość | Cena jedn. | Koszt [zł] |
 |---|---:|---:|---:|
-| MDF lakierowany 18 mm – fronty z lakierni (frez, lakier, cięcie) | 2,86 m² | 450 zł/m² | 1285 |
-| płyta 18 mm (+20% na rozkrój) | 14,06 m² | 55 zł/m² | 928 |
+| MDF lakierowany 18 mm – fronty z lakierni (frez, lakier, cięcie) | 2,98 m² | 450 zł/m² | 1343 |
+| płyta 18 mm (+20% na rozkrój) | 14,16 m² | 55 zł/m² | 934 |
 | płyta 3 mm (+20% na rozkrój) | 3,88 m² | 18 zł/m² | 84 |
-| Cięcie (szacunek: długość + szerokość każdej formatki) | 47,7 mb | 2,5 zł/mb | 119 |
-| Oklejanie ABS z obrzeżem | 31,6 mb | 5,0 zł/mb | 158 |
+| Cięcie (szacunek: długość + szerokość każdej formatki) | 48,8 mb | 2,5 zł/mb | 122 |
+| Oklejanie ABS z obrzeżem | 32,6 mb | 5,0 zł/mb | 163 |
 | Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (drzwi szafy 2 × 3) | 6 szt. | 32 zł | 192 |
 | Blum Clip top 110° do wiek na listwie zawiasowej (2 wieka × 2) + ogranicznik kąta | 4 szt. | 37 zł | 148 |
 | Podnośnik / amortyzator gazowy do wieka (Blum nie ma okucia do skrzyń) | 4 szt. | 40 zł | 160 |
@@ -87,10 +86,17 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 
 | Podsumowanie | Koszt [zł] |
 |---|---:|
-| Płyty i fronty | 2297 |
-| Cięcie | 119 |
-| Okleina | 158 |
+| Płyty i fronty | 2361 |
+| Cięcie | 122 |
+| Okleina | 163 |
 | Okucia | 620 |
-| **Razem (orientacyjnie)** | **3190** |
+| **Razem (orientacyjnie)** | **3270** |
+
+Założenia:
+
+- płyta laminowana 18 mm 55 zł/m², 16 mm 50 zł/m², 12 mm 45 zł/m², HDF 3 mm 18 zł/m², plus 20% na rozkrój i niepełne arkusze;
+- cięcie 2,5 zł/mb, a długość cięcia to suma długości i szerokości każdej formatki;
+- oklejanie ABS 5 zł/mb (obrzeże z usługą, średnio dla 0,8–2 mm);
+- fronty z MDF lakierowanego 450 zł/m² w lakierni (z cięciem i frezem).
 
 <!-- koszt-orientacyjny:end -->
