@@ -2,7 +2,7 @@
 
 Zabudowa wnęki pod schodami w pokoju: schowek na sprzęt do sprzątania, krzesła składane i miejsce do czytania. Wszystkie wymiary w cm.
 
-Schemat poglądowy z wymiarami: [`spec/preview.png`](./spec/preview.png).
+Schemat poglądowy z wymiarami: [`spec/preview.png`](./spec/preview.png), generowany skryptem `spec/szkic.py` (szkic w `spec/szkic.html`).
 
 ## 1. Wymiary wnęki i potrzeby
 

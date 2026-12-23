@@ -51,3 +51,7 @@ Uwagi użytkownika do `.scad`: (1) wieńce szafy wchodziły pod drzwi, (2) front
 ### 2026-12-23
 
 Uwagi użytkownika do skrzyni 2: prawy brzeg wieka nie opierał się na niczym (wnętrze ciągnie się pod regał bez przegrody). Dodano `listwa_oporowa_wieka2()`: listwę 10 × 101,1 przykręconą od spodu do płyty stałej, wystającą 2 cm w stronę wieka. Dodano też `front_nad_regalem()`: gładki front z MDF lakierowanego (bez frezu) w trójkącie pod skosem. To `plyta()` przycięta `intersection()` do trapezu, owinięta w `render()` (bez tego podgląd pokazywał pełny prostokąt, zapisano wniosek). Nowe `H_SUFIT_PRAWA`, `sufit_z()`, `KAT_SKOSU` zastępują wpisane 255. Front regału u góry ma teraz szczelinę dzieloną (224,8). Odświeżono formatki i rendery 01–36, kamery skalibrowano od nowa (mebel jest wyższy). `spec/szkic.py` nie istnieje (mebel sprzed standardu), więc `preview.png` nie jest odświeżony.
+
+### 2026-12-23 (2)
+
+Utworzono `spec/szkic.py` (skill `szkic-mebla`) i wygenerowano z niego `spec/szkic.html` oraz nowy `spec/preview.png`. Stary obrazek (regał 228, bez frontów) powstał skryptem spoza repo. Szkic ma widok z przodu (fronty półprzezroczyste, trapezowy front nad regałem), przekrój boczny skrzyni 2 i powiększony detal A z listwą oporową pod wiekiem. Szkic przelicza X na konwencję obserwatora (x = W − X_scad), szczeliny liczy kopią `front_zakres()`. Po tym commicie: merge do main i push.
