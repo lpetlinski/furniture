@@ -19,7 +19,7 @@ TB = 0.3                         # HDF 3 mm, doklejony od zewnątrz
 TF = 1.8                         # fronty MDF 18 mm
 GL_SZAFY = 60                    # głębokość szafy z frontem
 D_KORP = GL_SZAFY - TF - TB      # głębokość płyt korpusu
-BLENDA = 3                       # blendy: przy obu ścianach (od podłogi do sufitu) i pod sufitem
+BLENDA = 3                       # blendy: przy obu ścianach (od dołu szafy, nad cokołem, do sufitu) i pod sufitem
 KW = W - 2 * BLENDA              # szerokość korpusów
 KOL = KW / 3                     # kolumna frontów (3 równe)
 H_COKOL = 8                      # korpus na nóżkach kuchennych; od frontu tylko cokół cofnięty 4 cm, wentylacja
@@ -112,13 +112,13 @@ def wneka(v, opis_sciany=True):
     if opis_sciany: v.text(W / 2, H + 9, "sufit (otoczenie)", 9, "#666")
 
 def blendy(v):
-    v.plyta(0, 0, BLENDA, H, MDF); v.plyta(W - BLENDA, 0, W, H, MDF); v.plyta(BLENDA, Z_GORA, W - BLENDA, H, MDF)
+    v.plyta(0, H_COKOL, BLENDA, H, MDF); v.plyta(W - BLENDA, H_COKOL, W, H, MDF); v.plyta(BLENDA, Z_GORA, W - BLENDA, H, MDF)
 
 def cokol(v):
-    v.rect(BLENDA, 0, W - BLENDA, H_COKOL, "#cfcac2")
+    v.rect(0, 0, W, H_COKOL, "#cfcac2")          # cokół od ściany do ściany (pod blendami też)
     n = 12
     for i in range(n):
-        xc = BLENDA + (i + 0.5) * KW / n
+        xc = (i + 0.5) * W / n
         v.rect(xc - 3.5, 2.75, xc + 3.5, 5.25, "#666", "#444")
 
 # ---------- WIDOK 1: Z PRZODU, Z FRONTAMI ----------
@@ -282,7 +282,7 @@ wym_pion(PX(W + 6) + 70, 0, D, cm(D))
 # ---------- LEGENDA ----------
 lx, ly = v2.X(0), PY0 + 10
 leg = [(DRZWI, "fronty MDF lakierowany mat (Flügger Dawn 01), frez-ramka: drzwi 7, szuflady 4,5 od krawędzi"),
-       (MDF, "blendy 3 cm: przy obu ścianach (od podłogi do sufitu) i pod sufitem"),
+       (MDF, "blendy 3 cm: przy obu ścianach (od dołu szafy do sufitu) i pod sufitem"),
        (DREWNO, "płyta korpusu 18 mm"), (HDF, "tył HDF 3 mm, doklejony od strony ściany"),
        (ZAWIAS, "zawiasy z cichym domykaniem: lewe drzwi z lewej, środkowe i prawe z prawej"),
        (OKUCIE, "uchwyty 128 mm: w drzwiach pionowo przy krawędzi otwierania, w szufladach poziomo na środku"),
@@ -292,7 +292,7 @@ for i, (kol, opis) in enumerate(leg):
     prect(lx, ly + i * 22, 18, 14, kol, "#333", 1, KRESKA if kol == OTOCZ_FILL else None)
     ptext(lx + 26, ly + i * 22 + 11, opis, 11, "#222", "start")
 ly2 = ly + len(leg) * 22 + 16
-for i, t in enumerate(["Korpus na nóżkach kuchennych (10 szt.), od frontu tylko cokół na klipsach. Wentylacja: szczeliny w cokole. Bez LED.",
+for i, t in enumerate(["Korpus na nóżkach kuchennych (10 szt.), od frontu tylko cokół od ściany do ściany, na klipsach. Wentylacja: szczeliny w cokole. Bez LED.",
                        f"Korpus w dwóch modułach: dolny {cm(H_COKOL)}–{cm(Z_PODZIAL)} i nadstawka {cm(Z_PODZIAL)}–{cm(Z_GORA)} (montaż, wnoszenie).",
                        f"Szczeliny {cm(SZCZ * 10)} mm między frontami i od blend; dół szuflad dolnych równo z korpusem (cofnięty cokół)."]):
     ptext(lx, ly2 + i * 18, t, 11, "#222", "start")

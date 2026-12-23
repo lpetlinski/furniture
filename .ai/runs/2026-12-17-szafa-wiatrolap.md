@@ -59,3 +59,7 @@ Na prośbę użytkownika w prawej sekcji usunięte 2 szuflady wewnętrzne (50–
 ## 2026-12-23
 
 Na prośbę użytkownika usunięta rama cokołu (listwa tylna + 5 poprzeczek): korpusy dolne stoją na nóżkach kuchennych (10 szt.: narożniki obu korpusów + para pod przegrodą korpusu wieszakowego), od frontu zostaje tylko listwa cokołu z wentylacją, cofnięta 4 cm, na klipsach do nóżek. Nóżki w `.scad` jako okucie (`ECHO "OKUCIE"`, nie `plyta()`). Spec, szkic + preview, formatki i 36 rzutów odświeżone. Do sprawdzenia przy zakupie: nóżki z regulacją obejmującą 8 cm (typowe kuchenne zaczynają się od 10 cm — wtedy podnieść cokół i przeliczyć pas szuflad).
+
+## 2026-12-23 (2)
+
+Na prośbę użytkownika blendy boczne kończą się równo z dołem szafy (8 cm, dół korpusu i frontów szuflad) zamiast schodzić do podłogi (formatka 267 × 3 zamiast 275 × 3), a listwa cokołu idzie od ściany do ściany (167 zamiast 161, także pod blendami; końce przy ścianach bez okleiny). Model, szkic + preview, spec, formatki (ręczna tabela + sekcja generowana) i 36 rzutów odświeżone. Dolna krawędź blend jest teraz widoczna — lakierowana.

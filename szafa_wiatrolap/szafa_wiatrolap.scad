@@ -128,13 +128,13 @@ NOZKA_FI = 3;                               // stopa/trzon nóżki (poglądowo)
 NOZKA_OD_KRAW = 5;                          // oś nóżki od krawędzi korpusu (w X i Y)
 
 module cokol() {
-    szer = W - 2*BLENDA;
+    // od ściany do ściany (także pod blendami bocznymi); końce przy ścianach bez okleiny
     y_przod = Y_FRONT - COKOL_COFN - T;
     difference() {
-        plyta([szer, T, H_COKOL], [BLENDA, y_przod, 0], okleina = ["-Z"], nazwa = "cokół – listwa frontowa");
+        plyta([W, T, H_COKOL], [0, y_przod, 0], okleina = ["-Z"], nazwa = "cokół – listwa frontowa");
         n = 12;
         for (i = [0 : n - 1])
-            translate([BLENDA + (i + 0.5) * szer / n - 3.5, y_przod - 0.1, 2.75]) cube([7, T + 0.2, 2.5]);
+            translate([(i + 0.5) * W / n - 3.5, y_przod - 0.1, 2.75]) cube([7, T + 0.2, 2.5]);
     }
 }
 
@@ -183,11 +183,11 @@ module nadstawki() {
     skrzynka_korpusu(x_kol(2), SZ_KOL, Z_PODZIAL, Z_GORA);
 }
 
-// blendy 3 cm (MDF lakierowany jak fronty, w płaszczyźnie frontów): boczne od podłogi do sufitu,
-// górna między nimi — maskują nierówności ścian i pozwalają drzwiom przy ścianach otworzyć się szerzej
+// blendy 3 cm (MDF lakierowany jak fronty, w płaszczyźnie frontów): boczne od dołu szafy (równo z dołem
+// korpusu i frontów szuflad, nad cofniętym cokołem) do sufitu, górna między nimi — maskują nierówności ścian i pozwalają drzwiom przy ścianach otworzyć się szerzej
 module blendy() {
-    plyta([BLENDA, TF, H], [0, Y_FRONT, 0], okleina = "brak", material = MAT_FRONT, nazwa = "blenda boczna");
-    plyta([BLENDA, TF, H], [W - BLENDA, Y_FRONT, 0], okleina = "brak", material = MAT_FRONT, nazwa = "blenda boczna");
+    plyta([BLENDA, TF, H - H_COKOL], [0, Y_FRONT, H_COKOL], okleina = "brak", material = MAT_FRONT, nazwa = "blenda boczna");
+    plyta([BLENDA, TF, H - H_COKOL], [W - BLENDA, Y_FRONT, H_COKOL], okleina = "brak", material = MAT_FRONT, nazwa = "blenda boczna");
     plyta([W - 2*BLENDA, TF, BLENDA], [BLENDA, Y_FRONT, H - BLENDA], okleina = "brak", material = MAT_FRONT,
           nazwa = "blenda górna");
 }
