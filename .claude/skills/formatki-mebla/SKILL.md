@@ -19,10 +19,21 @@ python3 .claude/skills/formatki-mebla/formatki_mebla.py <katalog_mebla> [--plik 
 2. Zbiera z logu linie `ECHO: "FORMATKA", dł, szer, grub, okleina dł., okleina szer., material, nazwa` wypisywane przez `plyta()`.
 3. Grupuje formatki po (materiał, grubość, długość, szerokość, okleina dł., okleina szer.) i liczy sztuki. Zapisuje:
    - `<katalog>/formatki.csv`: separator `;`, przecinek dziesiętny, UTF-8 z BOM (otwiera się w Excelu), gotowy do wysłania do hurtowni;
-   - `<katalog>/formatki.md`: sekcję między znacznikami `<!-- formatki-mebla:start ... -->` / `<!-- formatki-mebla:end -->` z tabelami per materiał i podsumowaniem (m² płyty, mb okleiny). Ręczna treść poza znacznikami zostaje. Gdy plik istnieje bez znaczników, sekcja jest dopisywana na końcu. Wtedy powiedz użytkownikowi, że stara, ręczna tabela została i może ją usunąć. Sam jej nie usuwaj.
+   - `<katalog>/formatki.md`: sekcję „Lista dla hurtowni” między znacznikami `<!-- formatki-mebla:start ... -->` / `<!-- formatki-mebla:end -->` z tabelami per materiał i podsumowaniem (m² płyty, mb okleiny). Ręczna treść poza znacznikami zostaje. Nowy plik dostaje tytuł i szablon sekcji „Pozostałe elementy (nie formatki)”. Gdy plik istnieje bez znaczników, sekcja jest dopisywana na końcu. Wtedy powiedz użytkownikowi, że stara, ręczna tabela została i może ją usunąć. Sam jej nie usuwaj.
 4. Ostrzega (`UWAGA:`) o formatkach większych niż arkusz (280 × 210 cm płyta, 285 × 207 cm HDF) i o braku przełącznika `POKAZ_OTOCZENIE`.
 
 Wymiary w `.scad` są w cm i na liście też w cm (zaokrąglone do 0,05 cm, czyli 0,5 mm), długość ≥ szerokość. Grubość płyty jest w mm, tak jak w nazwie materiału (`płyta 18 mm`).
+
+## Układ formatki.md
+
+Plik ma dokładnie te sekcje, w tej kolejności:
+
+1. `# <Nazwa mebla> — lista formatek`, bez akapitu wstępnego (bez opisu źródła, konstrukcji, sposobu liczenia).
+2. `## Pozostałe elementy (nie formatki)`: jedyna ręczna sekcja i ważna, bo tych rzeczy nie ma na liście dla hurtowni. Wypisz wszystko, co trzeba kupić poza płytami, z ilościami: okucia (prowadnice, zawiasy, nóżki, klipsy cokołu), uchwyty, drążki, lustra, szkło itp. Dane bierz ze specyfikacji `<mebel>.md` i z `ECHO: "OKUCIE"` w logu openscad. Gdy skrypt założył szablon, uzupełnij go.
+3. `## Lista dla hurtowni` (generowana): od razu tabele `### <materiał>` i `### Podsumowanie`, bez opisu, z czego i jak powstała.
+4. `## Koszt orientacyjny (<data>)` (generowana przez `libs/koszty/koszty_mebla.py`, znaczniki `<!-- koszt-orientacyjny:start/end -->`), jeśli mebel ma wycenę: najpierw tabela pozycji i tabela podsumowania, pod nimi „Założenia:” — sama lista cen jednostkowych (płyta, cięcie, okleina, lakiernia), bez wstępu o źródle cen.
+
+Nie dodawaj ręcznych tabel formatek, opisów konstrukcji, szczelin, frezów, zawiasów ani uwag o okleinie. To jest w specyfikacji `<mebel>.md` i w `.scad`. Lista dla hurtowni jest jedynym źródłem wymiarów formatek.
 
 ## Okleina jest zawsze zdefiniowana w pliku .scad
 
@@ -46,4 +57,5 @@ plyta(v, t, okleina, material, nazwa)
 ## Po uruchomieniu
 
 - Przejrzyj wynik i wypisane `UWAGA:`. Jeśli wszystkie formatki mają okleinę 2/2, plik mebla nie ma jeszcze ustawionych `okleina=`. Powiedz o tym użytkownikowi. Nie dopisuj ich sam bez ustalenia z nim, które krawędzie są widoczne.
+- Sprawdź, czy `formatki.md` ma układ opisany wyżej (w szczególności aktualną sekcję „Pozostałe elementy (nie formatki)”). Jeśli mebel ma wycenę (`libs/koszty/okucia/<mebel>.json`), odśwież ją: `python3 libs/koszty/koszty_mebla.py <katalog_mebla>`, bo liczy się z `formatki.csv`.
 - Na koniec podaj użytkownikowi ścieżki do `formatki.csv` i `formatki.md` oraz krótkie podsumowanie (liczba formatek, materiały).

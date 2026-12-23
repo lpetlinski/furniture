@@ -35,6 +35,9 @@ ARKUSZ = (2800, 2100)      # mm, maks. formatka płyty laminowanej w forplyt.pl
 ARKUSZ_HDF = (2850, 2070)  # mm, maks. formatka HDF
 ZNACZNIK_POCZ = "<!-- formatki-mebla:start (sekcja generowana przez skill formatki-mebla — nie edytuj ręcznie) -->"
 ZNACZNIK_KON = "<!-- formatki-mebla:end -->"
+# Jedyna ręczna sekcja formatki.md, przed listą dla hurtowni (patrz SKILL.md, "Układ formatki.md").
+SZABLON_POZOSTALE = ("## Pozostałe elementy (nie formatki)\n\n"
+                     "- do uzupełnienia ze specyfikacji: okucia, uchwyty, drążki, lustra, nóżki itp. z ilościami\n")
 
 
 def blad(msg):
@@ -127,12 +130,8 @@ def zapisz_csv(sciezka, grupy):
         f.write(buf.getvalue())
 
 
-def sekcja_md(grupy, plik_scad, ostrzezenia):
-    linie = [ZNACZNIK_POCZ, "",
-             "## Lista dla hurtowni (wygenerowana z `%s`)" % os.path.basename(plik_scad), "",
-             "Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w mm (jak w nazwie materiału). Okleina: liczba oklejonych krawędzi "
-             "na długości / na szerokości (0–2), zgodnie z parametrem `okleina` w `plyta()` (domyślnie 4 krawędzie, "
-             "HDF bez okleiny). Ta sama lista jest w `formatki.csv`."]
+def sekcja_md(grupy, ostrzezenia):
+    linie = [ZNACZNIK_POCZ, "", "## Lista dla hurtowni"]
     mat_poprz = None
     sumy = OrderedDict()
     for i, (k, g) in enumerate(grupy, 1):
@@ -173,7 +172,7 @@ def zapisz_md(sciezka, sekcja, tytul):
             tresc = tresc.rstrip("\n") + "\n\n" + sekcja
             dopisano = True
     else:
-        tresc = "# %s — lista formatek\n\n%s" % (tytul, sekcja)
+        tresc = "# %s — lista formatek\n\n%s\n%s" % (tytul, SZABLON_POZOSTALE, sekcja)
     with open(sciezka, "w", encoding="utf-8") as f:
         f.write(tresc)
     return dopisano
@@ -218,7 +217,7 @@ def main():
     p_csv = os.path.join(wyj, "formatki.csv")
     p_md = os.path.join(wyj, "formatki.md")
     zapisz_csv(p_csv, grupy)
-    dopisano = zapisz_md(p_md, sekcja_md(grupy, plik, ostrzezenia), nazwa)
+    dopisano = zapisz_md(p_md, sekcja_md(grupy, ostrzezenia), nazwa)
 
     print("Formatek: %d (%d pozycji po zgrupowaniu)" % (len(plyty), len(grupy)))
     print("Zapisano: %s" % p_csv)
