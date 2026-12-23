@@ -42,7 +42,7 @@ Każdy mebel albo grupa mebli (np. wyposażenie jednego pomieszczenia) ma własn
 │   ├── szkic.html        # szkic wygenerowany przez szkic.py (commitowany, nie edytowany ręcznie)
 │   └── preview.png       # schemat poglądowy gotowego mebla z wymiarami: szkic.py → SVG → PNG (rsvg-convert)
 ├── <nazwa_mebla>.scad    # model OpenSCAD: ograniczenia otoczenia (ściany, sufit...) + sam mebel
-├── formatki.md           # lista formatek (sekcja generowana skillem formatki-mebla + ewentualne ręczne uwagi)
+├── formatki.md           # pozostałe elementy (nie formatki, ręcznie) + lista dla hurtowni (skill formatki-mebla) + koszt orientacyjny
 ├── formatki.csv          # ta sama lista dla hurtowni (generowana, nie edytować ręcznie)
 ├── render.txt            # definicje rzutów (kamery) dla skilla render-mebla
 ├── render/               # rzuty/rendery wygenerowane z modelu
@@ -66,7 +66,7 @@ Poniższe standardy obowiązują nowe pliki i aktualizacje istniejących. Nie mi
 2. Specyfikacja (plik z fazy analizy) to plik `.md` o tej samej nazwie co katalog: `<nazwa_mebla>/<nazwa_mebla>.md`.
 3. Schemat poglądowy gotowego mebla z wymiarami (powstaje razem ze specyfikacją w fazie analizy) to plik `<nazwa_mebla>/spec/preview.png`. Generuje go skrypt `<nazwa_mebla>/spec/szkic.py` (patrz "Szkic poglądowy" wyżej), który zapisuje szkic w `<nazwa_mebla>/spec/szkic.html`; ten plik też jest w repo.
 4. Rzuty trzymają się w podkatalogu `render/` katalogu mebla i nazywają się tak jak katalog; jeśli jest ich więcej niż jeden, numerujemy je, np. `render/<nazwa_mebla>-01.png`, `render/<nazwa_mebla>-02.png`. Przy jednym rzucie numer można pominąć.
-5. Lista formatek to zawsze plik `formatki.md` w katalogu mebla, a jej wersja dla hurtowni to `formatki.csv`. Obie generuje skill `formatki-mebla`.
+5. Lista formatek to zawsze plik `formatki.md` w katalogu mebla, a jej wersja dla hurtowni to `formatki.csv`. Obie generuje skill `formatki-mebla`. Układ `formatki.md` jest stały (opis w `.claude/skills/formatki-mebla/SKILL.md`, "Układ formatki.md"): tytuł, ręczna lista "Pozostałe elementy (nie formatki)", generowana "Lista dla hurtowni" i ewentualnie "Koszt orientacyjny" (najpierw tabele, pod nimi założenia). Bez ręcznych tabel formatek i opisów konstrukcji: te są w specyfikacji.
 
 ### Standardy formatek
 
