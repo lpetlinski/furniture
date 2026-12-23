@@ -1,32 +1,28 @@
 ﻿Lp;Materiał;Grubość [mm];Długość [cm];Szerokość [cm];Ilość [szt.];Okleina na długości (0-2);Okleina na szerokości (0-2);Elementy
 1;płyta 18 mm;18;264;3;1;1;2;blenda
-2;płyta 18 mm;18;231,5;10;1;0;0;listwa nośna
-3;płyta 18 mm;18;148,2;40;2;1;0;bok ×2
-4;płyta 18 mm;18;114;32,3;6;1;1;bok szafki wiszącej ×6
-5;płyta 18 mm;18;113,8;51,4;1;2;2;drzwiczki
-6;płyta 18 mm;18;112,2;40;2;1;0;bok ×2
-7;płyta 18 mm;18;78,5;39,5;1;1;2;wieniec górny
-8;płyta 18 mm;18;78,5;37,7;1;1;2;wieniec dolny
-9;płyta 18 mm;18;78,3;21,15;3;2;2;front szuflady ×3
-10;płyta 18 mm;18;76,1;51,4;1;2;2;drzwiczki
-11;płyta 18 mm;18;74,9;32,3;1;1;2;wieniec dolny szafki wiszącej
-12;płyta 18 mm;18;74,9;30;1;1;2;wieniec górny szafki wiszącej
-13;płyta 18 mm;18;74,9;30;3;1;0;półka ×3
-14;płyta 18 mm;18;74,9;10;1;1;0;listwa montażowa
-15;płyta 18 mm;18;73,3;51,4;1;2;2;drzwiczki
-16;płyta 18 mm;18;72,9;32,3;2;1;2;wieniec dolny szafki wiszącej ×2
-17;płyta 18 mm;18;72,9;30;2;1;2;wieniec górny szafki wiszącej ×2
-18;płyta 18 mm;18;72,9;30;4;1;0;półka ×4
-19;płyta 18 mm;18;72,9;10;2;1;0;listwa montażowa ×2
-20;płyta 18 mm;18;62,9;40;2;1;0;bok ×2
-21;płyta 18 mm;18;52;37,7;2;1;2;wieniec dolny, wieniec górny
-22;płyta 18 mm;18;48,4;37,7;2;1;2;wieniec górny, wieniec dolny
-23;płyta 18 mm;18;48,4;37,7;5;1;0;półka ×5
-24;płyta 16 mm;16;67,4;32,6;3;0;0;szuflada 1 — dno GTV AXIS PRO, szuflada 2 — dno GTV AXIS PRO, szuflada 3 — dno GTV AXIS PRO
-25;płyta 16 mm;16;66,2;16,7;3;1;0;szuflada 1 — tył GTV AXIS PRO, szuflada 2 — tył GTV AXIS PRO, szuflada 3 — tył GTV AXIS PRO
-26;płyta 12 mm;12;74,9;2;1;0;0;listwa maskująca
-27;płyta 3 mm;3;150;50;1;0;0;tył HDF
-28;płyta 3 mm;3;114;50;1;0;0;tył HDF
-29;płyta 3 mm;3;112,2;76,5;1;0;0;tył HDF
-30;płyta 3 mm;3;112,2;74,5;2;0;0;tył HDF ×2
-31;płyta 3 mm;3;76,5;66,5;1;0;0;tył HDF
+2;płyta 18 mm;18;148,2;40;2;1;0;bok ×2
+3;płyta 18 mm;18;114;32,3;6;1;1;bok szafki wiszącej ×6
+4;płyta 18 mm;18;113,8;51,4;1;2;2;drzwiczki
+5;płyta 18 mm;18;112,2;40;2;1;0;bok ×2
+6;płyta 18 mm;18;78,5;41,8;1;1;2;wieniec górny
+7;płyta 18 mm;18;78,5;37,7;1;1;2;wieniec dolny
+8;płyta 18 mm;18;78,3;21,15;3;2;2;front szuflady ×3
+9;płyta 18 mm;18;76,1;51,4;1;2;2;drzwiczki
+10;płyta 18 mm;18;74,9;32,3;1;1;2;wieniec dolny szafki wiszącej
+11;płyta 18 mm;18;74,9;30;1;1;2;wieniec górny szafki wiszącej
+12;płyta 18 mm;18;74,9;30;3;1;0;półka ×3
+13;płyta 18 mm;18;73,3;51,4;1;2;2;drzwiczki
+14;płyta 18 mm;18;72,9;32,3;2;1;2;wieniec dolny szafki wiszącej ×2
+15;płyta 18 mm;18;72,9;30;2;1;2;wieniec górny szafki wiszącej ×2
+16;płyta 18 mm;18;72,9;30;4;1;0;półka ×4
+17;płyta 18 mm;18;62,9;40;2;1;0;bok ×2
+18;płyta 18 mm;18;52;37,7;2;1;2;wieniec dolny, wieniec górny
+19;płyta 18 mm;18;48,4;37,7;2;1;2;wieniec górny, wieniec dolny
+20;płyta 18 mm;18;48,4;37,7;5;1;0;półka ×5
+21;płyta 16 mm;16;67,4;32,6;3;0;0;szuflada 1 — dno GTV AXIS PRO, szuflada 2 — dno GTV AXIS PRO, szuflada 3 — dno GTV AXIS PRO
+22;płyta 16 mm;16;66,2;16,7;3;1;0;szuflada 1 — tył GTV AXIS PRO, szuflada 2 — tył GTV AXIS PRO, szuflada 3 — tył GTV AXIS PRO
+23;płyta 3 mm;3;150;50;1;0;0;tył HDF
+24;płyta 3 mm;3;114;50;1;0;0;tył HDF
+25;płyta 3 mm;3;112,2;76,5;1;0;0;tył HDF
+26;płyta 3 mm;3;112,2;74,5;2;0;0;tył HDF ×2
+27;płyta 3 mm;3;76,5;64,7;1;0;0;tył HDF

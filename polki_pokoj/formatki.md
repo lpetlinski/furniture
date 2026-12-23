@@ -11,60 +11,50 @@ Wymiary w cm (zaokrąglone do 0,05 cm), długość ≥ szerokość; grubość w 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
 | 1 | 264 | 3 | 1 | 1 | 2 | blenda |
-| 2 | 231,5 | 10 | 1 | 0 | 0 | listwa nośna |
-| 3 | 148,2 | 40 | 2 | 1 | 0 | bok ×2 |
-| 4 | 114 | 32,3 | 6 | 1 | 1 | bok szafki wiszącej ×6 |
-| 5 | 113,8 | 51,4 | 1 | 2 | 2 | drzwiczki |
-| 6 | 112,2 | 40 | 2 | 1 | 0 | bok ×2 |
-| 7 | 78,5 | 39,5 | 1 | 1 | 2 | wieniec górny |
-| 8 | 78,5 | 37,7 | 1 | 1 | 2 | wieniec dolny |
-| 9 | 78,3 | 21,15 | 3 | 2 | 2 | front szuflady ×3 |
-| 10 | 76,1 | 51,4 | 1 | 2 | 2 | drzwiczki |
-| 11 | 74,9 | 32,3 | 1 | 1 | 2 | wieniec dolny szafki wiszącej |
-| 12 | 74,9 | 30 | 1 | 1 | 2 | wieniec górny szafki wiszącej |
-| 13 | 74,9 | 30 | 3 | 1 | 0 | półka ×3 |
-| 14 | 74,9 | 10 | 1 | 1 | 0 | listwa montażowa |
-| 15 | 73,3 | 51,4 | 1 | 2 | 2 | drzwiczki |
-| 16 | 72,9 | 32,3 | 2 | 1 | 2 | wieniec dolny szafki wiszącej ×2 |
-| 17 | 72,9 | 30 | 2 | 1 | 2 | wieniec górny szafki wiszącej ×2 |
-| 18 | 72,9 | 30 | 4 | 1 | 0 | półka ×4 |
-| 19 | 72,9 | 10 | 2 | 1 | 0 | listwa montażowa ×2 |
-| 20 | 62,9 | 40 | 2 | 1 | 0 | bok ×2 |
-| 21 | 52 | 37,7 | 2 | 1 | 2 | wieniec dolny, wieniec górny |
-| 22 | 48,4 | 37,7 | 2 | 1 | 2 | wieniec górny, wieniec dolny |
-| 23 | 48,4 | 37,7 | 5 | 1 | 0 | półka ×5 |
+| 2 | 148,2 | 40 | 2 | 1 | 0 | bok ×2 |
+| 3 | 114 | 32,3 | 6 | 1 | 1 | bok szafki wiszącej ×6 |
+| 4 | 113,8 | 51,4 | 1 | 2 | 2 | drzwiczki |
+| 5 | 112,2 | 40 | 2 | 1 | 0 | bok ×2 |
+| 6 | 78,5 | 41,8 | 1 | 1 | 2 | wieniec górny |
+| 7 | 78,5 | 37,7 | 1 | 1 | 2 | wieniec dolny |
+| 8 | 78,3 | 21,15 | 3 | 2 | 2 | front szuflady ×3 |
+| 9 | 76,1 | 51,4 | 1 | 2 | 2 | drzwiczki |
+| 10 | 74,9 | 32,3 | 1 | 1 | 2 | wieniec dolny szafki wiszącej |
+| 11 | 74,9 | 30 | 1 | 1 | 2 | wieniec górny szafki wiszącej |
+| 12 | 74,9 | 30 | 3 | 1 | 0 | półka ×3 |
+| 13 | 73,3 | 51,4 | 1 | 2 | 2 | drzwiczki |
+| 14 | 72,9 | 32,3 | 2 | 1 | 2 | wieniec dolny szafki wiszącej ×2 |
+| 15 | 72,9 | 30 | 2 | 1 | 2 | wieniec górny szafki wiszącej ×2 |
+| 16 | 72,9 | 30 | 4 | 1 | 0 | półka ×4 |
+| 17 | 62,9 | 40 | 2 | 1 | 0 | bok ×2 |
+| 18 | 52 | 37,7 | 2 | 1 | 2 | wieniec dolny, wieniec górny |
+| 19 | 48,4 | 37,7 | 2 | 1 | 2 | wieniec górny, wieniec dolny |
+| 20 | 48,4 | 37,7 | 5 | 1 | 0 | półka ×5 |
 
 ### płyta 16 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 24 | 67,4 | 32,6 | 3 | 0 | 0 | szuflada 1 — dno GTV AXIS PRO, szuflada 2 — dno GTV AXIS PRO, szuflada 3 — dno GTV AXIS PRO |
-| 25 | 66,2 | 16,7 | 3 | 1 | 0 | szuflada 1 — tył GTV AXIS PRO, szuflada 2 — tył GTV AXIS PRO, szuflada 3 — tył GTV AXIS PRO |
-
-### płyta 12 mm
-
-| Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
-|---:|---:|---:|---:|:---:|:---:|---|
-| 26 | 74,9 | 2 | 1 | 0 | 0 | listwa maskująca |
+| 21 | 67,4 | 32,6 | 3 | 0 | 0 | szuflada 1 — dno GTV AXIS PRO, szuflada 2 — dno GTV AXIS PRO, szuflada 3 — dno GTV AXIS PRO |
+| 22 | 66,2 | 16,7 | 3 | 1 | 0 | szuflada 1 — tył GTV AXIS PRO, szuflada 2 — tył GTV AXIS PRO, szuflada 3 — tył GTV AXIS PRO |
 
 ### płyta 3 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 27 | 150 | 50 | 1 | 0 | 0 | tył HDF |
-| 28 | 114 | 50 | 1 | 0 | 0 | tył HDF |
-| 29 | 112,2 | 76,5 | 1 | 0 | 0 | tył HDF |
-| 30 | 112,2 | 74,5 | 2 | 0 | 0 | tył HDF ×2 |
-| 31 | 76,5 | 66,5 | 1 | 0 | 0 | tył HDF |
+| 23 | 150 | 50 | 1 | 0 | 0 | tył HDF |
+| 24 | 114 | 50 | 1 | 0 | 0 | tył HDF |
+| 25 | 112,2 | 76,5 | 1 | 0 | 0 | tył HDF |
+| 26 | 112,2 | 74,5 | 2 | 0 | 0 | tył HDF ×2 |
+| 27 | 76,5 | 64,7 | 1 | 0 | 0 | tył HDF |
 
 ### Podsumowanie
 
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
-| płyta 18 mm | 47 | 12,38 | 58,3 |
+| płyta 18 mm | 43 | 11,94 | 56,2 |
 | płyta 16 mm | 6 | 0,99 | 2,0 |
-| płyta 12 mm | 1 | 0,01 | 0,0 |
-| płyta 3 mm | 6 | 4,36 | 0,0 |
+| płyta 3 mm | 6 | 4,35 | 0,0 |
 
 <!-- formatki-mebla:end -->
 
@@ -82,26 +72,28 @@ Szacunek do budżetu, nie oferta. Ilości płyt, cięcia i okleiny wzięto z lis
 
 | Pozycja | Ilość | Cena jedn. | Koszt [zł] |
 |---|---:|---:|---:|
-| płyta 18 mm (+20% na rozkrój) | 12,38 m² | 55 zł/m² | 817 |
+| płyta 18 mm (+20% na rozkrój) | 11,94 m² | 55 zł/m² | 788 |
 | płyta 16 mm (+20% na rozkrój) | 0,99 m² | 50 zł/m² | 59 |
-| płyta 12 mm (+20% na rozkrój) | 0,01 m² | 45 zł/m² | 1 |
-| płyta 3 mm (+20% na rozkrój) | 4,36 m² | 18 zł/m² | 94 |
-| Cięcie (szacunek: długość + szerokość każdej formatki) | 73,0 mb | 2,5 zł/mb | 183 |
-| Oklejanie ABS z obrzeżem | 60,3 mb | 5,0 zł/mb | 302 |
+| płyta 3 mm (+20% na rozkrój) | 4,35 m² | 18 zł/m² | 94 |
+| Cięcie (szacunek: długość + szerokość każdej formatki) | 67,4 mb | 2,5 zł/mb | 168 |
+| Oklejanie ABS z obrzeżem | 58,2 mb | 5,0 zł/mb | 291 |
 | Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (drzwiczki 2+2+3) | 7 szt. | 32 zł | 224 |
 | GTV AXIS PRO C (bok 168), NL 350, biała, cichy domyk, 40 kg (belmeb.pl 23.GTV.AXISPRO.350/167.BI, 2026-12-22) | 3 szt. | 99.46 zł | 298 |
 | GTV synchronizator PB-AXISPRO-SYNCHRO-P2O (szuflada szersza niż NL; brak w belmeb.pl, cena szacunkowa) | 3 szt. | 30 zł | 90 |
 | Uchwyty meblowe 128 mm (3 drzwiczki + 3 szuflady) | 6 szt. | 25 zł | 150 |
 | Nóżki regulowane 10 cm (moduły 1 i 3) | 8 szt. | 4 zł | 32 |
-| Kotwy chemiczne M8 z tulejami siatkowymi + wkręty do listwy nośnej | 1 szt. | 100 zł | 100 |
+| Zawieszki szafek wiszących narożne, z regulacją (2 na szafkę 4a–4c; cena orientacyjna) | 6 szt. | 8 zł | 48 |
+| Szyny zawieszkowe stalowe ok. 75 cm (1 na szafkę 4a–4c; cena orientacyjna) | 3 szt. | 20 zł | 60 |
+| Kotwy chemiczne M8 z tulejami siatkowymi + wkręty do szyn zawieszkowych | 1 szt. | 80 zł | 80 |
+| Przepust kablowy z maskownicą w blacie modułu 3 | 1 szt. | 15 zł | 15 |
 | Złącza, wkręty, kołki, gwoździki do HDF (komplet) | 1 szt. | 60 zł | 60 |
 
 | Podsumowanie | Koszt [zł] |
 |---|---:|
-| Płyty i fronty | 971 |
-| Cięcie | 183 |
-| Okleina | 302 |
-| Okucia | 954 |
-| **Razem (orientacyjnie)** | **2410** |
+| Płyty i fronty | 941 |
+| Cięcie | 168 |
+| Okleina | 291 |
+| Okucia | 1057 |
+| **Razem (orientacyjnie)** | **2460** |
 
 <!-- koszt-orientacyjny:end -->
