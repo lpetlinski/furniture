@@ -15,10 +15,10 @@
 |---:|---:|---:|---:|:---:|:---:|---|
 | 1 | 250 | 10 | 2 | 2 | 2 | polki komin wspornik ×2 |
 | 2 | 179 | 42 | 2 | 2 | 2 | regał bok dolny ×2 |
-| 3 | 163,2 | 49 | 2 | 2 | 2 | komin prawa podstawa ×2 |
-| 4 | 163,2 | 10 | 2 | 2 | 2 | komin prawa noga ×2 |
-| 5 | 163 | 49 | 1 | 2 | 2 | komin prawa polka srodkowa |
-| 6 | 161,4 | 42 | 7 | 2 | 0 | regał półka ×7 |
+| 3 | 163 | 49 | 1 | 2 | 2 | komin prawa polka srodkowa |
+| 4 | 161,4 | 42 | 7 | 2 | 0 | regał półka ×7 |
+| 5 | 161,2 | 49 | 2 | 2 | 2 | komin prawa podstawa ×2 |
+| 6 | 161,2 | 10 | 2 | 2 | 2 | komin prawa noga ×2 |
 | 7 | 147 | 55 | 1 | 2 | 2 | blat biurka |
 | 8 | 143,4 | 10 | 1 | 2 | 2 | wspornik blatu |
 | 9 | 110 | 49 | 1 | 2 | 2 | komin prawa polka gorna |
@@ -41,6 +41,6 @@
 
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
-| biała | 48 | 17,46 | 119,4 |
+| biała | 48 | 17,44 | 119,3 |
 
 <!-- formatki-mebla:end -->

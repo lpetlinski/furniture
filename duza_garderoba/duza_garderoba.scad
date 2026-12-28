@@ -5,6 +5,8 @@ POKAZ_OTOCZENIE = true;
 POKAZ_FRONTY = true;
 
 WNEKA_P = 163;   // szerokość wnęki prawej ściany A (pomiar 2026-12-28)
+H_KOL = 164;     // początek skosu: wysokość ściany kolankowej (2026-12-28; skos kończy się na 285 po 147 w poziomie)
+H_PP = H_KOL - 1; // wierzch półki środkowej wnęki prawej: 1 cm zapasu pod początkiem skosu (reguła 11)
 
 if (POKAZ_OTOCZENIE) sciany();
 
@@ -36,22 +38,22 @@ module komin_prawa() {
     translate([89.5+58,72-49,0]){
         // dwa drążki ⌀ 4: między nogą przy kominie a przegrodą i między przegrodą a bokiem przy ścianie
         for (d = [[1.8, WNEKA_P/2], [WNEKA_P/2+1.8, WNEKA_P-1.8]]) {
-            translate([d[0],49/2,155]) {
+            translate([d[0],49/2,H_PP-10]) {
                 rotate([0,90,0]) {
                     cylinder(h=d[1]-d[0], r=2);
                 }
             }
         }
-        plyta([WNEKA_P, 49, 1.8],[0,0,165-1.8], "wszystkie", "biała", "komin prawa polka srodkowa");
-        plyta([1.8, 49, 165-1.8], [WNEKA_P-1.8,0,0], "wszystkie", "biała", "komin prawa podstawa");
-        plyta([1.8, 49, 165-1.8], [WNEKA_P/2,0,0], "wszystkie", "biała", "komin prawa podstawa");
-        plyta([1.8, 10, 165-1.8], [0,0,0], "wszystkie", "biała", "komin prawa noga");
-        plyta([1.8, 10, 165-1.8], [0,49-10,0], "wszystkie", "biała", "komin prawa noga");
-        plyta([1.8, 49-20, 10], [0,10,165-15], "wszystkie", "biała", "komin prawa wieszak");
-        plyta([110, 49, 1.8], [0,0,165+40], "wszystkie", "biała", "komin prawa polka gorna");
-        plyta([1.8, 49, 40], [WNEKA_P/2,0,165], "wszystkie", "biała", "komin prawa przegroda");
-        plyta([1.8, 10, 40], [0,0,165], "wszystkie", "biała", "komin prawa noga gorna");
-        plyta([1.8, 10, 40], [0,49-10,165], "wszystkie", "biała", "komin prawa noga gorna");
+        plyta([WNEKA_P, 49, 1.8],[0,0,H_PP-1.8], "wszystkie", "biała", "komin prawa polka srodkowa");
+        plyta([1.8, 49, H_PP-1.8], [WNEKA_P-1.8,0,0], "wszystkie", "biała", "komin prawa podstawa");
+        plyta([1.8, 49, H_PP-1.8], [WNEKA_P/2,0,0], "wszystkie", "biała", "komin prawa podstawa");
+        plyta([1.8, 10, H_PP-1.8], [0,0,0], "wszystkie", "biała", "komin prawa noga");
+        plyta([1.8, 10, H_PP-1.8], [0,49-10,0], "wszystkie", "biała", "komin prawa noga");
+        plyta([1.8, 49-20, 10], [0,10,H_PP-15], "wszystkie", "biała", "komin prawa wieszak");
+        plyta([110, 49, 1.8], [0,0,H_PP+40], "wszystkie", "biała", "komin prawa polka gorna");
+        plyta([1.8, 49, 40], [WNEKA_P/2,0,H_PP], "wszystkie", "biała", "komin prawa przegroda");
+        plyta([1.8, 10, 40], [0,0,H_PP], "wszystkie", "biała", "komin prawa noga gorna");
+        plyta([1.8, 10, 40], [0,49-10,H_PP], "wszystkie", "biała", "komin prawa noga gorna");
     }
 }
 
@@ -125,12 +127,12 @@ module sciany() {
         cube([WNEKA_P,10,285]);
     }
     translate([89.5+58+WNEKA_P,0,0]) {
-        cube([10,72,165]);
+        cube([10,72,H_KOL]);
     }
     translate([89.5+58+WNEKA_P,0,0]) {
         rotate([90,0,180]) {
             linear_extrude(72) {
-                polygon([[0, 165], [0, 175], [147, 295], [147,285]]);
+                polygon([[0, H_KOL], [0, H_KOL+10], [147, 295], [147,285]]);
             }
         }
     }
@@ -138,7 +140,7 @@ module sciany() {
 
 module sciany2() {
     translate([-10,0,0]) {
-        cube([10,60,165]);
+        cube([10,60,H_KOL]);
     }
     translate([0,60,0]) {
         cube([312,10,285]);
@@ -150,7 +152,7 @@ module sciany2() {
     translate([0,60,0]) {
         rotate([90,0,0]) {
             linear_extrude(60) {
-                polygon([[0, 165], [0, 175], [147, 295], [147,285]]);
+                polygon([[0, H_KOL], [0, H_KOL+10], [147, 295], [147,285]]);
             }
         }
     }

@@ -10,8 +10,8 @@ import sys
 TYTUL = "Duża garderoba"
 T = 1.8                     # płyta 18 mm
 H_SUF = 285                 # sufit płaski
-H_KOL = 165                 # ściana kolankowa (najniższy punkt skosu)
-SKOS = 147                  # poziomy zasięg skosu (od 165 do 285)
+H_KOL = 164                 # początek skosu: ściana kolankowa (zmiana 165 → 164, 2026-12-28)
+SKOS = 147                  # poziomy zasięg skosu (od 164 do 285)
 
 # Ściana A (z kominem), x od lewej ściany
 A_WNEKA_L = 89.5            # wnęka lewa: 0–89,5
@@ -23,8 +23,8 @@ A_GL_POKOJU = 72            # głębokość ściany bocznej w modelu (od ściany
 A_POLKI_L = [40, 80, 120, 160, 200, 240]   # spody półek wnęki lewej
 A_ZAP = 10                  # wsporniki wyżej od najwyższej półki o tyle
 A_NOGA_D = 10               # nogi/wsporniki 1,8 × 10
-A_PP_Z = 165                # wnęka prawa: wierzch półki środkowej
-A_DRAZEK_Z = 155            # oś drążka ⌀ 4
+A_PP_Z = H_KOL - 1          # wnęka prawa: wierzch półki środkowej (1 cm pod początkiem skosu)
+A_DRAZEK_Z = A_PP_Z - 10    # oś drążka ⌀ 4
 A_PG_SZ = 110               # półka górna wnęki prawej (od lewej krawędzi wnęki)
 A_PG_H = 40                 # wysokość przedziału nad półką środkową
 A_WIESZAK_H = 10            # listwa wieszakowa przy lewej nodze
