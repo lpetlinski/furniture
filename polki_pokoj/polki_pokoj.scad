@@ -19,8 +19,8 @@ use <../libs/szuflada.scad>
 // się na HDF (nie ma zakładki HDF na zewnątrz korpusu).
 
 // === Wymiary ===
-W = 287;            // szerokość ściany
-H = 275;            // wysokość pomieszczenia
+W = 286.4;          // szerokość ściany (pomiar 2026-12-28)
+H = 277;            // wysokość pomieszczenia (pomiar 2026-12-28)
 T = 1.8;            // płyta korpusowa i fronty 18 mm
 TB = 0.3;           // HDF 3 mm
 FREZ = 0.8;         // głębokość frezu w boku na HDF
@@ -35,7 +35,7 @@ SZ = szczelina_frontu();   // 4 mm między frontami i od innych obiektów (stand
 
 NOZ = 10;           // wysokość nóżek (otwarte, bez cokołu)
 PODZ = 160;         // podział modułów dolnych i górnych
-TOP = 274;          // góra mebla (1 cm do sufitu)
+TOP = H - 1;        // góra mebla (1 cm do sufitu): 276
 BLAT = 76.5;        // blat szafki pod wnęką = dno wnęki na komputer
 
 // Zawieszki szafek wiszących (ukryte, narożne, z regulacją): korpus z tworzywa przykręcony do boku w tylnym
@@ -47,10 +47,18 @@ SZYNA = [1.0, 4.0];      // szyna zawieszkowa: głębokość od ściany × wysok
 // Zakresy modułów w x_spec (od lewej ściany), patrz specyfikacja sekcja 3
 KOL = [3, 55];            // moduły 1 i 2 (kolumna) — 3 cm od lewej ściany, w szczelinie blenda
 BLENDA = 3;               // szerokość blendy przy lewej ścianie (żeby drzwiczki kolumny otwierały się swobodnie)
-SZ3 = [55, 133.5];        // moduł 3 (szafka pod wnęką)
-W4A = [55, 133.5];        // szafka wisząca 4a (książki)
-W4B = [133.5, 210];       // szafka wisząca 4b (pudła)
-W4C = [210, 286.5];       // szafka wisząca 4c (pudła)
+function r1(v) = round(v * 10) / 10;   // zaokrąglenie do mm
+LUZ = 0.5;                // luz do biurka i do prawej ściany
+BIURKO_OD_P = 152.6;      // zmierzone od prawej ściany do lewej krawędzi biurka (2026-12-28)
+BIURKO = [r1(W - BIURKO_OD_P), r1(W - BIURKO_OD_P) + 114];   // biurko 114 × 61 (istniejące): 133,8–247,8
+SZAFKA_ISTN = [W - 38, W];                                    // istniejąca szafka 38 × 60 przy prawej ścianie
+R_WISZ = r1(W - LUZ);                                         // prawa krawędź szafki 4c: 285,9
+X_WNEKA = r1(BIURKO[0] - LUZ);                               // prawa krawędź szafki pod wnęką: 133,3
+X_4BC = r1((X_WNEKA + R_WISZ) / 2);                          // styk 4b|4c (4b i 4c równe): 209,6
+SZ3 = [55, X_WNEKA];        // moduł 3 (szafka pod wnęką)
+W4A = [55, X_WNEKA];        // szafka wisząca 4a (książki)
+W4B = [X_WNEKA, X_4BC];     // szafka wisząca 4b (pudła)
+W4C = [X_4BC, R_WISZ];      // szafka wisząca 4c (pudła)
 
 POKAZ_OTOCZENIE = true;   // false = sam mebel (renderowanie: -D POKAZ_OTOCZENIE=false)
 POKAZ_FRONTY = true;      // false = bez drzwiczek, widać wnętrza (-D POKAZ_FRONTY=false)
@@ -94,9 +102,9 @@ module otoczenie() {
     color([0.7, 0.7, 0.7, 0.3]) {
         translate([-g, -g, -1]) cube([W + 2*g, 120 + g, 1]);   // podłoga
         translate([-g, -g, 0])  cube([W + 2*g, g, H]);          // ściana tylna (porotherm)
-        translate([-g, 0, 0])   cube([g, 120, H]);               // ściana prawa (x_spec = 287)
+        translate([-g, 0, 0])   cube([g, 120, H]);               // ściana prawa (x_spec = W)
         translate([W, 0, 0])    cube([g, 120, H]);               // ściana lewa (x_spec = 0)
-        // sufit (275) — tylko ramka 5 cm przy ścianach, żeby nie zasłaniał mebla w rzucie z góry
+        // sufit (H) — tylko ramka 5 cm przy ścianach, żeby nie zasłaniał mebla w rzucie z góry
         difference() {
             translate([-g, -g, H]) cube([W + 2*g, 120 + g, 1]);
             translate([5, 5, H - 1]) cube([W - 10, 120, 3]);
@@ -104,13 +112,13 @@ module otoczenie() {
     }
     // istniejące meble i sprzęt — szare/niebieskie, półprzezroczyste
     color([0.55, 0.55, 0.55, 0.5]) {
-        // biurko 114 × 61, blat 76,5 (x_spec 134–248)
-        translate([xm(248), 0, BLAT - 3]) cube([114, 61, 3]);
-        for (xs = [136, 243]) translate([xm(xs + 3), 3, 0]) cube([3, 55, BLAT - 3]);
+        // biurko 114 × 61, blat 76,5 (x_spec BIURKO)
+        translate([xm(BIURKO[1]), 0, BLAT - 3]) cube([114, 61, 3]);
+        for (xs = [BIURKO[0] + 2, BIURKO[1] - 5]) translate([xm(xs + 3), 3, 0]) cube([3, 55, BLAT - 3]);
         // dwa monitory 27" (103–139), ok. 15 cm od ściany
-        translate([xm(247.5), 15, 103]) cube([113, 2, 36]);
-        // istniejąca szafka 38 × 60 (x_spec 249–287)
-        translate([xm(287), 0, 0]) cube([38, 40, 60]);
+        translate([xm(BIURKO[1] - 0.5), 15, 103]) cube([113, 2, 36]);
+        // istniejąca szafka 38 × 60 przy prawej ścianie
+        translate([xm(SZAFKA_ISTN[1]), 0, 0]) cube([38, 40, 60]);
     }
     // drukarka 42,5 × 31 × 16 (taca z kartkami do 34) — w przedziale 3 kolumny, za drzwiczkami
     color([0.4, 0.55, 0.8, 0.6]) translate([xm((KOL[0] + KOL[1]) / 2 + 21.25), Y_KORP, POLKI_KOL1[1] + T]) cube([42.5, 31, 16]);
@@ -146,7 +154,7 @@ module otoczenie() {
 // drzwiczek albo w otwartych szafkach); dolne krawędzie boków szafek wiszących (widać je od dołu); bez okleiny
 // krawędzie przy ścianie, przy HDF i przy innych płytach. Wieńce mają widoczny przód, więc oklejone są też
 // oba ich końce (pkt 7), także przy bokach i przy sąsiednim module. Tył wieńców bez okleiny: wierzch wieńców
-// górnych na wys. 274 jest niewidoczny, a blat modułu 3 dochodzi tylną krawędzią do ściany.
+// górnych na wys. TOP (276) jest niewidoczny, a blat modułu 3 dochodzi tylną krawędzią do ściany.
 module korpus(r, z0, z1, z_polek, gl = GL, wiszacy = false, dol_miedzy = false, gora_miedzy = false, gl_gory = undef,
               gora_do_sciany = false) {
     dp = d_pol(gl);
@@ -284,7 +292,7 @@ module szafka_pod_wneka_fronty() {
 // Szuflady modułu 3: klasa standard (pokój), GTV AXIS PRO (libs/szuflady.md), 3 w pionie między wieńcem dolnym
 // a blatem, bez półek. Miejsce dla każdej = 1/3 światła (21,0) → najwyższa mieszcząca się wysokość C (bok 168 mm,
 // min. 198 mm w pionie wg GTV). NL — największa w głębokości w świetle od lica (GL) do HDF (Y_KORP): 37,7 → 35
-// (AXIS PRO: NL + 10 mm). Szuflada (74,9) jest szersza niż NL, więc GTV zaleca synchronizator — szuflada() dodaje go
+// (AXIS PRO: NL + 10 mm). Szuflada (74,7) jest szersza niż NL, więc GTV zaleca synchronizator — szuflada() dodaje go
 // do okuć. AXIS PRO to domyślny system GTV (bez relingów). Cichy domyk (fronty z uchwytem).
 SZ_SYSTEM = "axis";
 SZ_PODZIALKA = (BLAT - T - (NOZ + T)) / 3;

@@ -89,3 +89,8 @@ Na prośbę użytkownika scalono `main` do gałęzi zadania przed wypchnięciem:
 - Pomiar ściany: 286,4 × 277 (było 287 × 275), biurko 152,6 od prawej ściany, czyli 133,8 od lewej (było 134).
 - Spec (pkt 1, nowy 2.12, sekcje 3–6) i szkic v8 przeliczone z zachowaniem luzów: góra 276 (1 cm do sufitu), moduł 2 i 4a–4c po 116, szafka pod wnęką 55–133,3 (78,3), szafki wiszące 55–133,3–209,6–285,9. `szkic.py` liczy położenie biurka, szafki i przegród z parametrów W, H i BIURKO_OD_P.
 - Do zrobienia: przenieść nowe wymiary do `polki_pokoj.scad`, potem formatki, koszt i rendery.
+
+### 2026-12-28 (2)
+- Model: W = 286,4, H = 277, TOP = H − 1 (276). Biurko, istniejąca szafka i zakresy SZ3/W4A–W4C liczone z BIURKO_OD_P = 152,6 i luzu 0,5 (133,3 / 209,6 / 285,9), bez ręcznych liczb.
+- Formatki (55 szt.), koszt (ok. 2464 zł), lista okuć (szyny 72,7/74,7, pręt synchronizatora 620 mm) i rendery 01–36 odświeżone; openscad bez WARN/ERROR. Kamery z render.txt nadal mieszczą mebel.
+- Do zrobienia: potwierdzić nośność zawieszek dla 4a.

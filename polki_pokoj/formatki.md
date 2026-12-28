@@ -3,11 +3,11 @@
 ## Pozostałe elementy (nie formatki)
 
 - Zawiasy Blum Clip top Blumotion 110°, nakładane, z prowadnikiem — 7 szt. (drzwiczki: 2 + 2 + 3).
-- GTV AXIS PRO C (bok 168 mm), NL 350, 40 kg, cichy domyk — 3 kpl., każdy z synchronizatorem PB-AXISPRO-SYNCHRO-P2O (pręt cięty na 622 mm).
+- GTV AXIS PRO C (bok 168 mm), NL 350, 40 kg, cichy domyk — 3 kpl., każdy z synchronizatorem PB-AXISPRO-SYNCHRO-P2O (pręt cięty na 620 mm).
 - Uchwyty meblowe, rozstaw 128 mm — 6 szt. (3 drzwiczki + 3 szuflady).
 - Nóżki regulowane 10 cm — 8 szt. (moduły 1 i 3, pod wieńcem dolnym).
 - Zawieszki szafek wiszących, ukryte, narożne, z regulacją — 6 szt. (2 na szafkę 4a–4c); przed zakupem sprawdzić nośność pary dla szafki 4a z książkami.
-- Szyny zawieszkowe stalowe — 3 szt.: 2 × 72,9 cm i 1 × 74,9 cm.
+- Szyny zawieszkowe stalowe — 3 szt.: 2 × 72,7 cm i 1 × 74,7 cm.
 - Kotwy chemiczne M8 z tulejami siatkowymi (szyny co ok. 30–40 cm, porotherm) + wkręty.
 - Przepust kablowy z maskownicą ⌀ ok. 60 mm w blacie modułu 3 — 1 szt.; przepust w HDF za drukarką.
 - Poziomy kanał kablowy w szczelinie 2 cm za szafkami 4a–4c.
@@ -20,22 +20,22 @@
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 1 | 264 | 3 | 1 | 1 | 2 | blenda |
+| 1 | 266 | 3 | 1 | 1 | 2 | blenda |
 | 2 | 148,2 | 40 | 2 | 1 | 0 | bok ×2 |
-| 3 | 114 | 32,3 | 6 | 1 | 1 | bok szafki wiszącej ×6 |
-| 4 | 113,8 | 51,4 | 1 | 2 | 2 | drzwiczki |
-| 5 | 112,2 | 40 | 2 | 1 | 0 | bok ×2 |
-| 6 | 78,5 | 41,8 | 1 | 1 | 2 | wieniec górny |
-| 7 | 78,5 | 37,7 | 1 | 1 | 2 | wieniec dolny |
-| 8 | 78,3 | 21,15 | 3 | 2 | 2 | front szuflady ×3 |
+| 3 | 116 | 32,3 | 6 | 1 | 1 | bok szafki wiszącej ×6 |
+| 4 | 115,8 | 51,4 | 1 | 2 | 2 | drzwiczki |
+| 5 | 114,2 | 40 | 2 | 1 | 0 | bok ×2 |
+| 6 | 78,3 | 41,8 | 1 | 1 | 2 | wieniec górny |
+| 7 | 78,3 | 37,7 | 1 | 1 | 2 | wieniec dolny |
+| 8 | 78,1 | 21,15 | 3 | 2 | 2 | front szuflady ×3 |
 | 9 | 76,1 | 51,4 | 1 | 2 | 2 | drzwiczki |
-| 10 | 74,9 | 32,3 | 1 | 1 | 2 | wieniec dolny szafki wiszącej |
-| 11 | 74,9 | 30 | 1 | 1 | 2 | wieniec górny szafki wiszącej |
-| 12 | 74,9 | 30 | 3 | 1 | 0 | półka ×3 |
+| 10 | 74,7 | 32,3 | 1 | 1 | 2 | wieniec dolny szafki wiszącej |
+| 11 | 74,7 | 30 | 1 | 1 | 2 | wieniec górny szafki wiszącej |
+| 12 | 74,7 | 30 | 3 | 1 | 0 | półka ×3 |
 | 13 | 73,3 | 51,4 | 1 | 2 | 2 | drzwiczki |
-| 14 | 72,9 | 32,3 | 2 | 1 | 2 | wieniec dolny szafki wiszącej ×2 |
-| 15 | 72,9 | 30 | 2 | 1 | 2 | wieniec górny szafki wiszącej ×2 |
-| 16 | 72,9 | 30 | 4 | 1 | 0 | półka ×4 |
+| 14 | 72,7 | 32,3 | 2 | 1 | 2 | wieniec dolny szafki wiszącej ×2 |
+| 15 | 72,7 | 30 | 2 | 1 | 2 | wieniec górny szafki wiszącej ×2 |
+| 16 | 72,7 | 30 | 4 | 1 | 0 | półka ×4 |
 | 17 | 62,9 | 40 | 2 | 1 | 0 | bok ×2 |
 | 18 | 52 | 37,7 | 2 | 1 | 2 | wieniec dolny, wieniec górny |
 | 19 | 48,4 | 37,7 | 2 | 1 | 2 | wieniec górny, wieniec dolny |
@@ -45,26 +45,26 @@
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 21 | 67,4 | 32,6 | 3 | 0 | 0 | szuflada 1 — dno GTV AXIS PRO, szuflada 2 — dno GTV AXIS PRO, szuflada 3 — dno GTV AXIS PRO |
-| 22 | 66,2 | 16,7 | 3 | 1 | 0 | szuflada 1 — tył GTV AXIS PRO, szuflada 2 — tył GTV AXIS PRO, szuflada 3 — tył GTV AXIS PRO |
+| 21 | 67,2 | 32,6 | 3 | 0 | 0 | szuflada 1 — dno GTV AXIS PRO, szuflada 2 — dno GTV AXIS PRO, szuflada 3 — dno GTV AXIS PRO |
+| 22 | 66 | 16,7 | 3 | 1 | 0 | szuflada 1 — tył GTV AXIS PRO, szuflada 2 — tył GTV AXIS PRO, szuflada 3 — tył GTV AXIS PRO |
 
 ### płyta 3 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
 | 23 | 150 | 50 | 1 | 0 | 0 | tył HDF |
-| 24 | 114 | 50 | 1 | 0 | 0 | tył HDF |
-| 25 | 112,2 | 76,5 | 1 | 0 | 0 | tył HDF |
-| 26 | 112,2 | 74,5 | 2 | 0 | 0 | tył HDF ×2 |
-| 27 | 76,5 | 64,7 | 1 | 0 | 0 | tył HDF |
+| 24 | 116 | 50 | 1 | 0 | 0 | tył HDF |
+| 25 | 114,2 | 76,3 | 1 | 0 | 0 | tył HDF |
+| 26 | 114,2 | 74,3 | 2 | 0 | 0 | tył HDF ×2 |
+| 27 | 76,3 | 64,7 | 1 | 0 | 0 | tył HDF |
 
 ### Podsumowanie
 
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
-| płyta 18 mm | 43 | 11,94 | 56,2 |
+| płyta 18 mm | 43 | 12,00 | 56,4 |
 | płyta 16 mm | 6 | 0,99 | 2,0 |
-| płyta 3 mm | 6 | 4,35 | 0,0 |
+| płyta 3 mm | 6 | 4,39 | 0,0 |
 
 <!-- formatki-mebla:end -->
 
@@ -74,11 +74,11 @@
 
 | Pozycja | Ilość | Cena jedn. | Koszt [zł] |
 |---|---:|---:|---:|
-| płyta 18 mm (+20% na rozkrój) | 11,94 m² | 55 zł/m² | 788 |
+| płyta 18 mm (+20% na rozkrój) | 12,00 m² | 55 zł/m² | 792 |
 | płyta 16 mm (+20% na rozkrój) | 0,99 m² | 50 zł/m² | 59 |
-| płyta 3 mm (+20% na rozkrój) | 4,35 m² | 18 zł/m² | 94 |
-| Cięcie (szacunek: długość + szerokość każdej formatki) | 67,4 mb | 2,5 zł/mb | 168 |
-| Oklejanie ABS z obrzeżem | 58,2 mb | 5,0 zł/mb | 291 |
+| płyta 3 mm (+20% na rozkrój) | 4,39 m² | 18 zł/m² | 95 |
+| Cięcie (szacunek: długość + szerokość każdej formatki) | 67,6 mb | 2,5 zł/mb | 169 |
+| Oklejanie ABS z obrzeżem | 58,3 mb | 5,0 zł/mb | 292 |
 | Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (drzwiczki 2+2+3) | 7 szt. | 32 zł | 224 |
 | GTV AXIS PRO C (bok 168), NL 350, biała, cichy domyk, 40 kg (belmeb.pl 23.GTV.AXISPRO.350/167.BI, 2026-12-22) | 3 szt. | 99.46 zł | 298 |
 | GTV synchronizator PB-AXISPRO-SYNCHRO-P2O (szuflada szersza niż NL; brak w belmeb.pl, cena szacunkowa) | 3 szt. | 30 zł | 90 |
@@ -92,9 +92,9 @@
 
 | Podsumowanie | Koszt [zł] |
 |---|---:|
-| Płyty i fronty | 941 |
-| Cięcie | 168 |
-| Okleina | 291 |
+| Płyty i fronty | 946 |
+| Cięcie | 169 |
+| Okleina | 292 |
 | Okucia | 1057 |
 | **Razem (orientacyjnie)** | **2460** |
 
