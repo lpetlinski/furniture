@@ -67,3 +67,7 @@ Drzwi L słupka zastąpione (użytkownik: L trudno zrobić estetycznie, alarm ma
 ### 2026-12-28 (2)
 
 Kolorystyka: słupek, siedziska i półka na szaliki w dekorze dębu, płyta na ścianie biała (warianty w artefaktach `wiatrolap_siedzisko-kolory*.html`; grafit odrzucony, bo widać na nim sól i piasek). W `.scad` materiały `MAT_DAB`/`MAT_BIALA`, więc formatki są w dwóch tabelach. `koszty_mebla.py` bierze teraz cenę po prefiksie nazwy materiału („płyta 18 mm …”). Spec sekcja 4 (dekor do wyboru na próbkach, słoje pionowe, boki i klapa z jednego pasa), szkic, preview, 36 rzutów, formatki i koszt odświeżone. Szafa naprzeciw: fronty białe.
+
+### 2026-12-28 (3)
+
+Kierunek słojów w formatkach dębu: nowy parametr `slojenie` w `plyta()` (oś lokalna, długość formatki = wymiar wzdłuż słojów, nawet gdy krótszy), skill `formatki-mebla` dodaje nagłówek „Długość (wzdłuż słojów)”, kolumnę „Kierunek słojów” w CSV i ostrzega o formatkach dębu bez kierunku. W siedzisku elementy pionowe "Z" (boki siedzisk też), poziome "X". Zmienione wymiary na liście: boki siedzisk 28,2 × 35, maskownica 19 × 22,2 i 19 × 22. Inne meble bez zmian (CSV identyczne). Reguła dopisana w AGENTS.md (Standardy formatek, pkt 3).

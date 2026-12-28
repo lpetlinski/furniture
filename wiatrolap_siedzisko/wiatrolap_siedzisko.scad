@@ -91,8 +91,13 @@ function polki_buty(wys, n) = [for (i = [1 : n - 1]) i * poziom_buty(wys, n) + (
 // to strefa mokra: dolne krawędzie stojące na płytkach oklejone (ABS 2 mm). Bez okleiny krawędzie przy ścianach,
 // suficie (maskownica docinana na miejscu) i przy innych płytach — poza wieńcami (wieniec górny słupka,
 // siedziska), w których oklejone są też krawędzie stykające się z widoczną (pkt 7).
-module plyta_s(xs0, xs1, y0, dy, z0, dz, okleina, nazwa, material = MAT_DAB) {
-    plyta([xs1 - xs0, dy, dz], [xm(xs1), y0, z0], okleina = okleina, material = material, nazwa = nazwa);
+//
+// Słoje (spec, sekcja 4): w dekorze dębu podajemy kierunek słojów `slojenie` — na liście formatek długość jest
+// wtedy wzdłuż słojów, szerokość w poprzek. Elementy pionowe (plecy, boki, klapa, maskownica, boki siedzisk):
+// "Z"; poziome (półki, wieniec, siedziska, półka na szaliki): "X", wzdłuż ściany. Biała płyta — bez kierunku.
+module plyta_s(xs0, xs1, y0, dy, z0, dz, okleina, nazwa, material = MAT_DAB, slojenie) {
+    plyta([xs1 - xs0, dy, dz], [xm(xs1), y0, z0], okleina = okleina, material = material, nazwa = nazwa,
+          slojenie = slojenie);
 }
 
 assert(SL_D <= WLACZNIKI[0] - 0.5, "słupek zachodzi na włączniki");
@@ -148,35 +153,35 @@ module otoczenie() {
 // === Słupek w narożniku: korpus ===
 module slupek_korpus() {
     // plecy 18 mm na całą wysokość korpusu i szerokość słupka – kręgosłup, przykręcone są do nich półki i bok lewy
-    plyta_s(0, SL_W, 0, T, 0, SL_TOP, okleina = ["-X", "-Z"], nazwa = "plecy słupka");   // prawa krawędź widoczna nad płytą na ścianie
+    plyta_s(0, SL_W, 0, T, 0, SL_TOP, okleina = ["-X", "-Z"], nazwa = "plecy słupka", slojenie = "Z");   // prawa krawędź widoczna nad płytą na ścianie
     // bok lewy = panel na ścianie lewej: dół (wycięcie na gniazdko od frontu) do półki pod klapą, góra od półki nad
     // klapą do wieńca (otwór na panel alarmu); między nimi klapa (moduł klapa())
     difference() {
-        plyta_s(0, T, T, SL_D - T, 0, SL_KL_POD, okleina = ["+Y", "-Z"], nazwa = "bok lewy słupka – dół");
+        plyta_s(0, T, T, SL_D - T, 0, SL_KL_POD, okleina = ["+Y", "-Z"], nazwa = "bok lewy słupka – dół", slojenie = "Z");
         translate([xm(T) - 1, WYC_GN[0], WYC_GN[1]]) cube([T + 2, SL_D, WYC_GN[2] - WYC_GN[1]]);
     }
     difference() {
         plyta_s(0, T, T, SL_D - T, SL_KL_NAD + T, SL_TOP - T - SL_KL_NAD - T, okleina = ["+Y"],
-                nazwa = "bok lewy słupka – góra, z otworem na alarm");
+                nazwa = "bok lewy słupka – góra, z otworem na alarm", slojenie = "Z");
         translate([xm(T) - 1, ALARM[0] - OTW_AL, ALARM[2] - OTW_AL])
             cube([T + 2, ALARM[1] - ALARM[0] + 2 * OTW_AL, ALARM[3] - ALARM[2] + 2 * OTW_AL]);
     }
     // półki pod i nad klapą na całą szerokość (pod klapą leży na boku lewym, nad klapą przykręcona do pleców
     // i od spodu do boku lewego), wieniec górny, półki otwarte między bokiem a wolną krawędzią
     // okleina: przód i prawa krawędź (słupek nie ma prawego boku)
-    plyta_s(0, SL_W, T, SL_D - T, SL_KL_POD, T, okleina = ["+Y", "-X"], nazwa = "półka słupka pod/nad klapą");
-    plyta_s(0, SL_W, T, SL_D - T, SL_KL_NAD, T, okleina = ["+Y", "-X"], nazwa = "półka słupka pod/nad klapą");
+    plyta_s(0, SL_W, T, SL_D - T, SL_KL_POD, T, okleina = ["+Y", "-X"], nazwa = "półka słupka pod/nad klapą", slojenie = "X");
+    plyta_s(0, SL_W, T, SL_D - T, SL_KL_NAD, T, okleina = ["+Y", "-X"], nazwa = "półka słupka pod/nad klapą", slojenie = "X");
     // wieniec górny: przód i oba końce (AGENTS.md, okleina pkt 7 — lewy koniec przy ścianie też); tył przy plecach,
     // wierzch pod maskownicą
-    plyta_s(0, SL_W, T, SL_D - T, SL_TOP - T, T, okleina = ["+Y", "+X", "-X"], nazwa = "wieniec górny słupka");
-    for (z = SL_POLKI) plyta_s(T, SL_W, T, SL_D - T, z, T, okleina = ["+Y", "-X"], nazwa = "półka słupka otwarta");
+    plyta_s(0, SL_W, T, SL_D - T, SL_TOP - T, T, okleina = ["+Y", "+X", "-X"], nazwa = "wieniec górny słupka", slojenie = "X");
+    for (z = SL_POLKI) plyta_s(T, SL_W, T, SL_D - T, z, T, okleina = ["+Y", "-X"], nazwa = "półka słupka otwarta", slojenie = "X");
 }
 
 // maskownica zabudowy 256–275: bok prawy na całą głębokość (plecy kończą się pod zabudową) i front między nim a ścianą
 module maskownica() {
     // góra docinana do sufitu na miejscu, dół na wieńcu górnym, tył przy ścianie — widoczny tylko przód boku
-    plyta_s(SL_W - T, SL_W, 0, SL_D, SL_TOP, MASK_TOP - SL_TOP, okleina = ["+Y"], nazwa = "maskownica – bok");
-    plyta_s(0, SL_W - T, SL_D - T, T, SL_TOP, MASK_TOP - SL_TOP, okleina = "brak", nazwa = "maskownica – front");
+    plyta_s(SL_W - T, SL_W, 0, SL_D, SL_TOP, MASK_TOP - SL_TOP, okleina = ["+Y"], nazwa = "maskownica – bok", slojenie = "Z");
+    plyta_s(0, SL_W - T, SL_D - T, T, SL_TOP, MASK_TOP - SL_TOP, okleina = "brak", nazwa = "maskownica – front", slojenie = "Z");
 }
 
 // klapa opadająca nad rozdzielnicą (front): wpuszczona w bok lewy między półki, zawiasy do klap u dołu (prowadniki
@@ -186,19 +191,19 @@ module maskownica() {
 module klapa() {
     obrot = KLAPA_OTWARTA ? 90 : 0;
     translate([xm(T), 0, KL_Z[0]]) rotate([0, -obrot, 0]) translate([-xm(T), 0, -KL_Z[0]])
-        plyta_s(0, T, KL_Y[0], KL_Y[1], KL_Z[0], KL_Z[1], okleina = "wszystkie", nazwa = "klapa nad rozdzielnicą");
+        plyta_s(0, T, KL_Y[0], KL_Y[1], KL_Z[0], KL_Z[1], okleina = "wszystkie", nazwa = "klapa nad rozdzielnicą", slojenie = "Z");
 }
 
 // === Siedziska: boki na płytkach, siedzisko na bokach, jedna półka – 2 poziomy na buty ===
 module siedziska() {
     for (s = SIEDZ) {
         x0 = s[0]; x1 = s[1]; wys = s[2];
-        plyta_s(x0, x0 + T, SIEDZ_Y, SIEDZ_D, 0, wys - T, okleina = ["+Y", "-Z"], nazwa = "bok siedziska");   // bok lewy
-        plyta_s(x1 - T, x1, SIEDZ_Y, SIEDZ_D, 0, wys - T, okleina = ["+Y", "-Z"], nazwa = "bok siedziska");   // bok prawy
+        plyta_s(x0, x0 + T, SIEDZ_Y, SIEDZ_D, 0, wys - T, okleina = ["+Y", "-Z"], nazwa = "bok siedziska", slojenie = "Z");   // bok lewy
+        plyta_s(x1 - T, x1, SIEDZ_Y, SIEDZ_D, 0, wys - T, okleina = ["+Y", "-Z"], nazwa = "bok siedziska", slojenie = "Z");   // bok prawy
         // siedzisko (w roli wieńca górnego, AGENTS.md okleina pkt 7): przód i oba końce, także lewy przy wyższym
         // boku sąsiedniego siedziska; tył też — wierzch jest widoczny, a siedzisko nie ma HDF
-        plyta_s(x0, x1, SIEDZ_Y, SIEDZ_D, wys - T, T, okleina = "wszystkie", nazwa = "siedzisko");          // siedzisko
-        for (z = polki_buty(wys, N_POZ)) plyta_s(x0 + T, x1 - T, SIEDZ_Y, SIEDZ_D, z, T, okleina = ["+Y"], nazwa = "półka na buty");
+        plyta_s(x0, x1, SIEDZ_Y, SIEDZ_D, wys - T, T, okleina = "wszystkie", nazwa = "siedzisko", slojenie = "X");          // siedzisko
+        for (z = polki_buty(wys, N_POZ)) plyta_s(x0 + T, x1 - T, SIEDZ_Y, SIEDZ_D, z, T, okleina = ["+Y"], nazwa = "półka na buty", slojenie = "X");
     }
 }
 
@@ -213,7 +218,7 @@ module plyta_na_scianie() {
         plyta_s(PL[0], PL[1], 0, T, 0, PL_TOP, okleina = ["-X", "+Z", "-Z"], nazwa = "płyta na ścianie", material = MAT_BIALA);
     // półka: przód i oba końce (z lewej otwarta góra słupka)
     color(KOL_DAB)
-        plyta_s(PL[0], PL[1], T, POLKA_D - T, PL_TOP - T, T, okleina = ["+Y", "+X", "-X"], nazwa = "półka na szaliki");
+        plyta_s(PL[0], PL[1], T, POLKA_D - T, PL_TOP - T, T, okleina = ["+Y", "+X", "-X"], nazwa = "półka na szaliki", slojenie = "X");
 }
 
 module haczyki() {
