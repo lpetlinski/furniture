@@ -1,6 +1,6 @@
 # Szafa w wiatrołapie
 
-- Cel: zaprojektować szafę do wnęki w wiatrołapie (167 × 101 × 275) — specyfikacja + schemat, model OpenSCAD, formatki i rzuty.
+- Cel: zaprojektować szafę do wnęki w wiatrołapie (166,4 × 101 × 276,2; pierwotnie 167 × 275) — specyfikacja + schemat, model OpenSCAD, formatki i rzuty.
 - Specyfikacja mebla: [szafa_wiatrolap/szafa_wiatrolap.md](../../szafa_wiatrolap/szafa_wiatrolap.md)
 - Status: in-progress
 
@@ -63,3 +63,7 @@ Na prośbę użytkownika usunięta rama cokołu (listwa tylna + 5 poprzeczek): k
 ## 2026-12-23 (2)
 
 Na prośbę użytkownika blendy boczne kończą się równo z dołem szafy (8 cm, dół korpusu i frontów szuflad) zamiast schodzić do podłogi (formatka 267 × 3 zamiast 275 × 3), a listwa cokołu idzie od ściany do ściany (167 zamiast 161, także pod blendami; końce przy ścianach bez okleiny). Model, szkic + preview, spec, formatki (ręczna tabela + sekcja generowana) i 36 rzutów odświeżone. Dolna krawędź blend jest teraz widoczna — lakierowana.
+
+## 2026-12-28
+
+Ponowny pomiar wnęki przez użytkownika: 166,4 × 276,2 (było 167 × 275), głębokość 101 bez zmian. W `.scad` i `spec/szkic.py` zmienione tylko `W` i `H`, reszta liczy się sama: kolumny frontów 53,47 (fronty 52,85 / 53,05), nadstawka 205–273,2 (drzwi górne 67,6), blendy 268,2 i 160,4, cokół 166,4, LW szuflad 50,8 / 49,9 (dalej AXIS PRO B, NL 550). Spec, szkic + preview, formatki + koszt i 36 rzutów odświeżone; kamery w `render.txt` bez zmian (różnica ok. 1 cm).

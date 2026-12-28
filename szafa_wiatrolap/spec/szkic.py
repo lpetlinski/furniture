@@ -13,7 +13,7 @@ import sys
 
 # ---------- PARAMETRY (ze specyfikacji szafa_wiatrolap.md, zgodne z szafa_wiatrolap.scad) ----------
 TYTUL = "Szafa w wiatrołapie"
-W, D, H = 167, 101, 275          # wnęka: szerokość, głębokość, wysokość
+W, D, H = 166.4, 101, 276.2      # wnęka: szerokość, głębokość, wysokość
 T = 1.8                          # płyta korpusu 18 mm
 TB = 0.3                         # HDF 3 mm, doklejony od zewnątrz
 TF = 1.8                         # fronty MDF 18 mm
@@ -27,7 +27,7 @@ COKOL_COFN = 4
 NOZKA_FI = 3                     # nóżka kuchenna (poglądowo), oś 5 cm od krawędzi korpusu
 NOZKA_OD_KRAW = 5
 Z_SZUFLADY = 50                  # pas szuflad 8–50 (2 fronty po 21)
-Z_PODZIAL = 205                  # moduł dolny 8–205, nadstawka 205–272
+Z_PODZIAL = 205                  # moduł dolny 8–205, nadstawka 205–273,2
 Z_GORA = H - BLENDA              # góra korpusu (nad nią blenda górna)
 SZCZ = 0.4                       # szczelina frontów (standard, szczelina_frontu() w libs/plyta.scad)
 def front_zakres(a, b, sasiad_a, sasiad_b):
