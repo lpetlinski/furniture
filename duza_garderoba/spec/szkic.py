@@ -136,7 +136,8 @@ plyta(x0, 0, x0 + T, zp)                                   # 2 nogi (przód i ty
                                                            # między nimi jest w widoku zasłonięta (patrz przekrój)
 plyta(xp, 0, xp + T, zp); plyta(x1 - T, 0, x1, zp)         # przegroda i bok przy ścianie
 plyta(x0, zp, x1, A_PP_Z)                                  # półka środkowa
-rect(x0 + T, A_DRAZEK_Z - 2, x1 - T, A_DRAZEK_Z + 2, METAL, "#555")   # drążek ⌀ 4 przez przegrodę
+rect(x0 + T, A_DRAZEK_Z - 2, xp, A_DRAZEK_Z + 2, METAL, "#555")       # dwa drążki ⌀ 4: komin–przegroda
+rect(xp + T, A_DRAZEK_Z - 2, x1 - T, A_DRAZEK_Z + 2, METAL, "#555")   # i przegroda–ściana
 plyta(x0, A_PP_Z, x0 + T, A_PP_Z + A_PG_H); plyta(xp, A_PP_Z, xp + T, A_PP_Z + A_PG_H)
 plyta(x0, A_PP_Z + A_PG_H, x0 + A_PG_SZ, A_PP_Z + A_PG_H + T)
 swiatlo(x0 + T, 0, xp, A_DRAZEK_Z - 2, "pod drążkiem"); text((x0 + xp) / 2, 120, f"wys. do półki {cm(zp)}", 8, "#666")
@@ -170,7 +171,7 @@ PR(0, A_PP_Z, A_NOGA_D, A_PP_Z + A_PG_H, DREWNO); PR(A_GL_WNEKI - A_NOGA_D, A_PP
 PR(0, A_PP_Z + A_PG_H, A_GL_WNEKI, A_PP_Z + A_PG_H + T, DREWNO)
 cx = A_GL_WNEKI / 2
 out.append(f'<circle cx="{PX(cx):.1f}" cy="{Y(A_DRAZEK_Z):.1f}" r="{2*S:.1f}" fill="{METAL}" stroke="#555"/>')
-PT(A_GL_WNEKI + 3, A_DRAZEK_Z - 3, "drążek ⌀ 4 w osi", 8); PT(A_GL_WNEKI + 3, A_DRAZEK_Z - 12, f"({cm(cx)} od ściany)", 8)
+PT(A_GL_WNEKI + 3, A_DRAZEK_Z - 3, "drążki ⌀ 4 w osi", 8); PT(A_GL_WNEKI + 3, A_DRAZEK_Z - 12, f"({cm(cx)} od ściany)", 8)
 PT(A_GL_WNEKI + 3, 60, "nogi 1,8 × 10", 8); PT(A_GL_WNEKI + 3, 51, "z przodu i z tyłu", 8)
 PT(A_GL_WNEKI + 3, 41, "(wnęka lewa: tak samo", 8); PT(A_GL_WNEKI + 3, 32, "wsporniki 10, półki 49)", 8)
 PT(A_GL_WNEKI + 3, 22, "bez tyłu HDF", 8)
@@ -208,7 +209,7 @@ text((xl + BI_SZ) / 2, zt + 4, f"zapas do skosu przy x={cm(xl)}: {cm(sufit_B(xl)
 text(xl / 2 + 5, SW_Z + SW_PRZ + T + 5, f"zapas {cm(sufit_B(SW_LEWA_GORA_X0) - (SW_Z + SW_PRZ + T))}", 8, "#c00")
 
 # regał: część dolna (boki do podłogi, 4 piętra × 2) + część górna (boki 100, 2 piętra × 2, góra otwarta)
-rx0 = R_X0; rx1 = R_X0 + R_SZ; rxp = rx0 + R_SZ / 2       # przegroda w modelu na R_SZ/2 (nie na osi)
+rx0 = R_X0; rx1 = R_X0 + R_SZ; rxp = rx0 + (R_SZ - T) / 2  # przegroda w osi regału
 zdol = R_NOZ + R_N_DOL * (R_PIETRO + T) + T                # wierzch najwyższej półki dolnej = góra boków dolnych
 plyta(rx0, 0, rx0 + T, zdol); plyta(rx1 - T, 0, rx1, zdol)
 plyta(rxp, 0, rxp + T, R_NOZ)                              # noga środkowa
@@ -257,7 +258,7 @@ w = int(P["ox"] + 75 * S * SP + 60); h = int(TOP_B + H_VIEW * S + 140)
 legenda = ('<text x="60" y="28" font-size="17" font-weight="bold" font-family="DejaVu Sans, sans-serif">'
            'Duża garderoba – szkic poglądowy z modelu (wymiary w cm)</text>'
            '<text x="60" y="48" font-size="10" fill="#666" font-family="DejaVu Sans, sans-serif">'
-           'szare/przerywane = otoczenie (nie produkt) · beżowe = płyta 18 mm biała · szare pełne = drążek · '
+           'szare/przerywane = otoczenie (nie produkt) · beżowe = płyta 18 mm biała · szare pełne = drążki · '
            'wszystko otwarte (bez frontów i bez HDF) · w przedziałach: wysokość i szerokość w świetle</text>')
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
        '<rect width="100%" height="100%" fill="#fff"/>' + legenda + "".join(out) + '</svg>')

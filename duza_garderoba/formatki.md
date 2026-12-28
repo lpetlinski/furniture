@@ -2,7 +2,8 @@
 
 ## Pozostałe elementy (nie formatki)
 
-- Drążek ⌀ 4 cm, dł. ok. 162,5 cm, na wys. 155 cm (komin prawy) — 1 szt.
+- Drążek ⌀ 4 cm na wys. 155 cm (wnęka prawa ściany A), z uchwytami: dł. ok. 79,4 cm — 1 szt., dł. ok. 77,6 cm — 1 szt.
+- Kątowniki pod lewy koniec półek wnęki lewej ściany A (przy ścianie), 2 na półkę — 12 szt.
 
 <!-- formatki-mebla:start (sekcja generowana przez skill formatki-mebla — nie edytuj ręcznie) -->
 
@@ -41,9 +42,5 @@
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
 | biała | 48 | 17,46 | 119,4 |
-
-Uwagi:
-
-- plik nie ma przełącznika `POKAZ_OTOCZENIE` — płyty otoczenia rysowane plyta() trafią na listę
 
 <!-- formatki-mebla:end -->
