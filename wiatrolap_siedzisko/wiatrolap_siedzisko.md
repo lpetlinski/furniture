@@ -2,7 +2,7 @@
 
 Mebel w wiatrołapie przy ścianie z drzwiami do garażu. Wszystkie wymiary w cm.
 
-Status fazy: **zamknięta** (2026-12-19). Następny krok to model OpenSCAD. Szkic: [`spec/szkic.html`](./spec/szkic.html), generator `spec/szkic.py` (skill `szkic-mebla`), podgląd [`spec/preview.png`](./spec/preview.png).
+Status fazy: **zamknięta** (2026-12-19; słupek zmieniony 2026-12-28: klapa nad rozdzielnicą zamiast drzwi L). Szkic: [`spec/szkic.html`](./spec/szkic.html), generator `spec/szkic.py` (skill `szkic-mebla`), podgląd [`spec/preview.png`](./spec/preview.png).
 
 Konwencja: na ścianie głównej X liczymy od lewego narożnika, tak jak widzi ją osoba stojąca w wiatrołapie. Na ścianie lewej podajemy odległość od narożnika ze ścianą główną. Z to wysokość od podłogi.
 
@@ -50,41 +50,36 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 24 | s
 
 ### Słupek w narożniku
 
-- **Dół i góra otwarte (półki), zamknięta tylko część z rozdzielnicą i alarmem, drzwiczkami narożnymi.** Drzwiczki mają kształt litery L: front i prawy bok otwierają się jednocześnie. **[ustalone 2026-12-19]**
+- **Słupek bez drzwi: same otwarte półki, a bok lewy to jeden panel na ścianie lewej. W panelu jest klapa opadająca nad rozdzielnicą i otwór na panel alarmu.** Drzwi L odpadły (zmiana 2026-12-28): klejony narożnik trudno zrobić estetycznie, a alarm ma być dostępny bez otwierania czegokolwiek. **[ustalone 2026-12-28]**
 - Rzut 24 × 22:
   - 24 wzdłuż ściany głównej: maskownica musi zmieścić w środku zabudowę 21,5, więc 21,5 + 0,7 luzu + bok 1,8 = 24 (zmiana 2026-12-20, wcześniej 22 – bok maskownicy wchodził w zabudowę);
-  - 22 wzdłuż ściany lewej: co najmniej ok. 20,3 (rozdzielnica 18,5 + drzwiczki 1,8), najwyżej ok. 22,5, bo włączniki zaczynają się 23 od rogu.
+  - 22 wzdłuż ściany lewej: zakrywa rozdzielnicę (18,5), najwyżej ok. 22,5, bo włączniki zaczynają się 23 od rogu.
 
   **Słupek sięga do samego sufitu i chowa zabudowę.** **[ustalone 2026-12-19]**
-  - Korpus idzie od płytek do 256 (pod zabudowę). Wyżej stoi osobna **maskownica 256–275**: front i prawy bok z płyty 18 mm, docięte do sufitu na miejscu. Zakrywa zabudowę (21,5 × 16 × 19, luz 0,7 z boku i 4,2 od frontu), a od frontu jest w licu z drzwiami słupka.
+  - Korpus idzie od płytek do 256 (pod zabudowę). Wyżej stoi osobna **maskownica 256–275**: front i prawy bok z płyty 18 mm, docięte do sufitu na miejscu. Zakrywa zabudowę (21,5 × 16 × 19, luz 0,7 z boku i 4,2 od frontu), a od frontu jest w licu z wolną krawędzią słupka.
   - Dlaczego dwie części: słupek w jednym kawałku do ok. 274,5 ma przekątną boku 275,4, więc nie da się go postawić pod sufitem 275 (patrz `.ai/lessons/korpus-pod-sufit-przekatna-przy-stawianiu.md`). Korpus do 256 ma przekątną ok. 257, więc staje bez problemu. Plecy i tak nie mogą wejść wyżej, bo przy ścianie głównej na 256–275 jest zabudowa.
   - Maskownica stoi na wieńcu górnym, jest do niego przykręcona od spodu i sklejona w narożniku. Montaż na stałe, bo w zabudowie nie ma nic, do czego trzeba mieć dostęp. **[ustalone 2026-12-19]**
 - **Konstrukcja (pomysł użytkownika, 2026-12-19): plecy z płyty 18 mm zamiast HDF, bez prawego boku.** **[ustalone 2026-12-19]**
-  - **Plecy 18 mm na całą wysokość (0–256) i na całą szerokość słupka (24), przy ścianie głównej.** To kręgosłup słupka. Do nich przykręcone są półki i wieńce, a na nich wiszą drzwi L.
-  - **Bok lewy 18 mm tylko w dole (0–90, z otworem na gniazdko) i w górze (175–256).** W środku jest rozdzielnica i alarm. Półki trzymają się pleców i boku lewego, czyli z dwóch stron.
-  - **Bez prawego boku**, więc otwarte półki w dole i w górze są dostępne od frontu i z prawej. W dole z prawej i tak stoi siedzisko (do wysokości 42).
+  - **Plecy 18 mm na całą wysokość (0–256) i na całą szerokość słupka (24), przy ścianie głównej.** To kręgosłup słupka. Do nich przykręcone są półki, wieniec i bok lewy.
+  - **Bok lewy 18 mm na całą wysokość, jako panel na ścianie lewej (od pleców do 22 od rogu):** dół 0–96 z otworem na gniazdko, góra 129,8–254,2 z otworem na alarm. Między nimi jest klapa nad rozdzielnicą. Półki trzymają się pleców i boku lewego, czyli z dwóch stron. **[ustalone 2026-12-28]**
+  - **Bez prawego boku i bez frontu**, więc wszystkie półki są dostępne od frontu i z prawej. W dole z prawej i tak stoi siedzisko (do wysokości 42).
   - Słupek stoi na płytkach bez wieńca dolnego. Ma wieniec górny na 256.
   - Słupek jest wysoki (256) i płytki (22), więc **musi mieć zabezpieczenie przed przewróceniem.** Wystarczą 1–2 wkręty u góry pleców w miejscu sprawdzonym wykrywaczem, albo skręcenie z siedziskiem dla dorosłych. **[do ustalenia z wykonawcą]**
-- Część zamknięta 90–175 (rozdzielnica 103–123, alarm 138–149). Nad nią i pod nią półka. **[ustalone 2026-12-19]**
-- Części otwarte:
-  - dół 0–90 z półką na ok. 50,
-  - góra 175–256 z półką na ok. 216.
-
-  **[ustalone 2026-12-19]**
-- **Gniazdko (15,5–23,5 od rogu, 24–32 od podłogi) jest w otwartym dole, więc kolizja znika.** Warunek: żadna półka nie może wypaść na wysokości 24–32. **[ustalone przez zmianę koncepcji]**
-- Rozdzielnica jest podtynkowa. Jej drzwiczki (18,5) otwierane na prawo, z zawiasem ok. 2,1 od narożnika, kładą się przy otwarciu wzdłuż ściany głównej, tuż przed plecami słupka.
-- **Drzwiczki narożne otwierane w prawo:**
-  - **drzwi nie wystają poza plecy** (ustalone 2026-12-19). Skrzydło boczne (20,2) jest wpuszczone przed plecy. Opiera się o ich lico, a jego zewnętrzna powierzchnia jest w jednej linii z prawą krawędzią pleców (24 od narożnika). Z boku plecy i drzwi tworzą jedną płaszczyznę;
-  - zawiasy puszkowe do drzwi wpuszczanych, 110° (np. Blum Clip top, wersja wpuszczana, z cichym domykiem), 3 sztuki. Prowadniki są przykręcone do lica pleców;
-  - skrzydło frontowe (ok. 21,7) jest sklejone ze skrzydłem bocznym pod kątem 90°, np. na wpust i klej albo z narożnikowym profilem aluminiowym. Drzwi ważą ok. 4–5 kg;
-  - drzwi obracają się przed licem pleców, więc płyta na ścianie może dochodzić do pleców bez luzu.
-  - Otwarcie w lewo odpada, bo otwarte drzwiczki zasłoniłyby włączniki (23 od rogu, 103–127), a przy wejściu wieczorem włącza się światło i rozbraja alarm naraz.
-  - Otwarte o 90° drzwiczki zajmują pas do ok. 44 od narożnika nad siedziskiem dla dorosłych. **Dlatego pierwszy haczyk dla dorosłych jest dopiero na ok. 50.**
-  - Drzwiczki rozdzielnicy kontra plecy: zawias rozdzielnicy jest ok. 2,1 od narożnika, a plecy mają 1,8. Drzwiczki otworzą się do ok. 90° z luzem ok. 3 mm, **bez wycinania pleców**. Szerzej niż 90° się nie otworzą, bo oprą się o plecy, ale do przełączania bezpieczników to wystarczy. **[ustalone 2026-12-19, pomiar 2,1]**
-
-  **[ustalone 2026-12-19; typ zawiasów i klejenie drzwi L do potwierdzenia z wykonawcą]**
-- Wcześniej rozważane warianty (bok prawy w całości, listwa 5 cm z zawiasami; artefakt `wiatrolap_siedzisko-slupek-warianty.html`) zastąpił pomysł z plecami 18 mm. Plecy na całą wysokość dają sztywność i pełną powierzchnię pod zawiasy bez prawego boku.
-- Alarm za drzwiczkami: przy wejściu trzeba je otworzyć, zanim minie czas na rozbrojenie. **[do potwierdzenia]**
+- Półki (od dołu): 50, **96 (pod klapą)**, **128 (nad klapą, na wierzchu miejsce na klucze)**, 175, 216, wieniec 256. Półki 96 i 128 idą na całą szerokość słupka, także nad i pod klapą. Pozostałe leżą między bokiem lewym a wolną prawą krawędzią. **[ustalone 2026-12-28]**
+- Przegródki: 0–50 i 51,8–96 otwarte (w dole gniazdko), 97,8–128 to klapa, 129,8–175 to wnęka z alarmem na lewej ściance, 176,8–216 i 217,8–254,2 otwarte.
+- **Gniazdko (15,5–23,5 od rogu, 24–32 od podłogi) jest w otwartym dole, za wycięciem w boku lewym.** Warunek: żadna półka nie może wypaść na wysokości 24–32. **[ustalone przez zmianę koncepcji]**
+- Rozdzielnica jest podtynkowa. Jej drzwiczki (18,5) otwierane na prawo, z zawiasem ok. 2,1 od narożnika, kładą się przy otwarciu wzdłuż ściany głównej, tuż przed plecami słupka. Otworzą się do ok. 90° z luzem ok. 3 mm, **bez wycinania pleców**. **[ustalone 2026-12-19, pomiar 2,1]**
+- **Klapa opadająca nad rozdzielnicą** (pomysł użytkownika, 2026-12-28): **[ustalone 2026-12-28]**
+  - płyta 18 mm, ok. 19,8 × 29,4 (98,2–127,6 od podłogi, od 2,2 od rogu do 22), wpuszczona w bok lewy między półki 96 i 128, w licu panelu, ze szczeliną 4 mm do pleców i półek;
+  - zawiasy do klap opadających (np. Blum albo GTV) u dołu, z prowadnikami na półce 96, 2 sztuki;
+  - u góry 2 zatrzaski magnetyczne pod półką 128 i frez pod palec w górnej krawędzi;
+  - otwiera się w stronę wnętrza słupka i kładzie się na półce 96 (filcowa podkładka), **bez podpórki**. Wystaje wtedy ok. 7 cm poza słupek, wysoko nad siedziskiem. Waży poniżej 1 kg;
+  - otwarta klapa leży na 98,2–100, a rozdzielnica zaczyna się na 103, więc drzwiczki rozdzielnicy otwierają się nad klapą do pełnych 90° z zapasem ok. 3 cm (sprawdza `assert` w modelu);
+  - kolejność: najpierw klapa, potem drzwiczki rozdzielnicy (przy zamykaniu odwrotnie). **Przegródka 97,8–128 musi zostać pusta**, bo klapa zatacza w niej łuk i leży potem na półce 96.
+  - Wcześniej rozważane (artefakty `wiatrolap_siedzisko-slupek-a-b.html`, `wiatrolap_siedzisko-slupek-panel.html`): drzwi L, stały front z klapką z boku, panel naklejony na drzwiczki rozdzielnicy. Odrzucona została też klapa na zawiasach od rogu, bo kładłaby się tam, gdzie drzwiczki rozdzielnicy, i te otworzyłyby się tylko do ok. 46°.
+- **Alarm z dostępem bezpośrednim:** w boku lewym jest otwór 12,6 × 11,6 (luz 3 mm wokół panelu alarmu, 138–149, 4–16 od rogu), a alarm jest w nim mniej więcej w licu płyty. Widać go od wejścia przez otwarty front wnęki 129,8–175. **[ustalone 2026-12-28]**
+- **Do sprawdzenia na miejscu:** grubość panelu alarmu (przy mniej niż ok. 1,8 cm schowa się w otworze), czy z drzwiczek rozdzielnicy nie wystaje zamek (wtedy klapę trzeba od spodu podfrezować) i czy dolna krawędź drzwiczek rozdzielnicy nie jest niżej niż 103. **[do sprawdzenia]**
+- Pierwszy haczyk dla dorosłych jest na ok. 50 od narożnika. Kiedyś wynikało to z zasięgu drzwi L, teraz klapa nie zajmuje miejsca nad siedziskiem. Rząd zostaje bez zmian. **[ustalone 2026-12-19]**
 
 ### Siedziska z miejscem na buty
 
@@ -121,15 +116,27 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 24 | s
 
   Ciężar wiszących kurtek przejmuje wtedy głównie słupek i siedziska. **[propozycja, do potwierdzenia z wykonawcą]**
 - Haczyki:
-  - rząd dla dorosłych na 170, co ok. 20, od ok. 50 od narożnika (poza zasięgiem drzwiczek narożnych) do końca płyty – 7 haczyków;
+  - rząd dla dorosłych na 170, co ok. 20, od ok. 50 od narożnika do końca płyty – 7 haczyków;
   - rząd dla dzieci na 115, nad siedziskiem dla dzieci – 4 haczyki.
 
   **[ustalone wstępnie 2026-12-19: „na razie ok”]**
 - Półka otwarta na szaliki i czapki: głęb. 20, wierzch na 190, na całą szerokość płyty, **bez rantu i boków**, przykręcona do płyty na wspornikach (słupek nie ma prawego boku, więc z lewej nie ma się czego trzymać). **[ustalone 2026-12-19; obniżona o 5 cm i zwężona z 30 do 20 2026-12-21]**
 
-## 4. Otwarte pytania
+## 4. Kolorystyka (ustalona 2026-12-28)
+
+Otoczenie: ściany Flügger Dawn 01 (ciepły jasny beż), podłoga z płytek w kolorze i fakturze dębu. Szafa naprzeciw ([`szafa_wiatrolap`](../szafa_wiatrolap/szafa_wiatrolap.md)) ma białe fronty. **[ustalone]**
+
+- **Dekor dębu (płyta laminowana 18 mm ze strukturą):** słupek (plecy, boki, półki, wieniec, maskownica, klapa), siedziska (boki, półki na buty, blat) i półka na szaliki. Słupek i siedziska tworzą drewnianą ramę w kształcie litery L, a półka zamyka ją od góry. Dąb ze strukturą kryje kurz, piasek i ślady butów lepiej niż biel i beż. **[ustalone 2026-12-28]**
+- **Biała płyta laminowana 18 mm:** tylko płyta na ścianie pod haczyki. Nawiązuje do białej szafy, a laminat w kolorze ściany i tak nie trafiłby idealnie w farbę. **[ustalone 2026-12-28]**
+- Dekor dębu trzeba wybrać z płytką z podłogi w ręce. Ma być wyraźnie jaśniejszy albo cieplejszy od niej, a nie prawie taki sam. Propozycje: Egger H1145 Dąb Bardolino naturalny, H1180 Dąb Halifax naturalny (kody do sprawdzenia w ofercie forplyt.pl). **[do wyboru na próbkach]**
+- **Słoje:** w elementach pionowych słupka (plecy, boki, klapa) słoje idą pionowo. Boki lewe słupka i klapę trzeba wyciąć z jednego pasa płyty, żeby wzór przechodził przez klapę. To trzeba zaznaczyć w zamówieniu (kierunek słojów na długości). **[ustalone 2026-12-28]**
+- Otwór na alarm w dębowym boku: krawędzie oklejone obrzeżem w dekorze dębu (ręcznie) albo cienka czarna ramka wokół panelu. **[do wyboru z wykonawcą]**
+- Obrzeża ABS w dekorze płyty. Haczyki czarne matowe. Poduszki ciemniejsze (np. oliwka albo szarobrązowy), z pokrowcami do prania. **[propozycja]**
+- Biała płyta to jedna formatka 190 × 160 z całego arkusza. Resztę arkusza warto wykorzystać przy innym meblu z białej płyty (np. przy zamówieniu korpusu szafy), bo inaczej koszt białej płyty będzie wyższy niż w wycenie.
+
+## 5. Otwarte pytania
 
 Brak. Do ustalenia z wykonawcą w fazie 2/3:
-- typ zawiasów do drzwi L i sposób sklejenia skrzydeł;
+- typ zawiasów do klapy opadającej i zatrzasków magnetycznych;
 - zabezpieczenie słupka przed przewróceniem;
 - mocowanie płyty na ścianie w miejscach bez rur i kabli.

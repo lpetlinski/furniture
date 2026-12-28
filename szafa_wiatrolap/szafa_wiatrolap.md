@@ -55,7 +55,7 @@ Półki 180 i 240 mają rozpiętość ok. 103,3 bez podparcia w środku — na l
 
 ## 5. Wykończenie
 
-- Fronty: MDF lakierowany, mat, kolor jak ściany (Flügger Dawn 01). Potrzebny kod NCS albo próbka lakieru na płycie — lakier wychodzi inaczej niż farba. **[ustalone]**
+- Fronty: MDF lakierowany, mat, **biały** (zmiana 2026-12-28, wcześniej w kolorze ściany Flügger Dawn 01). Odcień bieli (np. kod NCS/RAL) trzeba ustalić z lakiernią na próbce. Siedzisko naprzeciw ([`wiatrolap_siedzisko`](../wiatrolap_siedzisko/wiatrolap_siedzisko.md)) ma białą płytę na ścianie i dąb, więc biel szafy warto dobrać do białej płyty siedziska. **[ustalone 2026-12-28]**
 - Frez: lekki rowek ok. 3–5 mm w formie ramki ok. 6–8 cm od krawędzi. **[ustalone]** Na frontach szuflad (ok. 21 wys.) ten sam frez, ale mniejsza ramka: 4–5 cm od krawędzi. **[ustalone]**
 - Uchwyty drzwi: **normalne uchwyty** (nie push, nie frezowane). **[ustalone 2026-12-18]** Model i schemat: pionowy uchwyt ok. 16 cm (rozstaw 128 mm), ok. 4 cm od krawędzi po stronie otwierania — drzwi środkowego pasa ok. 100–116 od podłogi, drzwi górne przy dolnej krawędzi (ok. 210–226). Model uchwytu i dokładne położenie **[do ustalenia z wykonawcą]**.
 - Uchwyty szuflad: takie same jak w drzwiach (ok. 16 cm, rozstaw 128 mm), poziomo, na środku frontu — w polu wewnątrz ramki frezu. **[ustalone 2026-12-18]**

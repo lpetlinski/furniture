@@ -59,3 +59,11 @@ Nowy pomiar zabudowy: 21,5 × 16 × 19 (od 256). Korpus słupka obniżony do 256
 ### 2026-12-21
 
 Płyta na ścianie i półka na szaliki obniżone o 5 cm (wierzch 195 → 190), półka zwężona z 30 do 20 cm. Zmienione parametry `PL_TOP`/`POLKA_D` w `.scad` i `PL_Z1`/`POLKA_D` w `spec/szkic.py`, spec, szkic, preview, 36 rzutów i formatki (płyta 1900 × 1600, półka 1600 × 182; sprawdzone z echo `plyta()`). Haczyki (170) bez zmian, pod półką zostaje 20 cm.
+
+### 2026-12-28
+
+Drzwi L słupka zastąpione (użytkownik: L trudno zrobić estetycznie, alarm ma być dostępny bez otwierania). Bok lewy = jeden panel na ścianie lewej z otworem na alarm i klapą opadającą nad rozdzielnicą (19,8 × 29,4, zawiasy u dołu na półce 96, magnesy pod półką 128, otwarta leży na półce, 3 cm zapasu do rozdzielnicy – assert). Odrzucone po szkicach: stały front + klapka boczna, panel na drzwiczkach rozdzielnicy, klapa na zawiasach od rogu (rozdzielnica tylko ok. 46°, lesson). Spec, szkic, preview, model, 36 rzutów, formatki i koszt zaktualizowane. Do sprawdzenia na miejscu: grubość panelu alarmu, zamek drzwiczek rozdzielnicy.
+
+### 2026-12-28 (2)
+
+Kolorystyka: słupek, siedziska i półka na szaliki w dekorze dębu, płyta na ścianie biała (warianty w artefaktach `wiatrolap_siedzisko-kolory*.html`; grafit odrzucony, bo widać na nim sól i piasek). W `.scad` materiały `MAT_DAB`/`MAT_BIALA`, więc formatki są w dwóch tabelach. `koszty_mebla.py` bierze teraz cenę po prefiksie nazwy materiału („płyta 18 mm …”). Spec sekcja 4 (dekor do wyboru na próbkach, słoje pionowe, boki i klapa z jednego pasa), szkic, preview, 36 rzutów, formatki i koszt odświeżone. Szafa naprzeciw: fronty białe.
