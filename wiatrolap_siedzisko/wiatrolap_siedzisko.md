@@ -122,7 +122,19 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 24 | s
   **[ustalone wstępnie 2026-12-19: „na razie ok”]**
 - Półka otwarta na szaliki i czapki: głęb. 20, wierzch na 190, na całą szerokość płyty, **bez rantu i boków**, przykręcona do płyty na wspornikach (słupek nie ma prawego boku, więc z lewej nie ma się czego trzymać). **[ustalone 2026-12-19; obniżona o 5 cm i zwężona z 30 do 20 2026-12-21]**
 
-## 4. Otwarte pytania
+## 4. Kolorystyka (ustalona 2026-12-28)
+
+Otoczenie: ściany Flügger Dawn 01 (ciepły jasny beż), podłoga z płytek w kolorze i fakturze dębu. Szafa naprzeciw ([`szafa_wiatrolap`](../szafa_wiatrolap/szafa_wiatrolap.md)) ma białe fronty. **[ustalone]**
+
+- **Dekor dębu (płyta laminowana 18 mm ze strukturą):** słupek (plecy, boki, półki, wieniec, maskownica, klapa), siedziska (boki, półki na buty, blat) i półka na szaliki. Słupek i siedziska tworzą drewnianą ramę w kształcie litery L, a półka zamyka ją od góry. Dąb ze strukturą kryje kurz, piasek i ślady butów lepiej niż biel i beż. **[ustalone 2026-12-28]**
+- **Biała płyta laminowana 18 mm:** tylko płyta na ścianie pod haczyki. Nawiązuje do białej szafy, a laminat w kolorze ściany i tak nie trafiłby idealnie w farbę. **[ustalone 2026-12-28]**
+- Dekor dębu trzeba wybrać z płytką z podłogi w ręce. Ma być wyraźnie jaśniejszy albo cieplejszy od niej, a nie prawie taki sam. Propozycje: Egger H1145 Dąb Bardolino naturalny, H1180 Dąb Halifax naturalny (kody do sprawdzenia w ofercie forplyt.pl). **[do wyboru na próbkach]**
+- **Słoje:** w elementach pionowych słupka (plecy, boki, klapa) słoje idą pionowo. Boki lewe słupka i klapę trzeba wyciąć z jednego pasa płyty, żeby wzór przechodził przez klapę. To trzeba zaznaczyć w zamówieniu (kierunek słojów na długości). **[ustalone 2026-12-28]**
+- Otwór na alarm w dębowym boku: krawędzie oklejone obrzeżem w dekorze dębu (ręcznie) albo cienka czarna ramka wokół panelu. **[do wyboru z wykonawcą]**
+- Obrzeża ABS w dekorze płyty. Haczyki czarne matowe. Poduszki ciemniejsze (np. oliwka albo szarobrązowy), z pokrowcami do prania. **[propozycja]**
+- Biała płyta to jedna formatka 190 × 160 z całego arkusza. Resztę arkusza warto wykorzystać przy innym meblu z białej płyty (np. przy zamówieniu korpusu szafy), bo inaczej koszt białej płyty będzie wyższy niż w wycenie.
+
+## 5. Otwarte pytania
 
 Brak. Do ustalenia z wykonawcą w fazie 2/3:
 - typ zawiasów do klapy opadającej i zatrzasków magnetycznych;

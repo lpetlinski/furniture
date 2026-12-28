@@ -55,7 +55,7 @@ HAK_START = 50                      # pierwszy haczyk dorosłych od narożnika
 S = 2.0                 # px na cm
 M = 70                  # margines
 XL = -L_POKAZ           # lewy brzeg rysunku (cm)
-DREWNO = "#e8d2a8"; DRZWI = "#c9a86a"
+DREWNO = "#d9b58a"; DRZWI = "#c19564"; BIALA = "#f6f4ef"   # dąb (słupek, siedziska, półka), biała płyta na ścianie
 OTOCZ_FILL = "#ddd"; OTOCZ_STROKE = "#888"; KRESKA = "4,3"
 WYM = "#c00"; WYM2 = "#06c"; KOLIZJA = "#e00"
 TOP = 40                # px na tytuł
@@ -194,10 +194,10 @@ text(SL_W / 2, 30, "otwarte", 7, "#333"); text(SL_W / 2, 235, "otwarte", 7, "#33
 
 # ---------- MEBEL: płyta na wieszaki i półka ----------
 PL_X0, PL_X1 = SL_W, SL_W + sum(sz for sz, *_ in SIEDZ)
-rect(PL_X0, PL_Z0, PL_X1, PL_Z1 - T, DREWNO, "#333", 1, op=0.6)
+rect(PL_X0, PL_Z0, PL_X1, PL_Z1 - T, BIALA, "#333", 1)
 plyta(PL_X0, PL_Z1 - T, PL_X1, PL_Z1)
 text((PL_X0 + PL_X1) / 2, PL_Z1 + 4, f"półka otwarta na szaliki i czapki, głęb. {cm(POLKA_D)}", 10, "#5a4220")
-text((PL_X0 + PL_X1) / 2, 140, "płyta 18 mm na ścianie pod haczyki", 10, "#5a4220")
+text((PL_X0 + PL_X1) / 2, 140, "biała płyta 18 mm na ścianie pod haczyki", 10, "#5a4220")
 d1 = SL_W + SIEDZ[0][0]; k0, k1 = d1, d1 + SIEDZ[1][0]
 for xx in range(HAK_START, int(PL_X1) - 4, HAK_ROZST): hak(xx, HAK_DOR)        # dorośli: na całej szerokości płyty
 for xx in range(int(k0 + 10), int(k1), HAK_ROZST): hak(xx, HAK_DZ)
@@ -246,7 +246,7 @@ PR(y0, 0, y1, wys, "#f3e6cc", "#999", None, 0.6)                  # obrys boku (
 for z in [wys - T] + [b for _, b in poziomy_na_buty(wys, n)[:-1]]:
     PR(y0, z, y1, z + T, DREWNO)
 PR(y0 + 1, wys, y1 - 1, wys + POD[0], TKANINA, "#456", None, 0.8)   # poduszka
-PR(0, PL_Z0, T, PL_Z1 - T, DREWNO)                                      # płyta na ścianie
+PR(0, PL_Z0, T, PL_Z1 - T, BIALA)                                       # płyta na ścianie
 PR(T, PL_Z1 - T, POLKA_D, PL_Z1, DREWNO)                                # półka
 for z in (HAK_DOR,):
     out.append(f'<path d="M {PX(T):.1f} {Y(z):.1f} h 10 v 8" fill="none" stroke="#444" stroke-width="2"/>')
@@ -272,7 +272,7 @@ ptext(X(-6), PY(WE_X0 / 2) + 4, f"{cm(WE_X0)}", 10, WYM, "end")
 # słupek w przekroju przez klapę: plecy, klapa w boku lewym (otwiera się w dół, do wnętrza słupka), bez frontu
 prect(X(0), PY(0), SL_W * S, SL_D * S, "#f3e6cc", "#999")
 prect(X(0), PY(0), SL_W * S, T * S, DREWNO, "#333")                                 # plecy 18 mm na całą szerokość
-prect(X(SL_W), PY(0), (PL_X1 - SL_W) * S, T * S, DREWNO, "#333")                     # płyta na ścianie, dosunięta do pleców
+prect(X(SL_W), PY(0), (PL_X1 - SL_W) * S, T * S, BIALA, "#333")                      # płyta na ścianie, dosunięta do pleców
 prect(X(0), PY(KL_Y[0]), T * S, (KL_Y[1] - KL_Y[0]) * S, DRZWI, "#5a4220", None, 0.8)   # klapa w licu boku lewego
 ptext(X(T) + 3, PY(SL_D / 2) + 4, "klapa", 8, "#5a4220", "start")
 for (x0, x1), (_, _, _, opis) in zip(siedz_x, SIEDZ):
@@ -295,6 +295,6 @@ html = f'''<!doctype html><html lang="pl"><meta charset="utf-8"><title>{TYTUL} �
 <body style="font-family:sans-serif;background:#fff;margin:20px">
 <h2>{TYTUL}: szkic poglądowy</h2>
 <p>Rozwinięcie ściany lewej i głównej od strony wiatrołapu, przekrój siedziska i rzut z góry, wymiary w cm.
-Szare i przerywane linie to otoczenie, nie produkt. Brązowy to płyta 18 mm, półprzezroczyste prostokąty z uchwytem to drzwiczki,
+Szare i przerywane linie to otoczenie, nie produkt. Brązowy to płyta 18 mm w dekorze dębu, biały to biała płyta na ścianie, ciemniejszy brąz to klapa,
 niebieskie to poduszki.</p>{svg}</body></html>'''
 open(sys.argv[1], "w", encoding="utf-8").write(html)

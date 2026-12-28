@@ -63,3 +63,7 @@ Na prośbę użytkownika usunięta rama cokołu (listwa tylna + 5 poprzeczek): k
 ## 2026-12-23 (2)
 
 Na prośbę użytkownika blendy boczne kończą się równo z dołem szafy (8 cm, dół korpusu i frontów szuflad) zamiast schodzić do podłogi (formatka 267 × 3 zamiast 275 × 3), a listwa cokołu idzie od ściany do ściany (167 zamiast 161, także pod blendami; końce przy ścianach bez okleiny). Model, szkic + preview, spec, formatki (ręczna tabela + sekcja generowana) i 36 rzutów odświeżone. Dolna krawędź blend jest teraz widoczna — lakierowana.
+
+## 2026-12-28
+
+Fronty szafy białe (MDF lakierowany mat) zamiast koloru ściany Dawn 01, decyzja użytkownika przy kolorystyce siedziska naprzeciw (wiatrolap_siedzisko: dąb + biała płyta na ścianie). Zmienione spec (sekcja 5) i legenda szkicu, szkic i preview wygenerowane ponownie. Model i formatki bez zmian (materiał MDF nie ma koloru w nazwie). Do ustalenia z lakiernią: odcień bieli dobrany do białej płyty siedziska.

@@ -281,7 +281,7 @@ wym_pion(PX(W + 6) + 70, 0, D, cm(D))
 
 # ---------- LEGENDA ----------
 lx, ly = v2.X(0), PY0 + 10
-leg = [(DRZWI, "fronty MDF lakierowany mat (Flügger Dawn 01), frez-ramka: drzwi 7, szuflady 4,5 od krawędzi"),
+leg = [(DRZWI, "fronty MDF lakierowany mat, biały, frez-ramka: drzwi 7, szuflady 4,5 od krawędzi"),
        (MDF, "blendy 3 cm: przy obu ścianach (od dołu szafy do sufitu) i pod sufitem"),
        (DREWNO, "płyta korpusu 18 mm"), (HDF, "tył HDF 3 mm, doklejony od strony ściany"),
        (ZAWIAS, "zawiasy z cichym domykaniem: lewe drzwi z lewej, środkowe i prawe z prawej"),

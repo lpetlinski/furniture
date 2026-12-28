@@ -62,6 +62,12 @@ POLKA_D = 20;            // półka na szaliki i czapki (bez rantu)
 HAK_DOR = 170; HAK_DZ = 115; HAK_ROZST = 20;
 HAK_START = 50;          // pierwszy haczyk dorosłych
 
+// Kolorystyka (spec, sekcja 4): słupek, siedziska i półka na szaliki w dekorze dębu, płyta na ścianie biała.
+// Osobne materiały → osobne tabele formatek dla hurtowni.
+MAT_DAB = "płyta 18 mm dąb (dekor do wyboru)";
+MAT_BIALA = "płyta 18 mm biała";
+KOL_DAB = "#c69c6d"; KOL_BIALA = "#f3f1ec";
+
 POKAZ_OTOCZENIE = true;  // false = sam mebel (-D POKAZ_OTOCZENIE=false)
 POKAZ_FRONTY = true;     // false = bez klapy nad rozdzielnicą (-D POKAZ_FRONTY=false)
 KLAPA_OTWARTA = false;   // true = klapa opuszczona do poziomu (sprawdzenie kolizji z drzwiczkami rozdzielnicy)
@@ -85,8 +91,8 @@ function polki_buty(wys, n) = [for (i = [1 : n - 1]) i * poziom_buty(wys, n) + (
 // to strefa mokra: dolne krawędzie stojące na płytkach oklejone (ABS 2 mm). Bez okleiny krawędzie przy ścianach,
 // suficie (maskownica docinana na miejscu) i przy innych płytach — poza wieńcami (wieniec górny słupka,
 // siedziska), w których oklejone są też krawędzie stykające się z widoczną (pkt 7).
-module plyta_s(xs0, xs1, y0, dy, z0, dz, okleina, nazwa) {
-    plyta([xs1 - xs0, dy, dz], [xm(xs1), y0, z0], okleina = okleina, nazwa = nazwa);
+module plyta_s(xs0, xs1, y0, dy, z0, dz, okleina, nazwa, material = MAT_DAB) {
+    plyta([xs1 - xs0, dy, dz], [xm(xs1), y0, z0], okleina = okleina, material = material, nazwa = nazwa);
 }
 
 assert(SL_D <= WLACZNIKI[0] - 0.5, "słupek zachodzi na włączniki");
@@ -103,13 +109,13 @@ assert(sqrt(pow(max(SL_W, SL_D), 2) + pow(SL_TOP, 2)) < H - 1, "korpusu słupka 
 // === Scena ===
 if (POKAZ_OTOCZENIE) otoczenie();
 
-color("BurlyWood")   slupek_korpus();
-color("Peru")        maskownica();
-color("Tan")         siedziska();
-color("Wheat")       plyta_na_scianie();
+color(KOL_DAB)       slupek_korpus();
+color(KOL_DAB)       maskownica();
+color(KOL_DAB)       siedziska();
+plyta_na_scianie();                      // kolory w środku: płyta biała, półka w dębie
 color("SteelBlue")   poduszki();
 color("DimGray")     haczyki();
-if (POKAZ_FRONTY) color("SaddleBrown") klapa();
+if (POKAZ_FRONTY) color(KOL_DAB) klapa();
 
 // === Otoczenie (nie produkt) ===
 module otoczenie() {
@@ -203,9 +209,11 @@ module poduszki() {
 // === Płyta na ścianie (od podłogi do 190) i półka na szaliki/czapki ===
 module plyta_na_scianie() {
     // płyta: lewa krawędź przy plecach słupka; prawa, górna i dolna (płytki) oklejone
-    plyta_s(PL[0], PL[1], 0, T, 0, PL_TOP, okleina = ["-X", "+Z", "-Z"], nazwa = "płyta na ścianie");
+    color(KOL_BIALA)
+        plyta_s(PL[0], PL[1], 0, T, 0, PL_TOP, okleina = ["-X", "+Z", "-Z"], nazwa = "płyta na ścianie", material = MAT_BIALA);
     // półka: przód i oba końce (z lewej otwarta góra słupka)
-    plyta_s(PL[0], PL[1], T, POLKA_D - T, PL_TOP - T, T, okleina = ["+Y", "+X", "-X"], nazwa = "półka na szaliki");
+    color(KOL_DAB)
+        plyta_s(PL[0], PL[1], T, POLKA_D - T, PL_TOP - T, T, okleina = ["+Y", "+X", "-X"], nazwa = "półka na szaliki");
 }
 
 module haczyki() {

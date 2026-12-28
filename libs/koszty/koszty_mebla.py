@@ -38,7 +38,8 @@ def main():
     w = ["| Pozycja | Ilość | Cena jedn. | Koszt [zł] |", "|---|---:|---:|---:|"]
     suma = {"plyty": 0, "ciecie": 0, "okleina": 0, "okucia": 0}
     for name, (pole, cie, okl) in mat.items():
-        c = CENA_M2[name]
+        # nazwa z dekorem (np. "płyta 18 mm dąb (dekor do wyboru)") → cena bazowej pozycji o najdłuższym pasującym prefiksie
+        c = CENA_M2.get(name) or CENA_M2[max((k for k in CENA_M2 if name.startswith(k)), key=len)]
         if name.startswith("MDF"):
             k = pole * c
             w.append("| %s – fronty z lakierni (frez, lakier, cięcie) | %s m² | %d zł/m² | %.0f |" % (name, pl(pole), c, k))

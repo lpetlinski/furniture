@@ -17,12 +17,17 @@
 
 ## Lista dla hurtowni
 
-### płyta 18 mm
+### płyta 18 mm biała
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 1 | 256 | 24 | 1 | 1 | 1 | plecy słupka |
-| 2 | 190 | 160 | 1 | 1 | 2 | płyta na ścianie |
+| 1 | 190 | 160 | 1 | 1 | 2 | płyta na ścianie |
+
+### płyta 18 mm dąb (dekor do wyboru)
+
+| Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
+|---:|---:|---:|---:|:---:|:---:|---|
+| 2 | 256 | 24 | 1 | 1 | 1 | plecy słupka |
 | 3 | 160 | 18,2 | 1 | 1 | 2 | półka na szaliki |
 | 4 | 124,4 | 20,2 | 1 | 1 | 0 | bok lewy słupka – góra, z otworem na alarm |
 | 5 | 96 | 20,2 | 1 | 1 | 1 | bok lewy słupka – dół |
@@ -41,7 +46,8 @@
 
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
-| płyta 18 mm | 22 | 6,39 | 25,1 |
+| płyta 18 mm biała | 1 | 3,04 | 5,1 |
+| płyta 18 mm dąb (dekor do wyboru) | 21 | 3,35 | 20,0 |
 
 <!-- formatki-mebla:end -->
 
@@ -51,7 +57,8 @@
 
 | Pozycja | Ilość | Cena jedn. | Koszt [zł] |
 |---|---:|---:|---:|
-| płyta 18 mm (+20% na rozkrój) | 6,39 m² | 55 zł/m² | 422 |
+| płyta 18 mm biała (+20% na rozkrój) | 3,04 m² | 55 zł/m² | 201 |
+| płyta 18 mm dąb (dekor do wyboru) (+20% na rozkrój) | 3,35 m² | 55 zł/m² | 221 |
 | Cięcie (szacunek: długość + szerokość każdej formatki) | 21,9 mb | 2,5 zł/mb | 55 |
 | Oklejanie ABS z obrzeżem | 25,1 mb | 5,0 zł/mb | 126 |
 | Zawiasy do klapy opadającej z prowadnikiem | 2 szt. | 25 zł | 50 |
