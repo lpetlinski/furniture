@@ -223,7 +223,7 @@ module drazek() {
         rotate([0, 90, 0]) cylinder(d = 2.5, h = SZ_WIESZ - 2*T, $fn = 24);
 }
 
-// === Fronty (nakładane, 3 kolumny × 3 pasy, frez-ramka 3–5 mm) ===
+// === Fronty (nakładane, 3 kolumny × 3 pasy, standardowy podwójny frez-ramka 6 cm od krawędzi) ===
 // Szczeliny wg standardu (libs/plyta.scad, front_zakres): 4 mm między frontami (po 2 mm z każdej strony)
 // i pełne 4 mm od blend bocznych; dół frontu szuflady dolnej równo z korpusem (pod nim cofnięty cokół — "wolna"),
 // góra drzwi górnych równo z korpusem ("wolna"), czyli 5 mm pod sufitem (luz LUZ_SUFIT ≥ szczelina 4 mm).
@@ -236,28 +236,26 @@ module fronty(s) {
     zx = front_zakres(x_kol(s), x_kol(s) + SZ_KOL, sx[0], sx[1]);
     x = zx[0];
     szer = zx[1];
-    // pasy: [dół, góra, odsunięcie frezu, sąsiad pod, sąsiad nad]
-    pasy = [[H_COKOL, Z_SZUFLADA_SRODEK, 4.5, "wolna", "front"],     // szuflada dolna
-            [Z_SZUFLADA_SRODEK, Z_SZUFLADY, 4.5, "front", "front"],  // szuflada górna
-            [Z_SZUFLADY, Z_PODZIAL, 7, "front", "front"],            // drzwi środkowe
-            [Z_PODZIAL, Z_GORA, 7, "front", "wolna"]];               // drzwi górne (do góry korpusu, 0,5 pod sufitem)
+    // pasy: [dół, góra, sąsiad pod, sąsiad nad]; frez standardowy (podwójny, 6 cm od krawędzi, libs/plyta.scad)
+    pasy = [[H_COKOL, Z_SZUFLADA_SRODEK, "wolna", "front"],     // szuflada dolna
+            [Z_SZUFLADA_SRODEK, Z_SZUFLADY, "front", "front"],  // szuflada górna
+            [Z_SZUFLADY, Z_PODZIAL, "front", "front"],          // drzwi środkowe
+            [Z_PODZIAL, Z_GORA, "front", "wolna"]];             // drzwi górne (do góry korpusu, 0,5 pod sufitem)
     nazwy = ["front szuflady", "front szuflady", "drzwi", "drzwi górne"];
     for (i = [0 : len(pasy) - 1]) {
         p = pasy[i];
-        zz = front_zakres(p[0], p[1], p[3], p[4]);
+        zz = front_zakres(p[0], p[1], p[2], p[3]);
         z0 = zz[0];
         h = zz[1];
         if (s == 1 && p[0] == Z_SZUFLADY) {
             // środkowe drzwi z lustrem: kieszeń na lustro w obrębie ramki frezu
             difference() {
-                front_frezowany([szer, TF, h], [x, Y_FRONT, z0], ramka = p[2], podwojny = false,
-                                okleina = "brak", material = MAT_FRONT, nazwa = "drzwi z lustrem");
+                front_frezowany([szer, TF, h], [x, Y_FRONT, z0], okleina = "brak", material = MAT_FRONT, nazwa = "drzwi z lustrem");
                 translate([x_kol(s) + (SZ_KOL - LUSTRO[0]) / 2, Y_FRONT + TF - GL_LUSTRA, Z_LUSTRO])
                     cube([LUSTRO[0], GL_LUSTRA + 0.1, LUSTRO[1]]);
             }
         } else {
-            front_frezowany([szer, TF, h], [x, Y_FRONT, z0], ramka = p[2], podwojny = false,
-                            okleina = "brak", material = MAT_FRONT, nazwa = nazwy[i]);
+            front_frezowany([szer, TF, h], [x, Y_FRONT, z0], okleina = "brak", material = MAT_FRONT, nazwa = nazwy[i]);
         }
     }
 }
