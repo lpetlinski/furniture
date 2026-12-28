@@ -2,7 +2,7 @@
 
 Mebel w wiatrołapie przy ścianie z drzwiami do garażu. Wszystkie wymiary w cm.
 
-Status fazy: **zamknięta** (2026-12-19; słupek zmieniony 2026-12-28: klapa nad rozdzielnicą zamiast drzwi L). Szkic: [`spec/szkic.html`](./spec/szkic.html), generator `spec/szkic.py` (skill `szkic-mebla`), podgląd [`spec/preview.png`](./spec/preview.png).
+Status fazy: **zamknięta** (2026-12-19; słupek zmieniony 2026-12-28: klapa nad rozdzielnicą zamiast drzwi L, potem bez szczelin). Szkic: [`spec/szkic.html`](./spec/szkic.html), generator `spec/szkic.py` (skill `szkic-mebla`), podgląd [`spec/preview.png`](./spec/preview.png).
 
 Konwencja: na ścianie głównej X liczymy od lewego narożnika, tak jak widzi ją osoba stojąca w wiatrołapie. Na ścianie lewej podajemy odległość od narożnika ze ścianą główną. Z to wysokość od podłogi.
 
@@ -70,11 +70,12 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 24 | s
 - **Gniazdko (15,5–23,5 od rogu, 24–32 od podłogi) jest w otwartym dole, za wycięciem w boku lewym.** Warunek: żadna półka nie może wypaść na wysokości 24–32. **[ustalone przez zmianę koncepcji]**
 - Rozdzielnica jest podtynkowa. Jej drzwiczki (18,5) otwierane na prawo, z zawiasem ok. 2,1 od narożnika, kładą się przy otwarciu wzdłuż ściany głównej, tuż przed plecami słupka. Otworzą się do ok. 90° z luzem ok. 3 mm, **bez wycinania pleców**. **[ustalone 2026-12-19, pomiar 2,1]**
 - **Klapa opadająca nad rozdzielnicą** (pomysł użytkownika, 2026-12-28): **[ustalone 2026-12-28]**
-  - płyta 18 mm, ok. 19,8 × 29,4 (98,2–127,6 od podłogi, od 2,2 od rogu do 22), wpuszczona w bok lewy między półki 96 i 128, w licu panelu, ze szczeliną 4 mm do pleców i półek;
+  - płyta 18 mm, 20 × 30 (97,8–127,8 od podłogi, od 2 od rogu do 22), wpuszczona w bok lewy między półki 96 i 128, w licu panelu. Zakrywa rozdzielnicę (103–123, 0–18,5) z zapasem;
+  - **bez szczeliny 4 mm ze standardu frontów:** do półki pod klapą bez luzu (zawias jest u dołu, ta krawędź się nie przesuwa); do pleców (od strony rogu) luz 2 mm na wszelki wypadek; pod półką nad klapą luz 2 mm, bo górna zewnętrzna krawędź przy obrocie wychodzi ok. 0,7 mm wyżej (sprawdza `assert`). To odstępstwo od szczeliny 4 mm ze standardu frontów (zmiana 2026-12-28);
   - zawiasy do klap opadających (np. Blum albo GTV) u dołu, z prowadnikami na półce 96, 2 sztuki;
   - u góry 2 zatrzaski magnetyczne pod półką 128 i frez pod palec w górnej krawędzi;
   - otwiera się w stronę wnętrza słupka i kładzie się na półce 96 (filcowa podkładka), **bez podpórki**. Wystaje wtedy ok. 7 cm poza słupek, wysoko nad siedziskiem. Waży poniżej 1 kg;
-  - otwarta klapa leży na 98,2–100, a rozdzielnica zaczyna się na 103, więc drzwiczki rozdzielnicy otwierają się nad klapą do pełnych 90° z zapasem ok. 3 cm (sprawdza `assert` w modelu);
+  - otwarta klapa leży na 97,8–99,6, a rozdzielnica zaczyna się na 103, więc drzwiczki rozdzielnicy otwierają się nad klapą do pełnych 90° z zapasem ok. 3 cm (sprawdza `assert` w modelu);
   - kolejność: najpierw klapa, potem drzwiczki rozdzielnicy (przy zamykaniu odwrotnie). **Przegródka 97,8–128 musi zostać pusta**, bo klapa zatacza w niej łuk i leży potem na półce 96.
   - Wcześniej rozważane (artefakty `wiatrolap_siedzisko-slupek-a-b.html`, `wiatrolap_siedzisko-slupek-panel.html`): drzwi L, stały front z klapką z boku, panel naklejony na drzwiczki rozdzielnicy. Odrzucona została też klapa na zawiasach od rogu, bo kładłaby się tam, gdzie drzwiczki rozdzielnicy, i te otworzyłyby się tylko do ok. 46°.
 - **Alarm z dostępem bezpośrednim:** w boku lewym jest otwór 12,6 × 11,6 (luz 3 mm wokół panelu alarmu, 138–149, 4–16 od rogu), a alarm jest w nim mniej więcej w licu płyty. Widać go od wejścia przez otwarty front wnęki 129,8–175. **[ustalone 2026-12-28]**

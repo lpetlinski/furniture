@@ -71,3 +71,15 @@ Kolorystyka: słupek, siedziska i półka na szaliki w dekorze dębu, płyta na 
 ### 2026-12-28 (3)
 
 Kierunek słojów w formatkach dębu: nowy parametr `slojenie` w `plyta()` (oś lokalna, długość formatki = wymiar wzdłuż słojów, nawet gdy krótszy), skill `formatki-mebla` dodaje nagłówek „Długość (wzdłuż słojów)”, kolumnę „Kierunek słojów” w CSV i ostrzega o formatkach dębu bez kierunku. W siedzisku elementy pionowe "Z" (boki siedzisk też), poziome "X". Zmienione wymiary na liście: boki siedzisk 28,2 × 35, maskownica 19 × 22,2 i 19 × 22. Inne meble bez zmian (CSV identyczne). Reguła dopisana w AGENTS.md (Standardy formatek, pkt 3).
+
+### 2026-12-28 (4)
+
+Klapa dopasowana do rozdzielnicy (103–123): półki przy klapie liczone z rozdzielnicy, 98,4 (otwarta klapa 1 cm pod drzwiczkami) i 124 (1 cm nad), wcześniej 96 i 128. Usunięte szczeliny 4 mm klapy do pleców i dolnej półki (zawias u dołu, oś równoległa do pleców, więc te krawędzie się nie ruszają). Zostaje luz 2 mm pod górną półką na obrót (assert). Klapa 23,6 × 20,2 zamiast 29,4 × 19,8. Spec, szkic, preview, 36 rzutów, formatki i koszt odświeżone.
+
+### 2026-12-28 (5)
+
+Korekta użytkownika: półki przy klapie wracają na 96 i 128, a zapas 3 cm pod drzwiczkami rozdzielnicy zostaje. Chodziło tylko o usunięcie szczelin. Klapa ma teraz 30 × 20,2 (97,8–127,8, od pleców do 22) bez szczelin do pleców i dolnej półki, z luzem 2 mm pod górną półką. Spec, szkic, preview, rzuty, formatki i koszt odświeżone, wniosek poprawiony.
+
+### 2026-12-28 (6)
+
+Na prośbę użytkownika klapa dostała 2 mm luzu od pleców (od strony rogu, na wszelki wypadek; `KL_LUZ_ROG`). Klapa ma teraz 30 × 20 (od 2 od rogu do 22). Do dolnej półki nadal bez luzu, pod górną półką 2 mm. Spec, szkic, preview, rzuty, formatki i koszt odświeżone.

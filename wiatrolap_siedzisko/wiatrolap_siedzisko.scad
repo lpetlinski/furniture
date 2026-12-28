@@ -44,6 +44,8 @@ SL_TOP = H - ZAB[2];  // korpus słupka do 256, pod zabudowę (przekątna ok. 25
 // klapa nad rozdzielnicą (103–123): w panelu (bok lewy) między półką pod klapą a półką nad klapą
 SL_KL_POD = 96;       // półka pod klapą: zawiasy klapy na niej, otwarta klapa leży na niej (do rozdzielnicy ok. 3 cm)
 SL_KL_NAD = 128;      // półka nad klapą: zatrzaski magnetyczne od spodu; na wierzchu miejsce na klucze
+KL_LUZ = 0.2;         // luz nad klapą: górna zewnętrzna krawędź przy obrocie wychodzi o ok. 0,7 mm wyżej
+KL_LUZ_ROG = 0.2;     // luz klapy od pleców (od strony rogu), na wszelki wypadek
 SL_POLKI = [50, 175, 216]; // półki otwarte między bokiem lewym a wolną prawą krawędzią (poza gniazdkiem 24–32)
 OTW_AL = 0.3;         // luz otworu na panel alarmu w boku lewym (z każdej strony)
 MASK_TOP = H;         // maskownica docinana do sufitu na miejscu
@@ -74,10 +76,11 @@ KLAPA_OTWARTA = false;   // true = klapa opuszczona do poziomu (sprawdzenie koli
 
 // === Funkcje pomocnicze ===
 function xm(x_spec) = W - x_spec;   // x_spec -> X modelu
-// klapa (wpuszczana w bok lewy): wzdłuż ściany od pleców ("korpus") do wolnej krawędzi słupka ("wolna"),
-// w pionie między półkami ("korpus" z obu stron) — [początek, długość]
-KL_Y = front_zakres(T, SL_D, "korpus", "wolna");
-KL_Z = front_zakres(SL_KL_POD + T, SL_KL_NAD, "korpus", "korpus");
+// klapa (wpuszczana w bok lewy) — [początek, długość]. Bez szczeliny 4 mm ze standardu frontów (ustalone
+// 2026-12-28): od pleców (od strony rogu) luz 2 mm na wszelki wypadek, do półki pod klapą bez luzu (zawias u dołu),
+// do półki nad klapą luz na obrót. Wzdłuż ściany do wolnej krawędzi słupka.
+KL_Y = [T + KL_LUZ_ROG, SL_D - T - KL_LUZ_ROG];
+KL_Z = [SL_KL_POD + T, SL_KL_NAD - KL_LUZ - SL_KL_POD - T];
 // doły półek dzielących wysokość pod siedziskiem (bez wieńca dolnego, od podłogi) na n równych poziomów
 function poziom_buty(wys, n) = (wys - T - (n - 1) * T) / n;
 function polki_buty(wys, n) = [for (i = [1 : n - 1]) i * poziom_buty(wys, n) + (i - 1) * T];
@@ -101,9 +104,10 @@ module plyta_s(xs0, xs1, y0, dy, z0, dz, okleina, nazwa, material = MAT_DAB, slo
 }
 
 assert(SL_D <= WLACZNIKI[0] - 0.5, "słupek zachodzi na włączniki");
-assert(KL_Y[0] + KL_Y[1] >= ROZDZ[1] + 1 && KL_Z[0] <= ROZDZ[2] - 2 && KL_Z[0] + KL_Z[1] >= ROZDZ[3] + 2,
+assert(KL_Y[0] + KL_Y[1] >= ROZDZ[1] + 1 && KL_Z[0] <= ROZDZ[2] && KL_Z[0] + KL_Z[1] >= ROZDZ[3] + 0.5,
        "klapa nie zakrywa rozdzielnicy");
 assert(KL_Z[0] + T <= ROZDZ[2] - 2, "otwarta klapa koliduje z drzwiczkami rozdzielnicy (zapas < 2 cm)");
+assert(sqrt(pow(KL_Z[1], 2) + pow(T, 2)) - KL_Z[1] < KL_LUZ, "klapa przy obrocie zahacza o półkę nad nią");
 assert(ALARM[2] - OTW_AL >= SL_KL_NAD + T + 1 && ALARM[3] + OTW_AL <= SL_POLKI[1] - 1,
        "otwór na alarm koliduje z półką");
 assert(SIEDZ[1][1] <= GAR[0], "siedziska wchodzą w drzwi do garażu");

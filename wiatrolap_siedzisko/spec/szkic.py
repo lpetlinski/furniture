@@ -33,9 +33,10 @@ SL_TOP = H - ZAB_H                  # korpus słupka pod zabudowę, 256 (przeką
 # nad korpusem maskownica (front + prawy bok, 18 mm) zakrywa zabudowę aż do sufitu; jeden kawałek do 275 miałby przekątną 275,4 > 275
 # bez drzwi: same otwarte półki; bok lewy = panel na ścianie lewej z klapą nad rozdzielnicą i otworem na alarm
 SL_KL_POD, SL_KL_NAD = 96, 128      # półki pod i nad klapą (na całą szerokość); klapa opadająca leży po otwarciu na dolnej
-SZCZ_FR = 0.4                       # szczelina frontu
-KL_Z = (SL_KL_POD + T + SZCZ_FR, SL_KL_NAD - SZCZ_FR)   # klapa: między półkami
-KL_Y = (T + SZCZ_FR, SL_D)          # od pleców do wolnej krawędzi słupka
+KL_LUZ = 0.2                        # luz nad klapą na obrót (bez szczeliny do dolnej półki)
+KL_LUZ_ROG = 0.2                    # luz klapy od pleców (od strony rogu)
+KL_Z = (SL_KL_POD + T, SL_KL_NAD - KL_LUZ)   # klapa: między półkami
+KL_Y = (T + KL_LUZ_ROG, SL_D)       # od pleców do wolnej krawędzi słupka
 OTW_AL = 0.3                        # luz otworu na alarm w boku lewym
 SL_POLKI = [50, 175, 216]           # pozostałe półki (poza gniazdkiem 24–32)
 # siedziska (od lewej): (szerokość, wysokość siedziska, liczba poziomów na buty, opis)
