@@ -32,10 +32,13 @@ SL_D = 22                           # zakrywa rozdzielnicę 18,5 + drzwi; max 22
 SL_TOP = H - ZAB_H                  # korpus słupka pod zabudowę, 256 (przekątna ok. 257 – da się postawić)
 # nad korpusem maskownica (front + prawy bok, 18 mm) zakrywa zabudowę aż do sufitu; jeden kawałek do 275 miałby przekątną 275,4 > 275
 # bez drzwi: same otwarte półki; bok lewy = panel na ścianie lewej z klapą nad rozdzielnicą i otworem na alarm
-SL_KL_POD, SL_KL_NAD = 96, 128      # półki pod i nad klapą (na całą szerokość); klapa opadająca leży po otwarciu na dolnej
-SZCZ_FR = 0.4                       # szczelina frontu
-KL_Z = (SL_KL_POD + T + SZCZ_FR, SL_KL_NAD - SZCZ_FR)   # klapa: między półkami
-KL_Y = (T + SZCZ_FR, SL_D)          # od pleców do wolnej krawędzi słupka
+# klapa dopasowana do rozdzielnicy: półki tuż pod i nad nią (na całą szerokość); otwarta klapa leży na dolnej
+KL_ZAPAS = 1                        # otwarta klapa – dół drzwiczek rozdzielnicy
+KL_LUZ = 0.2                        # luz nad klapą na obrót (bez szczelin do pleców i dolnej półki)
+SL_KL_POD = ROZDZ[2] - KL_ZAPAS - 2 * T      # 98,4
+SL_KL_NAD = ROZDZ[2] + ROZDZ[3] + 1          # 124
+KL_Z = (SL_KL_POD + T, SL_KL_NAD - KL_LUZ)   # klapa: między półkami
+KL_Y = (T, SL_D)                    # od pleców do wolnej krawędzi słupka
 OTW_AL = 0.3                        # luz otworu na alarm w boku lewym
 SL_POLKI = [50, 175, 216]           # pozostałe półki (poza gniazdkiem 24–32)
 # siedziska (od lewej): (szerokość, wysokość siedziska, liczba poziomów na buty, opis)

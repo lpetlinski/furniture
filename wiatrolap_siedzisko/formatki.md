@@ -31,15 +31,15 @@ Długość wzdłuż słojów, szerokość w poprzek.
 |---:|---:|---:|---:|:---:|:---:|---|
 | 2 | 256 | 24 | 1 | 1 | 1 | plecy słupka |
 | 3 | 160 | 18,2 | 1 | 1 | 2 | półka na szaliki |
-| 4 | 124,4 | 20,2 | 1 | 1 | 0 | bok lewy słupka – góra, z otworem na alarm |
-| 5 | 96 | 20,2 | 1 | 1 | 1 | bok lewy słupka – dół |
+| 4 | 128,4 | 20,2 | 1 | 1 | 0 | bok lewy słupka – góra, z otworem na alarm |
+| 5 | 98,4 | 20,2 | 1 | 1 | 1 | bok lewy słupka – dół |
 | 6 | 80 | 35 | 2 | 2 | 2 | siedzisko ×2 |
 | 7 | 76,4 | 35 | 2 | 1 | 0 | półka na buty ×2 |
 | 8 | 40,2 | 35 | 2 | 1 | 1 | bok siedziska ×2 |
 | 9 | 28,2 | 35 | 2 | 1 | 1 | bok siedziska ×2 |
-| 10 | 29,4 | 19,8 | 1 | 2 | 2 | klapa nad rozdzielnicą |
-| 11 | 24 | 20,2 | 1 | 1 | 2 | wieniec górny słupka |
-| 12 | 24 | 20,2 | 2 | 1 | 1 | półka słupka pod/nad klapą ×2 |
+| 10 | 24 | 20,2 | 1 | 1 | 2 | wieniec górny słupka |
+| 11 | 24 | 20,2 | 2 | 1 | 1 | półka słupka pod/nad klapą ×2 |
+| 12 | 23,6 | 20,2 | 1 | 2 | 2 | klapa nad rozdzielnicą |
 | 13 | 22,2 | 20,2 | 3 | 1 | 1 | półka słupka otwarta ×3 |
 | 14 | 19 | 22,2 | 1 | 0 | 0 | maskownica – front |
 | 15 | 19 | 22 | 1 | 1 | 0 | maskownica – bok |
@@ -62,7 +62,7 @@ Długość wzdłuż słojów, szerokość w poprzek.
 | płyta 18 mm biała (+20% na rozkrój) | 3,04 m² | 55 zł/m² | 201 |
 | płyta 18 mm dąb (dekor do wyboru) (+20% na rozkrój) | 3,35 m² | 55 zł/m² | 221 |
 | Cięcie (szacunek: długość + szerokość każdej formatki) | 21,9 mb | 2,5 zł/mb | 55 |
-| Oklejanie ABS z obrzeżem | 25,1 mb | 5,0 zł/mb | 126 |
+| Oklejanie ABS z obrzeżem | 25,1 mb | 5,0 zł/mb | 125 |
 | Zawiasy do klapy opadającej z prowadnikiem | 2 szt. | 25 zł | 50 |
 | Zatrzaski magnetyczne do klapy | 2 szt. | 8 zł | 16 |
 | Haczyki (7 na 170 + 4 na 115) | 11 szt. | 10 zł | 110 |
@@ -75,7 +75,7 @@ Długość wzdłuż słojów, szerokość w poprzek.
 |---|---:|
 | Płyty i fronty | 422 |
 | Cięcie | 55 |
-| Okleina | 126 |
+| Okleina | 125 |
 | Okucia | 310 |
 | **Razem (orientacyjnie)** | **910** |
 
