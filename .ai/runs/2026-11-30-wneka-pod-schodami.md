@@ -55,3 +55,7 @@ Uwagi użytkownika do skrzyni 2: prawy brzeg wieka nie opierał się na niczym (
 ### 2026-12-23 (2)
 
 Utworzono `spec/szkic.py` (skill `szkic-mebla`) i wygenerowano z niego `spec/szkic.html` oraz nowy `spec/preview.png`. Stary obrazek (regał 228, bez frontów) powstał skryptem spoza repo. Szkic ma widok z przodu (fronty półprzezroczyste, trapezowy front nad regałem), przekrój boczny skrzyni 2 i powiększony detal A z listwą oporową pod wiekiem. Szkic przelicza X na konwencję obserwatora (x = W − X_scad), szczeliny liczy kopią `front_zakres()`. Po tym commicie: merge do main i push.
+
+### 2026-12-28
+
+Pomiar wnęki od użytkownika: 286,3 × 104,7, niska część 107,4 szer. × 140,3 wys., najwyżej 256 (wcześniej 285 × 105, 107 × 140,5, 255). Zaktualizowano `W`, `D`, `SZ_SZAFA`, `H_SZAFA`, `H_SUFIT_PRAWA` w `.scad` i `spec/szkic.py`. Szafa = cała niska część, regał zostaje 45, a skrzynia 1 bierze resztę (66,9, liczona z `W`, nie wpisana). Regał 225 mieści się pod skosem z luzem 1,9 (sufit przy otwartym boku 226,9). Odświeżono specyfikację, szkic, `preview.png`, formatki, koszt i rendery 01–36.

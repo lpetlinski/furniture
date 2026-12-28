@@ -9,9 +9,9 @@ import sys
 
 # ---------- PARAMETRY (z specyfikacji) ----------
 TYTUL = "Wnęka pod schodami"
-W = 285; D = 105                 # szerokość i głębokość wnęki
-H_SZAFA = 140.5                  # sufit płaski nad szafą (lewe 107 cm)
-H_SUFIT_PRAWA = 255              # skos sufitu przy prawej ścianie
+W = 286.3; D = 104.7             # szerokość i głębokość wnęki (pomiar 2026-12-28)
+H_SZAFA = 140.3                  # sufit płaski nad szafą (niska część, lewe 107,4 cm)
+H_SUFIT_PRAWA = 256              # skos sufitu przy prawej ścianie
 T = 1.8; TB = 0.3                # płyta 18 mm, HDF 3 mm
 ZAK = 0.75 * T                   # zakładka HDF na wieńce
 SZ = 0.4                         # szczelina frontów 4 mm (standard)
@@ -19,7 +19,8 @@ H_COKOL = 8; WSUNIECIE_COKOLU = 3
 H_SKRZ = 45                      # skrzynie z cokołem = wysokość siedziska
 H_REGAL = 225                    # regał ze skrzynią 2
 N_POLEK = 4                      # przedziały regału nad płytą stałą
-SZ_SZAFA = 107; SZ_SKRZ1 = 66; SZ_WIEKO2 = 67; SZ_REGAL = 45
+SZ_SZAFA = 107.4; SZ_WIEKO2 = 67; SZ_REGAL = 45
+SZ_SKRZ1 = W - SZ_SZAFA - SZ_WIEKO2 - SZ_REGAL   # skrzynia 1 bierze resztę szerokości (66,9)
 GL_LISTWY_ZAW = 10               # stała listwa pod zawiasy wieka
 WYSIEG_OPOR = 2; SZ_OPOR = 10    # listwa oporowa pod płytą stałą: 2 cm występu, 10 cm szerokości
 H_PODUSZKI = 8
