@@ -4,6 +4,8 @@ use <../libs/plyta.scad>
 POKAZ_OTOCZENIE = true;
 POKAZ_FRONTY = true;
 
+WNEKA_P = 163;   // szerokość wnęki prawej ściany A (pomiar 2026-12-28)
+
 if (POKAZ_OTOCZENIE) sciany();
 
 color("white") {
@@ -33,21 +35,21 @@ module komin_lewa() {
 module komin_prawa() {
     translate([89.5+58,72-49,0]){
         // dwa drążki ⌀ 4: między nogą przy kominie a przegrodą i między przegrodą a bokiem przy ścianie
-        for (d = [[1.8, 162.5/2], [162.5/2+1.8, 162.5-1.8]]) {
+        for (d = [[1.8, WNEKA_P/2], [WNEKA_P/2+1.8, WNEKA_P-1.8]]) {
             translate([d[0],49/2,155]) {
                 rotate([0,90,0]) {
                     cylinder(h=d[1]-d[0], r=2);
                 }
             }
         }
-        plyta([162.5, 49, 1.8],[0,0,165-1.8], "wszystkie", "biała", "komin prawa polka srodkowa");
-        plyta([1.8, 49, 165-1.8], [162.5-1.8,0,0], "wszystkie", "biała", "komin prawa podstawa");
-        plyta([1.8, 49, 165-1.8], [162.5/2,0,0], "wszystkie", "biała", "komin prawa podstawa");
+        plyta([WNEKA_P, 49, 1.8],[0,0,165-1.8], "wszystkie", "biała", "komin prawa polka srodkowa");
+        plyta([1.8, 49, 165-1.8], [WNEKA_P-1.8,0,0], "wszystkie", "biała", "komin prawa podstawa");
+        plyta([1.8, 49, 165-1.8], [WNEKA_P/2,0,0], "wszystkie", "biała", "komin prawa podstawa");
         plyta([1.8, 10, 165-1.8], [0,0,0], "wszystkie", "biała", "komin prawa noga");
         plyta([1.8, 10, 165-1.8], [0,49-10,0], "wszystkie", "biała", "komin prawa noga");
         plyta([1.8, 49-20, 10], [0,10,165-15], "wszystkie", "biała", "komin prawa wieszak");
         plyta([110, 49, 1.8], [0,0,165+40], "wszystkie", "biała", "komin prawa polka gorna");
-        plyta([1.8, 49, 40], [162.5/2,0,165], "wszystkie", "biała", "komin prawa przegroda");
+        plyta([1.8, 49, 40], [WNEKA_P/2,0,165], "wszystkie", "biała", "komin prawa przegroda");
         plyta([1.8, 10, 40], [0,0,165], "wszystkie", "biała", "komin prawa noga gorna");
         plyta([1.8, 10, 40], [0,49-10,165], "wszystkie", "biała", "komin prawa noga gorna");
     }
@@ -120,12 +122,12 @@ module sciany() {
         cube([10,49,285]);
     }
     translate([89.5+58,72,0]) {
-        cube([162.5,10,285]);
+        cube([WNEKA_P,10,285]);
     }
-    translate([89.5+58+162.5,0,0]) {
+    translate([89.5+58+WNEKA_P,0,0]) {
         cube([10,72,165]);
     }
-    translate([89.5+58+162.5,0,0]) {
+    translate([89.5+58+WNEKA_P,0,0]) {
         rotate([90,0,180]) {
             linear_extrude(72) {
                 polygon([[0, 165], [0, 175], [147, 295], [147,285]]);

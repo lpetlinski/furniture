@@ -16,7 +16,7 @@ SKOS = 147                  # poziomy zasięg skosu (od 165 do 285)
 # Ściana A (z kominem), x od lewej ściany
 A_WNEKA_L = 89.5            # wnęka lewa: 0–89,5
 A_KOMIN = 58                # komin: 89,5–147,5
-A_WNEKA_P = 162.5           # wnęka prawa: 147,5–310
+A_WNEKA_P = 163             # wnęka prawa: 147,5–310,5 (pomiar 2026-12-28)
 A_W = A_WNEKA_L + A_KOMIN + A_WNEKA_P
 A_GL_WNEKI = 49             # głębokość wnęk (lico komina → ściana)
 A_GL_POKOJU = 72            # głębokość ściany bocznej w modelu (od ściany tylnej)

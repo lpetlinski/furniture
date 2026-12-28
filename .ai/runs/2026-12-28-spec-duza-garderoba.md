@@ -13,3 +13,7 @@ Status: done
 - Wpisane odpowiedzi użytkownika: A i B to ściany naprzeciw siebie (310 i 312), półki wnęki lewej leżą na kątownikach, drążki są dwa. Okleina zostaje taka jak w modelu, mocowania nie są rysowane.
 - `.scad`: dodane `POKAZ_OTOCZENIE`/`POKAZ_FRONTY`, dwa drążki zamiast jednego, przegroda regału w osi (`(165-1.8)/2`). Formatki się nie zmieniły (48 szt.). W `formatki.md` zniknęła uwaga o przełączniku, doszły 2 drążki i 12 kątowników.
 - Szkic, `preview.png` i specyfikacja odświeżone.
+
+## 2026-12-28 (3)
+- Według pomiaru wnęka prawa ściany A ma 163, a nie 162,5. W `.scad` dodany parametr `WNEKA_P = 163`, którego używają ściany, półka środkowa, przegrody i drążki.
+- Na liście formatek zmieniła się tylko półka środkowa: teraz 163 × 49. Zmieniły się też drążki (79,7 i 77,9), zapas półki górnej do skosu (1,5) i szerokość ściany A (310,5). Spec, szkic, `preview.png` i `formatki.md` zaktualizowane.
