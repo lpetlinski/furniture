@@ -9,8 +9,8 @@ use <../libs/plyta.scad>
 // (szafa) — czyli wzrost X = ruch w lewo na renderze "z przodu", a nie w
 // prawo. To jest zamierzone i zweryfikowane renderem; nie "poprawiaj" tego
 // z powrotem bez ponownego sprawdzenia kamerą.
-W = 285;           // cała szerokość wnęki
-D = 105;           // głębokość wnęki
+W = 286.3;         // cała szerokość wnęki (pomiar 2026-12-28)
+D = 104.7;         // głębokość wnęki (pomiar 2026-12-28)
 T = 1.8;           // grubość płyty korpusowej (18mm)
 TB = 0.3;          // grubość HDF tyłu (3mm)
 H_COKOL = 8;       // wysokość cokołu
@@ -31,11 +31,12 @@ MAT_FRONT = "MDF lakierowany 18 mm"; // fronty frezowane (drzwi szafy, fronty sk
 X_REGAL = 0;         SZ_REGAL = 45;
 X_SKRZ2 = 0;         SZ_SKRZ2 = 112;      // 45 (płyta stała pod regałem) + 67 (wieko)
 SZ_PLYTA2 = 45;      SZ_WIEKO2 = 67;      // plyta2 sąsiaduje z regałem (X niskie), wieko2 ze skrzynią 1 (X wysokie)
-X_SKRZ1 = X_SKRZ2 + SZ_SKRZ2;   SZ_SKRZ1 = 66;              // 112
-X_SZAFA = X_SKRZ1 + SZ_SKRZ1;   SZ_SZAFA = 107;  H_SZAFA = 140.5;   // 178
+SZ_SZAFA = 107.4;  H_SZAFA = 140.3;       // szafa zajmuje całą niską część wnęki (płaski sufit nad nią)
+X_SKRZ1 = X_SKRZ2 + SZ_SKRZ2;   SZ_SKRZ1 = W - SZ_SZAFA - SZ_SKRZ2;   // 112; skrzynia 1 bierze resztę szerokości (66,9)
+X_SZAFA = X_SKRZ1 + SZ_SKRZ1;   // 178,9
 H_SKRZYNIA = 45;                          // wysokość skrzyń (z cokołem)
-H_SUFIT_PRAWA = 255;                       // wysokość skosu sufitu przy ścianie prawej (X=0); skos opada do H_SZAFA przy X=X_SZAFA
-H_REGAL = 225;                             // całkowita wysokość regału ze skrzynią 2 — ograniczona skosem sufitu: przy otwartym/dalszym brzegu regału (X=SZ_REGAL=45, licząc od ściany) skos daje tylko ok. 226cm, więc 225cm zostawia ok. 1cm luzu (dawniej błędnie 228cm, czyli nad skosem)
+H_SUFIT_PRAWA = 256;                       // wysokość skosu sufitu przy ścianie prawej (X=0); skos opada do H_SZAFA przy X=X_SZAFA
+H_REGAL = 225;                             // całkowita wysokość regału ze skrzynią 2 — ograniczona skosem sufitu: przy otwartym/dalszym brzegu regału (X=SZ_REGAL=45, licząc od ściany) skos daje ok. 226,9cm, więc 225cm zostawia ok. 1,9cm luzu (dawniej błędnie 228cm, czyli nad skosem)
 
 WYSIEG_LISTWY_OPOROWEJ = 2;  // o ile listwa pod płytą stałą wystaje spod niej w stronę wieka 2 — na tym występie wieko opiera się prawym brzegiem
 SZ_LISTWY_OPOROWEJ = 10;     // szerokość tej listwy (8 cm pod płytą stałą, przykręcona do niej od spodu, + 2 cm występu)
@@ -85,7 +86,7 @@ module sciany() {
         translate([W, 0, 0]) {
             cube([grubosc, D, wys_sciany]);
         }
-        // sufit skośny (schody) — płasko na 140,5 na odcinku szafy [X_SZAFA,W], dalej skos w dół do 255 przy ścianie prawej (X=0)
+        // sufit skośny (schody) — płasko na H_SZAFA na odcinku szafy [X_SZAFA,W], dalej skos w górę do H_SUFIT_PRAWA przy ścianie prawej (X=0)
         rotate([90, 0, 0]) {
             translate([0, 0, -D]) {
                 linear_extrude(height = D) {
