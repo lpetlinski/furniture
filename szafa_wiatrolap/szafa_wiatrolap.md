@@ -8,30 +8,30 @@ Oznaczenia: **[ustalone]** — potwierdzone przez użytkownika; **[propozycja]**
 
 ## 1. Wnęka i konstrukcja
 
-- Wnęka: szerokość 167, głębokość 101, wysokość 275; dostęp tylko od frontu. **[ustalone]**
+- Wnęka: szerokość 166,4, głębokość 101, wysokość 276,2; dostęp tylko od frontu. **[ustalone; ponowny pomiar 2026-12-28, wcześniej 167 × 275]**
 - Szafa od ściany do ściany i od podłogi do sufitu, drzwi uchylne. **[ustalone]**
 - Głębokość szafy: **60 z frontem** (korpus ok. 58 = 57,7 płyta + 0,3 HDF, front ok. 2). **[ustalone]**
 - **Szafa wsunięta do końca wnęki — tyłem do tylnej ściany.** Przed frontami zostaje ok. 41 wolnej wnęki (część wiatrołapu); z tyłu nie ma pustej przestrzeni. **[ustalone]**
-- Drzwi ok. 53,5 szer. są szersze niż wolna część wnęki (41): otwarte o 90° wystają ok. 13 poza lico wnęki — to jest w porządku. **[ustalone]**
+- Drzwi ok. 53 szer. są szersze niż wolna część wnęki (41): otwarte o 90° wystają ok. 12,5 poza lico wnęki — to jest w porządku. **[ustalone]**
 - **Blendy 3 cm: przy obu ścianach bocznych i pod sufitem** (MDF lakierowany jak fronty, w płaszczyźnie frontów; boczne od podłogi do sufitu, górna między nimi; **2026-12-23: boczne kończą się równo z dołem szafy (8 cm, dół korpusu i frontów szuflad), nie schodzą do podłogi**). Maskują nierówności ścian i odsuwają skrajne drzwi od ścian. **[ustalone z wykonawcą 2026-12-18]**
-- Podział na 3 równe sekcje po ok. 53,7 ((167 − 2 × 3 blendy) / 3). Podział dotyczy frontów (3 kolumny); w środku sekcje lewa i środkowa tworzą wspólną część wieszakową (pkt 2). **[ustalone]**
+- Podział na 3 równe sekcje po ok. 53,5 ((166,4 − 2 × 3 blendy) / 3). Podział dotyczy frontów (3 kolumny); w środku sekcje lewa i środkowa tworzą wspólną część wieszakową (pkt 2). **[ustalone]**
 - Korpus z płyty 18 mm, tył HDF 3 mm doklejony od zewnątrz (głębokość korpusu pomniejszona o 0,3 — reguła 9 w `AGENTS.md`).
-- **Podział korpusu na dwa moduły w pionie: dolny 0–205 i nadstawka 205–272 (nad nią blenda 3).** **[ustalone]** Powód (poprawiony 2026-12-18): jednolity korpus 8–272 miałby 264 wys. bez cokołu — przekątna boku ok. 270, więc dałoby się go postawić pod sufitem 275, ale z zapasem tylko ok. 5 cm, a potem trzeba by go jeszcze podnieść o 8 cm na cokół (264 + 8 = 272, tuż pod sufit). Wcześniejsze uzasadnienie ("nie da się postawić") liczyło przekątną z cokołem i było błędne. Podział zostaje, bo montaż, transport i wnoszenie są dużo łatwiejsze. Podział na wysokości 205 pokrywa się z podziałem frontów i z półką na 205 (wieniec górny modułu dolnego / dolny nadstawki).
+- **Podział korpusu na dwa moduły w pionie: dolny 0–205 i nadstawka 205–273,2 (nad nią blenda 3).** **[ustalone]** Powód (poprawiony 2026-12-18): jednolity korpus 8–273,2 miałby 265,2 wys. bez cokołu — przekątna boku ok. 271,4, więc dałoby się go postawić pod sufitem 276,2, ale z zapasem tylko ok. 5 cm, a potem trzeba by go jeszcze podnieść o 8 cm na cokół (265,2 + 8 = 273,2, tuż pod sufit). Wcześniejsze uzasadnienie ("nie da się postawić") liczyło przekątną z cokołem i było błędne. Podział zostaje, bo montaż, transport i wnoszenie są dużo łatwiejsze. Podział na wysokości 205 pokrywa się z podziałem frontów i z półką na 205 (wieniec górny modułu dolnego / dolny nadstawki).
 - Cokół 8 cm, widoczny, cofnięty za lico frontów; fronty szuflad 2 × ok. 21 (pas 8–50). **[ustalone]**
-- **Podstawa (2026-12-23): korpusy dolne stoją na nóżkach kuchennych regulowanych, bez ramy cokołu** (bez listwy tylnej i poprzeczek). Od frontu zostaje tylko listwa cokołu 8 cm, **od ściany do ściany** (167, także pod blendami bocznymi; 2026-12-23) (płyta 18 mm, szczeliny wentylacyjne, cofnięta 4 cm za lico korpusu), przypinana klipsami do przednich nóżek. Nóżki: 10 szt. — po 4 w narożnikach obu korpusów dolnych + 2 pod przegrodą korpusu wieszakowego (rozpiętość 107), osie ok. 5 cm od krawędzi korpusu. Wysokość nóżek: regulacja musi obejmować 8 cm (nóżki niskie, np. 80–100 mm); przy typowych nóżkach od 10 cm trzeba by podnieść cokół i przeliczyć pas szuflad. **[ustalone]**
+- **Podstawa (2026-12-23): korpusy dolne stoją na nóżkach kuchennych regulowanych, bez ramy cokołu** (bez listwy tylnej i poprzeczek). Od frontu zostaje tylko listwa cokołu 8 cm, **od ściany do ściany** (166,4, także pod blendami bocznymi; 2026-12-23) (płyta 18 mm, szczeliny wentylacyjne, cofnięta 4 cm za lico korpusu), przypinana klipsami do przednich nóżek. Nóżki: 10 szt. — po 4 w narożnikach obu korpusów dolnych + 2 pod przegrodą korpusu wieszakowego (rozpiętość ok. 107), osie ok. 5 cm od krawędzi korpusu. Wysokość nóżek: regulacja musi obejmować 8 cm (nóżki niskie, np. 80–100 mm); przy typowych nóżkach od 10 cm trzeba by podnieść cokół i przeliczyć pas szuflad. **[ustalone]**
 
 ## 2. Wnętrze: dwie lewe sekcje — wspólna część wieszakowa
 
-Sekcje lewa i środkowa są **wspólne, bez przegrody powyżej półki 50** — w module dolnym i w nadstawce (zmiany 2026-12-17 i 2026-12-18, ustalone z wykonawcą). **[ustalone]** Konstrukcyjnie to jeden korpus wieszakowy szer. ok. 107,3 (światło ok. 103,7) w module dolnym i jedna nadstawka tej samej szerokości; sekcja prawa ma osobny korpus i osobną nadstawkę. Fronty zostają w 3 kolumnach (drzwi lewe i środkowe stykają się bez ścianki za nimi).
+Sekcje lewa i środkowa są **wspólne, bez przegrody powyżej półki 50** — w module dolnym i w nadstawce (zmiany 2026-12-17 i 2026-12-18, ustalone z wykonawcą). **[ustalone]** Konstrukcyjnie to jeden korpus wieszakowy szer. ok. 106,9 (światło ok. 103,3) w module dolnym i jedna nadstawka tej samej szerokości; sekcja prawa ma osobny korpus i osobną nadstawkę. Fronty zostają w 3 kolumnach (drzwi lewe i środkowe stykają się bez ścianki za nimi).
 
-Przegroda środkowa (18 mm, w osi styku frontów) jest tylko w strefie szuflad 8–50 — do niej mocowane są prowadnice (światło szuflady ok. 51).
+Przegroda środkowa (18 mm, w osi styku frontów) jest tylko w strefie szuflad 8–50 — do niej mocowane są prowadnice (światło szuflady ok. 50,8).
 
-Półki 180 i 240 mają rozpiętość ok. 103,7 bez podparcia w środku — na lekkie rzeczy (czapki, pudła); drążek bez wspornika środkowego, więc stalowy owalny 30 × 15 (nie zwykła rurka).
+Półki 180 i 240 mają rozpiętość ok. 103,3 bez podparcia w środku — na lekkie rzeczy (czapki, pudła); drążek bez wspornika środkowego, więc stalowy owalny 30 × 15 (nie zwykła rurka).
 
 | Element | Wysokość od podłogi | Uwagi |
 |---|---|---|
 | Szuflady na buty | 8–50 nad cokołem 8 (2 szt. na sekcję, fronty po ok. 21) | szer. ok. 50, GTV AXIS PRO (szczegóły niżej) **[ustalone]** |
-| Drążek | ok. 165 | jeden, na całą szerokość części wieszakowej (ok. 104), stalowy owalny, bez wspornika środkowego; ubrania do 110 (dół ok. 55 nad podłogą) **[ustalone]** |
+| Drążek | ok. 165 | jeden, na całą szerokość części wieszakowej (ok. 103), stalowy owalny, bez wspornika środkowego; ubrania do 110 (dół ok. 55 nad podłogą) **[ustalone]** |
 | Półka | ok. 180 | jedna, na całą szerokość części wieszakowej **[ustalone]** |
 | Półka | ok. 205 | tylko ze stołka; = podział modułów **[ustalone]** |
 | Półka | ok. 240 | tylko ze stołka; w nadstawce wieszakowej na całą szerokość **[ustalone]** |
@@ -48,9 +48,9 @@ Półki 180 i 240 mają rozpiętość ok. 103,7 bez podparcia w środku — na l
 |---|---|---|---|
 | Dolny | 0–50 | 2 fronty szuflad w każdej kolumnie, razem 6 | buty / czapki, rękawiczki |
 | Środkowy | 50–205 (ok. 155) | 3 drzwi | wspólna część wieszakowa (drążek, półka 180), półki prawej sekcji |
-| Górny | 205–272 (ok. 67) + blenda 3 | 3 drzwi | półki 205 i 240 |
+| Górny | 205–273,2 (ok. 68) + blenda 3 | 3 drzwi | półki 205 i 240 |
 
-- Szerokość kolumny frontów ok. 53,7. **Szczeliny wg standardu (2026-12-21): 4 mm między frontami i 4 mm od blend** (bocznych i górnej); dolna krawędź szuflad dolnych równo z korpusem (pod nią cofnięty cokół). Front kolumny skrajnej ok. 53,07, środkowej ok. 53,27; drzwi górne ok. 66,4, drzwi środkowe ok. 154,6, fronty szuflad ok. 20,8 (dolne) i 20,6 (górne). **[ustalone]**
+- Szerokość kolumny frontów ok. 53,5. **Szczeliny wg standardu (2026-12-21): 4 mm między frontami i 4 mm od blend** (bocznych i górnej); dolna krawędź szuflad dolnych równo z korpusem (pod nią cofnięty cokół). Front kolumny skrajnej ok. 52,87, środkowej ok. 53,07; drzwi górne ok. 67,6, drzwi środkowe ok. 154,6, fronty szuflad ok. 20,8 (dolne) i 20,6 (górne). **[ustalone]**
 - Lustro: na środkowych drzwiach środkowego pasa, od ok. 62 do 190 (ok. 128 wys.), szer. ok. 33, wyśrodkowane, wpuszczone w ramkę frezu, z folią bezpieczną z tyłu. **[ustalone]**
 
 ## 5. Wykończenie
@@ -66,11 +66,11 @@ Półki 180 i 240 mają rozpiętość ok. 103,7 bez podparcia w środku — na l
 ## 6. Zawiasy
 
 - Lewe drzwi z lewej, środkowe i prawe z prawej, z cichym domykaniem (drzwi 155 — 3 zawiasy, drzwi górne — 2 zawiasy). **[ustalone]**
-- Drzwi górne (ok. 67) otwierane do boku, na zwykłych zawiasach — bez podnośników. **[ustalone 2026-12-18]**
+- Drzwi górne (ok. 68) otwierane do boku, na zwykłych zawiasach — bez podnośników. **[ustalone 2026-12-18]**
 
 ## 7. Do rozstrzygnięcia z wykonawcą
 
-- Pojemność: wspólny drążek ok. 104 — ok. 10–12 grubych kurtek (bez przegrody nieco więcej niż przy dwóch osobnych drążkach).
+- Pojemność: wspólny drążek ok. 103 — ok. 10–12 grubych kurtek (bez przegrody nieco więcej niż przy dwóch osobnych drążkach).
 - Ubrania do 110 — dłuższe płaszcze (ok. 120–130) się nie zmieszczą.
 - Model uchwytów (drzwi i szuflady) i dokładne położenie uchwytów drzwi.
 
@@ -80,6 +80,6 @@ Faza analizy: **zamknięta** (2026-12-17) — użytkownik zatwierdził przejści
 
 Faza 2 (model): `szafa_wiatrolap.scad`, lista formatek: `formatki.md`, rzuty: `render/` (definicje w `render.txt`). Założenia przyjęte w modelu tam, gdzie spec zostawia otwarte pytania: blendy 3 cm (boczne od dołu szafy do sufitu), korpus wieszakowy (sekcje lewa + środkowa) i korpus prawej sekcji w obu modułach, uchwyty drzwi pionowe ok. 16 cm przy krawędzi otwierania, uchwyty szuflad poziomo na środku frontu, cokół frontowy cofnięty 4 cm za lico korpusu, korpusy na 10 nóżkach kuchennych.
 
-**Szuflady (2026-12-22, standard szuflad z `AGENTS.md` i `libs/szuflady.md`):** klasa **standard** (wiatrołap, szuflady otwierane kilka razy dziennie, lekki ładunek), czyli GTV zamiast Blum. 6 szt. (2 w każdej kolumnie, jedna nad drugą, bez półki między nimi), **GTV AXIS PRO, wysokość B** (pełny bok stalowy 120 mm, **bez relingów**), **NL 550**, nośność 40 kg, **cichy domyk** (fronty z uchwytami). B to najwyższa wysokość, która mieści się w połowie pasa 9,8–48,2 (19,2 na szufladę; GTV wymaga dla B min. 14,7, a dla C 19,8), a NL 550 to najdłuższa prowadnica w korpusie głębokości 57,9 (AXIS PRO: NL + 10 mm). Światło LW: 51,0 w kolumnach lewej i środkowej (między bokiem a przegrodą), 50,1 w prawej, czyli mniej niż NL, jak wymaga GTV. Boki stalowe; z płyty 16 mm są dno (bez okleiny) i tył (oklejona górna krawędź), resztę zamawia się jako okucia GTV. Dane GTV z karty technicznej AXIS PRO (źródła w `libs/szuflada.scad`). Historia: Blum TANDEMBOX antaro C → GTV Modern Box PRO D (koszt) → AXIS PRO B (bez relingów, 2026-12-22).
+**Szuflady (2026-12-22, standard szuflad z `AGENTS.md` i `libs/szuflady.md`):** klasa **standard** (wiatrołap, szuflady otwierane kilka razy dziennie, lekki ładunek), czyli GTV zamiast Blum. 6 szt. (2 w każdej kolumnie, jedna nad drugą, bez półki między nimi), **GTV AXIS PRO, wysokość B** (pełny bok stalowy 120 mm, **bez relingów**), **NL 550**, nośność 40 kg, **cichy domyk** (fronty z uchwytami). B to najwyższa wysokość, która mieści się w połowie pasa 9,8–48,2 (19,2 na szufladę; GTV wymaga dla B min. 14,7, a dla C 19,8), a NL 550 to najdłuższa prowadnica w korpusie głębokości 57,9 (AXIS PRO: NL + 10 mm). Światło LW: 50,8 w kolumnach lewej i środkowej (między bokiem a przegrodą), 49,9 w prawej, czyli mniej niż NL, jak wymaga GTV. Boki stalowe; z płyty 16 mm są dno (bez okleiny) i tył (oklejona górna krawędź), resztę zamawia się jako okucia GTV. Dane GTV z karty technicznej AXIS PRO (źródła w `libs/szuflada.scad`). Historia: Blum TANDEMBOX antaro C → GTV Modern Box PRO D (koszt) → AXIS PRO B (bez relingów, 2026-12-22).
 
 Uwaga: w repo jest starszy, niezgodny ze standardami plik `wiatrolap.scad/wiatrolap.scad` (mury wiatrołapu, szafa, siedzisko) — może zawierać wymiary otoczenia przydatne w fazie 2.
