@@ -3,11 +3,14 @@
 # Użycie: python3 szkic.py <wyjście.html|wyjście.svg>   (wymiary w cm)
 # preview.png:  python3 szkic.py /tmp/p.svg && rsvg-convert -b white -z 1.5 /tmp/p.svg -o spec/preview.png
 import sys
-S=2.4; W=287; H=275; M=60
-L0=3; BLENDA=3; R0=286.5; TOP=274;   # kolumna 3 cm od lewej ściany, w szczelinie blenda
+S=2.4; W=286.4; H=277; M=60   # ściana zmierzona 2026-12-28: 286,4 × 277
+L0=3; BLENDA=3; LUZ=0.5; R0=W-LUZ; TOP=H-1;   # kolumna 3 cm od lewej ściany (blenda), 0,5 luzu przy prawej, 1 cm pod sufitem
+BIURKO_OD_P=152.6; BIURKO_W=114; BIURKO_L=W-BIURKO_OD_P; BIURKO_P=BIURKO_L+BIURKO_W   # biurko: 152,6 od prawej ściany do jego lewej krawędzi
+SZAFKA_W=38; SZAFKA_L=W-SZAFKA_W   # istniejąca szafka przy prawej ścianie
 T=1.8; NOZ=10; PODZ=160; P="#e8d2a8"
-WNEKA_P=133.5          # prawa krawędź szafki pod wnęką (0,5 luzu do biurka na 134)
-PRZEGRODY=[133.5,210]  # styki szafek wiszących 4a|4b|4c
+WNEKA_P=round(BIURKO_L-LUZ,1)   # prawa krawędź szafki pod wnęką (0,5 luzu do biurka)
+PRZEGRODY=[WNEKA_P,round((WNEKA_P+R0)/2,1)]  # styki szafek wiszących 4a|4b|4c (4b i 4c równe)
+def f(v): return f"{v:.1f}".rstrip("0").rstrip(".").replace(".",",")   # liczba po polsku: 133,8
 out=[]
 def X(x): return M+x*S
 def Y(z): return M+40+(H-z)*S   # +40: miejsce na tytuł
@@ -46,12 +49,13 @@ K1=[34.5,34.5,37.5,34.5]  # światła modułu 1: segr., segr., drukarka, segr.
 # ---------- otoczenie (nie produkt) ----------
 rect(0,0,W,H,"#f4f4f4","#999",1,"6,4")
 rect(-4,0,0,H,"#bbb","#999"); rect(W,0,W+4,H,"#bbb","#999")
-text(W/2,-30,"narożniki z obu stron: blenda 3 przy lewej ścianie, luz 0,5 przy prawej; 1 cm pod sufitem; podłoga drewniana z ogrzewaniem",10,"#888")
-rect(249,0,287,60,"#ddd","#888",1,"4,3"); text(268,30,"szafka",10,"#666"); text(268,22,"(istn.) 38",9,"#666")
-rect(134,73.5,248,76.5,"#ccc","#888",1,"4,3"); rect(136,0,139,73.5,"#ccc","#888",1,"4,3"); rect(243,0,246,73.5,"#ccc","#888",1,"4,3")
-text(191,60,"biurko 114 × 61, blat 76,5",10,"#666")
-rect(134.5,103,191,139,"#bbb","#777",1,"4,3"); rect(191,103,247.5,139,"#bbb","#777",1,"4,3")
-text(191,120,"2 × monitor 27&quot; (103–139)",10,"#555")
+text(W/2,-40,"narożniki z obu stron: blenda 3 przy lewej ścianie, luz 0,5 przy prawej; 1 cm pod sufitem; podłoga drewniana z ogrzewaniem",10,"#888")
+rect(SZAFKA_L,0,W,60,"#ddd","#888",1,"4,3"); text(SZAFKA_L+SZAFKA_W/2,30,"szafka",10,"#666"); text(SZAFKA_L+SZAFKA_W/2,22,f"(istn.) {f(SZAFKA_W)}",9,"#666")
+BC=(BIURKO_L+BIURKO_P)/2
+rect(BIURKO_L,73.5,BIURKO_P,76.5,"#ccc","#888",1,"4,3"); rect(BIURKO_L+2,0,BIURKO_L+5,73.5,"#ccc","#888",1,"4,3"); rect(BIURKO_P-5,0,BIURKO_P-2,73.5,"#ccc","#888",1,"4,3")
+text(BC,60,"biurko 114 × 61, blat 76,5",10,"#666")
+rect(BIURKO_L+0.5,103,BC,139,"#bbb","#777",1,"4,3"); rect(BC,103,BIURKO_P-0.5,139,"#bbb","#777",1,"4,3")
+text(BC,120,"2 × monitor 27&quot; (103–139)",10,"#555")
 rect(63,76.5,113,121.5,"#9db4d0","#335",1); text(88,100,"PC 50×45",10); text(88,90,"tył ← → front",9)
 
 # ---------- moduł 1: kolumna dolna (nóżki 10, segregatory, drzwiczki) ----------
@@ -98,13 +102,15 @@ wiszaca(xs[1],xs[2],3,"pudła","4b")
 wiszaca(xs[2],xs[3],3,"pudła","4c")
 
 # ---------- wymiary ----------
-for x0,x1,l in [(0,3,"3"),(3,55,"52"),(55,133.5,"78,5"),(134,248,"biurko 114"),(249,287,"38")]:
+for x0,x1,l in [(0,L0,f(L0)),(L0,55,f(55-L0)),(55,WNEKA_P,f(WNEKA_P-55)),(BIURKO_L,BIURKO_P,f"biurko {f(BIURKO_W)}"),(BIURKO_P,W,f"{f(W-BIURKO_P)} (szafka {f(SZAFKA_W)})")]:
     out.append(f'<line x1="{X(x0)}" y1="{Y(0)+18}" x2="{X(x1)}" y2="{Y(0)+18}" stroke="#c00"/>')
     text((x0+x1)/2,-12,l,11,"#c00")
-for x0,x1,l in [(55,133.5,"78,5"),(133.5,210,"76,5"),(210,286.5,"76,5")]:
+for x0,x1,l in [(a,b,f(b-a)) for a,b in zip(xs,xs[1:])]:
     out.append(f'<line x1="{X(x0)}" y1="{Y(H)-14}" x2="{X(x1)}" y2="{Y(H)-14}" stroke="#06c"/>')
     text((x0+x1)/2,H+8,l,11,"#06c")
-for z,l in [(274,"274 góra"),(PODZ,"160 podział"),(121.5,"121,5 góra PC"),(76.5,"76,5 blat"),(NOZ,"10 nóżki")]:
+out.append(f'<line x1="{X(0)}" y1="{Y(0)+40}" x2="{X(W)}" y2="{Y(0)+40}" stroke="#c00"/>'); text(W/2,-21,f"ściana {f(W)}",11,"#c00")
+out.append(f'<line x1="{X(BIURKO_L)}" y1="{Y(0)+58}" x2="{X(W)}" y2="{Y(0)+58}" stroke="#c00" stroke-dasharray="4,3"/>'); text((BIURKO_L+W)/2,-29,f"od biurka do prawej ściany {f(BIURKO_OD_P)} (zmierzone)",10,"#c00")
+for z,l in [(TOP,f"{f(TOP)} góra (sufit {f(H)})"),(PODZ,"160 podział"),(121.5,"121,5 góra PC"),(76.5,"76,5 blat"),(NOZ,"10 nóżki")]:
     hline(z,l)
 
 # ---------- przekrój boczny (Y = odległość od ściany) ----------
@@ -144,7 +150,7 @@ svg=(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox=
      +"".join(out)+'</svg>')
 html=f'''<!doctype html><html lang="pl"><meta charset="utf-8"><title>Półki w pokoju – szkic roboczy</title>
 <body style="font-family:sans-serif;background:#fff;margin:20px">
-<h2>Półki w pokoju: szkic roboczy v7</h2>
+<h2>Półki w pokoju: szkic roboczy v8</h2>
 <p>Widok z przodu i przekrój boczny kolumny, wymiary w cm. Szare i przerywane linie to otoczenie, nie produkt. Kolor brązowy to płyta 18 mm, ciemniejsze prostokąty z uchwytem to drzwiczki, zielony to HDF.
-Moduły: (1) kolumna dolna 10–160, (2) kolumna górna 160–274, (3) szafka pod wnęką 10–76,5, (4a, 4b, 4c) trzy szafki wiszące; blenda 3 cm przy lewej ścianie; 55–286,5 × 160–274.</p>{svg}</body></html>'''
+Ściana {f(W)} × {f(H)} (pomiar 2026-12-28), biurko {f(BIURKO_OD_P)} od prawej ściany. Moduły: (1) kolumna dolna 10–160, (2) kolumna górna 160–{f(TOP)}, (3) szafka pod wnęką 10–76,5, (4a, 4b, 4c) trzy szafki wiszące; blenda 3 cm przy lewej ścianie; 55–{f(R0)} × 160–{f(TOP)}.</p>{svg}</body></html>'''
 open(sys.argv[1],"w").write(svg if sys.argv[1].endswith(".svg") else html)
