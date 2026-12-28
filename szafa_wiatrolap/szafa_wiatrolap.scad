@@ -12,9 +12,9 @@ use <../libs/szuflada.scad>
 //            NAJWYŻSZE X, a sekcja PRAWA — najniższe. Sekcje numerujemy od lewej: s = 0, 1, 2.
 //   Z = 0  — podłoga.
 
-W = 167;            // szerokość wnęki
+W = 166.4;          // szerokość wnęki
 D = 101;            // głębokość wnęki
-H = 275;            // wysokość wnęki (sufit)
+H = 276.2;          // wysokość wnęki (sufit)
 
 T  = 1.8;           // płyta korpusu 18 mm
 TB = 0.3;           // HDF tyłu 3 mm
@@ -32,7 +32,7 @@ D_KORP = GL_SZAFY - TF - TB;    // głębokość płyt korpusu (tył HDF doklejo
 Y_FRONT = TB + D_KORP;          // tylna płaszczyzna frontów (fronty nakładane na korpus)
 
 BLENDA = 3;                     // blendy 3 cm: przy obu ścianach bocznych i pod sufitem (ustalone z wykonawcą)
-SZ_KOL = (W - 2*BLENDA) / 3;    // szerokość jednej kolumny frontów (3 równe sekcje, ok. 53,7)
+SZ_KOL = (W - 2*BLENDA) / 3;    // szerokość jednej kolumny frontów (3 równe sekcje, ok. 53,5)
 SZ_SWIATLO = SZ_KOL - 2*T;      // światło sekcji między bokami
 
 H_COKOL = 8;                    // cokół widoczny, z wentylacją
@@ -109,7 +109,7 @@ module sciany() {
         translate([-g, 0, 0]) cube([g, D, H]);
         translate([W, 0, 0])  cube([g, D, H]);
     }
-    // sufit (275) — zaznaczony tylko obrysem na górze ścian, żeby nie zasłaniał rzutu z góry
+    // sufit (276,2) — zaznaczony tylko obrysem na górze ścian, żeby nie zasłaniał rzutu z góry
     color([0.5, 0.5, 0.5, 0.6]) {
         translate([-g, -g, H]) cube([W + 2*g, g, 1]);
         translate([-g, 0, H])  cube([g, D, 1]);
@@ -138,7 +138,7 @@ module cokol() {
     }
 }
 
-// osie X nóżek: narożniki obu korpusów dolnych + para pod przegrodą korpusu wieszakowego (rozpiętość 107)
+// osie X nóżek: narożniki obu korpusów dolnych + para pod przegrodą korpusu wieszakowego (rozpiętość ok. 107)
 function nozki_x() = [x_kol(2) + NOZKA_OD_KRAW, X_WIESZ - NOZKA_OD_KRAW,
                       X_WIESZ + NOZKA_OD_KRAW, X_SRODEK, W - BLENDA - NOZKA_OD_KRAW];
 
@@ -175,8 +175,8 @@ module korpus_dolny() {
     skrzynka_korpusu(x_kol(2), SZ_KOL, H_COKOL, Z_PODZIAL);
 }
 
-// nadstawki 205–272 (osobne korpusy — łatwiejszy montaż i wnoszenie; jednolity korpus 264 × 58 zmieściłby
-// się przy stawianiu pod sufitem 275 tylko z ok. 5 cm zapasu, patrz szafa_wiatrolap.md pkt 1):
+// nadstawki 205–273,2 (osobne korpusy — łatwiejszy montaż i wnoszenie; jednolity korpus 265,2 × 58 zmieściłby
+// się przy stawianiu pod sufitem 276,2 tylko z ok. 5 cm zapasu, patrz szafa_wiatrolap.md pkt 1):
 // wieszakowa (sekcje lewa + środkowa, bez przegrody) i prawa
 module nadstawki() {
     skrzynka_korpusu(X_WIESZ, SZ_WIESZ, Z_PODZIAL, Z_GORA);
@@ -193,7 +193,7 @@ module blendy() {
 }
 
 // Wnętrze korpusu wieszakowego: półka 50 nad szufladami i półka 180 nad drążkiem na całą szerokość
-// (ok. 103,7), przegroda środkowa tylko w strefie szuflad (8–50, do niej mocowane są prowadnice).
+// (ok. 103,3), przegroda środkowa tylko w strefie szuflad (8–50, do niej mocowane są prowadnice).
 // Powyżej półki 50 brak przegród (ustalone z wykonawcą).
 module wnetrze_wieszakowe() {
     x = X_WIESZ + T;
@@ -216,7 +216,7 @@ module polki_nadstawek() {
 }
 
 // drążek na ubrania (okucie, nie formatka) — stalowy owalny 30 × 15, na całą szerokość korpusu
-// wieszakowego (ok. 103,7), bez wspornika środkowego (półka 180 nie ma podparcia w środku)
+// wieszakowego (ok. 103,3), bez wspornika środkowego (półka 180 nie ma podparcia w środku)
 module drazek() {
     translate([X_WIESZ + T, TB + D_KORP / 2, Z_DRAZEK])
         rotate([0, 90, 0]) cylinder(d = 2.5, h = SZ_WIESZ - 2*T, $fn = 24);

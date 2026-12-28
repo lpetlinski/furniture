@@ -18,51 +18,51 @@
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
 | 1 | 179,4 | 44,6 | 1 | 0 | 0 | front regału |
-| 2 | 132,1 | 53 | 2 | 0 | 0 | drzwi szafy ×2 |
+| 2 | 131,9 | 53,2 | 2 | 0 | 0 | drzwi szafy ×2 |
 | 3 | 111,4 | 37 | 1 | 0 | 0 | front skrzyni |
-| 4 | 65,6 | 37 | 1 | 0 | 0 | front skrzyni |
-| 5 | 44,6 | 29,05 | 1 | 0 | 0 | front nad regałem (gładki, trapez: 29.1 przy ścianie, 0.4 przy otwartym boku) |
+| 4 | 66,5 | 37 | 1 | 0 | 0 | front skrzyni |
+| 5 | 44,6 | 30,05 | 1 | 0 | 0 | front nad regałem (gładki, trapez: 30.1 przy ścianie, 1.2 przy otwartym boku) |
 
 ### płyta 18 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
 | 6 | 178,2 | 44,7 | 2 | 1 | 0 | bok regału ×2 |
-| 7 | 128,9 | 102,9 | 2 | 1 | 0 | bok szafy ×2 |
-| 8 | 112 | 102,9 | 1 | 0 | 0 | wieniec dolny skrzyni |
+| 7 | 128,7 | 102,6 | 2 | 1 | 0 | bok szafy ×2 |
+| 8 | 112 | 102,6 | 1 | 0 | 0 | wieniec dolny skrzyni |
 | 9 | 112 | 8 | 1 | 0 | 0 | cokół |
 | 10 | 108,4 | 33,4 | 1 | 1 | 0 | ścianka przednia skrzyni |
-| 11 | 107 | 102,9 | 2 | 1 | 2 | wieniec dolny szafy, wieniec górny szafy |
-| 12 | 107 | 8 | 1 | 0 | 0 | cokół |
-| 13 | 103,2 | 44,7 | 1 | 1 | 2 | wieniec górny regału |
-| 14 | 102,9 | 66 | 1 | 0 | 0 | wieniec dolny skrzyni |
-| 15 | 102,9 | 44,7 | 1 | 1 | 1 | płyta stała pod regałem |
-| 16 | 102,9 | 33,4 | 3 | 1 | 0 | bok skrzyni ×3 |
-| 17 | 102,9 | 33,4 | 1 | 0 | 0 | bok skrzyni |
-| 18 | 101,1 | 10 | 1 | 1 | 0 | listwa oporowa wieka |
-| 19 | 99,6 | 44,7 | 3 | 1 | 0 | półka regału ×3 |
-| 20 | 92,1 | 66,4 | 1 | 2 | 2 | wieko |
-| 21 | 92,1 | 65,4 | 1 | 2 | 2 | wieko |
+| 11 | 107,4 | 102,6 | 2 | 1 | 2 | wieniec dolny szafy, wieniec górny szafy |
+| 12 | 107,4 | 8 | 1 | 0 | 0 | cokół |
+| 13 | 102,9 | 44,7 | 1 | 1 | 2 | wieniec górny regału |
+| 14 | 102,6 | 66,9 | 1 | 0 | 0 | wieniec dolny skrzyni |
+| 15 | 102,6 | 44,7 | 1 | 1 | 1 | płyta stała pod regałem |
+| 16 | 102,6 | 33,4 | 3 | 1 | 0 | bok skrzyni ×3 |
+| 17 | 102,6 | 33,4 | 1 | 0 | 0 | bok skrzyni |
+| 18 | 100,8 | 10 | 1 | 1 | 0 | listwa oporowa wieka |
+| 19 | 99,3 | 44,7 | 3 | 1 | 0 | półka regału ×3 |
+| 20 | 91,8 | 66,4 | 1 | 2 | 2 | wieko |
+| 21 | 91,8 | 66,3 | 1 | 2 | 2 | wieko |
 | 22 | 67 | 10 | 1 | 1 | 2 | listwa zawiasowa |
-| 23 | 66 | 10 | 1 | 1 | 2 | listwa zawiasowa |
-| 24 | 66 | 8 | 1 | 0 | 0 | cokół |
-| 25 | 62,4 | 33,4 | 1 | 1 | 0 | ścianka przednia skrzyni |
+| 23 | 66,9 | 10 | 1 | 1 | 2 | listwa zawiasowa |
+| 24 | 66,9 | 8 | 1 | 0 | 0 | cokół |
+| 25 | 63,3 | 33,4 | 1 | 1 | 0 | ścianka przednia skrzyni |
 
 ### płyta 3 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 26 | 180,9 | 102,3 | 1 | 0 | 0 | tył regału HDF |
-| 27 | 131,6 | 106,1 | 1 | 0 | 0 | tył HDF |
+| 26 | 180,9 | 102 | 1 | 0 | 0 | tył regału HDF |
+| 27 | 131,4 | 106,5 | 1 | 0 | 0 | tył HDF |
 | 28 | 111,1 | 36,1 | 1 | 0 | 0 | tył HDF |
-| 29 | 65,1 | 36,1 | 1 | 0 | 0 | tył HDF |
+| 29 | 66 | 36,1 | 1 | 0 | 0 | tył HDF |
 
 ### Podsumowanie
 
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
-| MDF lakierowany 18 mm | 6 | 2,98 | 0,0 |
-| płyta 18 mm | 27 | 14,16 | 32,6 |
+| MDF lakierowany 18 mm | 6 | 3,00 | 0,0 |
+| płyta 18 mm | 27 | 14,15 | 32,6 |
 | płyta 3 mm | 4 | 3,88 | 0,0 |
 
 <!-- formatki-mebla:end -->
@@ -73,8 +73,8 @@
 
 | Pozycja | Ilość | Cena jedn. | Koszt [zł] |
 |---|---:|---:|---:|
-| MDF lakierowany 18 mm – fronty z lakierni (frez, lakier, cięcie) | 2,98 m² | 450 zł/m² | 1343 |
-| płyta 18 mm (+20% na rozkrój) | 14,16 m² | 55 zł/m² | 934 |
+| MDF lakierowany 18 mm – fronty z lakierni (frez, lakier, cięcie) | 3,00 m² | 450 zł/m² | 1348 |
+| płyta 18 mm (+20% na rozkrój) | 14,15 m² | 55 zł/m² | 934 |
 | płyta 3 mm (+20% na rozkrój) | 3,88 m² | 18 zł/m² | 84 |
 | Cięcie (szacunek: długość + szerokość każdej formatki) | 48,8 mb | 2,5 zł/mb | 122 |
 | Oklejanie ABS z obrzeżem | 32,6 mb | 5,0 zł/mb | 163 |
@@ -86,7 +86,7 @@
 
 | Podsumowanie | Koszt [zł] |
 |---|---:|
-| Płyty i fronty | 2361 |
+| Płyty i fronty | 2366 |
 | Cięcie | 122 |
 | Okleina | 163 |
 | Okucia | 620 |
