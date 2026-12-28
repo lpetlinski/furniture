@@ -19,7 +19,8 @@ TB = 0.3                         # HDF 3 mm, doklejony od zewnątrz
 TF = 1.8                         # fronty MDF 18 mm
 GL_SZAFY = 60                    # głębokość szafy z frontem
 D_KORP = GL_SZAFY - TF - TB      # głębokość płyt korpusu
-BLENDA = 3                       # blendy: przy obu ścianach (od dołu szafy, nad cokołem, do sufitu) i pod sufitem
+BLENDA = 3                       # blendy boczne przy obu ścianach (od dołu szafy, nad cokołem, do góry szafy); bez blendy górnej
+LUZ_SUFIT = 0.5                  # luz montażowy pod sufitem
 KW = W - 2 * BLENDA              # szerokość korpusów
 KOL = KW / 3                     # kolumna frontów (3 równe)
 H_COKOL = 8                      # korpus na nóżkach kuchennych; od frontu tylko cokół cofnięty 4 cm, wentylacja
@@ -27,8 +28,8 @@ COKOL_COFN = 4
 NOZKA_FI = 3                     # nóżka kuchenna (poglądowo), oś 5 cm od krawędzi korpusu
 NOZKA_OD_KRAW = 5
 Z_SZUFLADY = 50                  # pas szuflad 8–50 (2 fronty po 21)
-Z_PODZIAL = 205                  # moduł dolny 8–205, nadstawka 205–273,2
-Z_GORA = H - BLENDA              # góra korpusu (nad nią blenda górna)
+Z_PODZIAL = 205                  # moduł dolny 8–205, nadstawka 205–275,7
+Z_GORA = H - LUZ_SUFIT           # góra korpusu, frontów i blend bocznych (0,5 pod sufitem)
 SZCZ = 0.4                       # szczelina frontów (standard, szczelina_frontu() w libs/plyta.scad)
 def front_zakres(a, b, sasiad_a, sasiad_b):
     """Jak front_zakres() w libs/plyta.scad: pole [a, b] -> (początek, koniec) frontu.
@@ -112,7 +113,7 @@ def wneka(v, opis_sciany=True):
     if opis_sciany: v.text(W / 2, H + 9, "sufit (otoczenie)", 9, "#666")
 
 def blendy(v):
-    v.plyta(0, H_COKOL, BLENDA, H, MDF); v.plyta(W - BLENDA, H_COKOL, W, H, MDF); v.plyta(BLENDA, Z_GORA, W - BLENDA, H, MDF)
+    v.plyta(0, H_COKOL, BLENDA, Z_GORA, MDF); v.plyta(W - BLENDA, H_COKOL, W, Z_GORA, MDF)
 
 def cokol(v):
     v.rect(0, 0, W, H_COKOL, "#cfcac2")          # cokół od ściany do ściany (pod blendami też)
@@ -131,7 +132,7 @@ blendy(v1)
 pasy = [(H_COKOL, Z_SZUFLADA_SRODEK, RAMKA_SZUFL, "wolna", "front"),
         (Z_SZUFLADA_SRODEK, Z_SZUFLADY, RAMKA_SZUFL, "front", "front"),
         (Z_SZUFLADY, Z_PODZIAL, RAMKA_DRZWI, "front", "front"),
-        (Z_PODZIAL, Z_GORA, RAMKA_DRZWI, "front", "blenda")]
+        (Z_PODZIAL, Z_GORA, RAMKA_DRZWI, "front", "wolna")]
 def kolumna(k):
     """Zakres frontów kolumny k (0 = lewa) w x: skrajne mają pełną szczelinę od blendy."""
     return front_zakres(X_KOL[k], X_KOL[k + 1], "blenda" if k == 0 else "front", "blenda" if k == 2 else "front")
@@ -227,7 +228,6 @@ for z0, z1 in SKRZYNKI:
 for za, zb, _, sa, sb in pasy:
     z0, z1 = front_zakres(za, zb, sa, sb)
     v3.rect(y_f, z0, GL_SZAFY, z1, DRZWI, "#5a4220", 1, op=0.8)
-v3.plyta(y_f, Z_GORA, GL_SZAFY, H, MDF)                                          # blenda górna
 out.append(f'<ellipse cx="{v3.X(TB + D_KORP / 2):.1f}" cy="{v3.Y(Z_DRAZEK):.1f}" rx="{1.5 * S:.1f}" ry="{0.75 * S:.1f}" fill="#888" stroke="#333"/>')
 v3.rect(TB + 6, Z_DRAZEK - 110, y_f - 6, Z_DRAZEK, "#dfe9f2", "#6b8fb0", 1, "6,4", 0.5)
 v3.text(TB + D_KORP / 2, Z_DRAZEK - 50, "ubrania", 9, "#456")
@@ -282,7 +282,7 @@ wym_pion(PX(W + 6) + 70, 0, D, cm(D))
 # ---------- LEGENDA ----------
 lx, ly = v2.X(0), PY0 + 10
 leg = [(DRZWI, "fronty MDF lakierowany mat, biały, frez-ramka: drzwi 7, szuflady 4,5 od krawędzi"),
-       (MDF, "blendy 3 cm: przy obu ścianach (od dołu szafy do sufitu) i pod sufitem"),
+       (MDF, f"blendy boczne 3 cm przy obu ścianach (od dołu do góry szafy); bez blendy górnej, luz {cm(LUZ_SUFIT)} pod sufitem"),
        (DREWNO, "płyta korpusu 18 mm"), (HDF, "tył HDF 3 mm, doklejony od strony ściany"),
        (ZAWIAS, "zawiasy z cichym domykaniem: lewe drzwi z lewej, środkowe i prawe z prawej"),
        (OKUCIE, "uchwyty 128 mm: w drzwiach pionowo przy krawędzi otwierania, w szufladach poziomo na środku"),
@@ -294,7 +294,7 @@ for i, (kol, opis) in enumerate(leg):
 ly2 = ly + len(leg) * 22 + 16
 for i, t in enumerate(["Korpus na nóżkach kuchennych (10 szt.), od frontu tylko cokół od ściany do ściany, na klipsach. Wentylacja: szczeliny w cokole. Bez LED.",
                        f"Korpus w dwóch modułach: dolny {cm(H_COKOL)}–{cm(Z_PODZIAL)} i nadstawka {cm(Z_PODZIAL)}–{cm(Z_GORA)} (montaż, wnoszenie).",
-                       f"Szczeliny {cm(SZCZ * 10)} mm między frontami i od blend; dół szuflad dolnych równo z korpusem (cofnięty cokół)."]):
+                       f"Szczeliny {cm(SZCZ * 10)} mm między frontami i od blend; dół szuflad dolnych i góra drzwi górnych równo z korpusem."]):
     ptext(lx, ly2 + i * 18, t, 11, "#222", "start")
 
 w = int(v3.X(D) + 190); h = int(max(PY(D + 30), ly2 + 60) + M)

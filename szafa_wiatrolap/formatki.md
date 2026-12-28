@@ -17,56 +17,55 @@
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 1 | 268,2 | 3 | 2 | 0 | 0 | blenda boczna ×2 |
-| 2 | 160,4 | 3 | 1 | 0 | 0 | blenda górna |
-| 3 | 154,6 | 53,05 | 1 | 0 | 0 | drzwi z lustrem |
-| 4 | 154,6 | 52,85 | 2 | 0 | 0 | drzwi ×2 |
-| 5 | 67,6 | 53,05 | 1 | 0 | 0 | drzwi górne |
-| 6 | 67,6 | 52,85 | 2 | 0 | 0 | drzwi górne ×2 |
-| 7 | 53,05 | 20,8 | 1 | 0 | 0 | front szuflady |
-| 8 | 53,05 | 20,6 | 1 | 0 | 0 | front szuflady |
-| 9 | 52,85 | 20,8 | 2 | 0 | 0 | front szuflady ×2 |
-| 10 | 52,85 | 20,6 | 2 | 0 | 0 | front szuflady ×2 |
+| 1 | 267,7 | 3 | 2 | 0 | 0 | blenda boczna ×2 |
+| 2 | 154,6 | 53,05 | 1 | 0 | 0 | drzwi z lustrem |
+| 3 | 154,6 | 52,85 | 2 | 0 | 0 | drzwi ×2 |
+| 4 | 70,5 | 53,05 | 1 | 0 | 0 | drzwi górne |
+| 5 | 70,5 | 52,85 | 2 | 0 | 0 | drzwi górne ×2 |
+| 6 | 53,05 | 20,8 | 1 | 0 | 0 | front szuflady |
+| 7 | 53,05 | 20,6 | 1 | 0 | 0 | front szuflady |
+| 8 | 52,85 | 20,8 | 2 | 0 | 0 | front szuflady ×2 |
+| 9 | 52,85 | 20,6 | 2 | 0 | 0 | front szuflady ×2 |
 
 ### płyta 18 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 11 | 193,4 | 57,9 | 4 | 1 | 0 | bok ×4 |
-| 12 | 166,4 | 8 | 1 | 1 | 0 | cokół – listwa frontowa |
-| 13 | 106,95 | 57,9 | 4 | 1 | 2 | wieniec dolny ×2, wieniec górny ×2 |
-| 14 | 103,35 | 57,9 | 3 | 1 | 0 | półka ×3 |
-| 15 | 64,6 | 57,9 | 4 | 1 | 0 | bok ×4 |
-| 16 | 57,9 | 53,45 | 4 | 2 | 1 | wieniec dolny ×2, wieniec górny ×2 |
-| 17 | 57,9 | 49,85 | 7 | 0 | 1 | półka ×7 |
-| 18 | 57,9 | 38,4 | 1 | 0 | 1 | przegroda szuflad |
+| 10 | 193,4 | 57,9 | 4 | 1 | 0 | bok ×4 |
+| 11 | 166,4 | 8 | 1 | 1 | 0 | cokół – listwa frontowa |
+| 12 | 106,95 | 57,9 | 4 | 1 | 2 | wieniec dolny ×2, wieniec górny ×2 |
+| 13 | 103,35 | 57,9 | 3 | 1 | 0 | półka ×3 |
+| 14 | 67,1 | 57,9 | 4 | 1 | 0 | bok ×4 |
+| 15 | 57,9 | 53,45 | 4 | 2 | 1 | wieniec dolny ×2, wieniec górny ×2 |
+| 16 | 57,9 | 49,85 | 7 | 0 | 1 | półka ×7 |
+| 17 | 57,9 | 38,4 | 1 | 0 | 1 | przegroda szuflad |
 
 ### płyta 16 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 19 | 52,6 | 43,25 | 4 | 0 | 0 | szuflada dolna lewa — dno GTV AXIS PRO, szuflada górna lewa — dno GTV AXIS PRO, szuflada dolna środkowa — dno GTV AXIS PRO, szuflada górna środkowa — dno GTV AXIS PRO |
-| 20 | 52,6 | 42,35 | 2 | 0 | 0 | szuflada dolna prawa — dno GTV AXIS PRO, szuflada górna prawa — dno GTV AXIS PRO |
-| 21 | 42,05 | 11,6 | 4 | 1 | 0 | szuflada dolna lewa — tył GTV AXIS PRO, szuflada górna lewa — tył GTV AXIS PRO, szuflada dolna środkowa — tył GTV AXIS PRO, szuflada górna środkowa — tył GTV AXIS PRO |
-| 22 | 41,15 | 11,6 | 2 | 1 | 0 | szuflada dolna prawa — tył GTV AXIS PRO, szuflada górna prawa — tył GTV AXIS PRO |
+| 18 | 52,6 | 43,25 | 4 | 0 | 0 | szuflada dolna lewa — dno GTV AXIS PRO, szuflada górna lewa — dno GTV AXIS PRO, szuflada dolna środkowa — dno GTV AXIS PRO, szuflada górna środkowa — dno GTV AXIS PRO |
+| 19 | 52,6 | 42,35 | 2 | 0 | 0 | szuflada dolna prawa — dno GTV AXIS PRO, szuflada górna prawa — dno GTV AXIS PRO |
+| 20 | 42,05 | 11,6 | 4 | 1 | 0 | szuflada dolna lewa — tył GTV AXIS PRO, szuflada górna lewa — tył GTV AXIS PRO, szuflada dolna środkowa — tył GTV AXIS PRO, szuflada górna środkowa — tył GTV AXIS PRO |
+| 21 | 41,15 | 11,6 | 2 | 1 | 0 | szuflada dolna prawa — tył GTV AXIS PRO, szuflada górna prawa — tył GTV AXIS PRO |
 
 ### płyta 3 mm
 
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
-| 23 | 196,1 | 106,05 | 1 | 0 | 0 | tył HDF |
-| 24 | 196,1 | 52,55 | 1 | 0 | 0 | tył HDF |
-| 25 | 106,05 | 67,3 | 1 | 0 | 0 | tył HDF |
-| 26 | 67,3 | 52,55 | 1 | 0 | 0 | tył HDF |
+| 22 | 196,1 | 106,05 | 1 | 0 | 0 | tył HDF |
+| 23 | 196,1 | 52,55 | 1 | 0 | 0 | tył HDF |
+| 24 | 106,05 | 69,8 | 1 | 0 | 0 | tył HDF |
+| 25 | 69,8 | 52,55 | 1 | 0 | 0 | tył HDF |
 
 ### Podsumowanie
 
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
-| MDF lakierowany 18 mm | 15 | 4,39 | 0,0 |
-| płyta 18 mm | 28 | 13,86 | 34,6 |
+| MDF lakierowany 18 mm | 14 | 4,39 | 0,0 |
+| płyta 18 mm | 28 | 13,92 | 34,7 |
 | płyta 16 mm | 12 | 1,65 | 2,5 |
-| płyta 3 mm | 4 | 4,18 | 0,0 |
+| płyta 3 mm | 4 | 4,22 | 0,0 |
 
 <!-- formatki-mebla:end -->
 
@@ -76,12 +75,12 @@
 
 | Pozycja | Ilość | Cena jedn. | Koszt [zł] |
 |---|---:|---:|---:|
-| MDF lakierowany 18 mm – fronty z lakierni (frez, lakier, cięcie) | 4,39 m² | 450 zł/m² | 1977 |
-| płyta 18 mm (+20% na rozkrój) | 13,86 m² | 55 zł/m² | 915 |
+| MDF lakierowany 18 mm – fronty z lakierni (frez, lakier, cięcie) | 4,39 m² | 450 zł/m² | 1976 |
+| płyta 18 mm (+20% na rozkrój) | 13,92 m² | 55 zł/m² | 919 |
 | płyta 16 mm (+20% na rozkrój) | 1,65 m² | 50 zł/m² | 99 |
-| płyta 3 mm (+20% na rozkrój) | 4,18 m² | 18 zł/m² | 90 |
-| Cięcie (szacunek: długość + szerokość każdej formatki) | 58,5 mb | 2,5 zł/mb | 146 |
-| Oklejanie ABS z obrzeżem | 37,1 mb | 5,0 zł/mb | 186 |
+| płyta 3 mm (+20% na rozkrój) | 4,22 m² | 18 zł/m² | 91 |
+| Cięcie (szacunek: długość + szerokość każdej formatki) | 58,6 mb | 2,5 zł/mb | 147 |
+| Oklejanie ABS z obrzeżem | 37,2 mb | 5,0 zł/mb | 186 |
 | Blum Clip top Blumotion 110°, nakładany, z prowadnikiem (3 drzwi × 3 + 3 drzwi górne × 2) | 15 szt. | 32 zł | 480 |
 | GTV AXIS PRO B (bok 120, „średnia H-116”), NL 550, biała, cichy domyk, 40 kg (belmeb.pl 23.GTV.AXISPRO.550/116.BI, 2026-12-22) | 6 szt. | 99.46 zł | 597 |
 | Uchwyty meblowe 128 mm (6 drzwi + 6 szuflad) | 12 szt. | 25 zł | 300 |
@@ -90,8 +89,8 @@
 
 | Podsumowanie | Koszt [zł] |
 |---|---:|
-| Płyty i fronty | 3081 |
-| Cięcie | 146 |
+| Płyty i fronty | 3085 |
+| Cięcie | 147 |
 | Okleina | 186 |
 | Okucia | 1497 |
 | **Razem (orientacyjnie)** | **4910** |
