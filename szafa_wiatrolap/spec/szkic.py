@@ -36,7 +36,7 @@ def front_zakres(a, b, sasiad_a, sasiad_b):
     "front" = połowa szczeliny, "wolna" = 0, cokolwiek innego (ściana, blenda...) = pełna szczelina."""
     od = lambda s: SZCZ / 2 if s == "front" else (0 if s == "wolna" else SZCZ)
     return a + od(sasiad_a), b - od(sasiad_b)
-RAMKA_SZUFL, RAMKA_DRZWI = 4.5, 7   # frez-ramka od krawędzi
+RAMKA, ODSTEP_FREZOW = 6, 0.6   # standardowy podwójny frez-ramka: 6 cm od krawędzi, druga linia 0,6 dalej
 Z_DRAZEK = 165                   # drążek części wieszakowej (sekcje lewa + środkowa)
 POLKI_WIESZ = [Z_SZUFLADY, 180]  # wierzchy półek w module dolnym części wieszakowej
 POLKI_PRAWA = [Z_SZUFLADY, 80, 105, 130, 155, 180]   # wierzchy półek w module dolnym sekcji prawej (bez szuflad wewn.)
@@ -128,21 +128,22 @@ ptext(v1.X(W / 2), TOP + 20, "WIDOK Z PRZODU (od strony wiatrołapu)", 13, "#333
 wneka(v1)
 cokol(v1)
 blendy(v1)
-# pasy frontów: (dół, góra, ramka frezu, sąsiad pod, sąsiad nad); pod szufladą dolną cofnięty cokół = "wolna"
-pasy = [(H_COKOL, Z_SZUFLADA_SRODEK, RAMKA_SZUFL, "wolna", "front"),
-        (Z_SZUFLADA_SRODEK, Z_SZUFLADY, RAMKA_SZUFL, "front", "front"),
-        (Z_SZUFLADY, Z_PODZIAL, RAMKA_DRZWI, "front", "front"),
-        (Z_PODZIAL, Z_GORA, RAMKA_DRZWI, "front", "wolna")]
+# pasy frontów: (dół, góra, szuflada?, sąsiad pod, sąsiad nad); pod szufladą dolną cofnięty cokół = "wolna"
+pasy = [(H_COKOL, Z_SZUFLADA_SRODEK, True, "wolna", "front"),
+        (Z_SZUFLADA_SRODEK, Z_SZUFLADY, True, "front", "front"),
+        (Z_SZUFLADY, Z_PODZIAL, False, "front", "front"),
+        (Z_PODZIAL, Z_GORA, False, "front", "wolna")]
 def kolumna(k):
     """Zakres frontów kolumny k (0 = lewa) w x: skrajne mają pełną szczelinę od blendy."""
     return front_zakres(X_KOL[k], X_KOL[k + 1], "blenda" if k == 0 else "front", "blenda" if k == 2 else "front")
 for k, strona in enumerate(ZAWIASY.values()):
     x0, x1 = kolumna(k)
-    for za, zb, r, sa, sb in pasy:
+    for za, zb, szuflada, sa, sb in pasy:
         z0, z1 = front_zakres(za, zb, sa, sb)
         v1.rect(x0, z0, x1, z1, DRZWI, "#5a4220", 1.2, op=0.55)
-        v1.rect(x0 + r, z0 + r, x1 - r, z1 - r, "none", "#8a6d3b", 1)          # frez-ramka
-        if r == RAMKA_SZUFL:                                                     # uchwyt szuflady: poziomo na środku
+        for r in (RAMKA, RAMKA + ODSTEP_FREZOW):                               # podwójny frez-ramka
+            v1.rect(x0 + r, z0 + r, x1 - r, z1 - r, "none", "#8a6d3b", 0.8)
+        if szuflada:                                                     # uchwyt szuflady: poziomo na środku
             zc, xc = (z0 + z1) / 2, (x0 + x1) / 2
             line(v1.X(xc - UCHWYT / 2), v1.Y(zc), v1.X(xc + UCHWYT / 2), v1.Y(zc), OKUCIE, 3)
     hx = X_KOL[k + 1] - 4 if strona == "L" else X_KOL[k] + 4                     # uchwyt drzwi po stronie otwierania
@@ -281,7 +282,7 @@ wym_pion(PX(W + 6) + 70, 0, D, cm(D))
 
 # ---------- LEGENDA ----------
 lx, ly = v2.X(0), PY0 + 10
-leg = [(DRZWI, "fronty MDF lakierowany mat, biały, frez-ramka: drzwi 7, szuflady 4,5 od krawędzi"),
+leg = [(DRZWI, "fronty MDF lakierowany mat, biały, podwójny frez-ramka 6 od krawędzi"),
        (MDF, f"blendy boczne 3 cm przy obu ścianach (od dołu do góry szafy); bez blendy górnej, luz {cm(LUZ_SUFIT)} pod sufitem"),
        (DREWNO, "płyta korpusu 18 mm"), (HDF, "tył HDF 3 mm, doklejony od strony ściany"),
        (ZAWIAS, "zawiasy z cichym domykaniem: lewe drzwi z lewej, środkowe i prawe z prawej"),

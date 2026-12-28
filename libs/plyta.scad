@@ -68,13 +68,18 @@ function front_odsuniecie(sasiad) =
 function front_zakres(a, b, sasiad_a, sasiad_b) =
     [a + front_odsuniecie(sasiad_a), b - a - front_odsuniecie(sasiad_a) - front_odsuniecie(sasiad_b)];
 
-// Front z podwójnym frezem w kształcie ramki (dekoracyjna bruzda ok. `ramka` cm od krawędzi,
+// Domyślny frez frontów frezowanych (AGENTS.md, "Standardy frontów" pkt 4): podwójny frez-ramka,
+// zewnętrzna linia 6 cm od krawędzi frontu, tak samo na drzwiach, frontach szuflad i skrzyń.
+// Rodzaj frontu ustala się w specyfikacji mebla; ramka/podwojny nadpisuje się tylko, gdy spec ustala inny wzór.
+function frez_ramka() = 6;
+
+// Front z podwójnym frezem w kształcie ramki (dekoracyjna bruzda `ramka` cm od krawędzi,
 // dwie równoległe linie frezu w odstępie `odstep_frezow`). Parametry v/t jak w plyta():
 // v = [szer, T, wys], t = narożnik formatki. Widoczna (frezowana) strona to ta po stronie
 // +Y lokalnego układu formatki (czyli strona v[1], zwykle zewnętrzna/widoczna strona frontu).
 // podwojny = false daje pojedynczą linię frezu (jedna ramka w odległości `ramka` od krawędzi).
 // okleina/material/nazwa — jak w plyta().
-module front_frezowany(v, t, ramka = 10, szer_frezu = 0.4, odstep_frezow = 0.6, glebokosc_frezu = 0.3, podwojny = true,
+module front_frezowany(v, t, ramka = frez_ramka(), szer_frezu = 0.4, odstep_frezow = 0.6, glebokosc_frezu = 0.3, podwojny = true,
                        okleina, material, nazwa) {
     szer = v[0];
     gl = v[1];
