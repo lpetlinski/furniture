@@ -79,3 +79,7 @@ Klapa dopasowana do rozdzielnicy (103–123): półki przy klapie liczone z rozd
 ### 2026-12-28 (5)
 
 Korekta użytkownika: półki przy klapie wracają na 96 i 128, a zapas 3 cm pod drzwiczkami rozdzielnicy zostaje. Chodziło tylko o usunięcie szczelin. Klapa ma teraz 30 × 20,2 (97,8–127,8, od pleców do 22) bez szczelin do pleców i dolnej półki, z luzem 2 mm pod górną półką. Spec, szkic, preview, rzuty, formatki i koszt odświeżone, wniosek poprawiony.
+
+### 2026-12-28 (6)
+
+Na prośbę użytkownika klapa dostała 2 mm luzu od pleców (od strony rogu, na wszelki wypadek; `KL_LUZ_ROG`). Klapa ma teraz 30 × 20 (od 2 od rogu do 22). Do dolnej półki nadal bez luzu, pod górną półką 2 mm. Spec, szkic, preview, rzuty, formatki i koszt odświeżone.

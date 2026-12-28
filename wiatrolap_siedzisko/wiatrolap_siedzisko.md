@@ -70,8 +70,8 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 24 | s
 - **Gniazdko (15,5–23,5 od rogu, 24–32 od podłogi) jest w otwartym dole, za wycięciem w boku lewym.** Warunek: żadna półka nie może wypaść na wysokości 24–32. **[ustalone przez zmianę koncepcji]**
 - Rozdzielnica jest podtynkowa. Jej drzwiczki (18,5) otwierane na prawo, z zawiasem ok. 2,1 od narożnika, kładą się przy otwarciu wzdłuż ściany głównej, tuż przed plecami słupka. Otworzą się do ok. 90° z luzem ok. 3 mm, **bez wycinania pleców**. **[ustalone 2026-12-19, pomiar 2,1]**
 - **Klapa opadająca nad rozdzielnicą** (pomysł użytkownika, 2026-12-28): **[ustalone 2026-12-28]**
-  - płyta 18 mm, 20,2 × 30 (97,8–127,8 od podłogi, od pleców, czyli 1,8 od rogu, do 22), wpuszczona w bok lewy między półki 96 i 128, w licu panelu. Zakrywa rozdzielnicę (103–123, 0–18,5) z zapasem;
-  - **bez szczelin do pleców i półki pod klapą**: zawias jest u dołu, a oś obrotu jest równoległa do pleców, więc te krawędzie się nie przesuwają. Zostaje tylko luz 2 mm pod półką nad klapą, bo górna zewnętrzna krawędź przy obrocie wychodzi ok. 0,7 mm wyżej (sprawdza `assert`). To odstępstwo od szczeliny 4 mm ze standardu frontów (zmiana 2026-12-28);
+  - płyta 18 mm, 20 × 30 (97,8–127,8 od podłogi, od 2 od rogu do 22), wpuszczona w bok lewy między półki 96 i 128, w licu panelu. Zakrywa rozdzielnicę (103–123, 0–18,5) z zapasem;
+  - **bez szczeliny 4 mm ze standardu frontów:** do półki pod klapą bez luzu (zawias jest u dołu, ta krawędź się nie przesuwa); do pleców (od strony rogu) luz 2 mm na wszelki wypadek; pod półką nad klapą luz 2 mm, bo górna zewnętrzna krawędź przy obrocie wychodzi ok. 0,7 mm wyżej (sprawdza `assert`). To odstępstwo od szczeliny 4 mm ze standardu frontów (zmiana 2026-12-28);
   - zawiasy do klap opadających (np. Blum albo GTV) u dołu, z prowadnikami na półce 96, 2 sztuki;
   - u góry 2 zatrzaski magnetyczne pod półką 128 i frez pod palec w górnej krawędzi;
   - otwiera się w stronę wnętrza słupka i kładzie się na półce 96 (filcowa podkładka), **bez podpórki**. Wystaje wtedy ok. 7 cm poza słupek, wysoko nad siedziskiem. Waży poniżej 1 kg;
