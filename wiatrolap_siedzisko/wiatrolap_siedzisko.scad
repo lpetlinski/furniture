@@ -12,9 +12,10 @@ use <../libs/plyta.scad>
 //    przeliczamy funkcją xm(). Ściana lewa (z drzwiami wejściowymi) leży na X = W.
 //
 // Konstrukcja (spec, sekcja 3):
-//  - słupek w narożniku: plecy 18 mm na całą wysokość i szerokość (kręgosłup), bez prawego boku, bok lewy tylko
-//    w dole (z wycięciem na gniazdko) i w górze; w środku drzwi narożne L wpuszczone przed plecy; nad korpusem
-//    maskownica zabudowy do sufitu (front + bok);
+//  - słupek w narożniku: plecy 18 mm na całą wysokość i szerokość (kręgosłup), bez prawego boku i bez frontu
+//    (same otwarte półki); bok lewy to jeden panel na ścianie lewej (dół z wycięciem na gniazdko, góra z otworem
+//    na alarm), a między nimi klapa opadająca nad rozdzielnicą (zawiasy u dołu na półce, magnesy u góry);
+//    nad korpusem maskownica zabudowy do sufitu (front + bok);
 //  - dwa siedziska bez wieńca dolnego (boki stoją na płytkach), bez HDF – przykręcone kątownikami do płyty na ścianie;
 //  - płyta 18 mm na ścianie od podłogi do 190, dosunięta do pleców słupka; na niej haczyki i półka 20.
 // Tył HDF: ODSTĘPSTWO od standardu (uzgodnione w spec): słupek ma plecy 18 mm, siedziska nie mają tyłu.
@@ -36,13 +37,15 @@ ALARM = [4, 16, 138, 149];
 
 // === Wymiary mebla ===
 T = 1.8;              // płyta 18 mm (korpus, fronty, płyta na ścianie)
-SZ_FR = 0.2;          // szczelina drzwi (na obwodzie)
 
 SL_W = 24;            // słupek: wzdłuż ściany głównej (x_spec 0..24); maskownica w środku 22,2 ≥ zabudowa 21,5 + luz
 SL_D = 22;            // słupek: wzdłuż ściany lewej (Y 0..22); min 20,3 (rozdzielnica + drzwi), max 22,5 (włączniki)
 SL_TOP = H - ZAB[2];  // korpus słupka do 256, pod zabudowę (przekątna ok. 257 – da się postawić)
-SL_ZAMK = [90, 175];  // część zamknięta drzwiami L (rozdzielnica 103–123, alarm 138–149)
-SL_POLKI = [50, 216]; // półki w otwartym dole i górze (poza gniazdkiem 24–32)
+// klapa nad rozdzielnicą (103–123): w panelu (bok lewy) między półką pod klapą a półką nad klapą
+SL_KL_POD = 96;       // półka pod klapą: zawiasy klapy na niej, otwarta klapa leży na niej (do rozdzielnicy ok. 3 cm)
+SL_KL_NAD = 128;      // półka nad klapą: zatrzaski magnetyczne od spodu; na wierzchu miejsce na klucze
+SL_POLKI = [50, 175, 216]; // półki otwarte między bokiem lewym a wolną prawą krawędzią (poza gniazdkiem 24–32)
+OTW_AL = 0.3;         // luz otworu na panel alarmu w boku lewym (z każdej strony)
 MASK_TOP = H;         // maskownica docinana do sufitu na miejscu
 WYC_GN = [GNIAZDKO[0] - 1, GNIAZDKO[2] - 1, GNIAZDKO[3] + 1]; // wycięcie w boku lewym: od y, z0, z1 (do frontu)
 
@@ -57,13 +60,18 @@ PL = [SL_W, SL_W + 160]; // płyta na ścianie (x_spec)
 PL_TOP = 190;            // wierzch płyty = wierzch półki
 POLKA_D = 20;            // półka na szaliki i czapki (bez rantu)
 HAK_DOR = 170; HAK_DZ = 115; HAK_ROZST = 20;
-HAK_START = 50;          // pierwszy haczyk dorosłych poza zasięgiem otwartych drzwi L (do ok. 42 od narożnika)
+HAK_START = 50;          // pierwszy haczyk dorosłych
 
 POKAZ_OTOCZENIE = true;  // false = sam mebel (-D POKAZ_OTOCZENIE=false)
-POKAZ_FRONTY = true;     // false = bez drzwi L (-D POKAZ_FRONTY=false)
+POKAZ_FRONTY = true;     // false = bez klapy nad rozdzielnicą (-D POKAZ_FRONTY=false)
+KLAPA_OTWARTA = false;   // true = klapa opuszczona do poziomu (sprawdzenie kolizji z drzwiczkami rozdzielnicy)
 
 // === Funkcje pomocnicze ===
 function xm(x_spec) = W - x_spec;   // x_spec -> X modelu
+// klapa (wpuszczana w bok lewy): wzdłuż ściany od pleców ("korpus") do wolnej krawędzi słupka ("wolna"),
+// w pionie między półkami ("korpus" z obu stron) — [początek, długość]
+KL_Y = front_zakres(T, SL_D, "korpus", "wolna");
+KL_Z = front_zakres(SL_KL_POD + T, SL_KL_NAD, "korpus", "korpus");
 // doły półek dzielących wysokość pod siedziskiem (bez wieńca dolnego, od podłogi) na n równych poziomów
 function poziom_buty(wys, n) = (wys - T - (n - 1) * T) / n;
 function polki_buty(wys, n) = [for (i = [1 : n - 1]) i * poziom_buty(wys, n) + (i - 1) * T];
@@ -73,7 +81,7 @@ function polki_buty(wys, n) = [for (i = [1 : n - 1]) i * poziom_buty(wys, n) + (
 // x_spec = xs0, ściany lewej), a "-X" — krawędź PRAWA (x_spec = xs1).
 //
 // Okleina (AGENTS.md, "Standardy okleiny"): krawędzie widoczne (przednie, prawe krawędzie słupka bez prawego
-// boku, wolne końce siedzisk, płyty i półki), drzwi L na obwodzie (bez krawędzi sklejenia skrzydeł). Wiatrołap
+// boku, wolne końce siedzisk, płyty i półki), klapa nad rozdzielnicą na całym obwodzie. Wiatrołap
 // to strefa mokra: dolne krawędzie stojące na płytkach oklejone (ABS 2 mm). Bez okleiny krawędzie przy ścianach,
 // suficie (maskownica docinana na miejscu) i przy innych płytach — poza wieńcami (wieniec górny słupka,
 // siedziska), w których oklejone są też krawędzie stykające się z widoczną (pkt 7).
@@ -82,7 +90,11 @@ module plyta_s(xs0, xs1, y0, dy, z0, dz, okleina, nazwa) {
 }
 
 assert(SL_D <= WLACZNIKI[0] - 0.5, "słupek zachodzi na włączniki");
-assert(SL_D - T >= ROZDZ[1], "rozdzielnica nie mieści się za drzwiami słupka");
+assert(KL_Y[0] + KL_Y[1] >= ROZDZ[1] + 1 && KL_Z[0] <= ROZDZ[2] - 2 && KL_Z[0] + KL_Z[1] >= ROZDZ[3] + 2,
+       "klapa nie zakrywa rozdzielnicy");
+assert(KL_Z[0] + T <= ROZDZ[2] - 2, "otwarta klapa koliduje z drzwiczkami rozdzielnicy (zapas < 2 cm)");
+assert(ALARM[2] - OTW_AL >= SL_KL_NAD + T + 1 && ALARM[3] + OTW_AL <= SL_POLKI[1] - 1,
+       "otwór na alarm koliduje z półką");
 assert(SIEDZ[1][1] <= GAR[0], "siedziska wchodzą w drzwi do garażu");
 assert(SL_W - T >= ZAB[0] + 0.5, "bok maskownicy wchodzi w zabudowę");
 assert(SL_D - T >= ZAB[1] + 0.5, "front maskownicy wchodzi w zabudowę");
@@ -97,7 +109,7 @@ color("Tan")         siedziska();
 color("Wheat")       plyta_na_scianie();
 color("SteelBlue")   poduszki();
 color("DimGray")     haczyki();
-if (POKAZ_FRONTY) color("SaddleBrown") drzwi_L();
+if (POKAZ_FRONTY) color("SaddleBrown") klapa();
 
 // === Otoczenie (nie produkt) ===
 module otoczenie() {
@@ -129,18 +141,25 @@ module otoczenie() {
 
 // === Słupek w narożniku: korpus ===
 module slupek_korpus() {
-    // plecy 18 mm na całą wysokość korpusu i szerokość słupka – kręgosłup, na nich zawiasy drzwi L
+    // plecy 18 mm na całą wysokość korpusu i szerokość słupka – kręgosłup, przykręcone są do nich półki i bok lewy
     plyta_s(0, SL_W, 0, T, 0, SL_TOP, okleina = ["-X", "-Z"], nazwa = "plecy słupka");   // prawa krawędź widoczna nad płytą na ścianie
-    // bok lewy – dół (z wycięciem na gniazdko od frontu) i góra; w środku rozdzielnica i alarm na ścianie
+    // bok lewy = panel na ścianie lewej: dół (wycięcie na gniazdko od frontu) do półki pod klapą, góra od półki nad
+    // klapą do wieńca (otwór na panel alarmu); między nimi klapa (moduł klapa())
     difference() {
-        plyta_s(0, T, T, SL_D - T, 0, SL_ZAMK[0] - T, okleina = ["+Y", "-Z"], nazwa = "bok lewy słupka – dół");
+        plyta_s(0, T, T, SL_D - T, 0, SL_KL_POD, okleina = ["+Y", "-Z"], nazwa = "bok lewy słupka – dół");
         translate([xm(T) - 1, WYC_GN[0], WYC_GN[1]]) cube([T + 2, SL_D, WYC_GN[2] - WYC_GN[1]]);
     }
-    plyta_s(0, T, T, SL_D - T, SL_ZAMK[1] + T, SL_TOP - T - SL_ZAMK[1] - T, okleina = ["+Y"], nazwa = "bok lewy słupka – góra");
-    // półki nad i pod drzwiami (leżą na boku lewym), wieniec górny, półki w otwartych częściach (między bokiem a krawędzią)
+    difference() {
+        plyta_s(0, T, T, SL_D - T, SL_KL_NAD + T, SL_TOP - T - SL_KL_NAD - T, okleina = ["+Y"],
+                nazwa = "bok lewy słupka – góra, z otworem na alarm");
+        translate([xm(T) - 1, ALARM[0] - OTW_AL, ALARM[2] - OTW_AL])
+            cube([T + 2, ALARM[1] - ALARM[0] + 2 * OTW_AL, ALARM[3] - ALARM[2] + 2 * OTW_AL]);
+    }
+    // półki pod i nad klapą na całą szerokość (pod klapą leży na boku lewym, nad klapą przykręcona do pleców
+    // i od spodu do boku lewego), wieniec górny, półki otwarte między bokiem a wolną krawędzią
     // okleina: przód i prawa krawędź (słupek nie ma prawego boku)
-    plyta_s(0, SL_W, T, SL_D - T, SL_ZAMK[0] - T, T, okleina = ["+Y", "-X"], nazwa = "półka słupka pełna");
-    plyta_s(0, SL_W, T, SL_D - T, SL_ZAMK[1], T, okleina = ["+Y", "-X"], nazwa = "półka słupka pełna");
+    plyta_s(0, SL_W, T, SL_D - T, SL_KL_POD, T, okleina = ["+Y", "-X"], nazwa = "półka słupka pod/nad klapą");
+    plyta_s(0, SL_W, T, SL_D - T, SL_KL_NAD, T, okleina = ["+Y", "-X"], nazwa = "półka słupka pod/nad klapą");
     // wieniec górny: przód i oba końce (AGENTS.md, okleina pkt 7 — lewy koniec przy ścianie też); tył przy plecach,
     // wierzch pod maskownicą
     plyta_s(0, SL_W, T, SL_D - T, SL_TOP - T, T, okleina = ["+Y", "+X", "-X"], nazwa = "wieniec górny słupka");
@@ -154,14 +173,14 @@ module maskownica() {
     plyta_s(0, SL_W - T, SL_D - T, T, SL_TOP, MASK_TOP - SL_TOP, okleina = "brak", nazwa = "maskownica – front");
 }
 
-// drzwi narożne L (fronty): skrzydło boczne wpuszczone przed plecy, w licu ich krawędzi (zawiasy puszkowe
-// wpuszczane na licu pleców), skrzydło frontowe sklejone z nim pod kątem 90°; między półkami 90 i 175
-module drzwi_L() {
-    z0 = SL_ZAMK[0] + SZ_FR; dz = SL_ZAMK[1] - SL_ZAMK[0] - 2 * SZ_FR;
-    plyta_s(SL_W - T, SL_W, T + SZ_FR, SL_D - T - SZ_FR, z0, dz, okleina = "wszystkie",
-            nazwa = "drzwi L – skrzydło boczne");                                       // skrzydło boczne
-    plyta_s(0.5, SL_W - T, SL_D - T, T, z0, dz, okleina = ["+X", "+Z", "-Z"],
-            nazwa = "drzwi L – skrzydło frontowe");   // skrzydło frontowe (0,5 luzu do ściany lewej); -X = sklejenie
+// klapa opadająca nad rozdzielnicą (front): wpuszczona w bok lewy między półki, zawiasy do klap u dołu (prowadniki
+// na półce pod klapą), zatrzaski magnetyczne pod półką nad klapą, u góry frez pod palec. Otwiera się w stronę
+// wnętrza słupka i leży wtedy na półce pod sobą (bez podpórki); drzwiczki rozdzielnicy otwierają się nad nią.
+// Okleina: cały obwód (po otwarciu widać wszystkie krawędzie).
+module klapa() {
+    obrot = KLAPA_OTWARTA ? 90 : 0;
+    translate([xm(T), 0, KL_Z[0]]) rotate([0, -obrot, 0]) translate([-xm(T), 0, -KL_Z[0]])
+        plyta_s(0, T, KL_Y[0], KL_Y[1], KL_Z[0], KL_Z[1], okleina = "wszystkie", nazwa = "klapa nad rozdzielnicą");
 }
 
 // === Siedziska: boki na płytkach, siedzisko na bokach, jedna półka – 2 poziomy na buty ===
