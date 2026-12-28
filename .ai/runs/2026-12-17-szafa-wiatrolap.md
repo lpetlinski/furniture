@@ -71,3 +71,7 @@ Ponowny pomiar wnęki przez użytkownika: 166,4 × 276,2 (było 167 × 275), gł
 ## 2026-12-28 (2)
 
 Fronty szafy białe (MDF lakierowany mat) zamiast koloru ściany Dawn 01, decyzja użytkownika przy kolorystyce siedziska naprzeciw (wiatrolap_siedzisko: dąb + biała płyta na ścianie). Zmienione spec (sekcja 5) i legenda szkicu, szkic i preview wygenerowane ponownie. Model i formatki bez zmian (materiał MDF nie ma koloru w nazwie). Do ustalenia z lakiernią: odcień bieli dobrany do białej płyty siedziska.
+
+## 2026-12-28 (3)
+
+Na prośbę użytkownika usunięta blenda górna, szafa dosunięta do sufitu z luzem 0,5 (`LUZ_SUFIT`, `Z_GORA = H - LUZ_SUFIT` = 275,7). Nadstawki 205–275,7 (boki 67,1), drzwi górne 70,5 kończą się równo z korpusem (sąsiad "wolna", bo luz 5 mm ≥ szczelina 4 mm), blendy boczne 267,7 kończą się równo z frontami. Spec, szkic + preview, formatki + koszt i 36 rzutów odświeżone; kamery w `render.txt` bez zmian.

@@ -19,7 +19,7 @@ H = 276.2;          // wysokość wnęki (sufit)
 T  = 1.8;           // płyta korpusu 18 mm
 TB = 0.3;           // HDF tyłu 3 mm
 TF = 1.8;           // fronty: MDF lakierowany 18 mm
-MAT_FRONT = "MDF lakierowany 18 mm";   // fronty i blendy: krawędzie lakierowane, bez okleiny
+MAT_FRONT = "MDF lakierowany 18 mm";   // fronty i blendy boczne: krawędzie lakierowane, bez okleiny
 
 // Okleina (AGENTS.md, "Standardy okleiny"): w korpusie przednie krawędzie boków, wieńców, półek i przegrody
 // (widoczne po otwarciu frontów), w wieńcach też oba końce (pkt 7); poza tym bez okleiny krawędzie przy ścianach,
@@ -31,13 +31,14 @@ GL_SZAFY = 60;                  // głębokość szafy z frontem
 D_KORP = GL_SZAFY - TF - TB;    // głębokość płyt korpusu (tył HDF doklejony od zewnątrz — reguła 9)
 Y_FRONT = TB + D_KORP;          // tylna płaszczyzna frontów (fronty nakładane na korpus)
 
-BLENDA = 3;                     // blendy 3 cm: przy obu ścianach bocznych i pod sufitem (ustalone z wykonawcą)
+BLENDA = 3;                     // blendy boczne 3 cm przy obu ścianach (ustalone z wykonawcą); bez blendy górnej
+LUZ_SUFIT = 0.5;                // luz montażowy między górą szafy (korpus, fronty, blendy) a sufitem
 SZ_KOL = (W - 2*BLENDA) / 3;    // szerokość jednej kolumny frontów (3 równe sekcje, ok. 53,5)
 SZ_SWIATLO = SZ_KOL - 2*T;      // światło sekcji między bokami
 
 H_COKOL = 8;                    // cokół widoczny, z wentylacją
-Z_PODZIAL = 205;                // podział korpusu: moduł dolny 0–205, nadstawka 205–(H-BLENDA)
-Z_GORA = H - BLENDA;            // góra nadstawki (nad nią blenda górna)
+Z_PODZIAL = 205;                // podział korpusu: moduł dolny 0–205, nadstawka 205–Z_GORA
+Z_GORA = H - LUZ_SUFIT;         // góra nadstawki, frontów i blend: dosunięta do sufitu z luzem 0,5
 Z_SZUFLADY = 50;                // górna krawędź pasa szuflad (2 szuflady)
 Z_SZUFLADA_SRODEK = H_COKOL + (Z_SZUFLADY - H_COKOL) / 2;   // podział frontów szuflad (2 × 21)
 
@@ -159,8 +160,8 @@ module nozki() {
 module skrzynka_korpusu(x0, szer, z0, z1) {
     wys_boku = z1 - z0 - 2*T;
     // wieńce: przód widoczny po otwarciu frontów, więc oklejone też oba końce (AGENTS.md, okleina pkt 7); tył bez
-    // okleiny — wierzch wieńca górnego zasłania nadstawka albo blenda górna, a HDF zachodzi na tylne krawędzie.
-    // Boki stoją przy blendach/ścianach albo przy sąsiednim korpusie, więc tylko przód oklejony.
+    // okleiny — wierzch wieńca górnego zasłania nadstawka albo jest 0,5 pod sufitem (niewidoczny), a HDF zachodzi
+    // na tylne krawędzie. Boki stoją przy blendach/ścianach albo przy sąsiednim korpusie, więc tylko przód oklejony.
     plyta([szer, D_KORP, T], [x0, TB, z0], okleina = ["+Y", "+X", "-X"], nazwa = "wieniec dolny");     // wieniec dolny
     plyta([szer, D_KORP, T], [x0, TB, z1 - T], okleina = ["+Y", "+X", "-X"], nazwa = "wieniec górny"); // wieniec górny
     plyta([T, D_KORP, wys_boku], [x0, TB, z0 + T], okleina = ["+Y"], nazwa = "bok");                   // bok
@@ -175,7 +176,7 @@ module korpus_dolny() {
     skrzynka_korpusu(x_kol(2), SZ_KOL, H_COKOL, Z_PODZIAL);
 }
 
-// nadstawki 205–273,2 (osobne korpusy — łatwiejszy montaż i wnoszenie; jednolity korpus 265,2 × 58 zmieściłby
+// nadstawki 205–275,7 (osobne korpusy — łatwiejszy montaż i wnoszenie; jednolity korpus 265,2 × 58 zmieściłby
 // się przy stawianiu pod sufitem 276,2 tylko z ok. 5 cm zapasu, patrz szafa_wiatrolap.md pkt 1):
 // wieszakowa (sekcje lewa + środkowa, bez przegrody) i prawa
 module nadstawki() {
@@ -183,13 +184,13 @@ module nadstawki() {
     skrzynka_korpusu(x_kol(2), SZ_KOL, Z_PODZIAL, Z_GORA);
 }
 
-// blendy 3 cm (MDF lakierowany jak fronty, w płaszczyźnie frontów): boczne od dołu szafy (równo z dołem
-// korpusu i frontów szuflad, nad cofniętym cokołem) do sufitu, górna między nimi — maskują nierówności ścian i pozwalają drzwiom przy ścianach otworzyć się szerzej
+// blendy boczne 3 cm (MDF lakierowany jak fronty, w płaszczyźnie frontów): od dołu szafy (równo z dołem
+// korpusu i frontów szuflad, nad cofniętym cokołem) do góry szafy (0,5 pod sufitem, równo z frontami) — maskują
+// nierówności ścian i pozwalają drzwiom przy ścianach otworzyć się szerzej. Blendy górnej nie ma (2026-12-28):
+// szafa jest dosunięta do sufitu.
 module blendy() {
-    plyta([BLENDA, TF, H - H_COKOL], [0, Y_FRONT, H_COKOL], okleina = "brak", material = MAT_FRONT, nazwa = "blenda boczna");
-    plyta([BLENDA, TF, H - H_COKOL], [W - BLENDA, Y_FRONT, H_COKOL], okleina = "brak", material = MAT_FRONT, nazwa = "blenda boczna");
-    plyta([W - 2*BLENDA, TF, BLENDA], [BLENDA, Y_FRONT, H - BLENDA], okleina = "brak", material = MAT_FRONT,
-          nazwa = "blenda górna");
+    plyta([BLENDA, TF, Z_GORA - H_COKOL], [0, Y_FRONT, H_COKOL], okleina = "brak", material = MAT_FRONT, nazwa = "blenda boczna");
+    plyta([BLENDA, TF, Z_GORA - H_COKOL], [W - BLENDA, Y_FRONT, H_COKOL], okleina = "brak", material = MAT_FRONT, nazwa = "blenda boczna");
 }
 
 // Wnętrze korpusu wieszakowego: półka 50 nad szufladami i półka 180 nad drążkiem na całą szerokość
@@ -224,8 +225,8 @@ module drazek() {
 
 // === Fronty (nakładane, 3 kolumny × 3 pasy, frez-ramka 3–5 mm) ===
 // Szczeliny wg standardu (libs/plyta.scad, front_zakres): 4 mm między frontami (po 2 mm z każdej strony)
-// i pełne 4 mm od blend (boczne przy ścianach, górna pod sufitem); dół frontu szuflady dolnej
-// równo z korpusem (pod nim cofnięty cokół — "wolna").
+// i pełne 4 mm od blend bocznych; dół frontu szuflady dolnej równo z korpusem (pod nim cofnięty cokół — "wolna"),
+// góra drzwi górnych równo z korpusem ("wolna"), czyli 5 mm pod sufitem (luz LUZ_SUFIT ≥ szczelina 4 mm).
 
 // sąsiad kolumny s od strony niskiego X i wysokiego X (kolumna 0 = lewa, przy wysokim X)
 function sasiedzi_kol(s) = [s == 2 ? "blenda" : "front", s == 0 ? "blenda" : "front"];
@@ -239,7 +240,7 @@ module fronty(s) {
     pasy = [[H_COKOL, Z_SZUFLADA_SRODEK, 4.5, "wolna", "front"],     // szuflada dolna
             [Z_SZUFLADA_SRODEK, Z_SZUFLADY, 4.5, "front", "front"],  // szuflada górna
             [Z_SZUFLADY, Z_PODZIAL, 7, "front", "front"],            // drzwi środkowe
-            [Z_PODZIAL, Z_GORA, 7, "front", "blenda"]];              // drzwi górne
+            [Z_PODZIAL, Z_GORA, 7, "front", "wolna"]];               // drzwi górne (do góry korpusu, 0,5 pod sufitem)
     nazwy = ["front szuflady", "front szuflady", "drzwi", "drzwi górne"];
     for (i = [0 : len(pasy) - 1]) {
         p = pasy[i];
