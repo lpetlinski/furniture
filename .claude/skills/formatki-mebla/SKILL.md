@@ -22,7 +22,7 @@ python3 .claude/skills/formatki-mebla/formatki_mebla.py <katalog_mebla> [--plik 
    - `<katalog>/formatki.md`: sekcję „Lista dla hurtowni” między znacznikami `<!-- formatki-mebla:start ... -->` / `<!-- formatki-mebla:end -->` z tabelami per materiał i podsumowaniem (m² płyty, mb okleiny). Ręczna treść poza znacznikami zostaje. Nowy plik dostaje tytuł i szablon sekcji „Pozostałe elementy (nie formatki)”. Gdy plik istnieje bez znaczników, sekcja jest dopisywana na końcu. Wtedy powiedz użytkownikowi, że stara, ręczna tabela została i może ją usunąć. Sam jej nie usuwaj.
 4. Ostrzega (`UWAGA:`) o formatkach większych niż arkusz (280 × 210 cm płyta, 285 × 207 cm HDF) i o braku przełącznika `POKAZ_OTOCZENIE`.
 
-Wymiary w `.scad` są w cm i na liście też w cm (zaokrąglone do 0,05 cm, czyli 0,5 mm), długość ≥ szerokość. Grubość płyty jest w mm, tak jak w nazwie materiału (`płyta 18 mm`).
+Wymiary w `.scad` są w cm i na liście też w cm (zaokrąglone do 0,05 cm, czyli 0,5 mm), długość ≥ szerokość. Wyjątek: formatka z kierunkiem słojów (`slojenie` w `plyta()`) ma długość wzdłuż słojów i szerokość w poprzek, nawet gdy długość jest mniejsza. Tabela takiego materiału ma nagłówek „Długość (wzdłuż słojów)”, a CSV kolumnę „Kierunek słojów”. Gdy w materiale ze słojami któraś formatka nie ma kierunku, skrypt wypisuje `UWAGA:`. Grubość płyty jest w mm, tak jak w nazwie materiału (`płyta 18 mm`).
 
 ## Układ formatki.md
 
@@ -40,7 +40,7 @@ Nie dodawaj ręcznych tabel formatek, opisów konstrukcji, szczelin, frezów, za
 Skrypt niczego nie wylicza z geometrii. Okleinę rozstrzyga `plyta()` w `libs/plyta.scad`:
 
 ```
-plyta(v, t, okleina, material, nazwa)
+plyta(v, t, okleina, material, nazwa, slojenie)
 ```
 
 - `okleina`:
@@ -51,6 +51,7 @@ plyta(v, t, okleina, material, nazwa)
   Ściany prostopadłe do grubości (lica) są pomijane, a nieznana nazwa ściany zatrzymuje openscad błędem.
 - `material`: np. `"MDF lakierowany"`. Formatki z różnych materiałów idą do osobnych tabel. Domyślnie `"płyta <grubość> mm"`, więc korpus i fronty z płyty 18 mm bez `material` trafią do jednej tabeli.
 - `nazwa`: opis elementu do kolumny „Elementy” (np. `"bok korpusu"`).
+- `slojenie`: dla płyt z dekorem drewna oś lokalna (`"X"`, `"Y"`, `"Z"`, jak `v`), wzdłuż której biegną słoje. Pierwszy wymiar na liście jest wtedy wzdłuż słojów. Bez niego hurtownia może obrócić formatkę.
 
 `front_frezowany()` przyjmuje te same `okleina`, `material`, `nazwa`.
 

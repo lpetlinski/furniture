@@ -25,7 +25,9 @@
 
 ### płyta 18 mm dąb (dekor do wyboru)
 
-| Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
+Długość wzdłuż słojów, szerokość w poprzek.
+
+| Lp | Długość (wzdłuż słojów) [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
 | 2 | 256 | 24 | 1 | 1 | 1 | plecy słupka |
 | 3 | 160 | 18,2 | 1 | 1 | 2 | półka na szaliki |
@@ -34,13 +36,13 @@
 | 6 | 80 | 35 | 2 | 2 | 2 | siedzisko ×2 |
 | 7 | 76,4 | 35 | 2 | 1 | 0 | półka na buty ×2 |
 | 8 | 40,2 | 35 | 2 | 1 | 1 | bok siedziska ×2 |
-| 9 | 35 | 28,2 | 2 | 1 | 1 | bok siedziska ×2 |
+| 9 | 28,2 | 35 | 2 | 1 | 1 | bok siedziska ×2 |
 | 10 | 29,4 | 19,8 | 1 | 2 | 2 | klapa nad rozdzielnicą |
 | 11 | 24 | 20,2 | 1 | 1 | 2 | wieniec górny słupka |
 | 12 | 24 | 20,2 | 2 | 1 | 1 | półka słupka pod/nad klapą ×2 |
 | 13 | 22,2 | 20,2 | 3 | 1 | 1 | półka słupka otwarta ×3 |
-| 14 | 22,2 | 19 | 1 | 0 | 0 | maskownica – front |
-| 15 | 22 | 19 | 1 | 0 | 1 | maskownica – bok |
+| 14 | 19 | 22,2 | 1 | 0 | 0 | maskownica – front |
+| 15 | 19 | 22 | 1 | 1 | 0 | maskownica – bok |
 
 ### Podsumowanie
 

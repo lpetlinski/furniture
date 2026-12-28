@@ -72,7 +72,8 @@ Poniższe standardy obowiązują nowe pliki i aktualizacje istniejących. Nie mi
 
 1. Formatki muszą mieć standardową grubość płyty meblowej: zwykle 12, 16 lub 18mm (hurtownia [forplyt.pl](https://www.forplyt.pl/) ma też 8, 10, 25 i 32mm — **nie 14mm**, tej grubości nie ma w ofercie). Korpus musi być z płyty 18mm.
 2. Maksymalny wymiar pojedynczej formatki ogranicza rozmiar arkusza płyty w hurtowni forplyt.pl: dla płyty laminowanej/wiórowej (8–32mm) arkusz ma **2800 × 2100 mm** — żadna formatka (ani w pionie, ani w poziomie) nie może przekroczyć tego wymiaru.
-3. Tył mebla, o ile nie ustalono inaczej, wykonany jest z płyty HDF 3mm; maksymalny arkusz HDF w forplyt.pl to **2850 × 2070 mm** — tego wymiaru nie może przekroczyć pojedyncza formatka tyłu.
+3. **Kierunek słojów.** Płyty z dekorem drewna (np. dąb) mają w `plyta()` parametr `slojenie` (oś lokalna `"X"`/`"Y"`/`"Z"`, wzdłuż której biegną słoje). Na liście formatek pierwszy wymiar jest wtedy wzdłuż słojów, a drugi w poprzek. Domyślnie elementy pionowe (boki, plecy, drzwi, klapy) mają słoje pionowo, a poziome (półki, wieńce, blaty, siedziska) wzdłuż szerokości mebla. Kierunek ustal w fazie analizy i zapisz w specyfikacji. Płyty jednobarwne (np. biała) są bez kierunku. Wtedy hurtownia może obrócić formatkę, a pierwszy wymiar to dłuższy bok.
+4. Tył mebla, o ile nie ustalono inaczej, wykonany jest z płyty HDF 3mm; maksymalny arkusz HDF w forplyt.pl to **2850 × 2070 mm** — tego wymiaru nie może przekroczyć pojedyncza formatka tyłu.
 
 ### Standardy frontów
 

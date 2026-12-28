@@ -1,9 +1,9 @@
 // Formatka płyty: prostopadłościan v = [x, y, z] (cm) w narożniku t.
 //
 // Każde wywołanie wypisuje w logu linię, z której skill `formatki-mebla` buduje listę formatek:
-//   ECHO: "FORMATKA", <długość>, <szerokość>, <grubość>, <okleina dł.>, <okleina szer.>, <material>, <nazwa>
+//   ECHO: "FORMATKA", <długość>, <szerokość>, <grubość>, <okleina dł.>, <okleina szer.>, <material>, <nazwa>, <słoje>
 // (grubość = najmniejszy wymiar v, długość >= szerokość = pozostałe dwa; okleina = liczba
-// oklejonych krawędzi 0-2 na długości i na szerokości).
+// oklejonych krawędzi 0-2 na długości i na szerokości; słoje = true, gdy podano `slojenie`).
 //
 // okleina — które krawędzie okleić; rozstrzygane tutaj, w pliku .scad mebla (skill tylko liczy):
 //   undef (domyślnie) = wszystkie 4 krawędzie, a dla płyt cieńszych niż 8 mm (HDF) — żadna;
@@ -14,11 +14,18 @@
 // material — opcjonalna nazwa materiału (np. "MDF lakierowany"); formatki grupowane są osobno
 //   dla każdego materiału i grubości. undef = "płyta <grubość> mm".
 // nazwa — opcjonalny opis elementu (np. "bok korpusu"), trafia do kolumny "Elementy".
-module plyta(v, t, okleina, material, nazwa) {
+// slojenie — kierunek słojów dla płyt z dekorem drewna: oś lokalna "X", "Y" albo "Z" (jak v), wzdłuż
+//   której biegną słoje. Wtedy długość formatki to wymiar wzdłuż słojów (może być mniejszy niż szerokość),
+//   a szerokość — w poprzek. undef = bez kierunku (długość >= szerokość, hurtownia może obracać formatkę).
+module plyta(v, t, okleina, material, nazwa, slojenie) {
     grubosc = min(v);
     os_grub = v[0] == grubosc ? 0 : v[1] == grubosc ? 1 : 2;
     osie = [for (k = [0 : 2]) if (k != os_grub) k];
-    os_dl = v[osie[0]] >= v[osie[1]] ? osie[0] : osie[1];   // oś długości formatki
+    os_sl = slojenie == undef ? undef : okleina_os(str("+", slojenie));
+    assert(slojenie == undef || (os_sl >= 0 && os_sl != os_grub),
+           str("plyta(): slojenie = ", slojenie, " — musi być \"X\", \"Y\" albo \"Z\" i nie oś grubości"));
+    os_dl = os_sl != undef ? os_sl :                           // oś długości formatki: wzdłuż słojów
+            v[osie[0]] >= v[osie[1]] ? osie[0] : osie[1];      // albo dłuższy wymiar
     os_sz = osie[0] == os_dl ? osie[1] : osie[0];            // oś szerokości formatki
     sciany = okleina_sciany(okleina == undef ? (grubosc < 0.8 ? "brak" : "wszystkie") : okleina);
     for (s = sciany) assert(len([for (d = OKLEINA_SCIANY) if (d == s) d]) == 1,
@@ -26,7 +33,7 @@ module plyta(v, t, okleina, material, nazwa) {
     // krawędź o normalnej wzdłuż osi szerokości biegnie wzdłuż długości -> krawędź długa
     okl_dl = len([for (s = sciany) if (okleina_os(s) == os_sz) s]);
     okl_sz = len([for (s = sciany) if (okleina_os(s) == os_dl) s]);
-    echo("FORMATKA", v[os_dl], v[os_sz], grubosc, okl_dl, okl_sz, material, nazwa);
+    echo("FORMATKA", v[os_dl], v[os_sz], grubosc, okl_dl, okl_sz, material, nazwa, slojenie != undef);
     translate(t == undef ? [0, 0, 0] : t) {
         cube(v);
     }

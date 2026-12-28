@@ -8,8 +8,8 @@ Działanie:
   1. Uruchamia openscad raz (eksport CSG, bez renderowania geometrii) z `-D POKAZ_OTOCZENIE=false`,
      żeby na liście nie znalazły się płyty otoczenia.
   2. Zbiera z logu linie wypisywane przez plyta() z libs/plyta.scad:
-       ECHO: "FORMATKA", długość, szerokość, grubość, okleina dł., okleina szer., material, nazwa
-     Okleina jest już rozstrzygnięta w pliku .scad (parametr `okleina` w plyta(), domyślnie
+       ECHO: "FORMATKA", długość, szerokość, grubość, okleina dł., okleina szer., material, nazwa, słoje
+     (słoje = true: długość jest wzdłuż słojów, parametr `slojenie` w plyta()). Okleina jest już rozstrzygnięta w pliku .scad (parametr `okleina` w plyta(), domyślnie
      4 krawędzie, HDF bez okleiny) — skrypt niczego nie wylicza, tylko liczy i grupuje.
   3. Grupuje formatki po (materiał, grubość, długość, szerokość, okleina) i zapisuje
      <katalog>/formatki.csv (dla hurtowni) i sekcję między znacznikami w <katalog>/formatki.md.
@@ -59,10 +59,11 @@ def uruchom_openscad(plik):
 
 
 def _literal(s):
-    """Wartości z linii ECHO OpenSCAD -> lista Pythona (undef poza napisami -> None)."""
+    """Wartości z linii ECHO OpenSCAD -> lista Pythona (poza napisami undef -> None, true/false -> True/False)."""
     czesci = re.split(r'("(?:[^"\\]|\\.)*")', s)
     for i in range(0, len(czesci), 2):
         czesci[i] = re.sub(r"\bundef\b", "None", czesci[i])
+        czesci[i] = re.sub(r"\btrue\b", "True", re.sub(r"\bfalse\b", "False", czesci[i]))
     return ast.literal_eval("[" + "".join(czesci) + "]")
 
 
@@ -74,9 +75,11 @@ def parsuj_echo(log):
             continue
         tresc = linia[len("ECHO: "):]
         if tresc.startswith('"FORMATKA"'):
-            _, dl, szer, grub, okl_dl, okl_szer, material, nazwa = _literal(tresc)
+            pola = _literal(tresc)
+            _, dl, szer, grub, okl_dl, okl_szer, material, nazwa = pola[:8]
+            slojenie = bool(pola[8]) if len(pola) > 8 else False
             plyty.append({"dl": mm(dl), "szer": mm(szer), "grub": mm(grub), "okl_dl": okl_dl,
-                          "okl_szer": okl_szer, "material": material, "nazwa": nazwa})
+                          "okl_szer": okl_szer, "material": material, "nazwa": nazwa, "slojenie": slojenie})
         elif re.fullmatch(r"[\d.e+-]+, [\d.e+-]+, [\d.e+-]+", tresc):
             stary_format += 1
     if not plyty and stary_format:
@@ -106,12 +109,21 @@ def nazwa_materialu(e):
 def grupuj(plyty):
     grupy = OrderedDict()
     for e in plyty:
-        k = (nazwa_materialu(e), e["grub"], e["dl"], e["szer"], e["okl_dl"], e["okl_szer"])
+        k = (nazwa_materialu(e), e["grub"], e["dl"], e["szer"], e["okl_dl"], e["okl_szer"], e["slojenie"])
         g = grupy.setdefault(k, {"szt": 0, "nazwy": OrderedDict()})
         g["szt"] += 1
         if e["nazwa"]:
             g["nazwy"][e["nazwa"]] = g["nazwy"].get(e["nazwa"], 0) + 1
-    return sorted(grupy.items(), key=lambda kv: (-kv[0][1], kv[0][0], -kv[0][2], -kv[0][3], -kv[0][4], -kv[0][5]))
+    return sorted(grupy.items(), key=lambda kv: (-kv[0][1], kv[0][0], -max(kv[0][2], kv[0][3]),
+                                                 -kv[0][2], -kv[0][3], -kv[0][4], -kv[0][5]))
+
+
+def materialy_ze_slojami(grupy):
+    return {k[0] for k, g in grupy if k[6]}
+
+
+def opis_slojow(sl):
+    return "wzdłuż długości" if sl else ""
 
 
 def opis_elementow(g):
@@ -121,11 +133,18 @@ def opis_elementow(g):
 def zapisz_csv(sciezka, grupy):
     buf = io.StringIO()
     w = csv.writer(buf, delimiter=";", lineterminator="\n")
-    w.writerow(["Lp", "Materiał", "Grubość [mm]", "Długość [cm]", "Szerokość [cm]", "Ilość [szt.]",
-                "Okleina na długości (0-2)", "Okleina na szerokości (0-2)", "Elementy"])
+    naglowek = ["Lp", "Materiał", "Grubość [mm]", "Długość [cm]", "Szerokość [cm]", "Ilość [szt.]",
+                "Okleina na długości (0-2)", "Okleina na szerokości (0-2)", "Elementy"]
+    ze_slojami = bool(materialy_ze_slojami(grupy))
+    if ze_slojami:
+        naglowek.insert(6, "Kierunek słojów")
+    w.writerow(naglowek)
     for i, (k, g) in enumerate(grupy, 1):
-        mat, grub, dl, szer, od, osz = k
-        w.writerow([i, mat, liczba(grub), cm(dl), cm(szer), g["szt"], od, osz, opis_elementow(g)])
+        mat, grub, dl, szer, od, osz, sl = k
+        wiersz = [i, mat, liczba(grub), cm(dl), cm(szer), g["szt"], od, osz, opis_elementow(g)]
+        if ze_slojami:
+            wiersz.insert(6, opis_slojow(sl))
+        w.writerow(wiersz)
     with open(sciezka, "w", encoding="utf-8-sig") as f:      # BOM -> Excel poprawnie czyta polskie znaki
         f.write(buf.getvalue())
 
@@ -134,12 +153,17 @@ def sekcja_md(grupy, ostrzezenia):
     linie = [ZNACZNIK_POCZ, "", "## Lista dla hurtowni"]
     mat_poprz = None
     sumy = OrderedDict()
+    ze_slojami = materialy_ze_slojami(grupy)
     for i, (k, g) in enumerate(grupy, 1):
-        mat, grub, dl, szer, od, osz = k
+        mat, grub, dl, szer, od, osz, sl = k
         if mat != mat_poprz:
-            linie += ["", "### %s" % mat, "",
-                      "| Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |",
-                      "|---:|---:|---:|---:|:---:|:---:|---|"]
+            linie += ["", "### %s" % mat, ""]
+            if mat in ze_slojami:
+                linie += ["Długość wzdłuż słojów, szerokość w poprzek.", "",
+                          "| Lp | Długość (wzdłuż słojów) [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |"]
+            else:
+                linie += ["| Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |"]
+            linie += ["|---:|---:|---:|---:|:---:|:---:|---|"]
             mat_poprz = mat
         linie.append("| %d | %s | %s | %d | %d | %d | %s |" % (
             i, cm(dl), cm(szer), g["szt"], od, osz, opis_elementow(g)))
@@ -211,6 +235,11 @@ def main():
             ostrzezenia.append("formatka %s × %s cm (grub. %s mm) przekracza arkusz %s × %s cm"
                                % (cm(e["dl"]), cm(e["szer"]), liczba(e["grub"]), cm(maks[0]), cm(maks[1])))
     grupy = grupuj(plyty)
+    ze_slojami = materialy_ze_slojami(grupy)
+    for k, g in grupy:
+        if k[0] in ze_slojami and not k[6]:
+            ostrzezenia.append("formatka %s × %s cm (%s) z materiału %s nie ma kierunku słojów (`slojenie` w plyta())"
+                               % (cm(k[2]), cm(k[3]), opis_elementow(g), k[0]))
 
     wyj = a.wyjscie or katalog
     os.makedirs(wyj, exist_ok=True)
