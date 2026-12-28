@@ -2,7 +2,7 @@
 
 Mebel w wiatrołapie przy ścianie z drzwiami do garażu. Wszystkie wymiary w cm.
 
-Status fazy: **zamknięta** (2026-12-19; słupek zmieniony 2026-12-28: klapa nad rozdzielnicą zamiast drzwi L, potem dopasowana do rozdzielnicy). Szkic: [`spec/szkic.html`](./spec/szkic.html), generator `spec/szkic.py` (skill `szkic-mebla`), podgląd [`spec/preview.png`](./spec/preview.png).
+Status fazy: **zamknięta** (2026-12-19; słupek zmieniony 2026-12-28: klapa nad rozdzielnicą zamiast drzwi L, potem bez szczelin). Szkic: [`spec/szkic.html`](./spec/szkic.html), generator `spec/szkic.py` (skill `szkic-mebla`), podgląd [`spec/preview.png`](./spec/preview.png).
 
 Konwencja: na ścianie głównej X liczymy od lewego narożnika, tak jak widzi ją osoba stojąca w wiatrołapie. Na ścianie lewej podajemy odległość od narożnika ze ścianą główną. Z to wysokość od podłogi.
 
@@ -61,22 +61,22 @@ Wszystko stoi wzdłuż ściany głównej, od lewego narożnika: **słupek 24 | s
   - Maskownica stoi na wieńcu górnym, jest do niego przykręcona od spodu i sklejona w narożniku. Montaż na stałe, bo w zabudowie nie ma nic, do czego trzeba mieć dostęp. **[ustalone 2026-12-19]**
 - **Konstrukcja (pomysł użytkownika, 2026-12-19): plecy z płyty 18 mm zamiast HDF, bez prawego boku.** **[ustalone 2026-12-19]**
   - **Plecy 18 mm na całą wysokość (0–256) i na całą szerokość słupka (24), przy ścianie głównej.** To kręgosłup słupka. Do nich przykręcone są półki, wieniec i bok lewy.
-  - **Bok lewy 18 mm na całą wysokość, jako panel na ścianie lewej (od pleców do 22 od rogu):** dół 0–98,4 z otworem na gniazdko, góra 125,8–254,2 z otworem na alarm. Między nimi jest klapa nad rozdzielnicą. Półki trzymają się pleców i boku lewego, czyli z dwóch stron. **[ustalone 2026-12-28]**
+  - **Bok lewy 18 mm na całą wysokość, jako panel na ścianie lewej (od pleców do 22 od rogu):** dół 0–96 z otworem na gniazdko, góra 129,8–254,2 z otworem na alarm. Między nimi jest klapa nad rozdzielnicą. Półki trzymają się pleców i boku lewego, czyli z dwóch stron. **[ustalone 2026-12-28]**
   - **Bez prawego boku i bez frontu**, więc wszystkie półki są dostępne od frontu i z prawej. W dole z prawej i tak stoi siedzisko (do wysokości 42).
   - Słupek stoi na płytkach bez wieńca dolnego. Ma wieniec górny na 256.
   - Słupek jest wysoki (256) i płytki (22), więc **musi mieć zabezpieczenie przed przewróceniem.** Wystarczą 1–2 wkręty u góry pleców w miejscu sprawdzonym wykrywaczem, albo skręcenie z siedziskiem dla dorosłych. **[do ustalenia z wykonawcą]**
-- Półki (od dołu): 50, **98,4 (pod klapą)**, **124 (nad klapą, na wierzchu miejsce na klucze)**, 175, 216, wieniec 256. Obie półki przy klapie wynikają z rozdzielnicy (103–123): dolna leży tak, by otwarta klapa była 1 cm pod drzwiczkami rozdzielnicy, górna 1 cm nad rozdzielnicą. Półki 98,4 i 124 idą na całą szerokość słupka, także nad i pod klapą. Pozostałe leżą między bokiem lewym a wolną prawą krawędzią. **[ustalone 2026-12-28, półki przy klapie przesunięte 2026-12-28]**
-- Przegródki: 0–50 i 51,8–98,4 otwarte (w dole gniazdko), 100,2–124 to klapa, 125,8–175 to wnęka z alarmem na lewej ściance, 176,8–216 i 217,8–254,2 otwarte.
+- Półki (od dołu): 50, **96 (pod klapą)**, **128 (nad klapą, na wierzchu miejsce na klucze)**, 175, 216, wieniec 256. Półki 96 i 128 idą na całą szerokość słupka, także nad i pod klapą. Pozostałe leżą między bokiem lewym a wolną prawą krawędzią. **[ustalone 2026-12-28]**
+- Przegródki: 0–50 i 51,8–96 otwarte (w dole gniazdko), 97,8–128 to klapa, 129,8–175 to wnęka z alarmem na lewej ściance, 176,8–216 i 217,8–254,2 otwarte.
 - **Gniazdko (15,5–23,5 od rogu, 24–32 od podłogi) jest w otwartym dole, za wycięciem w boku lewym.** Warunek: żadna półka nie może wypaść na wysokości 24–32. **[ustalone przez zmianę koncepcji]**
 - Rozdzielnica jest podtynkowa. Jej drzwiczki (18,5) otwierane na prawo, z zawiasem ok. 2,1 od narożnika, kładą się przy otwarciu wzdłuż ściany głównej, tuż przed plecami słupka. Otworzą się do ok. 90° z luzem ok. 3 mm, **bez wycinania pleców**. **[ustalone 2026-12-19, pomiar 2,1]**
 - **Klapa opadająca nad rozdzielnicą** (pomysł użytkownika, 2026-12-28): **[ustalone 2026-12-28]**
-  - **dopasowana do rozdzielnicy (zmiana 2026-12-28):** płyta 18 mm, 20,2 × 23,6 (100,2–123,8 od podłogi, od pleców, czyli 1,8 od rogu, do 22), wpuszczona w bok lewy między półki 98,4 i 124, w licu panelu. Zakrywa rozdzielnicę (103–123, 0–18,5) z zapasem;
-  - **bez szczelin do pleców i półki pod klapą**: zawias jest u dołu, a oś obrotu jest równoległa do pleców, więc te krawędzie się nie przesuwają. Zostaje tylko luz 2 mm pod półką nad klapą, bo górna zewnętrzna krawędź przy obrocie wychodzi ok. 0,7 mm wyżej (sprawdza `assert`). To odstępstwo od szczeliny 4 mm ze standardu frontów;
-  - zawiasy do klap opadających (np. Blum albo GTV) u dołu, z prowadnikami na półce 98,4, 2 sztuki;
-  - u góry 2 zatrzaski magnetyczne pod półką 124 i frez pod palec w górnej krawędzi;
-  - otwiera się w stronę wnętrza słupka i kładzie się na półce 98,4 (filcowa podkładka), **bez podpórki**. Wystaje wtedy ok. 7 cm poza słupek, wysoko nad siedziskiem. Waży poniżej 1 kg;
-  - otwarta klapa leży na 100,2–102, a rozdzielnica zaczyna się na 103, więc drzwiczki rozdzielnicy otwierają się nad klapą do pełnych 90° z zapasem 1 cm (sprawdza `assert` w modelu);
-  - kolejność: najpierw klapa, potem drzwiczki rozdzielnicy (przy zamykaniu odwrotnie). **Przegródka 100,2–124 musi zostać pusta**, bo klapa zatacza w niej łuk i leży potem na półce 98,4.
+  - płyta 18 mm, 20,2 × 30 (97,8–127,8 od podłogi, od pleców, czyli 1,8 od rogu, do 22), wpuszczona w bok lewy między półki 96 i 128, w licu panelu. Zakrywa rozdzielnicę (103–123, 0–18,5) z zapasem;
+  - **bez szczelin do pleców i półki pod klapą**: zawias jest u dołu, a oś obrotu jest równoległa do pleców, więc te krawędzie się nie przesuwają. Zostaje tylko luz 2 mm pod półką nad klapą, bo górna zewnętrzna krawędź przy obrocie wychodzi ok. 0,7 mm wyżej (sprawdza `assert`). To odstępstwo od szczeliny 4 mm ze standardu frontów (zmiana 2026-12-28);
+  - zawiasy do klap opadających (np. Blum albo GTV) u dołu, z prowadnikami na półce 96, 2 sztuki;
+  - u góry 2 zatrzaski magnetyczne pod półką 128 i frez pod palec w górnej krawędzi;
+  - otwiera się w stronę wnętrza słupka i kładzie się na półce 96 (filcowa podkładka), **bez podpórki**. Wystaje wtedy ok. 7 cm poza słupek, wysoko nad siedziskiem. Waży poniżej 1 kg;
+  - otwarta klapa leży na 97,8–99,6, a rozdzielnica zaczyna się na 103, więc drzwiczki rozdzielnicy otwierają się nad klapą do pełnych 90° z zapasem ok. 3 cm (sprawdza `assert` w modelu);
+  - kolejność: najpierw klapa, potem drzwiczki rozdzielnicy (przy zamykaniu odwrotnie). **Przegródka 97,8–128 musi zostać pusta**, bo klapa zatacza w niej łuk i leży potem na półce 96.
   - Wcześniej rozważane (artefakty `wiatrolap_siedzisko-slupek-a-b.html`, `wiatrolap_siedzisko-slupek-panel.html`): drzwi L, stały front z klapką z boku, panel naklejony na drzwiczki rozdzielnicy. Odrzucona została też klapa na zawiasach od rogu, bo kładłaby się tam, gdzie drzwiczki rozdzielnicy, i te otworzyłyby się tylko do ok. 46°.
 - **Alarm z dostępem bezpośrednim:** w boku lewym jest otwór 12,6 × 11,6 (luz 3 mm wokół panelu alarmu, 138–149, 4–16 od rogu), a alarm jest w nim mniej więcej w licu płyty. Widać go od wejścia przez otwarty front wnęki 129,8–175. **[ustalone 2026-12-28]**
 - **Do sprawdzenia na miejscu:** grubość panelu alarmu (przy mniej niż ok. 1,8 cm schowa się w otworze), czy z drzwiczek rozdzielnicy nie wystaje zamek (wtedy klapę trzeba od spodu podfrezować) i czy dolna krawędź drzwiczek rozdzielnicy nie jest niżej niż 103. **[do sprawdzenia]**

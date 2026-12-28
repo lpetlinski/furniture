@@ -42,11 +42,9 @@ SL_W = 24;            // słupek: wzdłuż ściany głównej (x_spec 0..24); mas
 SL_D = 22;            // słupek: wzdłuż ściany lewej (Y 0..22); min 20,3 (rozdzielnica + drzwi), max 22,5 (włączniki)
 SL_TOP = H - ZAB[2];  // korpus słupka do 256, pod zabudowę (przekątna ok. 257 – da się postawić)
 // klapa nad rozdzielnicą (103–123): w panelu (bok lewy) między półką pod klapą a półką nad klapą
-// Klapa dopasowana do rozdzielnicy: półki tuż pod i tuż nad nią, bez zbędnych odstępów.
-KL_ZAPAS = 1;         // otwarta klapa (leży na półce pod klapą) – dół drzwiczek rozdzielnicy
+SL_KL_POD = 96;       // półka pod klapą: zawiasy klapy na niej, otwarta klapa leży na niej (do rozdzielnicy ok. 3 cm)
+SL_KL_NAD = 128;      // półka nad klapą: zatrzaski magnetyczne od spodu; na wierzchu miejsce na klucze
 KL_LUZ = 0.2;         // luz nad klapą: górna zewnętrzna krawędź przy obrocie wychodzi o ok. 0,7 mm wyżej
-SL_KL_POD = ROZDZ[2] - KL_ZAPAS - 2 * T;  // półka pod klapą (98,4): zawiasy klapy na niej, otwarta klapa leży na niej
-SL_KL_NAD = ROZDZ[3] + 1;                  // półka nad klapą (124): zatrzaski magnetyczne od spodu; na wierzchu klucze
 SL_POLKI = [50, 175, 216]; // półki otwarte między bokiem lewym a wolną prawą krawędzią (poza gniazdkiem 24–32)
 OTW_AL = 0.3;         // luz otworu na panel alarmu w boku lewym (z każdej strony)
 MASK_TOP = H;         // maskownica docinana do sufitu na miejscu
@@ -108,7 +106,7 @@ module plyta_s(xs0, xs1, y0, dy, z0, dz, okleina, nazwa, material = MAT_DAB, slo
 assert(SL_D <= WLACZNIKI[0] - 0.5, "słupek zachodzi na włączniki");
 assert(KL_Y[0] + KL_Y[1] >= ROZDZ[1] + 1 && KL_Z[0] <= ROZDZ[2] && KL_Z[0] + KL_Z[1] >= ROZDZ[3] + 0.5,
        "klapa nie zakrywa rozdzielnicy");
-assert(KL_Z[0] + T <= ROZDZ[2] - KL_ZAPAS, "otwarta klapa koliduje z drzwiczkami rozdzielnicy (zapas < 1 cm)");
+assert(KL_Z[0] + T <= ROZDZ[2] - 2, "otwarta klapa koliduje z drzwiczkami rozdzielnicy (zapas < 2 cm)");
 assert(sqrt(pow(KL_Z[1], 2) + pow(T, 2)) - KL_Z[1] < KL_LUZ, "klapa przy obrocie zahacza o półkę nad nią");
 assert(ALARM[2] - OTW_AL >= SL_KL_NAD + T + 1 && ALARM[3] + OTW_AL <= SL_POLKI[1] - 1,
        "otwór na alarm koliduje z półką");

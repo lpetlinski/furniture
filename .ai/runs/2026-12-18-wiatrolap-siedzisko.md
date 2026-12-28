@@ -75,3 +75,7 @@ Kierunek słojów w formatkach dębu: nowy parametr `slojenie` w `plyta()` (oś 
 ### 2026-12-28 (4)
 
 Klapa dopasowana do rozdzielnicy (103–123): półki przy klapie liczone z rozdzielnicy, 98,4 (otwarta klapa 1 cm pod drzwiczkami) i 124 (1 cm nad), wcześniej 96 i 128. Usunięte szczeliny 4 mm klapy do pleców i dolnej półki (zawias u dołu, oś równoległa do pleców, więc te krawędzie się nie ruszają). Zostaje luz 2 mm pod górną półką na obrót (assert). Klapa 23,6 × 20,2 zamiast 29,4 × 19,8. Spec, szkic, preview, 36 rzutów, formatki i koszt odświeżone.
+
+### 2026-12-28 (5)
+
+Korekta użytkownika: półki przy klapie wracają na 96 i 128, a zapas 3 cm pod drzwiczkami rozdzielnicy zostaje. Chodziło tylko o usunięcie szczelin. Klapa ma teraz 30 × 20,2 (97,8–127,8, od pleców do 22) bez szczelin do pleców i dolnej półki, z luzem 2 mm pod górną półką. Spec, szkic, preview, rzuty, formatki i koszt odświeżone, wniosek poprawiony.
