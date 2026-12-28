@@ -8,6 +8,7 @@ L0=3; BLENDA=3; LUZ=0.5; R0=W-LUZ; TOP=H-1;   # kolumna 3 cm od lewej ściany (b
 BIURKO_OD_P=152.6; BIURKO_W=114; BIURKO_L=W-BIURKO_OD_P; BIURKO_P=BIURKO_L+BIURKO_W   # biurko: 152,6 od prawej ściany do jego lewej krawędzi
 SZAFKA_W=38; SZAFKA_L=W-SZAFKA_W   # istniejąca szafka przy prawej ścianie
 T=1.8; NOZ=10; PODZ=160; P="#e8d2a8"
+RAMKA_DRZWI, RAMKA_SZUFL = 7, 4.5   # fronty MDF lakierowany, frez-ramka (pojedynczy rowek) od krawędzi
 WNEKA_P=round(BIURKO_L-LUZ,1)   # prawa krawędź szafki pod wnęką (0,5 luzu do biurka)
 PRZEGRODY=[WNEKA_P,round((WNEKA_P+R0)/2,1)]  # styki szafek wiszących 4a|4b|4c (4b i 4c równe)
 def f(v): return f"{v:.1f}".rstrip("0").rstrip(".").replace(".",",")   # liczba po polsku: 133,8
@@ -22,8 +23,10 @@ def text(x,z,t,size=11,color="#222",anchor="middle"):
 def hline(z,label):
     out.append(f'<line x1="{X(W)+8}" y1="{Y(z):.1f}" x2="{X(W)+22}" y2="{Y(z):.1f}" stroke="#c00"/>')
     out.append(f'<text x="{X(W)+26}" y="{Y(z)+4:.1f}" font-size="10" fill="#c00" font-family="DejaVu Sans">{label}</text>')
+def frez(x0,z0,x1,z1,r): rect(x0+r,z0+r,x1-r,z1-r,"none","#5a4220",1)   # frez-ramka r od krawędzi frontu
 def door(x0,z0,x1,z1,hinge):
     rect(x0+0.15,z0+0.15,x1-0.15,z1-0.15,"#c9a86a","#5a4220",1.2,op=0.55)
+    frez(x0,z0,x1,z1,RAMKA_DRZWI)
     hx = x1-4 if hinge=="L" else x0+4
     out.append(f'<line x1="{X(hx):.1f}" y1="{Y((z0+z1)/2+6):.1f}" x2="{X(hx):.1f}" y2="{Y((z0+z1)/2-6):.1f}" stroke="#222" stroke-width="3"/>')
 def legs(x0,x1):
@@ -78,7 +81,7 @@ rect(L0+T,PODZ,55-T,PODZ+T,P); rect(L0+T,TOP-T,55-T,TOP,P)
 k2=shelves(L0+T,55-T,PODZ,TOP,3)
 for z0,z1 in k2: text(27.75,(z0+z1)/2-3,f"segr. {z1-z0:.1f}",9)
 door(L0+SZ,PODZ+SZ/2,55-SZ/2,TOP,"L")
-rect(0,NOZ,BLENDA,TOP,"#b08850","#5a4220",1.2)   # blenda 3 cm przy lewej ścianie (w płaszczyźnie drzwiczek)
+rect(0,NOZ,BLENDA,TOP,"#c9a86a","#5a4220",1.2,op=0.55)   # blenda 3 cm przy lewej ścianie: gładki MDF jak fronty (w płaszczyźnie drzwiczek)
 # ---------- moduł 3: szafka pod wnęką (nóżki, 3 szuflady) ----------
 legs(55,WNEKA_P)
 for a,b in [(55,55+T),(WNEKA_P-T,WNEKA_P)]: rect(a,NOZ,b,76.5,P)
@@ -86,7 +89,7 @@ rect(55+T,NOZ,WNEKA_P-T,NOZ+T,P); rect(55,76.5-T,WNEKA_P,76.5,P)
 mid=(55+WNEKA_P)/2; hf=(76.5-T-NOZ-3*SZ)/3   # 3 równe fronty szuflad pod blatem: dół równo z korpusem, 4 mm między nimi i pod blatem
 for i in range(3):
     z0=NOZ+i*(hf+SZ); z1=z0+hf
-    rect(55+SZ/2,z0,WNEKA_P,z1,"#c9a86a","#5a4220",1.2,op=0.55)
+    rect(55+SZ/2,z0,WNEKA_P,z1,"#c9a86a","#5a4220",1.2,op=0.55); frez(55+SZ/2,z0,WNEKA_P,z1,RAMKA_SZUFL)
     out.append(f'<line x1="{X(mid-8):.1f}" y1="{Y(z1-4):.1f}" x2="{X(mid+8):.1f}" y2="{Y(z1-4):.1f}" stroke="#222" stroke-width="3"/>')
     text(94.25,(z0+z1)/2-4,f"szuflada GTV AXIS PRO C (front {hf:.1f})",9)
 # ---------- moduły 4a/4b/4c: trzy osobne szafki wiszące 160–274 ----------
@@ -143,14 +146,14 @@ PT(44,PODZ+3,"drzwi 1,8",9); PT(44,k1[2][0]+5,"drukarka 31 (39) w 37,7",9)
 PT(0,-12,"0",9,"#c00"); PT(GL_KOL,-12,"40",9,"#c00","middle"); PT(GL_KOL+T,-24,"41,8",9,"#c00","middle")
 
 out.append(f'<text x="{M}" y="24" font-size="16" font-weight="bold" font-family="DejaVu Sans">Półki w pokoju – widok z przodu i przekrój boczny kolumny (wymiary w cm)</text>')
-out.append(f'<text x="{M}" y="42" font-size="10" fill="#666" font-family="DejaVu Sans">szare/przerywane = otoczenie (nie produkt) · brązowe = płyta 18 mm · drzwiczki z uchwytem · zielone = HDF</text>')
+out.append(f'<text x="{M}" y="42" font-size="10" fill="#666" font-family="DejaVu Sans">szare/przerywane = otoczenie (nie produkt) · brązowe = płyta 18 mm · fronty MDF lakierowany z frezem-ramką (drzwiczki {f(RAMKA_DRZWI)}, szuflady {f(RAMKA_SZUFL)} od krawędzi), z uchwytem · zielone = HDF</text>')
 w=int(OX+300); h=int(2*M+H*S+100)
 svg=(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
      '<defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#d33"/></marker></defs>'
      +"".join(out)+'</svg>')
 html=f'''<!doctype html><html lang="pl"><meta charset="utf-8"><title>Półki w pokoju – szkic roboczy</title>
 <body style="font-family:sans-serif;background:#fff;margin:20px">
-<h2>Półki w pokoju: szkic roboczy v8</h2>
-<p>Widok z przodu i przekrój boczny kolumny, wymiary w cm. Szare i przerywane linie to otoczenie, nie produkt. Kolor brązowy to płyta 18 mm, ciemniejsze prostokąty z uchwytem to drzwiczki, zielony to HDF.
+<h2>Półki w pokoju: szkic roboczy v9</h2>
+<p>Widok z przodu i przekrój boczny kolumny, wymiary w cm. Szare i przerywane linie to otoczenie, nie produkt. Kolor brązowy to płyta 18 mm, ciemniejsze prostokąty z uchwytem to fronty z MDF lakierowanego z frezem-ramką (drzwiczki {f(RAMKA_DRZWI)} cm, szuflady {f(RAMKA_SZUFL)} cm od krawędzi), zielony to HDF.
 Ściana {f(W)} × {f(H)} (pomiar 2026-12-28), biurko {f(BIURKO_OD_P)} od prawej ściany. Moduły: (1) kolumna dolna 10–160, (2) kolumna górna 160–{f(TOP)}, (3) szafka pod wnęką 10–76,5, (4a, 4b, 4c) trzy szafki wiszące; blenda 3 cm przy lewej ścianie; 55–{f(R0)} × 160–{f(TOP)}.</p>{svg}</body></html>'''
 open(sys.argv[1],"w").write(svg if sys.argv[1].endswith(".svg") else html)

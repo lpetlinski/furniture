@@ -32,6 +32,9 @@ GL_W = 30 + SZCZ + TB; // głębokość boków szafek wiszących: półki 30 + k
 Y_KORP = SZCZ + TB; // od tej głębokości zaczynają się wieńce i półki (przed HDF)
 function d_pol(gl) = gl - Y_KORP; // głębokość wieńców i półek przy bokach o głębokości gl
 SZ = szczelina_frontu();   // 4 mm między frontami i od innych obiektów (standard, libs/plyta.scad)
+MAT_FRONT = "MDF lakierowany 18 mm";   // fronty frezowane i blenda: frez wymaga MDF, krawędzie lakierowane, bez okleiny
+RAMKA_DRZWI = 7;          // frez-ramka (pojedynczy rowek) 7 cm od krawędzi drzwiczek — jak w szafa_wiatrolap
+RAMKA_SZUFL = 4.5;        // na niskich frontach szuflad (ok. 21) mniejsza ramka: 4,5 cm od krawędzi
 
 NOZ = 10;           // wysokość nóżek (otwarte, bez cokołu)
 PODZ = 160;         // podział modułów dolnych i górnych
@@ -208,12 +211,13 @@ module kolumna_gorna_korpus() {
     korpus(KOL, PODZ, TOP, polki(PODZ, TOP, 3), dol_miedzy = true);
 }
 
-// === Blenda przy lewej ścianie: płyta 18 mm w płaszczyźnie drzwiczek kolumny, na całą wysokość kolumny ===
+// === Blenda przy lewej ścianie: gładki MDF lakierowany 18 mm (jak fronty, bez frezu) w płaszczyźnie drzwiczek kolumny,
+// na całą wysokość kolumny ===
 // Zasłania 3 cm szczeliny między ścianą a kolumną; dzięki niej drzwiczki (zawiasy od strony ściany) otwierają się
 // ponad 90°, nie zahaczając o ścianę. Mocowana do boku kolumny przez listewki dystansowe (nie rysowane).
 module blenda() {
-    // okleina: bez krawędzi przy ścianie (+X)
-    plyta([BLENDA, T, TOP - NOZ], [xm(BLENDA), GL, NOZ], okleina = ["-X", "+Z", "-Z"], nazwa = "blenda");
+    // MDF lakierowany: krawędzie lakierowane, bez okleiny
+    plyta([BLENDA, T, TOP - NOZ], [xm(BLENDA), GL, NOZ], okleina = "brak", material = MAT_FRONT, nazwa = "blenda");
 }
 
 // === Moduł 3: szafka pod wnęką (3 szuflady); wieniec górny = blat wnęki ===
@@ -255,14 +259,16 @@ module nozki() {
             translate([xm(xs), y, 0]) cylinder(h = NOZ, r = 1.5, $fn = 24);
 }
 
-// === Fronty (drzwiczki i front szuflady nakładane 18 mm, lico na Y = gl..gl+T danego modułu) ===
+// === Fronty (drzwiczki i front szuflady nakładane, MDF lakierowany 18 mm z frezem-ramką, lico na Y = gl..gl+T) ===
 
 // drzwiczki na pole x_spec [a,b] i wysokość [z0,z1]; szczeliny wg standardu (front_zakres z libs/plyta.scad):
 // sx = [sąsiad z lewej, sąsiad z prawej], sz = [sąsiad pod, sąsiad nad] ("front", "wolna", "blenda", "korpus"...)
-module drzwiczki(a, b, z0, z1, sx, sz, gl = GL, nazwa = "drzwiczki") {
+// ramka — odległość frezu-ramki od krawędzi (pojedynczy rowek, front_frezowany z libs/plyta.scad)
+module drzwiczki(a, b, z0, z1, sx, sz, gl = GL, ramka = RAMKA_DRZWI, nazwa = "drzwiczki") {
     zx = front_zakres(a, b, sx[0], sx[1]);     // w x_spec (od lewej)
     zz = front_zakres(z0, z1, sz[0], sz[1]);
-    plyta([zx[1], T, zz[1]], [xm(zx[0] + zx[1]), gl, zz[0]], okleina = "wszystkie", nazwa = nazwa);
+    front_frezowany([zx[1], T, zz[1]], [xm(zx[0] + zx[1]), gl, zz[0]], ramka = ramka, podwojny = false,
+                    okleina = "brak", material = MAT_FRONT, nazwa = nazwa);
 }
 
 module kolumna_fronty() {
@@ -285,7 +291,8 @@ module szafka_pod_wneka_fronty() {
     hf = (BLAT - T - NOZ - 3 * SZ) / 3;
     for (i = [0 : 2]) {
         z0 = NOZ + i * (hf + SZ);
-        drzwiczki(SZ3[0], SZ3[1], z0, z0 + hf, ["front", "wolna"], ["wolna", "wolna"], nazwa = "front szuflady");
+        drzwiczki(SZ3[0], SZ3[1], z0, z0 + hf, ["front", "wolna"], ["wolna", "wolna"], ramka = RAMKA_SZUFL,
+                  nazwa = "front szuflady");
     }
 }
 
