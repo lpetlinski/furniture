@@ -17,3 +17,6 @@ Status: done
 ## 2026-12-28 (3)
 - Według pomiaru wnęka prawa ściany A ma 163, a nie 162,5. W `.scad` dodany parametr `WNEKA_P = 163`, którego używają ściany, półka środkowa, przegrody i drążki.
 - Na liście formatek zmieniła się tylko półka środkowa: teraz 163 × 49. Zmieniły się też drążki (79,7 i 77,9), zapas półki górnej do skosu (1,5) i szerokość ściany A (310,5). Spec, szkic, `preview.png` i `formatki.md` zaktualizowane.
+
+## 2026-12-28 (4)
+- Decyzja użytkownika: przegroda we wnęce prawej ściany A zostaje tam, gdzie jest (x = 229, przedziały 79,7 i 77,9). Zapisane w specyfikacji.
