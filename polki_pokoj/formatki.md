@@ -10,7 +10,7 @@
 - Szyny zawieszkowe stalowe — 3 szt.: 2 × 72,7 cm i 1 × 74,7 cm.
 - Kotwy chemiczne M8 z tulejami siatkowymi (szyny co ok. 30–40 cm, porotherm) + wkręty.
 - Przepust kablowy z maskownicą ⌀ ok. 60 mm w blacie modułu 3 — 1 szt.; przepust w HDF za drukarką.
-- Poziomy kanał kablowy w szczelinie 2 cm za szafkami 4a–4c.
+- Poziomy kanał kablowy w szczelinie 1,6 cm za szafkami 4a–4c.
 
 <!-- formatki-mebla:start (sekcja generowana przez skill formatki-mebla — nie edytuj ręcznie) -->
 
@@ -31,20 +31,20 @@
 | Lp | Długość [cm] | Szerokość [cm] | Szt. | Okleina dł. | Okleina szer. | Elementy |
 |---:|---:|---:|---:|:---:|:---:|---|
 | 6 | 148,2 | 40 | 2 | 1 | 0 | bok ×2 |
-| 7 | 116 | 32,3 | 6 | 1 | 1 | bok szafki wiszącej ×6 |
+| 7 | 116 | 31,9 | 6 | 1 | 1 | bok szafki wiszącej ×6 |
 | 8 | 114,2 | 40 | 2 | 1 | 0 | bok ×2 |
 | 9 | 78,3 | 41,8 | 1 | 1 | 2 | wieniec górny |
-| 10 | 78,3 | 37,7 | 1 | 1 | 2 | wieniec dolny |
-| 11 | 74,7 | 32,3 | 1 | 1 | 2 | wieniec dolny szafki wiszącej |
+| 10 | 78,3 | 38,1 | 1 | 1 | 2 | wieniec dolny |
+| 11 | 74,7 | 31,9 | 1 | 1 | 2 | wieniec dolny szafki wiszącej |
 | 12 | 74,7 | 30 | 1 | 1 | 2 | wieniec górny szafki wiszącej |
 | 13 | 74,7 | 30 | 3 | 1 | 0 | półka ×3 |
-| 14 | 72,7 | 32,3 | 2 | 1 | 2 | wieniec dolny szafki wiszącej ×2 |
+| 14 | 72,7 | 31,9 | 2 | 1 | 2 | wieniec dolny szafki wiszącej ×2 |
 | 15 | 72,7 | 30 | 2 | 1 | 2 | wieniec górny szafki wiszącej ×2 |
 | 16 | 72,7 | 30 | 4 | 1 | 0 | półka ×4 |
 | 17 | 62,9 | 40 | 2 | 1 | 0 | bok ×2 |
-| 18 | 52 | 37,7 | 2 | 1 | 2 | wieniec dolny, wieniec górny |
-| 19 | 48,4 | 37,7 | 2 | 1 | 2 | wieniec górny, wieniec dolny |
-| 20 | 48,4 | 37,7 | 5 | 1 | 0 | półka ×5 |
+| 18 | 52 | 38,1 | 2 | 1 | 2 | wieniec dolny, wieniec górny |
+| 19 | 48,4 | 38,1 | 2 | 1 | 2 | wieniec górny, wieniec dolny |
+| 20 | 48,4 | 38,1 | 5 | 1 | 0 | półka ×5 |
 
 ### płyta 16 mm
 
@@ -68,7 +68,7 @@
 | Materiał | Formatek | Powierzchnia [m²] | Okleina [mb] |
 |---|---:|---:|---:|
 | MDF lakierowany 18 mm | 7 | 1,94 | 0,0 |
-| płyta 18 mm | 36 | 10,06 | 39,3 |
+| płyta 18 mm | 36 | 10,04 | 39,3 |
 | płyta 16 mm | 6 | 0,99 | 2,0 |
 | płyta 3 mm | 6 | 4,39 | 0,0 |
 
@@ -81,7 +81,7 @@
 | Pozycja | Ilość | Cena jedn. | Koszt [zł] |
 |---|---:|---:|---:|
 | MDF lakierowany 18 mm – fronty z lakierni (frez, lakier, cięcie) | 1,94 m² | 450 zł/m² | 872 |
-| płyta 18 mm (+20% na rozkrój) | 10,06 m² | 55 zł/m² | 664 |
+| płyta 18 mm (+20% na rozkrój) | 10,04 m² | 55 zł/m² | 663 |
 | płyta 16 mm (+20% na rozkrój) | 0,99 m² | 50 zł/m² | 59 |
 | płyta 3 mm (+20% na rozkrój) | 4,39 m² | 18 zł/m² | 95 |
 | Cięcie (szacunek: długość + szerokość każdej formatki) | 57,7 mb | 2,5 zł/mb | 144 |
@@ -99,7 +99,7 @@
 
 | Podsumowanie | Koszt [zł] |
 |---|---:|
-| Płyty i fronty | 1690 |
+| Płyty i fronty | 1689 |
 | Cięcie | 144 |
 | Okleina | 206 |
 | Okucia | 1057 |

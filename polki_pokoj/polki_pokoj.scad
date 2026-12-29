@@ -14,8 +14,8 @@ use <../libs/szuflada.scad>
 //    i przeliczamy funkcją xm().
 //
 // Tył: ODSTĘPSTWO od reguły 7 z AGENTS.md (świadome, uzgodnione w specyfikacji, sekcja 4).
-// Z powodu ogrzewania podłogowego za meblem jest kanał powietrza SZCZ=2 cm: boki dochodzą do ściany
-// (głębokość boków GL_* — patrz niżej), HDF jest wpuszczony we frez w bokach 2 cm od ściany, a wieńce i półki kończą
+// Z powodu ogrzewania podłogowego za meblem jest kanał powietrza SZCZ=1,6 cm: boki dochodzą do ściany
+// (głębokość boków GL_* — patrz niżej), HDF jest wpuszczony we frez w bokach 1,6 cm od ściany, a wieńce i półki kończą
 // się na HDF (nie ma zakładki HDF na zewnątrz korpusu).
 
 // === Wymiary ===
@@ -24,11 +24,11 @@ H = 277;            // wysokość pomieszczenia (pomiar 2026-12-28)
 T = 1.8;            // płyta korpusowa i fronty 18 mm
 TB = 0.3;           // HDF 3 mm
 FREZ = 0.8;         // głębokość frezu w boku na HDF
-SZCZ = 2;           // kanał powietrza/kabli między ścianą a HDF
-GL = 40;            // głębokość boków modułów stojących 1, 2, 3 (do ściany): w środku 37,7 — mieści drukarkę 31
+SZCZ = 1.6;         // kanał powietrza/kabli między ścianą a HDF
+GL = 40;            // głębokość boków modułów stojących 1, 2, 3 (do ściany): w środku 38,1 — mieści drukarkę 31
                     // (z rozłożonym podajnikiem ok. 39 — wtedy przy drukowaniu otwarte drzwiczki); szafka pod wnęką
                     // ma tę samą głębokość, fronty w jednej linii
-GL_W = 30 + SZCZ + TB; // głębokość boków szafek wiszących: półki 30 + kanał + HDF = 32,3
+GL_W = 30 + SZCZ + TB; // głębokość boków szafek wiszących: półki 30 + kanał + HDF = 31,9
 Y_KORP = SZCZ + TB; // od tej głębokości zaczynają się wieńce i półki (przed HDF)
 function d_pol(gl) = gl - Y_KORP; // głębokość wieńców i półek przy bokach o głębokości gl
 SZ = szczelina_frontu();   // 4 mm między frontami i od innych obiektów (standard, libs/plyta.scad)
@@ -177,7 +177,7 @@ module korpus(r, z0, z1, z_polek, gl = GL, wiszacy = false, dol_miedzy = false, 
         plyta([sw(dm), gl, T], [xw(dm), 0, z0], okleina = okl_w, nazwa = "wieniec dolny szafki wiszącej");   // do ściany
     else
         plyta([sw(dm), dp, T], [xw(dm), Y_KORP, z0], okleina = okl_w,
-              nazwa = "wieniec dolny"); // za nim szczelina wlotowa 2,3 cm
+              nazwa = "wieniec dolny"); // za nim (za HDF) szczelina wlotowa 1,6 cm
     // wieniec górny (blat modułu 3: do ściany)
     y_gory = gora_do_sciany ? 0 : Y_KORP;
     plyta([sw(gm), glg + Y_KORP - y_gory, T], [xw(gm), y_gory, z1 - T], okleina = okl_w,
@@ -295,7 +295,7 @@ module szafka_pod_wneka_fronty() {
 
 // Szuflady modułu 3: klasa standard (pokój), GTV AXIS PRO (libs/szuflady.md), 3 w pionie między wieńcem dolnym
 // a blatem, bez półek. Miejsce dla każdej = 1/3 światła (21,0) → najwyższa mieszcząca się wysokość C (bok 168 mm,
-// min. 198 mm w pionie wg GTV). NL — największa w głębokości w świetle od lica (GL) do HDF (Y_KORP): 37,7 → 35
+// min. 198 mm w pionie wg GTV). NL — największa w głębokości w świetle od lica (GL) do HDF (Y_KORP): 38,1 → 35
 // (AXIS PRO: NL + 10 mm). Szuflada (74,7) jest szersza niż NL, więc GTV zaleca synchronizator — szuflada() dodaje go
 // do okuć. AXIS PRO to domyślny system GTV (bez relingów). Cichy domyk (fronty z uchwytem).
 SZ_SYSTEM = "axis";
