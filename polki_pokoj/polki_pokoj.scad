@@ -28,7 +28,7 @@ SZCZ = 1.6;         // kanał powietrza/kabli między ścianą a HDF
 GL = 40;            // głębokość boków modułów stojących 1, 2, 3 (do ściany): w środku 38,1 — mieści drukarkę 31
                     // (z rozłożonym podajnikiem ok. 39 — wtedy przy drukowaniu otwarte drzwiczki); szafka pod wnęką
                     // ma tę samą głębokość, fronty w jednej linii
-GL_W = 30 + SZCZ + TB; // głębokość boków szafek wiszących: półki 30 + kanał + HDF = 31,9
+GL_W = 32.3;        // głębokość boków szafek wiszących (do ściany): półki 32,3 − kanał − HDF = 30,4
 Y_KORP = SZCZ + TB; // od tej głębokości zaczynają się wieńce i półki (przed HDF)
 function d_pol(gl) = gl - Y_KORP; // głębokość wieńców i półek przy bokach o głębokości gl
 SZ = szczelina_frontu();   // 4 mm między frontami i od innych obiektów (standard, libs/plyta.scad)
