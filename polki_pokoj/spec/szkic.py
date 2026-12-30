@@ -7,7 +7,7 @@ S=2.4; W=286.4; H=277; M=60   # ściana zmierzona 2026-12-28: 286,4 × 277
 L0=3; BLENDA=3; LUZ=0.5; R0=W-LUZ; TOP=H-1;   # kolumna 3 cm od lewej ściany (blenda), 0,5 luzu przy prawej, 1 cm pod sufitem
 BIURKO_OD_P=152.6; BIURKO_W=114; BIURKO_L=W-BIURKO_OD_P; BIURKO_P=BIURKO_L+BIURKO_W   # biurko: 152,6 od prawej ściany do jego lewej krawędzi
 SZAFKA_W=38; SZAFKA_L=W-SZAFKA_W   # istniejąca szafka przy prawej ścianie
-T=1.8; NOZ=10; PODZ=160; P="#e8d2a8"
+T=1.8; TB=0.3; SZCZ=1.6; NOZ=10; PODZ=160; P="#e8d2a8"
 RAMKA, ODSTEP_FREZOW = 6, 0.6   # fronty MDF lakierowany, standardowy podwójny frez-ramka: 6 cm od krawędzi, druga linia 0,6 dalej
 WNEKA_P=round(BIURKO_L-LUZ,1)   # prawa krawędź szafki pod wnęką (0,5 luzu do biurka)
 PRZEGRODY=[WNEKA_P,round((WNEKA_P+R0)/2,1)]  # styki szafek wiszących 4a|4b|4c (4b i 4c równe)
@@ -47,7 +47,7 @@ def przedzialy(x0,x1,z_bottom,swiatla):
         out_.append((z,z+c)); z+=c
         if i<len(swiatla)-1: rect(x0,z,x1,z+T,P); z+=T
     return out_
-GL_KOL=40; GL_W=32.3   # głębokość boków: kolumna (drukarka 31 w środku), szafki wiszące (półki 30)
+GL_KOL=40; GL_W=32.3   # głębokość boków: kolumna (drukarka 31 w środku), szafki wiszące (półki GL_W-SZCZ-TB = 30,4)
 K1=[34.5,34.5,37.5,34.5]  # światła modułu 1: segr., segr., drukarka, segr.
 
 # ---------- otoczenie (nie produkt) ----------
@@ -129,21 +129,21 @@ PR(-4,0,0,H,"#bbb","#999")
 PT(0,H+20,"przekrój boczny kolumny (ściana po lewej)",11)
 PR(0,0,34,0.01,"#000")
 PR(0,NOZ,GL_KOL,TOP,"#f3e6cc","#999",None,0.6)             # obrys boku (do ściany)
-PR(2,NOZ,2.3,TOP,"#6a4","#363")                            # HDF cofnięty 2 cm
+PR(SZCZ,NOZ,SZCZ+TB,TOP,"#6a4","#363")                    # HDF cofnięty o kanał SZCZ
 for z in [NOZ, PODZ-T, PODZ, TOP-T]+[z1 for _,z1 in k1[:-1]]+[z1 for _,z1 in k2[:-1]]:
-    PR(2.3,z,GL_KOL,z+T,P)
-PR(2.3,k1[2][0],33.3,k1[2][0]+16,"#9db4d0","#335")         # drukarka 31 głęb.
-PR(33.3,k1[2][0]+10,41.3,k1[2][0]+11,"#9db4d0","#335",None,0.6)  # rozłożony podajnik (do ok. 39)
+    PR(SZCZ+TB,z,GL_KOL,z+T,P)
+PR(SZCZ+TB,k1[2][0],SZCZ+TB+31,k1[2][0]+16,"#9db4d0","#335")         # drukarka 31 głęb.
+PR(SZCZ+TB+31,k1[2][0]+10,SZCZ+TB+39,k1[2][0]+11,"#9db4d0","#335",None,0.6)  # rozłożony podajnik (do ok. 39)
 PR(GL_KOL,NOZ,GL_KOL+T,PODZ,"#c9a86a","#5a4220"); PR(GL_KOL,PODZ,GL_KOL+T,TOP,"#c9a86a","#5a4220")
 PR(0,PODZ,GL_W,TOP,"none","#06c","4,3")                    # obrys szafek wiszących (za kolumną)
 for y in (3,27): PR(y,0,y+1.5,NOZ,"#777")
 for z in (NOZ+3,140,250):
     out.append(f'<line x1="{PX(1)}" y1="{Y(z)}" x2="{PX(1)}" y2="{Y(z+18)}" stroke="#d33" stroke-width="2" marker-end="url(#a)"/>')
-PT(44,TOP-30,"szafki wiszące 32,3",9,"#06c"); PT(44,TOP-42,"(półki 30) — niebieski obrys",9,"#06c"); PT(44,TOP-54,"na zawieszkach, szyna w kanale",9,"#06c")
+PT(44,TOP-30,f"szafki wiszące {f(GL_W)}",9,"#06c"); PT(44,TOP-42,f"(półki {f(GL_W-SZCZ-TB)}) — niebieski obrys",9,"#06c"); PT(44,TOP-54,"na zawieszkach, szyna w kanale",9,"#06c")
 PT(44,TOP-6,"bok 40 do ściany",9); PT(44,TOP-18,"zasłania szczelinę",9)
-PT(44,200,"HDF cofnięty 2 cm:",9); PT(44,188,"kanał powietrza",9); PT(44,176,"i kabli za plecami",9)
+PT(44,200,f"HDF cofnięty {f(SZCZ)} cm:",9); PT(44,188,"kanał powietrza",9); PT(44,176,"i kabli za plecami",9)
 PT(44,NOZ+4,"nóżki 10, przód",9); PT(44,NOZ-6,"bez osłony",9)
-PT(44,PODZ+3,"drzwi 1,8",9); PT(44,k1[2][0]+5,"drukarka 31 (39) w 37,7",9)
+PT(44,PODZ+3,"drzwi 1,8",9); PT(44,k1[2][0]+5,f"drukarka 31 (39) w {f(GL_KOL-SZCZ-TB)}",9)
 PT(0,-12,"0",9,"#c00"); PT(GL_KOL,-12,"40",9,"#c00","middle"); PT(GL_KOL+T,-24,"41,8",9,"#c00","middle")
 
 out.append(f'<text x="{M}" y="24" font-size="16" font-weight="bold" font-family="DejaVu Sans">Półki w pokoju – widok z przodu i przekrój boczny kolumny (wymiary w cm)</text>')
@@ -154,7 +154,7 @@ svg=(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox=
      +"".join(out)+'</svg>')
 html=f'''<!doctype html><html lang="pl"><meta charset="utf-8"><title>Półki w pokoju – szkic roboczy</title>
 <body style="font-family:sans-serif;background:#fff;margin:20px">
-<h2>Półki w pokoju: szkic roboczy v10</h2>
+<h2>Półki w pokoju: szkic roboczy v11</h2>
 <p>Widok z przodu i przekrój boczny kolumny, wymiary w cm. Szare i przerywane linie to otoczenie, nie produkt. Kolor brązowy to płyta 18 mm, ciemniejsze prostokąty z uchwytem to fronty z MDF lakierowanego z podwójnym frezem-ramką ({f(RAMKA)} cm od krawędzi), zielony to HDF.
 Ściana {f(W)} × {f(H)} (pomiar 2026-12-28), biurko {f(BIURKO_OD_P)} od prawej ściany. Moduły: (1) kolumna dolna 10–160, (2) kolumna górna 160–{f(TOP)}, (3) szafka pod wnęką 10–76,5, (4a, 4b, 4c) trzy szafki wiszące; blenda 3 cm przy lewej ścianie; 55–{f(R0)} × 160–{f(TOP)}.</p>{svg}</body></html>'''
 open(sys.argv[1],"w").write(svg if sys.argv[1].endswith(".svg") else html)
